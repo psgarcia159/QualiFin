@@ -1,0 +1,9 @@
+SCC = This is a Source Code Control file
+
+[Cópia de QualiFin.vbp]
+SCC_Aux_Path = "\\vatapa\sistemas\VssVB6"
+SCC_Project_Name = "$/Qualipro/QualiFin", DAAAAAAA
+
+[QualiFin.vbp]
+SCC_Aux_Path =\\vatapa\sistemas\VssVB6
+SCC_Project_Name ="$/Qualipro/QualiFin", DAAAAAAA

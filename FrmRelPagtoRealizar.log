@@ -1,0 +1,8 @@
+Line 417: Class Threed.SSFrame of control FraStatus was not a loaded control class.
+Line 564: Class Threed.SSCommand of control CmdLimparBcInicio was not a loaded control class.
+Line 577: Class Threed.SSCommand of control CmdLimparForn was not a loaded control class.
+Line 590: Class MSMask.MaskEdBox of control MskPcr was not a loaded control class.
+Line 627: Class MSMask.MaskEdBox of control MskConta was not a loaded control class.
+Line 680: Class Threed.SSCommand of control cmdLimpaPcr was not a loaded control class.
+Line 693: Class Threed.SSCommand of control cmdLimpaConta was not a loaded control class.
+Line 722: Class Threed.SSCommand of control CmdLimparIdentif was not a loaded control class.

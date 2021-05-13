@@ -1,0 +1,10 @@
+Line 92: Class Threed.SSFrame of control FraBcDestino was not a loaded control class.
+Line 121: Class MSMask.MaskEdBox of control MskContaDestino was not a loaded control class.
+Line 220: Class Threed.SSPanel of control pnlDistribuicao was not a loaded control class.
+Line 277: Class MSMask.MaskEdBox of control txtCodigoCentroCustoDestino was not a loaded control class.
+Line 290: Class Threed.SSCommand of control cmdLimparCentroCustoDestino was not a loaded control class.
+Line 472: Class Threed.SSFrame of control FraBcOrigem was not a loaded control class.
+Line 501: Class MSMask.MaskEdBox of control MskContaOrigem was not a loaded control class.
+Line 662: Class Threed.SSCommand of control CmdLimparHistorico was not a loaded control class.
+Line 1201: Class Threed.SSCommand of control CmdGravar was not a loaded control class.
+Line 1222: Class Threed.SSCommand of control CmdDesistir was not a loaded control class.
