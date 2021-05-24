@@ -1,8 +1,8 @@
 VERSION 5.00
-Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "msmask32.ocx"
+Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "MSMASK32.OCX"
 Object = "{0BA686C6-F7D3-101A-993E-0000C0EF6F5E}#1.0#0"; "THREED32.OCX"
-Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "msadodc.ocx"
-Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "msdatlst.ocx"
+Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "MSADODC.OCX"
+Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "MSDATLST.OCX"
 Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "MSCOMCT2.OCX"
 Begin VB.Form FrmRelPagtoRealizar 
    BorderStyle     =   3  'Fixed Dialog
@@ -165,7 +165,9 @@ Begin VB.Form FrmRelPagtoRealizar
       End
       Begin VB.ListBox lsbEmpresas 
          Height          =   1635
+         ItemData        =   "FrmRelPagtoRealizar.frx":2AFA
          Left            =   120
+         List            =   "FrmRelPagtoRealizar.frx":2AFC
          Style           =   1  'Checkbox
          TabIndex        =   37
          Top             =   550
@@ -233,7 +235,7 @@ Begin VB.Form FrmRelPagtoRealizar
          _Version        =   393216
          CheckBox        =   -1  'True
          DateIsNull      =   -1  'True
-         Format          =   87752705
+         Format          =   105381889
          CurrentDate     =   37459
       End
       Begin MSComCtl2.DTPicker dtpIniEmissao 
@@ -247,7 +249,7 @@ Begin VB.Form FrmRelPagtoRealizar
          _Version        =   393216
          CheckBox        =   -1  'True
          DateIsNull      =   -1  'True
-         Format          =   87752705
+         Format          =   105381889
          CurrentDate     =   37459
       End
       Begin VB.Label LblFimEmissao 
@@ -631,7 +633,7 @@ Begin VB.Form FrmRelPagtoRealizar
          _Version        =   393216
       End
       Begin MSDataListLib.DataCombo CboFornecedor 
-         Bindings        =   "FrmRelPagtoRealizar.frx":2AFA
+         Bindings        =   "FrmRelPagtoRealizar.frx":2AFE
          Height          =   315
          Left            =   1320
          TabIndex        =   9
@@ -656,8 +658,8 @@ Begin VB.Form FrmRelPagtoRealizar
          _ExtentX        =   556
          _ExtentY        =   556
          _StockProps     =   78
-         MouseIcon       =   "FrmRelPagtoRealizar.frx":2B16
-         Picture         =   "FrmRelPagtoRealizar.frx":2F68
+         MouseIcon       =   "FrmRelPagtoRealizar.frx":2B1A
+         Picture         =   "FrmRelPagtoRealizar.frx":2F6C
       End
       Begin Threed.SSCommand CmdLimparForn 
          Height          =   315
@@ -669,8 +671,8 @@ Begin VB.Form FrmRelPagtoRealizar
          _ExtentX        =   556
          _ExtentY        =   556
          _StockProps     =   78
-         MouseIcon       =   "FrmRelPagtoRealizar.frx":307A
-         Picture         =   "FrmRelPagtoRealizar.frx":3096
+         MouseIcon       =   "FrmRelPagtoRealizar.frx":307E
+         Picture         =   "FrmRelPagtoRealizar.frx":309A
       End
       Begin MSMask.MaskEdBox MskPcr 
          Height          =   330
@@ -685,7 +687,7 @@ Begin VB.Form FrmRelPagtoRealizar
          PromptChar      =   " "
       End
       Begin MSDataListLib.DataCombo CboPcr 
-         Bindings        =   "FrmRelPagtoRealizar.frx":31A8
+         Bindings        =   "FrmRelPagtoRealizar.frx":31AC
          Height          =   330
          Left            =   2205
          TabIndex        =   11
@@ -722,7 +724,7 @@ Begin VB.Form FrmRelPagtoRealizar
          PromptChar      =   " "
       End
       Begin MSDataListLib.DataCombo CboConta 
-         Bindings        =   "FrmRelPagtoRealizar.frx":31BD
+         Bindings        =   "FrmRelPagtoRealizar.frx":31C1
          Height          =   330
          Left            =   2205
          TabIndex        =   13
@@ -747,7 +749,7 @@ Begin VB.Form FrmRelPagtoRealizar
          EndProperty
       End
       Begin MSDataListLib.DataCombo CboCCorrente 
-         Bindings        =   "FrmRelPagtoRealizar.frx":31D4
+         Bindings        =   "FrmRelPagtoRealizar.frx":31D8
          Height          =   315
          Left            =   1815
          TabIndex        =   8
@@ -772,8 +774,8 @@ Begin VB.Form FrmRelPagtoRealizar
          _ExtentX        =   556
          _ExtentY        =   556
          _StockProps     =   78
-         MouseIcon       =   "FrmRelPagtoRealizar.frx":31EB
-         Picture         =   "FrmRelPagtoRealizar.frx":3207
+         MouseIcon       =   "FrmRelPagtoRealizar.frx":31EF
+         Picture         =   "FrmRelPagtoRealizar.frx":320B
       End
       Begin Threed.SSCommand cmdLimpaConta 
          Height          =   315
@@ -785,11 +787,11 @@ Begin VB.Form FrmRelPagtoRealizar
          _ExtentX        =   556
          _ExtentY        =   556
          _StockProps     =   78
-         MouseIcon       =   "FrmRelPagtoRealizar.frx":3319
-         Picture         =   "FrmRelPagtoRealizar.frx":3335
+         MouseIcon       =   "FrmRelPagtoRealizar.frx":331D
+         Picture         =   "FrmRelPagtoRealizar.frx":3339
       End
       Begin MSDataListLib.DataCombo CboIdentificador 
-         Bindings        =   "FrmRelPagtoRealizar.frx":3447
+         Bindings        =   "FrmRelPagtoRealizar.frx":344B
          Height          =   315
          Left            =   1320
          TabIndex        =   39
@@ -814,8 +816,8 @@ Begin VB.Form FrmRelPagtoRealizar
          _ExtentX        =   556
          _ExtentY        =   556
          _StockProps     =   78
-         MouseIcon       =   "FrmRelPagtoRealizar.frx":3466
-         Picture         =   "FrmRelPagtoRealizar.frx":38B8
+         MouseIcon       =   "FrmRelPagtoRealizar.frx":346A
+         Picture         =   "FrmRelPagtoRealizar.frx":38BC
       End
       Begin VB.Label LblIdentificador2 
          Alignment       =   1  'Right Justify
@@ -938,7 +940,7 @@ Begin VB.Form FrmRelPagtoRealizar
          _Version        =   393216
          CheckBox        =   -1  'True
          DateIsNull      =   -1  'True
-         Format          =   87752705
+         Format          =   105381889
          CurrentDate     =   37459
       End
       Begin MSComCtl2.DTPicker dtpFim 
@@ -952,7 +954,7 @@ Begin VB.Form FrmRelPagtoRealizar
          _Version        =   393216
          CheckBox        =   -1  'True
          DateIsNull      =   -1  'True
-         Format          =   87752705
+         Format          =   105381889
          CurrentDate     =   37459
       End
       Begin VB.Label LblInicio 
