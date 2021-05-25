@@ -7,7 +7,7 @@ Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "MSCOMCT2.OCX"
 Begin VB.Form FrmRelDemCustos 
    BorderStyle     =   1  'Fixed Single
    Caption         =   "Demonstrativo de Custos"
-   ClientHeight    =   5970
+   ClientHeight    =   8310
    ClientLeft      =   45
    ClientTop       =   330
    ClientWidth     =   9555
@@ -24,9 +24,34 @@ Begin VB.Form FrmRelDemCustos
    LinkTopic       =   "Form1"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   ScaleHeight     =   5970
+   ScaleHeight     =   8310
    ScaleWidth      =   9555
    StartUpPosition =   1  'CenterOwner
+   Begin VB.Frame Frame3 
+      Caption         =   "Empresas"
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Height          =   1935
+      Left            =   120
+      TabIndex        =   63
+      Top             =   5640
+      Width           =   9375
+      Begin VB.ListBox lsbEmpresas 
+         Height          =   1410
+         Left            =   120
+         Style           =   1  'Checkbox
+         TabIndex        =   64
+         Top             =   240
+         Width           =   9015
+      End
+   End
    Begin VB.Frame FraTipoPlano 
       Caption         =   "Tipo de Plano:"
       BeginProperty Font 
@@ -91,7 +116,7 @@ Begin VB.Form FrmRelDemCustos
    Begin MSAdodcLib.Adodc DatIdentificador 
       Height          =   330
       Left            =   120
-      Top             =   6360
+      Top             =   8760
       Visible         =   0   'False
       Width           =   2955
       _ExtentX        =   5212
@@ -140,7 +165,7 @@ Begin VB.Form FrmRelDemCustos
       Height          =   375
       Left            =   6570
       TabIndex        =   27
-      Top             =   5490
+      Top             =   7770
       Width           =   1395
    End
    Begin VB.CommandButton CmdCancelar 
@@ -148,7 +173,7 @@ Begin VB.Form FrmRelDemCustos
       Height          =   375
       Left            =   8070
       TabIndex        =   26
-      Top             =   5490
+      Top             =   7770
       Width           =   1395
    End
    Begin VB.Frame FraEscopo 
@@ -548,7 +573,7 @@ Begin VB.Form FrmRelDemCustos
             CheckBox        =   -1  'True
             CustomFormat    =   "MM/yyyy"
             DateIsNull      =   -1  'True
-            Format          =   95682563
+            Format          =   99418115
             CurrentDate     =   37460
          End
          Begin VB.Label Label2 
@@ -599,7 +624,7 @@ Begin VB.Form FrmRelDemCustos
             CheckBox        =   -1  'True
             CustomFormat    =   "MM/yyyy"
             DateIsNull      =   -1  'True
-            Format          =   95682563
+            Format          =   99418115
             CurrentDate     =   37654
          End
          Begin VB.Label Label1 
@@ -650,7 +675,7 @@ Begin VB.Form FrmRelDemCustos
             CheckBox        =   -1  'True
             CustomFormat    =   "MM/yyyy"
             DateIsNull      =   -1  'True
-            Format          =   95682563
+            Format          =   99418115
             CurrentDate     =   37460
          End
          Begin VB.Label Label3 
@@ -690,7 +715,7 @@ Begin VB.Form FrmRelDemCustos
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   95682561
+            Format          =   99418113
             CurrentDate     =   37460
          End
          Begin MSComCtl2.DTPicker dtpFimEmissao 
@@ -704,7 +729,7 @@ Begin VB.Form FrmRelDemCustos
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   95682561
+            Format          =   99418113
             CurrentDate     =   37460
          End
          Begin VB.Label Lblfimemissao 
@@ -762,7 +787,7 @@ Begin VB.Form FrmRelDemCustos
             EndProperty
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   95682561
+            Format          =   99418113
             CurrentDate     =   37460
          End
          Begin MSComCtl2.DTPicker dtpFim 
@@ -785,7 +810,7 @@ Begin VB.Form FrmRelDemCustos
             EndProperty
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   95682561
+            Format          =   99418113
             CurrentDate     =   37460
          End
          Begin VB.Label LblInicio 
@@ -919,7 +944,7 @@ Begin VB.Form FrmRelDemCustos
    Begin MSAdodcLib.Adodc DatPcr 
       Height          =   330
       Left            =   75
-      Top             =   5985
+      Top             =   8385
       Visible         =   0   'False
       Width           =   2955
       _ExtentX        =   5212
@@ -966,7 +991,7 @@ Begin VB.Form FrmRelDemCustos
    Begin MSAdodcLib.Adodc DatConta 
       Height          =   330
       Left            =   75
-      Top             =   5625
+      Top             =   8025
       Visible         =   0   'False
       Width           =   2955
       _ExtentX        =   5212
@@ -1013,7 +1038,7 @@ Begin VB.Form FrmRelDemCustos
    Begin MSAdodcLib.Adodc DatMoedas 
       Height          =   330
       Left            =   120
-      Top             =   6000
+      Top             =   8400
       Visible         =   0   'False
       Width           =   2985
       _ExtentX        =   5265
@@ -1060,7 +1085,7 @@ Begin VB.Form FrmRelDemCustos
    Begin MSAdodcLib.Adodc DatPA 
       Height          =   345
       Left            =   75
-      Top             =   5265
+      Top             =   7665
       Visible         =   0   'False
       Width           =   2955
       _ExtentX        =   5212
@@ -1229,7 +1254,7 @@ Begin VB.Form FrmRelDemCustos
    Begin MSAdodcLib.Adodc DatContaCorrente 
       Height          =   330
       Left            =   3150
-      Top             =   5580
+      Top             =   7980
       Visible         =   0   'False
       Width           =   2625
       _ExtentX        =   4630
@@ -1286,10 +1311,11 @@ Dim XFT_SELECAOACUM As String, XFT_CONJACUM As String
 Dim FiltroStatus As String, FiltroPeriodo As String, FiltroMoeda As String, FiltroCCusto As String, FiltroEmissao As String, FiltroIdentificador As String, FiltroTitulo As String, FiltroAcumulado As String, FiltroPA As String, FiltroCCorrente As String
 Dim ConRelDem As StructRelDem
 Dim XFB_TEMINDEXADOR As Boolean
+Dim XLT_FILTROEMPRESA As String 'Armazena o nome das empresas selecionadas
 
 Private Sub CboCCorrente_Change()
     If CboCCorrente.Text <> "" Then
-        DatContaCorrente.Recordset.bookmark = CboCCorrente.SelectedItem
+        DatContaCorrente.Recordset.Bookmark = CboCCorrente.SelectedItem
         TxtCCorrente.Text = CboCCorrente.BoundText
     End If
 End Sub
@@ -1324,6 +1350,7 @@ Private Sub Form_Load()
 
   'Prepara a mascara do centro de custos
   MskPcr.Mask = pPCRmascara
+  CarregaListaEmpresas
 End Sub
 
 Private Sub CboPAlternativo_Click(Area As Integer)
@@ -1339,16 +1366,16 @@ End Sub
 
 Private Sub CboPcr_Change()
   If CboPcr.Text <> "" Then
-    DatPcr.Recordset.bookmark = CboPcr.SelectedItem
+    DatPcr.Recordset.Bookmark = CboPcr.SelectedItem
     MskPcr.PromptInclude = False
     MskPcr.Text = CboPcr.BoundText
     MskPcr.PromptInclude = True
   End If
 End Sub
 
-Private Sub CboPlanoContas_Change()
+Private Sub cboPlanoContas_Change()
   If CboPlanoContas.Text <> "" Then
-    DatConta.Recordset.bookmark = CboPlanoContas.SelectedItem
+    DatConta.Recordset.Bookmark = CboPlanoContas.SelectedItem
     If OptContabil.Value Then Mskconta.Text = CboPlanoContas.BoundText
   End If
 End Sub
@@ -1382,7 +1409,7 @@ Private Sub Marconi_Click()
     
 End Sub
 
-Private Sub MskConta_LostFocus()
+Private Sub mskConta_LostFocus()
   Mskconta.PromptInclude = False
   If Mskconta.Text <> "" Then
     If Mid(XGT_MSKCODREDUZIDO, 1, 1) = "0" Then
@@ -1550,7 +1577,8 @@ End Sub
 '****************************************************************************************************
 Private Sub CmdImprimir_Click()
   Dim XLO_QUADROACUM As ADODB.Recordset
-
+  Dim XLT_EMPRESAS As String
+  
   Me.MousePointer = vbHourglass
   
   FiltroStatus = "Status: Geral"
@@ -1561,7 +1589,11 @@ Private Sub CmdImprimir_Click()
   FiltroIdentificador = "Identificador: Geral"
   FiltroCCorrente = "Conta Corrente: Geral"
   
-  Set XGO_RSCABECALHO = ConexaoRelatorio.Execute("SELECT * FROM Empresas")
+  'Set XGO_RSCABECALHO = ConexaoRelatorio.Execute("SELECT * FROM Empresas")
+  XLT_EMPRESAS = BuscarEmpresasSelecionadas
+  XLT_FILTROEMPRESA = "Empresas: " & XLT_FILTROEMPRESA
+  
+  Set XGO_RSCABECALHO = ConexaoRelatorio.Execute("SELECT * FROM Empresas WHERE empr_cd_empresa IN (" & XLT_EMPRESAS & ")")
   
   If OptContabil And optAnalitico And optConta And optComp Then
 '****Demonstrativo do plano de contas analítico por conta (base competência)
@@ -1927,7 +1959,7 @@ Private Function FunImprimirDemonstrativoPorCR(XLT_CONSULTA As String, _
     'FILTRO DE MOEDA
     If ChkReal.Value = 0 Then
       If Not IsNull(CboMoedas.SelectedItem) Then
-        DatMoedas.Recordset.bookmark = CboMoedas.SelectedItem
+        DatMoedas.Recordset.Bookmark = CboMoedas.SelectedItem
         XGT_SELECAO = XGT_SELECAO & DatMoedas.Recordset("moed_cd_codmoeda").Value & ", " & DatMoedas.Recordset("moed_tx_indexacao").Value & ", "
       End If
     Else
@@ -1941,14 +1973,14 @@ Private Function FunImprimirDemonstrativoPorCR(XLT_CONSULTA As String, _
     'FILTRO PLANO CONTÁBIL. SE PLANO NORMAL OU PLANO ALTERNATIVO
     If XLT_TIPOPLANO = "PC" Then
         If CboPlanoContas.Text <> "" Then
-            DatConta.Recordset.bookmark = CboPlanoContas.SelectedItem
+            DatConta.Recordset.Bookmark = CboPlanoContas.SelectedItem
             XGT_SELECAO = XGT_SELECAO & "'" & DatConta.Recordset.Fields("plco_cd_EstrutSM") & "', "
        Else
             XGT_SELECAO = XGT_SELECAO & "NULL, "
         End If
     ElseIf XLT_TIPOPLANO = "PA" Then
         If CboPlanoContas.Text <> "" Then
-            DatConta.Recordset.bookmark = CboPlanoContas.SelectedItem
+            DatConta.Recordset.Bookmark = CboPlanoContas.SelectedItem
             XGT_SELECAO = XGT_SELECAO & "'" & DatConta.Recordset.Fields("itpd_cd_EstrutSM") & "', "
         Else
             XGT_SELECAO = XGT_SELECAO & "NULL, "
@@ -1962,7 +1994,7 @@ Private Function FunImprimirDemonstrativoPorCR(XLT_CONSULTA As String, _
     'FILTRO CENTRO DE RESULTADO
     If XLT_TIPOGRUPO = "CR" Then
         If CboPcr.Text <> "" Then
-            DatPcr.Recordset.bookmark = CboPcr.SelectedItem
+            DatPcr.Recordset.Bookmark = CboPcr.SelectedItem
             XGT_SELECAO = XGT_SELECAO & "'" & DatPcr.Recordset.Fields("cere_cd_EstrutSM") & "', "
         Else
             XGT_SELECAO = XGT_SELECAO & "NULL, "
@@ -1972,7 +2004,7 @@ Private Function FunImprimirDemonstrativoPorCR(XLT_CONSULTA As String, _
     'FILTRO CONTA-CORRENTE
     If XLT_TIPOGRUPO = "CR" Then
         If CboCCorrente.Text <> "" Then
-            DatContaCorrente.Recordset.bookmark = CboCCorrente.SelectedItem
+            DatContaCorrente.Recordset.Bookmark = CboCCorrente.SelectedItem
             XGT_SELECAO = XGT_SELECAO & DatContaCorrente.Recordset.Fields("coco_cd_codigo") & ", "
         Else
             XGT_SELECAO = XGT_SELECAO & "NULL, "
@@ -2034,7 +2066,7 @@ Private Function FunImprimirDemonstrativoPorCR(XLT_CONSULTA As String, _
     'CONTEUDO QUE SERA ENVIADO PARA O CRYSTAL PARA A CONTA CORRENTE
     If XLT_TIPOGRUPO = "CR" Then
         If CboCCorrente.Text <> "" Then
-            DatContaCorrente.Recordset.bookmark = CboCCorrente.SelectedItem
+            DatContaCorrente.Recordset.Bookmark = CboCCorrente.SelectedItem
             FiltroCCorrente = "C/C: " + CStr(DatContaCorrente.Recordset.Fields("coco_cd_codigo")) & " - " & DatContaCorrente.Recordset.Fields("desccombo")
         End If
     End If
@@ -2042,7 +2074,7 @@ Private Function FunImprimirDemonstrativoPorCR(XLT_CONSULTA As String, _
     'CONTEUDO QUE SERA ENVIADO PARA O CRYSTAL PARA A MOEDA
     If ChkReal.Value = 0 Then
         If Not IsNull(CboMoedas.SelectedItem) Then
-            DatMoedas.Recordset.bookmark = CboMoedas.SelectedItem
+            DatMoedas.Recordset.Bookmark = CboMoedas.SelectedItem
             FiltroMoeda = "Moeda: " & DatMoedas.Recordset("moed_tx_descricao").Value
         End If
     End If
@@ -2173,7 +2205,7 @@ Private Function FunImprimirDemonstrativoTemp(XLT_CONSULTA As String, _
     'FILTRO DE MOEDA
     If ChkReal.Value = 0 Then
       If Not IsNull(CboMoedas.SelectedItem) Then
-        DatMoedas.Recordset.bookmark = CboMoedas.SelectedItem
+        DatMoedas.Recordset.Bookmark = CboMoedas.SelectedItem
         XGT_SELECAO = XGT_SELECAO & DatMoedas.Recordset("moed_cd_codmoeda").Value & ", " & DatMoedas.Recordset("moed_tx_indexacao").Value & ", "
       End If
     Else
@@ -2192,14 +2224,14 @@ Private Function FunImprimirDemonstrativoTemp(XLT_CONSULTA As String, _
     'FILTRO PLANO CONTÁBIL. SE PLANO NORMAL OU PLANO ALTERNATIVO
     If XLT_TIPOPLANO = "PC" Then
         If CboPlanoContas.Text <> "" Then
-            DatConta.Recordset.bookmark = CboPlanoContas.SelectedItem
+            DatConta.Recordset.Bookmark = CboPlanoContas.SelectedItem
             XGT_SELECAO = XGT_SELECAO & "'" & DatConta.Recordset.Fields("plco_cd_EstrutSM") & "', "
        Else
             XGT_SELECAO = XGT_SELECAO & "NULL, "
         End If
     ElseIf XLT_TIPOPLANO = "PA" Then
         If CboPlanoContas.Text <> "" Then
-            DatConta.Recordset.bookmark = CboPlanoContas.SelectedItem
+            DatConta.Recordset.Bookmark = CboPlanoContas.SelectedItem
             XGT_SELECAO = XGT_SELECAO & "'" & DatConta.Recordset.Fields("itpd_cd_EstrutSM") & "', "
         Else
             XGT_SELECAO = XGT_SELECAO & "NULL, "
@@ -2213,7 +2245,7 @@ Private Function FunImprimirDemonstrativoTemp(XLT_CONSULTA As String, _
     'FILTRO CENTRO DE RESULTADO
     If XLT_TIPOGRUPO = "CR" Then
         If CboPcr.Text <> "" Then
-            DatPcr.Recordset.bookmark = CboPcr.SelectedItem
+            DatPcr.Recordset.Bookmark = CboPcr.SelectedItem
             XGT_SELECAO = XGT_SELECAO & "'" & DatPcr.Recordset.Fields("cere_cd_EstrutSM") & "', "
         Else
             XGT_SELECAO = XGT_SELECAO & "NULL, "
@@ -2223,7 +2255,7 @@ Private Function FunImprimirDemonstrativoTemp(XLT_CONSULTA As String, _
     'FILTRO CONTA-CORRENTE
     If XLT_TIPOGRUPO = "CR" Then
         If CboCCorrente.Text <> "" Then
-            DatContaCorrente.Recordset.bookmark = CboCCorrente.SelectedItem
+            DatContaCorrente.Recordset.Bookmark = CboCCorrente.SelectedItem
             XGT_SELECAO = XGT_SELECAO & DatContaCorrente.Recordset.Fields("coco_cd_codigo") & ", "
         Else
             XGT_SELECAO = XGT_SELECAO & "NULL, "
@@ -2285,7 +2317,7 @@ Private Function FunImprimirDemonstrativoTemp(XLT_CONSULTA As String, _
     'CONTEUDO QUE SERA ENVIADO PARA O CRYSTAL PARA A CONTA CORRENTE
     If XLT_TIPOGRUPO = "CR" Then
         If CboCCorrente.Text <> "" Then
-            DatContaCorrente.Recordset.bookmark = CboCCorrente.SelectedItem
+            DatContaCorrente.Recordset.Bookmark = CboCCorrente.SelectedItem
             FiltroCCorrente = "C/C: " + CStr(DatContaCorrente.Recordset.Fields("coco_cd_codigo")) & " - " & DatContaCorrente.Recordset.Fields("desccombo")
         End If
     End If
@@ -2293,7 +2325,7 @@ Private Function FunImprimirDemonstrativoTemp(XLT_CONSULTA As String, _
     'CONTEUDO QUE SERA ENVIADO PARA O CRYSTAL PARA A MOEDA
     If ChkReal.Value = 0 Then
         If Not IsNull(CboMoedas.SelectedItem) Then
-            DatMoedas.Recordset.bookmark = CboMoedas.SelectedItem
+            DatMoedas.Recordset.Bookmark = CboMoedas.SelectedItem
             FiltroMoeda = "Moeda: " & DatMoedas.Recordset("moed_tx_descricao").Value
         End If
     End If
@@ -2360,8 +2392,10 @@ Private Function FunImprimirDemonstrativo(XLT_CONSULTA As String, _
                                           XLT_TIPOGRUPO As String, _
                                           XLT_TIPOPLANO As String, _
                                           XLT_TIPOREL As String) As Boolean
-  
-  XGT_SELECAO = XLT_CONSULTA & ".empr_cd_empresa = " & PCodEmpresa
+  Dim XLT_EMPRESAS As String
+  'XGT_SELECAO = XLT_CONSULTA & ".empr_cd_empresa = " & PCodEmpresa
+  XLT_EMPRESAS = BuscarEmpresasSelecionadas
+  XGT_SELECAO = XLT_CONSULTA & ".empr_cd_empresa IN (" & XLT_EMPRESAS & ")"
   XGT_CONJUNCAO = " AND "
   
   'Filtros
@@ -2383,7 +2417,7 @@ Private Function FunImprimirDemonstrativo(XLT_CONSULTA As String, _
     'Verifica se tem indexador e grava os dados necessários
     If ChkReal.Value = 0 Then
       If Not IsNull(CboMoedas.SelectedItem) Then
-        DatMoedas.Recordset.bookmark = CboMoedas.SelectedItem
+        DatMoedas.Recordset.Bookmark = CboMoedas.SelectedItem
         FiltroMoeda = "Moeda: " & DatMoedas.Recordset("moed_tx_descricao").Value
         .CodMoeda = DatMoedas.Recordset("moed_cd_codmoeda").Value
         .TipoIndexador = DatMoedas.Recordset("moed_tx_indexacao").Value
@@ -2494,7 +2528,7 @@ Private Function FunImprimirQuadro(XLT_CONSULTA As String, XLT_TIPOGRUPO As Stri
     'Verifica se tem indexador e grava os dados necessários
     If ChkReal.Value = 0 Then
       If Not IsNull(CboMoedas.SelectedItem) Then
-        DatMoedas.Recordset.bookmark = CboMoedas.SelectedItem
+        DatMoedas.Recordset.Bookmark = CboMoedas.SelectedItem
         FiltroMoeda = "Moeda: " & DatMoedas.Recordset("moed_tx_descricao").Value
         .CodMoeda = DatMoedas.Recordset("moed_cd_codmoeda").Value
         .TipoIndexador = DatMoedas.Recordset("moed_tx_indexacao").Value
@@ -2562,13 +2596,13 @@ Private Function FunImprimirResumo(XLT_CONSULTA As String, XLT_TIPOGRUPO As Stri
   'If XLT_TIPOGRUPO = "PC" Then
     If XLT_TIPOPLANO = "PC" Then  'Plano Normal
       If CboPlanoContas.Text <> "" Then
-        DatConta.Recordset.bookmark = CboPlanoContas.SelectedItem
+        DatConta.Recordset.Bookmark = CboPlanoContas.SelectedItem
         XLT_FILTRO = " AND plco_cd_EstrutSM LIKE '" & _
           DatConta.Recordset.Fields("plco_cd_EstrutSM") & "%'"
       End If
     Else  'Plano Alternativo
       If CboPlanoContas.Text <> "" Then
-        DatConta.Recordset.bookmark = CboPlanoContas.SelectedItem
+        DatConta.Recordset.Bookmark = CboPlanoContas.SelectedItem
         XLT_FILTRO = " AND plco_cd_EstrutSM LIKE '" & _
           DatConta.Recordset.Fields("itpd_cd_EstrutSM") & "%'"
       End If
@@ -2579,7 +2613,7 @@ Private Function FunImprimirResumo(XLT_CONSULTA As String, XLT_TIPOGRUPO As Stri
   'Filtro de Centro de Custo
   XLT_FILTRO = ""
   If CboPcr.Text <> "" Then
-    DatPcr.Recordset.bookmark = CboPcr.SelectedItem
+    DatPcr.Recordset.Bookmark = CboPcr.SelectedItem
     XLT_FILTRO = " AND cere_cd_EstrutSM LIKE '" & _
       DatPcr.Recordset.Fields("cere_cd_EstrutSM") & "%'"
     FiltroCCusto = "Centro de Custo: " + DatPcr.Recordset.Fields("cere_cd_estruturado") + _
@@ -2614,7 +2648,7 @@ Private Function FunImprimirResumo(XLT_CONSULTA As String, XLT_TIPOGRUPO As Stri
     'Verifica se tem indexador e grava os dados necessários
     If ChkReal.Value = 0 Then
       If Not IsNull(CboMoedas.SelectedItem) Then
-        DatMoedas.Recordset.bookmark = CboMoedas.SelectedItem
+        DatMoedas.Recordset.Bookmark = CboMoedas.SelectedItem
         FiltroMoeda = "Moeda: " & DatMoedas.Recordset("moed_tx_descricao").Value
         .CodMoeda = DatMoedas.Recordset("moed_cd_codmoeda").Value
         .TipoIndexador = DatMoedas.Recordset("moed_tx_indexacao").Value
@@ -2796,13 +2830,13 @@ Private Function FunFiltrarConta(XLT_PLANO As String, XLT_CONSULTA As String) As
   'Conta Contábil
   If XLT_PLANO = "PC" Then  'Plano Normal
     If CboPlanoContas.Text <> "" Then
-      DatConta.Recordset.bookmark = CboPlanoContas.SelectedItem
+      DatConta.Recordset.Bookmark = CboPlanoContas.SelectedItem
       XLT_FILTRO = " AND PlanoContas.plco_cd_EstrutSM LIKE '" & _
         DatConta.Recordset.Fields("plco_cd_EstrutSM") & "%'"
     End If
   Else  'Plano Alternativo
     If CboPlanoContas.Text <> "" Then
-      DatConta.Recordset.bookmark = CboPlanoContas.SelectedItem
+      DatConta.Recordset.Bookmark = CboPlanoContas.SelectedItem
       XLT_FILTRO = " AND plco_cd_EstrutSM LIKE '" & _
         DatConta.Recordset.Fields("itpd_cd_EstrutSM") & "%'"
     End If
@@ -2817,7 +2851,7 @@ Private Function FunFiltrarCentroCusto() As String
   
   'Centro Custos
   If CboPcr.Text <> "" Then
-    DatPcr.Recordset.bookmark = CboPcr.SelectedItem
+    DatPcr.Recordset.Bookmark = CboPcr.SelectedItem
     XLT_FILTRO = " AND CentroResultados.cere_cd_EstrutSM LIKE '" & _
       DatPcr.Recordset.Fields("cere_cd_EstrutSM") & "%'"
     FiltroCCusto = "Centro de Custo: " + DatPcr.Recordset.Fields("cere_cd_estruturado") + _
@@ -2832,7 +2866,7 @@ Private Function FunFiltrarContaCorrente() As String
   
   'Conta Corrente
   If CboCCorrente.Text <> "" Then
-    DatContaCorrente.Recordset.bookmark = CboCCorrente.SelectedItem
+    DatContaCorrente.Recordset.Bookmark = CboCCorrente.SelectedItem
     XLT_FILTRO = " AND coco_cd_codigo = " & DatContaCorrente.Recordset.Fields("coco_cd_codigo") & ""
     FiltroCCorrente = "C/C: " + CStr(DatContaCorrente.Recordset.Fields("coco_cd_codigo")) + _
       " - " + DatContaCorrente.Recordset.Fields("desccombo")
@@ -2846,7 +2880,7 @@ Private Function FunFiltrarIdentificador() As String
   
   'Identificador
   If CboIdentificador.Text <> "" Then
-    DatIdentificador.Recordset.bookmark = CboIdentificador.SelectedItem
+    DatIdentificador.Recordset.Bookmark = CboIdentificador.SelectedItem
     XLT_FILTRO = " AND IDENTIFICADOR = " & DatIdentificador.Recordset.Fields("iden_cd_Projeto")
     FiltroIdentificador = "Identificador: " + DatIdentificador.Recordset.Fields("iden_tx_Descricao")
   End If
@@ -2859,7 +2893,7 @@ Private Function FunFiltrarPA(XLT_CONSULTA As String) As String
   
   'Plano Alternativo
   If OptAlternativo.Value Then
-    DatPA.Recordset.bookmark = CboPAlternativo.SelectedItem
+    DatPA.Recordset.Bookmark = CboPAlternativo.SelectedItem
     XLT_FILTRO = " AND " & XLT_CONSULTA & ".pldi_cd_codigo = " & DatPA.Recordset.Fields("pldi_cd_codigo").Value & " AND ItensPDiversos.pldi_cd_codigo = " & DatPA.Recordset.Fields("pldi_cd_codigo").Value
     FiltroPA = DatPA.Recordset.Fields("pldi_tx_descricao").Value
   End If
@@ -2884,3 +2918,71 @@ Private Sub TxtCCorrente_LostFocus()
         End If
     End If
 End Sub
+
+Private Sub CarregaListaEmpresas()
+    Dim XLO_EMPRESA As ADODB.Recordset
+    Dim XLT_SQL As String
+    Dim XLI_INDICEEMPRESAATUAL As Integer
+    Dim XLI_I As Integer
+    
+    XLT_SQL = "SELECT Empresas.empr_cd_Empresa, empr_tx_Fantasia, empr_tx_RazaoSocial, empr_tx_CGC " & _
+               "FROM Empresas INNER JOIN FuncionarioEmpresa ON FuncionarioEmpresa.empr_cd_empresa = Empresas.empr_cd_empresa " & _
+               "WHERE FuncionarioEmpresa.func_cd_operador = " & func_cd_operador & " " & _
+               "ORDER BY empr_tx_Fantasia "
+  
+    SubQOpenRecordset XLO_EMPRESA, XLT_SQL, Estatico
+    
+    If Not XLO_EMPRESA.EOF Then
+        XLI_INDICEEMPRESAATUAL = 0
+        XLO_EMPRESA.MoveFirst
+        While Not XLO_EMPRESA.EOF
+          
+          'Adiciona a empresa à lista
+          lsbEmpresas.AddItem (XLO_EMPRESA.Fields("empr_cd_Empresa").Value & " - " & XLO_EMPRESA.Fields("empr_tx_Fantasia").Value & " (" & XLO_EMPRESA.Fields("empr_tx_CGC").Value & ")")
+          
+          'Guarda o indice da empresa atual que foi adiciona na lista
+          If XLO_EMPRESA.Fields("empr_cd_Empresa").Value = PCodEmpresa Then
+              XLI_INDICEEMPRESAATUAL = XLI_I
+          End If
+        
+          XLI_I = XLI_I + 1
+          XLO_EMPRESA.MoveNext
+          
+        Wend
+        
+        'Seleciona a empresa atual na lista
+        lsbEmpresas.Selected(XLI_INDICEEMPRESAATUAL) = True
+        
+    End If
+
+  XLO_EMPRESA.Close
+  Set XLO_EMPRESA = Nothing
+  
+End Sub
+
+Public Function BuscarEmpresasSelecionadas() As String
+    Dim XLT_CODEMPRESAS As String
+    Dim XLI_I As Integer
+    
+    XLT_CODEMPRESAS = ""
+    XLT_FILTROEMPRESA = ""
+
+    For XLI_I = 0 To lsbEmpresas.ListCount - 1
+        If lsbEmpresas.Selected(XLI_I) Then
+              XLT_CODEMPRESAS = XLT_CODEMPRESAS & RTrim(LTrim(Split(lsbEmpresas.List(XLI_I), "-")(0))) & ", "
+              XLT_FILTROEMPRESA = XLT_FILTROEMPRESA & RTrim(Split(lsbEmpresas.List(XLI_I), "(")(0)) & ", "
+        End If
+            
+    Next XLI_I
+    
+    If XLT_CODEMPRESAS = "" Then
+        XLT_CODEMPRESAS = "0"
+    Else
+        XLT_CODEMPRESAS = Mid(XLT_CODEMPRESAS, 1, Len(XLT_CODEMPRESAS) - 2)
+        XLT_FILTROEMPRESA = Mid(XLT_FILTROEMPRESA, 1, Len(XLT_FILTROEMPRESA) - 2)
+    End If
+    
+    BuscarEmpresasSelecionadas = XLT_CODEMPRESAS
+
+End Function
+
