@@ -1,8 +1,8 @@
 VERSION 5.00
-Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "comdlg32.ocx"
+Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "COMDLG32.OCX"
 Object = "{0BA686C6-F7D3-101A-993E-0000C0EF6F5E}#1.0#0"; "THREED32.OCX"
-Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "msadodc.ocx"
-Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "msdatlst.ocx"
+Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "MSADODC.OCX"
+Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "MSDATLST.OCX"
 Object = "{DEF7CADD-83C0-11D0-A0F1-00A024703500}#7.0#0"; "todg7.ocx"
 Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "MSCOMCT2.OCX"
 Begin VB.Form TelaDuplicatas 
@@ -120,7 +120,7 @@ Begin VB.Form TelaDuplicatas
             _ExtentY        =   556
             _Version        =   393216
             CustomFormat    =   "dd/MM/yy"
-            Format          =   125304833
+            Format          =   113180673
             CurrentDate     =   37460
          End
          Begin VB.Label LblTipoResiduo 
@@ -329,7 +329,7 @@ Begin VB.Form TelaDuplicatas
             _ExtentY        =   556
             _Version        =   393216
             CustomFormat    =   "dd/MM/yy"
-            Format          =   125304833
+            Format          =   113180673
             CurrentDate     =   37460
          End
          Begin MSAdodcLib.Adodc DatTipoDoc 
@@ -596,7 +596,7 @@ Begin VB.Form TelaDuplicatas
          _ExtentY        =   556
          _Version        =   393216
          DateIsNull      =   -1  'True
-         Format          =   125304833
+         Format          =   113180673
          CurrentDate     =   37460
       End
       Begin VB.Label LblEstorno 
@@ -855,7 +855,7 @@ Begin VB.Form TelaDuplicatas
          _ExtentY        =   556
          _Version        =   393216
          DateIsNull      =   -1  'True
-         Format          =   125304833
+         Format          =   113180673
          CurrentDate     =   37460
       End
       Begin VB.Label lblCancelamento 
@@ -1015,7 +1015,7 @@ Begin VB.Form TelaDuplicatas
             _ExtentY        =   556
             _Version        =   393216
             DateIsNull      =   -1  'True
-            Format          =   125304833
+            Format          =   113180673
             CurrentDate     =   37460
          End
          Begin VB.Label LblVencimento2 
@@ -1296,7 +1296,7 @@ Begin VB.Form TelaDuplicatas
          _ExtentY        =   556
          _Version        =   393216
          DateIsNull      =   -1  'True
-         Format          =   125304833
+         Format          =   113180673
          CurrentDate     =   37460
       End
       Begin MSDataListLib.DataCombo CboFormaPagamento 
@@ -1770,7 +1770,7 @@ Begin VB.Form TelaDuplicatas
          _ExtentY        =   556
          _Version        =   393216
          DateIsNull      =   -1  'True
-         Format          =   125304833
+         Format          =   113180673
          CurrentDate     =   37460
       End
       Begin VB.Label Label11 
@@ -3256,9 +3256,9 @@ Sub subImprimeCopia()
   XExtenso = funExtenso(CDbl(total))
   
   'Abre os recordsets e verifica se eles possuem dados
-  If CboCCorrente.Text <> "" Then
+  If cboCCorrente.Text <> "" Then
     Set XGO_RSRELATORIO = ConexaoRelatorio.Execute("SELECT * FROM ConsFINCheques where (dupl_tx_debcred='D' and " & _
-      "coco_cd_codigo = " & CboCCorrente.BoundText & " and dupl_tx_TipoPagRec = '1' and " & _
+      "coco_cd_codigo = " & cboCCorrente.BoundText & " and dupl_tx_TipoPagRec = '1' and " & _
       "dupl_tx_docpagrec = '" & TxtNroCheque.Text & "' and (dupl_tx_Estorno<>'S' or (dupl_tx_estorno is null)))")
   Else ' BAIXA PARCIAL
     Set XGO_RSRELATORIO = ConexaoRelatorio.Execute("SELECT * FROM ConsFINCheques where (dupl_tx_debcred='D' and " & _
@@ -3288,7 +3288,7 @@ Sub subImprimeCopia()
     .GetItemByName("Extenso").Text = Chr(34) + XExtenso + Chr(34)
     .GetItemByName("Cidade").Text = Chr(34) + TxtCidade.Text + Chr(34)
     .GetItemByName("NumDoc").Text = Chr(34) + TxtNroCheque.Text + Chr(34)
-    .GetItemByName("Banco").Text = Chr(34) + CboCCorrente.Text + Chr(34)
+    .GetItemByName("Banco").Text = Chr(34) + cboCCorrente.Text + Chr(34)
     .GetItemByName("Historico").Text = Chr(34) + Xhistorico + Chr(34)
     .GetItemByName("NotaFiscal").Text = Chr(34) + xnota + Chr(34)
     .GetItemByName("Nominal").Text = Chr(34) + CboNominal.Text + Chr(34)
@@ -3463,9 +3463,9 @@ Private Sub Botao_Fil_Click()
 End Sub
 
 Private Sub CboCCorrente_Change()
-    If CboCCorrente.Text <> "" Then
-        DatContaCorrente.Recordset.Bookmark = CboCCorrente.SelectedItem
-        TxtCCorrente.Text = CboCCorrente.BoundText
+    If cboCCorrente.Text <> "" Then
+        DatContaCorrente.Recordset.Bookmark = cboCCorrente.SelectedItem
+        TxtCCorrente.Text = cboCCorrente.BoundText
         
         subConectarControleDadosNV DatFormaPagamento, "SELECT fopa_cd_codigo, banc_cd_codigo, CONVERT(VARCHAR, fopa_nr_numero) + ' - ' +  fopa_tx_descricao AS DescCombo FROM FormasPagamento WHERE banc_cd_codigo = " & DatContaCorrente.Recordset.Fields("banc_cd_codigo") & " ORDER BY fopa_nr_numero", Estatico
         
@@ -4297,16 +4297,16 @@ Private Sub cmdCartaTransferencia_Click()
             PanDetalhesCartaTransferencia.Visible = True
             LbLEmissor.Visible = True
             txtEmissor.Visible = True
-            optModelo1.Visible = True
-            optModelo2.Visible = True
+            OptModelo1.Visible = True
+            OptModelo2.Visible = True
             optModelo3.Visible = True
         Else
             'If MsgBox("O recibo já foi emitido. Deseja reemitir?", vbYesNo + vbCritical, "ATENÇÃO") = vbYes Then - Documentado em 02/10/2008
                 PanDetalhesCartaTransferencia.Visible = True
                 LbLEmissor.Visible = True
                 txtEmissor.Visible = True
-                optModelo1.Visible = True
-                optModelo2.Visible = True
+                OptModelo1.Visible = True
+                OptModelo2.Visible = True
                 optModelo3.Visible = True
                 txtNumeroRecibo.Text = CStr(XLO_TIPODOC!dupl_tx_controle)
                 DtpDataCartaTransferencia.Value = CDate(XLO_TIPODOC!dupl_dt_pagrec)
@@ -4896,7 +4896,7 @@ Private Sub CmdConfirmar_Click()
         
         XFT_DOCPAGREC = TxtNumDoc.Text
         'Verifica se o cheque já foi emitido
-        SubQOpenRecordset ResPadrao, "select dupl_cd_duplicata from duplicatas where dupl_tx_debcred='D' and coco_cd_codigo = " & CboCCorrente.BoundText & " and dupl_tx_TipoPagRec = '1' and dupl_tx_docpagrec ='" & TxtNumDoc.Text & "'", "Estatico"
+        SubQOpenRecordset ResPadrao, "select dupl_cd_duplicata from duplicatas where dupl_tx_debcred='D' and coco_cd_codigo = " & cboCCorrente.BoundText & " and dupl_tx_TipoPagRec = '1' and dupl_tx_docpagrec ='" & TxtNumDoc.Text & "'", "Estatico"
         If Not ResPadrao.EOF Then
             MsgBox "Este cheque já foi emitido!", vbCritical, "ATENÇÃO!"
             Exit Sub
@@ -4915,7 +4915,7 @@ Private Sub CmdConfirmar_Click()
             'Verifica se o doc já foi registrado
             If CboTipoPag.ItemData(CboTipoPag.ListIndex) = 5 Then
                 'Verifica se o nº do doc. pagto. já foi emitido
-                SubQOpenRecordset ResPadrao, "SELECT dupl_cd_duplicata FROM duplicatas WHERE dupl_tx_debcred='C' AND coco_cd_codigo = " & CboCCorrente.BoundText & " AND dupl_tx_TipoPagRec = '5' AND dupl_tx_docpagrec ='" & TxtNumDoc.Text & "'  AND dupl_dt_pagrec = " & FunNuloData(DtpDtPagto.Value, NomeSgbd) & "", "Estatico"
+                SubQOpenRecordset ResPadrao, "SELECT dupl_cd_duplicata FROM duplicatas WHERE dupl_tx_debcred='C' AND coco_cd_codigo = " & cboCCorrente.BoundText & " AND dupl_tx_TipoPagRec = '5' AND dupl_tx_docpagrec ='" & TxtNumDoc.Text & "'  AND dupl_dt_pagrec = " & FunNuloData(DtpDtPagto.Value, NomeSgbd) & "", "Estatico"
                 If Not ResPadrao.EOF Then
                     MsgBox "Este nº doc. de crédito já foi registrado!", vbCritical, "ATENÇÃO!"
                     Exit Sub
@@ -4923,7 +4923,7 @@ Private Sub CmdConfirmar_Click()
                 ResPadrao.Close
             ElseIf CboTipoPag.ItemData(CboTipoPag.ListIndex) = 4 Then
                 'Verifica se o nº do doc. pagto. já foi emitido
-                SubQOpenRecordset ResPadrao, "SELECT dupl_cd_duplicata FROM duplicatas WHERE dupl_tx_debcred='D' AND coco_cd_codigo = " & CboCCorrente.BoundText & " AND dupl_tx_TipoPagRec = '4' AND dupl_tx_docpagrec ='" & TxtNumDoc.Text & "' AND dupl_dt_pagrec = " & FunNuloData(DtpDtPagto.Value, NomeSgbd) & "", "Estatico"
+                SubQOpenRecordset ResPadrao, "SELECT dupl_cd_duplicata FROM duplicatas WHERE dupl_tx_debcred='D' AND coco_cd_codigo = " & cboCCorrente.BoundText & " AND dupl_tx_TipoPagRec = '4' AND dupl_tx_docpagrec ='" & TxtNumDoc.Text & "' AND dupl_dt_pagrec = " & FunNuloData(DtpDtPagto.Value, NomeSgbd) & "", "Estatico"
                 If Not ResPadrao.EOF Then
                     MsgBox "Este nº doc. de débito já foi registrado!", vbCritical, "ATENÇÃO!"
                     Exit Sub
@@ -4938,7 +4938,7 @@ Private Sub CmdConfirmar_Click()
     Sql = "UPDATE Duplicatas SET dupl_tx_tipopagrec='" & CStr(CboTipoPag.ItemData(CboTipoPag.ListIndex)) & "', " & _
           "dupl_dt_pagrec =" & FunNuloData(DtpDtPagto.Value, NomeSgbd) & ", " & _
           "dupl_tx_docpagrec = '" & FunNulo(XFT_DOCPAGREC) & "', dupl_tx_status='R', " & _
-          "coco_cd_codigo= '" & CboCCorrente.BoundText & "', " & _
+          "coco_cd_codigo= '" & cboCCorrente.BoundText & "', " & _
           "fopa_cd_codigo= " & FunNuloValor(CboFormaPagamento) & " " & _
           "WHERE dupl_cd_duplicata=" & Chave
     Conexao.Execute Sql
@@ -5261,9 +5261,9 @@ Private Sub cmdConfirmarCartaTransferencia_Click()
         Exit Sub
     End If
     
-    If optModelo1.Value = True Then '02/10/08 - Patrícia
+    If OptModelo1.Value = True Then '02/10/08 - Patrícia
        Modelo = 1
-    ElseIf optModelo2.Value = True Then
+    ElseIf OptModelo2.Value = True Then
        Modelo = 2
     Else
        Modelo = 3
@@ -5827,9 +5827,9 @@ Private Sub CmdImpCheque_Click()
     
     'Insere a descricao nominal e a descricao verso na tabela VersoCheques
     If TxtVerso.Text <> "" Then
-        If CboCCorrente.Text <> "" Then
+        If cboCCorrente.Text <> "" Then
             Conexao.Execute "INSERT INTO VersoCheques(coco_cd_codigo,vech_tx_numcheque,vech_tx_descricaonominal,vech_tx_descricaoverso) " & _
-            " VALUES (" & CboCCorrente.BoundText & ",'" & TxtNroCheque.Text & "','" & FunTrataString(FunNulo(CboNominal.Text)) & "','" & FunTrataString(TxtVerso.Text) & "')"
+            " VALUES (" & cboCCorrente.BoundText & ",'" & TxtNroCheque.Text & "','" & FunTrataString(FunNulo(CboNominal.Text)) & "','" & FunTrataString(TxtVerso.Text) & "')"
         Else ' BAIXA PARCIAL
             Conexao.Execute "INSERT INTO VersoCheques(coco_cd_codigo,vech_tx_numcheque,vech_tx_descricaonominal,vech_tx_descricaoverso) " & _
             " VALUES (" & CboCCorrenteParcial.BoundText & ",'" & TxtNroCheque.Text & "','" & FunTrataString(FunNulo(CboNominal.Text)) & "','" & FunTrataString(TxtVerso.Text) & "')"
@@ -6182,7 +6182,7 @@ Private Sub CmdPagamento_Click()
   TxtNumDoc.Text = ""
   'CboCCorrente.BoundText = Adodc1.Recordset.Fields("coco_cd_codigo")
   'Cássio Medeiros 07/10/2014
-  CboCCorrente.BoundText = IIf(Not IsNull(Adodc1.Recordset.Fields("coco_cd_codigo")), Adodc1.Recordset.Fields("coco_cd_codigo"), "")
+  cboCCorrente.BoundText = IIf(Not IsNull(Adodc1.Recordset.Fields("coco_cd_codigo")), Adodc1.Recordset.Fields("coco_cd_codigo"), "")
   DtpDtPagto.SetFocus
   CboFormaPagamento.BoundText = IIf(Not IsNull(Adodc1.Recordset.Fields("fopa_cd_codigo")), Adodc1.Recordset.Fields("fopa_cd_codigo"), "")
   
@@ -6334,8 +6334,8 @@ Private Sub CmdRecibo_Click()
    
     XFT_TEXTO = TxtTextoRecibo.Text
     Modelo = 0
-    optModelo1.Visible = False
-    optModelo2.Visible = False
+    OptModelo1.Visible = False
+    OptModelo2.Visible = False
     optModelo3.Visible = False
     txtEmissor.Visible = False
     LbLEmissor.Visible = False
@@ -6700,13 +6700,13 @@ End Sub
 
 Private Sub optModelo1_Click()
     txtEmissor.Enabled = True
-    optModelo2.Value = False
+    OptModelo2.Value = False
     optModelo3.Value = False
 End Sub
 
 Private Sub optModelo2_Click()
     txtEmissor.Enabled = False
-    optModelo1.Value = False
+    OptModelo1.Value = False
     optModelo3.Value = False
 
 End Sub
@@ -6714,8 +6714,8 @@ End Sub
 
 Private Sub optModelo3_Click()
     txtEmissor.Enabled = False
-    optModelo1.Value = False
-    optModelo2.Value = False
+    OptModelo1.Value = False
+    OptModelo2.Value = False
 
 End Sub
 
@@ -6840,7 +6840,7 @@ Private Sub Form_Load()
     Call subAjustaTelaLoc
     subManutencaoJanelasAtivas "I", "TelaDuplicatas"
     
-    cmdContabiliza.Visible = (XGT_USUARIO = "Suporte")
+    cmdContabiliza.Visible = (XGT_USUARIO = "Suporte") Or ((XGT_USUARIO = "Qualidados"))
     
     'Verifica se o número de registros a serem visualizados na tela está definido no arquivo QualiAdmFin.ini. Se não estiver definido no arquivo, procura na tabela de empresas (campo empr_nr_QtdDiasFiltro).
     If Val(Trim(XGT_NUMDIAS)) <> 0 Then
@@ -7026,8 +7026,8 @@ Private Sub TxtCCorrente_GotFocus()
 End Sub
 Private Sub TxtCCorrente_LostFocus()
     If TxtCCorrente.Text <> "" Then
-        CboCCorrente.BoundText = TxtCCorrente.Text
-        If CboCCorrente.Text = "" Then
+        cboCCorrente.BoundText = TxtCCorrente.Text
+        If cboCCorrente.Text = "" Then
             MsgBox "Não existe Conta Corrente com este código.", vbCritical + vbOKOnly, "ATENÇÃO"
             TxtCCorrente.SetFocus
         End If
