@@ -1,6 +1,6 @@
 VERSION 5.00
 Object = "{0BA686C6-F7D3-101A-993E-0000C0EF6F5E}#1.0#0"; "THREED32.OCX"
-Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "msadodc.ocx"
+Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "MSADODC.OCX"
 Object = "{DEF7CADD-83C0-11D0-A0F1-00A024703500}#7.0#0"; "todg7.ocx"
 Begin VB.Form TelaManImoveisPorCliente 
    Caption         =   "Tabela de Imóveis por Cliente"
@@ -201,7 +201,7 @@ Begin VB.Form TelaManImoveisPorCliente
       Splits(0)._ColumnProps(23)=   "Column(3)._ColStyle=8721"
       Splits(0)._ColumnProps(24)=   "Column(3).Order=4"
       Splits.Count    =   1
-      PrintInfos(0)._StateFlags=   0
+      PrintInfos(0)._StateFlags=   3
       PrintInfos(0).Name=   "piInternal 0"
       PrintInfos(0).PageHeaderFont=   "Size=8.25,Charset=0,Weight=400,Underline=0,Italic=0,Strikethrough=0,Name=MS Sans Serif"
       PrintInfos(0).PageFooterFont=   "Size=8.25,Charset=0,Weight=400,Underline=0,Italic=0,Strikethrough=0,Name=MS Sans Serif"

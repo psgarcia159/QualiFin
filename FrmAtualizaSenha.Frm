@@ -1,7 +1,7 @@
 VERSION 5.00
 Object = "{0BA686C6-F7D3-101A-993E-0000C0EF6F5E}#1.0#0"; "THREED32.OCX"
-Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "msadodc.ocx"
-Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "msdatlst.ocx"
+Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "MSADODC.OCX"
+Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "MSDATLST.OCX"
 Object = "{DEF7CADD-83C0-11D0-A0F1-00A024703500}#7.0#0"; "todg7.ocx"
 Begin VB.Form FrmAtualizaSenha 
    Appearance      =   0  'Flat
@@ -784,7 +784,7 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 Option Explicit
 Dim Tb_Operadores As ADODB.Recordset
-Dim Codigo As String
+Dim codigo As String
 Dim ERRLOOP As ADODB.Error
 Dim STRERROR As String
 
@@ -808,7 +808,7 @@ Private Sub Botao_Con_Click()
   Else
     SubQOpenRecordset Tb_Operadores, "select * from Funcionarios", Dinamico
     Tb_Operadores.AddNew
-    Tb_Operadores("func_cd_operador").Value = Val(Codigo)
+    Tb_Operadores("func_cd_operador").Value = Val(codigo)
   End If
   
   Tb_Operadores("func_tx_nome").Value = Trim$(Nome.Text)
@@ -831,7 +831,7 @@ Private Sub Botao_Con_Click()
   If XInserir = "I" Then
     FrmAtualizaSenha.MousePointer = vbHourglass
     Guarda_Ultimo
-    subAdicionarRotinas Codigo
+    subAdicionarRotinas codigo
   End If
   MdiPrincipal.MousePointer = vbDefault
   FrmAtualizaSenha.MousePointer = vbDefault
@@ -975,7 +975,7 @@ Private Sub Form_Load()
   Else
     SubQOpenRecordset Tb_Operadores, "select * from Funcionarios", Dinamico
     Pega_Ultimo
-    Cod_Operador.Caption = Codigo
+    Cod_Operador.Caption = codigo
   End If
   
   If pTipoCopia = "Multi" Then
@@ -1039,7 +1039,7 @@ Private Sub Guarda_Ultimo()
        If IsNull(Tabela!Ulti_cd_operador) Then
           Tabela!Ult_Operador = 1
        Else
-          Tabela!Ulti_cd_operador = Val(Codigo)
+          Tabela!Ulti_cd_operador = Val(codigo)
        End If
     End If
     Tabela.Update
@@ -1050,12 +1050,12 @@ Private Sub Pega_Ultimo()
     Dim Tabela As Object
     SubQOpenRecordset Tabela, "select * from Ultimos", Dinamico
     If Tabela.EOF Then
-       Codigo = "01"
+       codigo = "01"
     Else
        If IsNull(Tabela!Ulti_cd_operador) Then
-          Codigo = "01"
+          codigo = "01"
        Else
-          Codigo = Format$(Tabela!Ulti_cd_operador + 1, "00")
+          codigo = Format$(Tabela!Ulti_cd_operador + 1, "00")
        End If
     End If
     Tabela.Close

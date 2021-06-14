@@ -1,10 +1,10 @@
 VERSION 5.00
-Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "comdlg32.ocx"
-Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "msmask32.ocx"
+Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "COMDLG32.OCX"
+Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "MSMASK32.OCX"
 Object = "{0D623638-DBA2-11D1-B5DF-0060976089D0}#7.0#0"; "tdbg7.ocx"
 Object = "{0BA686C6-F7D3-101A-993E-0000C0EF6F5E}#1.0#0"; "THREED32.OCX"
-Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "msadodc.ocx"
-Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "msdatlst.ocx"
+Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "MSADODC.OCX"
+Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "MSDATLST.OCX"
 Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "MSCOMCT2.OCX"
 Begin VB.Form FrmPrestacaoContas 
    BorderStyle     =   1  'Fixed Single
@@ -945,7 +945,7 @@ Begin VB.Form FrmPrestacaoContas
          _ExtentY        =   556
          _Version        =   393216
          DateIsNull      =   -1  'True
-         Format          =   125304833
+         Format          =   147980289
          CurrentDate     =   37460
       End
       Begin MSComCtl2.DTPicker DtpPagRestDev 
@@ -959,7 +959,7 @@ Begin VB.Form FrmPrestacaoContas
          _Version        =   393216
          CheckBox        =   -1  'True
          DateIsNull      =   -1  'True
-         Format          =   125304833
+         Format          =   147980289
          CurrentDate     =   37460
       End
       Begin VB.Label LblVencRestDev 
@@ -1731,7 +1731,7 @@ Begin VB.Form FrmPrestacaoContas
          _ExtentY        =   556
          _Version        =   393216
          DateIsNull      =   -1  'True
-         Format          =   125304833
+         Format          =   147980289
          CurrentDate     =   37460
       End
       Begin MSComCtl2.DTPicker DtpEmissao 
@@ -1744,7 +1744,7 @@ Begin VB.Form FrmPrestacaoContas
          _ExtentY        =   556
          _Version        =   393216
          DateIsNull      =   -1  'True
-         Format          =   125304833
+         Format          =   147980289
          CurrentDate     =   37460
       End
       Begin MSComCtl2.DTPicker DtpPagto 
@@ -1757,7 +1757,7 @@ Begin VB.Form FrmPrestacaoContas
          _ExtentY        =   556
          _Version        =   393216
          DateIsNull      =   -1  'True
-         Format          =   125304833
+         Format          =   147980289
          CurrentDate     =   37460
       End
       Begin MSAdodcLib.Adodc DatTipoDoc 
@@ -2149,7 +2149,7 @@ Begin VB.Form FrmPrestacaoContas
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   125304833
+            Format          =   147980289
             CurrentDate     =   37455
          End
          Begin MSComCtl2.DTPicker dtpFim 
@@ -2163,7 +2163,7 @@ Begin VB.Form FrmPrestacaoContas
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   125304833
+            Format          =   147980289
             CurrentDate     =   37455
          End
          Begin VB.Label Label3 

@@ -1,10 +1,10 @@
 VERSION 5.00
-Object = "{BDC217C8-ED16-11CD-956C-0000C04E4C0A}#1.1#0"; "tabctl32.ocx"
-Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "msmask32.ocx"
+Object = "{BDC217C8-ED16-11CD-956C-0000C04E4C0A}#1.1#0"; "TABCTL32.OCX"
+Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "MSMASK32.OCX"
 Object = "{0D623638-DBA2-11D1-B5DF-0060976089D0}#7.0#0"; "tdbg7.ocx"
 Object = "{0BA686C6-F7D3-101A-993E-0000C0EF6F5E}#1.0#0"; "THREED32.OCX"
-Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "msadodc.ocx"
-Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "msdatlst.ocx"
+Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "MSADODC.OCX"
+Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "MSDATLST.OCX"
 Object = "{DEF7CADD-83C0-11D0-A0F1-00A024703500}#7.0#0"; "todg7.ocx"
 Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "MSCOMCT2.OCX"
 Begin VB.Form FrmLiquidoFolhaPagamento 
@@ -107,7 +107,7 @@ Begin VB.Form FrmLiquidoFolhaPagamento
          _ExtentY        =   556
          _Version        =   393216
          CustomFormat    =   "MM/yyyy"
-         Format          =   125304835
+         Format          =   146669571
          CurrentDate     =   37460
       End
       Begin VB.Label Label1 
@@ -147,14 +147,14 @@ Begin VB.Form FrmLiquidoFolhaPagamento
       TabCaption(1)   =   "Funcionários"
       TabPicture(1)   =   "FrmLiquidoFolhaPagamento.frx":001C
       Tab(1).ControlEnabled=   0   'False
-      Tab(1).Control(0)=   "Frame3"
-      Tab(1).Control(1)=   "TDBFuncionarios"
+      Tab(1).Control(0)=   "TDBFuncionarios"
+      Tab(1).Control(1)=   "Frame3"
       Tab(1).ControlCount=   2
       TabCaption(2)   =   "Sócios"
       TabPicture(2)   =   "FrmLiquidoFolhaPagamento.frx":0038
       Tab(2).ControlEnabled=   0   'False
-      Tab(2).Control(0)=   "Frame4"
-      Tab(2).Control(1)=   "TDBSocios"
+      Tab(2).Control(0)=   "TDBSocios"
+      Tab(2).Control(1)=   "Frame4"
       Tab(2).ControlCount=   2
       Begin VB.Frame Frame4 
          Height          =   2535
@@ -352,7 +352,7 @@ Begin VB.Form FrmLiquidoFolhaPagamento
             _ExtentY        =   556
             _Version        =   393216
             DateIsNull      =   -1  'True
-            Format          =   125304833
+            Format          =   146669569
             CurrentDate     =   37460
          End
          Begin MSMask.MaskEdBox MskContaContabilCustoSocio 
@@ -428,7 +428,7 @@ Begin VB.Form FrmLiquidoFolhaPagamento
             _ExtentY        =   556
             _Version        =   393216
             DateIsNull      =   -1  'True
-            Format          =   125304833
+            Format          =   146669569
             CurrentDate     =   37460
          End
          Begin MSMask.MaskEdBox MskContaContabilDespesaSocio 
@@ -892,7 +892,7 @@ Begin VB.Form FrmLiquidoFolhaPagamento
             _ExtentY        =   556
             _Version        =   393216
             DateIsNull      =   -1  'True
-            Format          =   125304833
+            Format          =   146669569
             CurrentDate     =   37460
          End
          Begin MSMask.MaskEdBox MskContaContabilCusto 
@@ -968,7 +968,7 @@ Begin VB.Form FrmLiquidoFolhaPagamento
             _ExtentY        =   556
             _Version        =   393216
             DateIsNull      =   -1  'True
-            Format          =   125304833
+            Format          =   146669569
             CurrentDate     =   37460
          End
          Begin MSMask.MaskEdBox MskContaContabilDespesa 
@@ -1252,7 +1252,7 @@ Begin VB.Form FrmLiquidoFolhaPagamento
             _ExtentY        =   556
             _Version        =   393216
             CustomFormat    =   "MM/yyyy"
-            Format          =   125304835
+            Format          =   146669571
             CurrentDate     =   37460
          End
          Begin VB.Label lblData 

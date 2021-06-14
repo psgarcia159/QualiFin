@@ -1,8 +1,8 @@
 VERSION 5.00
-Object = "{BDC217C8-ED16-11CD-956C-0000C04E4C0A}#1.1#0"; "tabctl32.ocx"
-Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "comdlg32.ocx"
-Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "msadodc.ocx"
-Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "msdatlst.ocx"
+Object = "{BDC217C8-ED16-11CD-956C-0000C04E4C0A}#1.1#0"; "TABCTL32.OCX"
+Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "COMDLG32.OCX"
+Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "MSADODC.OCX"
+Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "MSDATLST.OCX"
 Object = "{DEF7CADD-83C0-11D0-A0F1-00A024703500}#7.0#0"; "todg7.ocx"
 Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "MSCOMCT2.OCX"
 Begin VB.Form frmProvisaoImpostos 
@@ -65,22 +65,22 @@ Begin VB.Form frmProvisaoImpostos
       TabCaption(1)   =   "IRPJ/CSLL/COFINS/PIS"
       TabPicture(1)   =   "frmProvisaoImpostos.frx":001C
       Tab(1).ControlEnabled=   0   'False
-      Tab(1).Control(0)=   "fraAliquotas"
-      Tab(1).Control(1)=   "cmdExportIRPJCSLLCOFINSPIS"
-      Tab(1).Control(2)=   "tdbgIRPJCSLLCOFINSPIS"
-      Tab(1).Control(3)=   "dtpCompetenciaPISCOFINS"
-      Tab(1).Control(4)=   "adoIRPJCSLLCOFINSPIS"
-      Tab(1).Control(5)=   "Label(4)"
+      Tab(1).Control(0)=   "Label(4)"
+      Tab(1).Control(1)=   "adoIRPJCSLLCOFINSPIS"
+      Tab(1).Control(2)=   "dtpCompetenciaPISCOFINS"
+      Tab(1).Control(3)=   "tdbgIRPJCSLLCOFINSPIS"
+      Tab(1).Control(4)=   "cmdExportIRPJCSLLCOFINSPIS"
+      Tab(1).Control(5)=   "fraAliquotas"
       Tab(1).ControlCount=   6
       TabCaption(2)   =   "ISS"
       TabPicture(2)   =   "frmProvisaoImpostos.frx":0038
       Tab(2).ControlEnabled=   0   'False
-      Tab(2).Control(0)=   "cmdExportarISS"
-      Tab(2).Control(1)=   "dtpCompetenciaISS"
-      Tab(2).Control(2)=   "tdbgISS"
-      Tab(2).Control(3)=   "adoISS"
-      Tab(2).Control(4)=   "adoISSPagamento"
-      Tab(2).Control(5)=   "Label(8)"
+      Tab(2).Control(0)=   "Label(8)"
+      Tab(2).Control(1)=   "adoISSPagamento"
+      Tab(2).Control(2)=   "adoISS"
+      Tab(2).Control(3)=   "tdbgISS"
+      Tab(2).Control(4)=   "dtpCompetenciaISS"
+      Tab(2).Control(5)=   "cmdExportarISS"
       Tab(2).ControlCount=   6
       Begin VB.Frame Frame7 
          Caption         =   "Regime"
@@ -317,7 +317,7 @@ Begin VB.Form frmProvisaoImpostos
             Enabled         =   0   'False
             CustomFormat    =   "ddd dd/MM/yyyy"
             DateIsNull      =   -1  'True
-            Format          =   125304835
+            Format          =   146669571
             CurrentDate     =   37460
          End
          Begin MSComCtl2.DTPicker dtpBaixaPIS 
@@ -332,7 +332,7 @@ Begin VB.Form frmProvisaoImpostos
             Enabled         =   0   'False
             CustomFormat    =   "ddd dd/MM/yyyy"
             DateIsNull      =   -1  'True
-            Format          =   125304835
+            Format          =   146669571
             CurrentDate     =   37460
          End
          Begin MSComCtl2.DTPicker dtpBaixaISS 
@@ -346,7 +346,7 @@ Begin VB.Form frmProvisaoImpostos
             _Version        =   393216
             Enabled         =   0   'False
             CustomFormat    =   "ddd dd/MM/yyyy"
-            Format          =   125304835
+            Format          =   146669571
             CurrentDate     =   37460
          End
          Begin VB.Label Label18 
@@ -401,7 +401,7 @@ Begin VB.Form frmProvisaoImpostos
             _Version        =   393216
             CustomFormat    =   "MM/yyyy"
             DateIsNull      =   -1  'True
-            Format          =   125304835
+            Format          =   146669571
             CurrentDate     =   37460
          End
       End
@@ -1783,14 +1783,14 @@ Begin VB.Form frmProvisaoImpostos
          Splits(0)._ColumnProps(11)=   "Column(1).DividerColor=0"
          Splits(0)._ColumnProps(12)=   "Column(1)._WidthInPix=1508"
          Splits(0)._ColumnProps(13)=   "Column(1)._EditAlways=0"
-         Splits(0)._ColumnProps(14)=   "Column(1)._ColStyle=3145748"
+         Splits(0)._ColumnProps(14)=   "Column(1)._ColStyle=196628"
          Splits(0)._ColumnProps(15)=   "Column(1).WrapText=1"
          Splits(0)._ColumnProps(16)=   "Column(1).Order=2"
          Splits(0)._ColumnProps(17)=   "Column(2).Width=2514"
          Splits(0)._ColumnProps(18)=   "Column(2).DividerColor=0"
          Splits(0)._ColumnProps(19)=   "Column(2)._WidthInPix=2434"
          Splits(0)._ColumnProps(20)=   "Column(2)._EditAlways=0"
-         Splits(0)._ColumnProps(21)=   "Column(2)._ColStyle=3146514"
+         Splits(0)._ColumnProps(21)=   "Column(2)._ColStyle=197394"
          Splits(0)._ColumnProps(22)=   "Column(2).WrapText=1"
          Splits(0)._ColumnProps(23)=   "Column(2).AllowFocus=0"
          Splits(0)._ColumnProps(24)=   "Column(2).Order=3"
@@ -2034,7 +2034,7 @@ Begin VB.Form frmProvisaoImpostos
          Splits(1)._ColumnProps(20)=   "Column(2).DividerColor=0"
          Splits(1)._ColumnProps(21)=   "Column(2)._WidthInPix=2381"
          Splits(1)._ColumnProps(22)=   "Column(2)._EditAlways=0"
-         Splits(1)._ColumnProps(23)=   "Column(2)._ColStyle=3146258"
+         Splits(1)._ColumnProps(23)=   "Column(2)._ColStyle=197138"
          Splits(1)._ColumnProps(24)=   "Column(2).Visible=0"
          Splits(1)._ColumnProps(25)=   "Column(2).WrapText=1"
          Splits(1)._ColumnProps(26)=   "Column(2).AllowFocus=0"
@@ -2052,112 +2052,112 @@ Begin VB.Form frmProvisaoImpostos
          Splits(1)._ColumnProps(38)=   "Column(4).DividerColor=0"
          Splits(1)._ColumnProps(39)=   "Column(4)._WidthInPix=2646"
          Splits(1)._ColumnProps(40)=   "Column(4)._EditAlways=0"
-         Splits(1)._ColumnProps(41)=   "Column(4)._ColStyle=3146514"
+         Splits(1)._ColumnProps(41)=   "Column(4)._ColStyle=197394"
          Splits(1)._ColumnProps(42)=   "Column(4).WrapText=1"
          Splits(1)._ColumnProps(43)=   "Column(4).Order=5"
          Splits(1)._ColumnProps(44)=   "Column(5).Width=2725"
          Splits(1)._ColumnProps(45)=   "Column(5).DividerColor=0"
          Splits(1)._ColumnProps(46)=   "Column(5)._WidthInPix=2646"
          Splits(1)._ColumnProps(47)=   "Column(5)._EditAlways=0"
-         Splits(1)._ColumnProps(48)=   "Column(5)._ColStyle=3146514"
+         Splits(1)._ColumnProps(48)=   "Column(5)._ColStyle=197394"
          Splits(1)._ColumnProps(49)=   "Column(5).WrapText=1"
          Splits(1)._ColumnProps(50)=   "Column(5).Order=6"
          Splits(1)._ColumnProps(51)=   "Column(6).Width=1058"
          Splits(1)._ColumnProps(52)=   "Column(6).DividerColor=0"
          Splits(1)._ColumnProps(53)=   "Column(6)._WidthInPix=979"
          Splits(1)._ColumnProps(54)=   "Column(6)._EditAlways=0"
-         Splits(1)._ColumnProps(55)=   "Column(6)._ColStyle=3146514"
+         Splits(1)._ColumnProps(55)=   "Column(6)._ColStyle=197394"
          Splits(1)._ColumnProps(56)=   "Column(6).WrapText=1"
          Splits(1)._ColumnProps(57)=   "Column(6).Order=7"
          Splits(1)._ColumnProps(58)=   "Column(7).Width=2725"
          Splits(1)._ColumnProps(59)=   "Column(7).DividerColor=0"
          Splits(1)._ColumnProps(60)=   "Column(7)._WidthInPix=2646"
          Splits(1)._ColumnProps(61)=   "Column(7)._EditAlways=0"
-         Splits(1)._ColumnProps(62)=   "Column(7)._ColStyle=3146514"
+         Splits(1)._ColumnProps(62)=   "Column(7)._ColStyle=197394"
          Splits(1)._ColumnProps(63)=   "Column(7).WrapText=1"
          Splits(1)._ColumnProps(64)=   "Column(7).Order=8"
          Splits(1)._ColumnProps(65)=   "Column(8).Width=2725"
          Splits(1)._ColumnProps(66)=   "Column(8).DividerColor=0"
          Splits(1)._ColumnProps(67)=   "Column(8)._WidthInPix=2646"
          Splits(1)._ColumnProps(68)=   "Column(8)._EditAlways=0"
-         Splits(1)._ColumnProps(69)=   "Column(8)._ColStyle=3146514"
+         Splits(1)._ColumnProps(69)=   "Column(8)._ColStyle=197394"
          Splits(1)._ColumnProps(70)=   "Column(8).WrapText=1"
          Splits(1)._ColumnProps(71)=   "Column(8).Order=9"
          Splits(1)._ColumnProps(72)=   "Column(9).Width=2725"
          Splits(1)._ColumnProps(73)=   "Column(9).DividerColor=0"
          Splits(1)._ColumnProps(74)=   "Column(9)._WidthInPix=2646"
          Splits(1)._ColumnProps(75)=   "Column(9)._EditAlways=0"
-         Splits(1)._ColumnProps(76)=   "Column(9)._ColStyle=3146514"
+         Splits(1)._ColumnProps(76)=   "Column(9)._ColStyle=197394"
          Splits(1)._ColumnProps(77)=   "Column(9).WrapText=1"
          Splits(1)._ColumnProps(78)=   "Column(9).Order=10"
          Splits(1)._ColumnProps(79)=   "Column(10).Width=1244"
          Splits(1)._ColumnProps(80)=   "Column(10).DividerColor=0"
          Splits(1)._ColumnProps(81)=   "Column(10)._WidthInPix=1164"
          Splits(1)._ColumnProps(82)=   "Column(10)._EditAlways=0"
-         Splits(1)._ColumnProps(83)=   "Column(10)._ColStyle=3146514"
+         Splits(1)._ColumnProps(83)=   "Column(10)._ColStyle=197394"
          Splits(1)._ColumnProps(84)=   "Column(10).WrapText=1"
          Splits(1)._ColumnProps(85)=   "Column(10).Order=11"
          Splits(1)._ColumnProps(86)=   "Column(11).Width=2725"
          Splits(1)._ColumnProps(87)=   "Column(11).DividerColor=0"
          Splits(1)._ColumnProps(88)=   "Column(11)._WidthInPix=2646"
          Splits(1)._ColumnProps(89)=   "Column(11)._EditAlways=0"
-         Splits(1)._ColumnProps(90)=   "Column(11)._ColStyle=3146514"
+         Splits(1)._ColumnProps(90)=   "Column(11)._ColStyle=197394"
          Splits(1)._ColumnProps(91)=   "Column(11).WrapText=1"
          Splits(1)._ColumnProps(92)=   "Column(11).Order=12"
          Splits(1)._ColumnProps(93)=   "Column(12).Width=2725"
          Splits(1)._ColumnProps(94)=   "Column(12).DividerColor=0"
          Splits(1)._ColumnProps(95)=   "Column(12)._WidthInPix=2646"
          Splits(1)._ColumnProps(96)=   "Column(12)._EditAlways=0"
-         Splits(1)._ColumnProps(97)=   "Column(12)._ColStyle=3146514"
+         Splits(1)._ColumnProps(97)=   "Column(12)._ColStyle=197394"
          Splits(1)._ColumnProps(98)=   "Column(12).WrapText=1"
          Splits(1)._ColumnProps(99)=   "Column(12).Order=13"
          Splits(1)._ColumnProps(100)=   "Column(13).Width=2725"
          Splits(1)._ColumnProps(101)=   "Column(13).DividerColor=0"
          Splits(1)._ColumnProps(102)=   "Column(13)._WidthInPix=2646"
          Splits(1)._ColumnProps(103)=   "Column(13)._EditAlways=0"
-         Splits(1)._ColumnProps(104)=   "Column(13)._ColStyle=3146514"
+         Splits(1)._ColumnProps(104)=   "Column(13)._ColStyle=197394"
          Splits(1)._ColumnProps(105)=   "Column(13).WrapText=1"
          Splits(1)._ColumnProps(106)=   "Column(13).Order=14"
          Splits(1)._ColumnProps(107)=   "Column(14).Width=1588"
          Splits(1)._ColumnProps(108)=   "Column(14).DividerColor=0"
          Splits(1)._ColumnProps(109)=   "Column(14)._WidthInPix=1508"
          Splits(1)._ColumnProps(110)=   "Column(14)._EditAlways=0"
-         Splits(1)._ColumnProps(111)=   "Column(14)._ColStyle=3146514"
+         Splits(1)._ColumnProps(111)=   "Column(14)._ColStyle=197394"
          Splits(1)._ColumnProps(112)=   "Column(14).WrapText=1"
          Splits(1)._ColumnProps(113)=   "Column(14).Order=15"
          Splits(1)._ColumnProps(114)=   "Column(15).Width=2725"
          Splits(1)._ColumnProps(115)=   "Column(15).DividerColor=0"
          Splits(1)._ColumnProps(116)=   "Column(15)._WidthInPix=2646"
          Splits(1)._ColumnProps(117)=   "Column(15)._EditAlways=0"
-         Splits(1)._ColumnProps(118)=   "Column(15)._ColStyle=3146514"
+         Splits(1)._ColumnProps(118)=   "Column(15)._ColStyle=197394"
          Splits(1)._ColumnProps(119)=   "Column(15).WrapText=1"
          Splits(1)._ColumnProps(120)=   "Column(15).Order=16"
          Splits(1)._ColumnProps(121)=   "Column(16).Width=2725"
          Splits(1)._ColumnProps(122)=   "Column(16).DividerColor=0"
          Splits(1)._ColumnProps(123)=   "Column(16)._WidthInPix=2646"
          Splits(1)._ColumnProps(124)=   "Column(16)._EditAlways=0"
-         Splits(1)._ColumnProps(125)=   "Column(16)._ColStyle=3146514"
+         Splits(1)._ColumnProps(125)=   "Column(16)._ColStyle=197394"
          Splits(1)._ColumnProps(126)=   "Column(16).WrapText=1"
          Splits(1)._ColumnProps(127)=   "Column(16).Order=17"
          Splits(1)._ColumnProps(128)=   "Column(17).Width=2725"
          Splits(1)._ColumnProps(129)=   "Column(17).DividerColor=0"
          Splits(1)._ColumnProps(130)=   "Column(17)._WidthInPix=2646"
          Splits(1)._ColumnProps(131)=   "Column(17)._EditAlways=0"
-         Splits(1)._ColumnProps(132)=   "Column(17)._ColStyle=3146514"
+         Splits(1)._ColumnProps(132)=   "Column(17)._ColStyle=197394"
          Splits(1)._ColumnProps(133)=   "Column(17).WrapText=1"
          Splits(1)._ColumnProps(134)=   "Column(17).Order=18"
          Splits(1)._ColumnProps(135)=   "Column(18).Width=2725"
          Splits(1)._ColumnProps(136)=   "Column(18).DividerColor=0"
          Splits(1)._ColumnProps(137)=   "Column(18)._WidthInPix=2646"
          Splits(1)._ColumnProps(138)=   "Column(18)._EditAlways=0"
-         Splits(1)._ColumnProps(139)=   "Column(18)._ColStyle=3146514"
+         Splits(1)._ColumnProps(139)=   "Column(18)._ColStyle=197394"
          Splits(1)._ColumnProps(140)=   "Column(18).WrapText=1"
          Splits(1)._ColumnProps(141)=   "Column(18).Order=19"
          Splits(1)._ColumnProps(142)=   "Column(19).Width=2461"
          Splits(1)._ColumnProps(143)=   "Column(19).DividerColor=0"
          Splits(1)._ColumnProps(144)=   "Column(19)._WidthInPix=2381"
          Splits(1)._ColumnProps(145)=   "Column(19)._EditAlways=0"
-         Splits(1)._ColumnProps(146)=   "Column(19)._ColStyle=3146514"
+         Splits(1)._ColumnProps(146)=   "Column(19)._ColStyle=197394"
          Splits(1)._ColumnProps(147)=   "Column(19).WrapText=1"
          Splits(1)._ColumnProps(148)=   "Column(19).AllowFocus=0"
          Splits(1)._ColumnProps(149)=   "Column(19).Order=20"
@@ -2165,28 +2165,28 @@ Begin VB.Form frmProvisaoImpostos
          Splits(1)._ColumnProps(151)=   "Column(20).DividerColor=0"
          Splits(1)._ColumnProps(152)=   "Column(20)._WidthInPix=979"
          Splits(1)._ColumnProps(153)=   "Column(20)._EditAlways=0"
-         Splits(1)._ColumnProps(154)=   "Column(20)._ColStyle=3146514"
+         Splits(1)._ColumnProps(154)=   "Column(20)._ColStyle=197394"
          Splits(1)._ColumnProps(155)=   "Column(20).WrapText=1"
          Splits(1)._ColumnProps(156)=   "Column(20).Order=21"
          Splits(1)._ColumnProps(157)=   "Column(21).Width=2725"
          Splits(1)._ColumnProps(158)=   "Column(21).DividerColor=0"
          Splits(1)._ColumnProps(159)=   "Column(21)._WidthInPix=2646"
          Splits(1)._ColumnProps(160)=   "Column(21)._EditAlways=0"
-         Splits(1)._ColumnProps(161)=   "Column(21)._ColStyle=3146514"
+         Splits(1)._ColumnProps(161)=   "Column(21)._ColStyle=197394"
          Splits(1)._ColumnProps(162)=   "Column(21).WrapText=1"
          Splits(1)._ColumnProps(163)=   "Column(21).Order=22"
          Splits(1)._ColumnProps(164)=   "Column(22).Width=2461"
          Splits(1)._ColumnProps(165)=   "Column(22).DividerColor=0"
          Splits(1)._ColumnProps(166)=   "Column(22)._WidthInPix=2381"
          Splits(1)._ColumnProps(167)=   "Column(22)._EditAlways=0"
-         Splits(1)._ColumnProps(168)=   "Column(22)._ColStyle=3146514"
+         Splits(1)._ColumnProps(168)=   "Column(22)._ColStyle=197394"
          Splits(1)._ColumnProps(169)=   "Column(22).WrapText=1"
          Splits(1)._ColumnProps(170)=   "Column(22).Order=23"
          Splits(1)._ColumnProps(171)=   "Column(23).Width=2725"
          Splits(1)._ColumnProps(172)=   "Column(23).DividerColor=0"
          Splits(1)._ColumnProps(173)=   "Column(23)._WidthInPix=2646"
          Splits(1)._ColumnProps(174)=   "Column(23)._EditAlways=0"
-         Splits(1)._ColumnProps(175)=   "Column(23)._ColStyle=3145746"
+         Splits(1)._ColumnProps(175)=   "Column(23)._ColStyle=196626"
          Splits(1)._ColumnProps(176)=   "Column(23).WrapText=1"
          Splits(1)._ColumnProps(177)=   "Column(23).Order=24"
          Splits(1)._ColumnProps(178)=   "Column(24).Width=2725"
@@ -2543,7 +2543,7 @@ Begin VB.Form frmProvisaoImpostos
          Enabled         =   0   'False
          CustomFormat    =   "MM/yyyy"
          DateIsNull      =   -1  'True
-         Format          =   125304835
+         Format          =   146669571
          CurrentDate     =   37460
       End
       Begin MSComCtl2.DTPicker dtpCompetenciaISS 
@@ -2558,7 +2558,7 @@ Begin VB.Form frmProvisaoImpostos
          Enabled         =   0   'False
          CustomFormat    =   "MM/yyyy"
          DateIsNull      =   -1  'True
-         Format          =   125304835
+         Format          =   146669571
          CurrentDate     =   37460
       End
       Begin TrueOleDBGrid70.TDBGrid tdbgISS 

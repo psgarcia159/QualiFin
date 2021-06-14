@@ -1,10 +1,10 @@
 VERSION 5.00
-Object = "{BDC217C8-ED16-11CD-956C-0000C04E4C0A}#1.1#0"; "tabctl32.ocx"
-Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "comdlg32.ocx"
-Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "msmask32.ocx"
+Object = "{BDC217C8-ED16-11CD-956C-0000C04E4C0A}#1.1#0"; "TABCTL32.OCX"
+Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "COMDLG32.OCX"
+Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "MSMASK32.OCX"
 Object = "{0BA686C6-F7D3-101A-993E-0000C0EF6F5E}#1.0#0"; "THREED32.OCX"
-Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "msadodc.ocx"
-Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "msdatlst.ocx"
+Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "MSADODC.OCX"
+Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "MSDATLST.OCX"
 Object = "{DEF7CADD-83C0-11D0-A0F1-00A024703500}#7.0#0"; "todg7.ocx"
 Object = "{12FEA440-3264-4401-B639-B45668B09A49}#9.0#0"; "DBImage.ocx"
 Begin VB.Form FrmPadraoEmpresa 
@@ -566,8 +566,8 @@ Begin VB.Form FrmPadraoEmpresa
       TabCaption(0)   =   "&Dados Gerais"
       TabPicture(0)   =   "FrmPadraoEmpresa.frx":0442
       Tab(0).ControlEnabled=   0   'False
-      Tab(0).Control(0)=   "frRet"
-      Tab(0).Control(1)=   "FramePadrao(0)"
+      Tab(0).Control(0)=   "FramePadrao(0)"
+      Tab(0).Control(1)=   "frRet"
       Tab(0).ControlCount=   2
       TabCaption(1)   =   "&Endereço"
       TabPicture(1)   =   "FrmPadraoEmpresa.frx":045E
@@ -626,11 +626,11 @@ Begin VB.Form FrmPadraoEmpresa
       TabCaption(6)   =   "&CNAE"
       TabPicture(6)   =   "FrmPadraoEmpresa.frx":04EA
       Tab(6).ControlEnabled=   0   'False
-      Tab(6).Control(0)=   "CmdRemoverCNAE"
-      Tab(6).Control(1)=   "CmdInserirCNAE"
+      Tab(6).Control(0)=   "TDBGridCNAEAssociado"
+      Tab(6).Control(1)=   "TDBGridCNAEDisponivel"
       Tab(6).Control(2)=   "FramePadrao(5)"
-      Tab(6).Control(3)=   "TDBGridCNAEDisponivel"
-      Tab(6).Control(4)=   "TDBGridCNAEAssociado"
+      Tab(6).Control(3)=   "CmdInserirCNAE"
+      Tab(6).Control(4)=   "CmdRemoverCNAE"
       Tab(6).ControlCount=   5
       Begin VB.CommandButton CmdRemoverCNAE 
          Caption         =   "<<"

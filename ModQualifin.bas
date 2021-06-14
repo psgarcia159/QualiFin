@@ -932,7 +932,8 @@ Sub SubContabilizarParcela(XLL_CODDUPLICATA As Long, XLD_PAGTOREC As Date, XLB_C
                                 If IsNull(XLO_PARCELA!nofi_tx_historico) Then  '01/10/08 - Patrícia
                                     XLT_HISTORICO = Mid(XLO_PARCELA!tido_tx_descricao + "-Doc: " + FunNulo(XLO_PARCELA!nofi_nr_documento) + "-" + "PAGTO. CHQ. Nº " + XLO_PARCELA!dupl_tx_docpagrec + "-" + FunNulo(XLO_PARCELA!focl_tx_RazaoSocial), 1, 255)
                                 Else
-                                    XLT_HISTORICO = Mid(XLO_PARCELA!tido_tx_descricao + "-Doc: " + FunNulo(XLO_PARCELA!nofi_nr_documento) + "-" + "PAGTO. CHQ. Nº " + XLO_PARCELA!dupl_tx_docpagrec + "-" + FunNulo(XLO_PARCELA!focl_tx_RazaoSocial) + "-" + Left((XLO_PARCELA!nofi_tx_historico), Len(XLO_PARCELA!nofi_tx_historico) - Len(FunNulo(XLO_PARCELA!focl_tx_fantasia)) - 2), 1, 255)
+                                    'XLT_HISTORICO = Mid(XLO_PARCELA!tido_tx_descricao + "-Doc: " + FunNulo(XLO_PARCELA!nofi_nr_documento) + "-" + "PAGTO. CHQ. Nº " + XLO_PARCELA!dupl_tx_docpagrec + "-" + FunNulo(XLO_PARCELA!focl_tx_RazaoSocial) + "-" + Left((XLO_PARCELA!nofi_tx_historico), Len(XLO_PARCELA!nofi_tx_historico) - Len(FunNulo(XLO_PARCELA!focl_tx_fantasia)) - 2), 1, 255)
+                                    XLT_HISTORICO = Mid(XLO_PARCELA!tido_tx_descricao + "-Doc: " + FunNulo(XLO_PARCELA!nofi_nr_documento) + "-" + "PAGTO. CHQ. Nº " + XLO_PARCELA!dupl_tx_docpagrec + "-" + FunNulo(XLO_PARCELA!focl_tx_RazaoSocial), 1, 255)
                                 End If
                             End If
                         ElseIf XLT_TIPOPAGTO = "2" Or XLT_TIPOPAGTO = "3" Then 'Borderô
@@ -962,7 +963,8 @@ Sub SubContabilizarParcela(XLL_CODDUPLICATA As Long, XLD_PAGTOREC As Date, XLB_C
                                  XLT_HISTORICO = Mid("PAGTO. " + FunNulo(XLO_PARCELA!nofi_nr_documento) + "-" + XLO_PARCELA!dupl_tx_docpagrec + "-" + FunNulo(XLO_PARCELA!focl_tx_RazaoSocial) + "-" + FunNulo(XLO_PARCELA!focl_tx_RazaoSocial), 1, 255)
                                 'XLT_HISTORICO = Mid(XLO_PARCELA!tido_tx_descricao + "-Doc: " + FunNulo(XLO_PARCELA!nofi_nr_documento) + "-" + "PAGTO. " + XLO_PARCELA!dupl_tx_docpagrec + "-" + FunNulo(XLO_PARCELA!focl_tx_RazaoSocial), 1, 255)
                             Else
-                                 XLT_HISTORICO = Mid("PAGTO. " + FunNulo(XLO_PARCELA!nofi_nr_documento) + "-" + XLO_PARCELA!dupl_tx_docpagrec + "-" + FunNulo(XLO_PARCELA!focl_tx_RazaoSocial) + "-" + Left(XLO_PARCELA!nofi_tx_historico, Len(XLO_PARCELA!nofi_tx_historico) - Len(FunNulo(XLO_PARCELA!focl_tx_fantasia)) - 2), 1, 255)
+                                XLT_HISTORICO = Mid("PAGTO. " + FunNulo(XLO_PARCELA!nofi_nr_documento) + "-" + XLO_PARCELA!dupl_tx_docpagrec + "-" + FunNulo(XLO_PARCELA!focl_tx_RazaoSocial), 1, 255)
+                                'XLT_HISTORICO = Mid("PAGTO. " + FunNulo(XLO_PARCELA!nofi_nr_documento) + "-" + XLO_PARCELA!dupl_tx_docpagrec + "-" + FunNulo(XLO_PARCELA!focl_tx_RazaoSocial) + "-" + Left(XLO_PARCELA!nofi_tx_historico, Len(XLO_PARCELA!nofi_tx_historico) - Len(FunNulo(XLO_PARCELA!focl_tx_fantasia)) - 2), 1, 255)
                                 'XLT_HISTORICO = Mid(XLO_PARCELA!tido_tx_descricao + "-Doc: " + FunNulo(XLO_PARCELA!nofi_nr_documento) + "-" + "PAGTO. " + XLO_PARCELA!dupl_tx_docpagrec + "-" + FunNulo(XLO_PARCELA!focl_tx_RazaoSocial) + "-" + Left(XLO_PARCELA!nofi_tx_historico, Len(XLO_PARCELA!nofi_tx_historico) - Len(FunNulo(XLO_PARCELA!focl_tx_fantasia)) - 2), 1, 255)
                             End If
                         End If

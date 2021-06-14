@@ -1,8 +1,8 @@
 VERSION 5.00
-Object = "{BDC217C8-ED16-11CD-956C-0000C04E4C0A}#1.1#0"; "tabctl32.ocx"
-Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "comdlg32.ocx"
-Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "msadodc.ocx"
-Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "msdatlst.ocx"
+Object = "{BDC217C8-ED16-11CD-956C-0000C04E4C0A}#1.1#0"; "TABCTL32.OCX"
+Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "COMDLG32.OCX"
+Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "MSADODC.OCX"
+Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "MSDATLST.OCX"
 Object = "{DEF7CADD-83C0-11D0-A0F1-00A024703500}#7.0#0"; "todg7.ocx"
 Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "MSCOMCT2.OCX"
 Begin VB.Form frmPagamentosFolha 
@@ -79,9 +79,9 @@ Begin VB.Form frmPagamentosFolha
       TabCaption(1)   =   "Pagamentos"
       TabPicture(1)   =   "frmPagamentosFolha.frx":001C
       Tab(1).ControlEnabled=   0   'False
-      Tab(1).Control(0)=   "tdgAnalitico"
+      Tab(1).Control(0)=   "cmdExportPagamentos"
       Tab(1).Control(1)=   "adoAnalitico"
-      Tab(1).Control(2)=   "cmdExportPagamentos"
+      Tab(1).Control(2)=   "tdgAnalitico"
       Tab(1).ControlCount=   3
       Begin VB.CommandButton cmdPesquisar 
          Caption         =   "Pesquisar"
@@ -657,7 +657,7 @@ Begin VB.Form frmPagamentosFolha
          _ExtentY        =   556
          _Version        =   393216
          DateIsNull      =   -1  'True
-         Format          =   125304833
+         Format          =   99549185
          CurrentDate     =   37460
       End
       Begin TrueOleDBGrid70.TDBGrid tdgAnalitico 
@@ -868,7 +868,7 @@ Begin VB.Form frmPagamentosFolha
          _ExtentX        =   2249
          _ExtentY        =   556
          _Version        =   393216
-         Format          =   125304833
+         Format          =   99549185
          CurrentDate     =   37438
       End
       Begin MSComCtl2.DTPicker dtpFim 
@@ -880,7 +880,7 @@ Begin VB.Form frmPagamentosFolha
          _ExtentX        =   2249
          _ExtentY        =   556
          _Version        =   393216
-         Format          =   125304833
+         Format          =   99549185
          CurrentDate     =   37468
       End
       Begin VB.Label Label5 

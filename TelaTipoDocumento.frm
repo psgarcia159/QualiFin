@@ -1,8 +1,8 @@
 VERSION 5.00
-Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "comdlg32.ocx"
+Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "COMDLG32.OCX"
 Object = "{0BA686C6-F7D3-101A-993E-0000C0EF6F5E}#1.0#0"; "THREED32.OCX"
-Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "msadodc.ocx"
-Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "msdatlst.ocx"
+Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "MSADODC.OCX"
+Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "MSDATLST.OCX"
 Object = "{DEF7CADD-83C0-11D0-A0F1-00A024703500}#7.0#0"; "todg7.ocx"
 Begin VB.Form TelaTipoDocumento 
    Caption         =   "Tabela de Tipos de Documento"
@@ -866,7 +866,7 @@ Begin VB.Form TelaTipoDocumento
       Splits(0)._ColumnProps(107)=   "Column(13).DividerColor=0"
       Splits(0)._ColumnProps(108)=   "Column(13)._WidthInPix=1693"
       Splits(0)._ColumnProps(109)=   "Column(13)._EditAlways=0"
-      Splits(0)._ColumnProps(110)=   "Column(13)._ColStyle=2097681"
+      Splits(0)._ColumnProps(110)=   "Column(13)._ColStyle=131601"
       Splits(0)._ColumnProps(111)=   "Column(13).WrapText=1"
       Splits(0)._ColumnProps(112)=   "Column(13).Order=14"
       Splits.Count    =   1
