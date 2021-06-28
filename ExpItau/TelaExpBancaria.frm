@@ -1,9 +1,9 @@
 VERSION 5.00
-Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "comdlg32.ocx"
+Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "COMDLG32.OCX"
 Object = "{0D623638-DBA2-11D1-B5DF-0060976089D0}#7.0#0"; "tdbg7.ocx"
 Object = "{0BA686C6-F7D3-101A-993E-0000C0EF6F5E}#1.0#0"; "THREED32.OCX"
-Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "msadodc.ocx"
-Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "msdatlst.ocx"
+Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "MSADODC.OCX"
+Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "MSDATLST.OCX"
 Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "MSCOMCT2.OCX"
 Begin VB.Form TelaExpBancaria 
    Caption         =   "Exportação Bancária - ITAÚ"
@@ -976,7 +976,7 @@ Begin VB.Form TelaExpBancaria
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   83558401
+            Format          =   102301697
             CurrentDate     =   37455
          End
          Begin MSComCtl2.DTPicker dtpFim 
@@ -990,7 +990,7 @@ Begin VB.Form TelaExpBancaria
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   83558401
+            Format          =   102301697
             CurrentDate     =   37455
          End
          Begin VB.Label Lblinicio 
@@ -2986,10 +2986,10 @@ Private Sub CmdExportacao_Click()
     End If
     
     XLT_TEXTO = Format(DatContaCorrente.Recordset.Fields!banc_cd_codigo, "000") & _
-                  "0000" & _
+                  "0001" & _
                   "0" & _
                   Space(6) & _
-                  "081" & _
+                  "080" & _
                   "2" & _
                   XLT_CGC & _
                   Space(20) & _
@@ -3007,6 +3007,7 @@ Private Sub CmdExportacao_Click()
                   "000000000" & _
                   "00000" & _
                   Space(69)
+                  
     
     Print #1, funTiraAcento(XLT_TEXTO, True)
     
@@ -3031,7 +3032,7 @@ Private Sub CmdExportacao_Click()
             XLI_LOTE = XLI_LOTE + 1
             
             If XGT_CEP <> "" Then
-                XLT_CEP = Mid(DatEscolheEmpresa.Recordset.Fields!empr_tx_Cep, 1, 5) + Mid(DatEscolheEmpresa.Recordset.Fields!empr_tx_Cep, 7, 3)
+                XLT_CEP = Mid(DatEscolheEmpresa.Recordset.Fields!empr_tx_Cep, 1, 2) + Mid(DatEscolheEmpresa.Recordset.Fields!empr_tx_Cep, 4, 3) + Mid(DatEscolheEmpresa.Recordset.Fields!empr_tx_Cep, 8, 3)
             Else
                 XLT_CEP = "0"
             End If
@@ -3337,7 +3338,64 @@ Private Sub CmdExportacao_Click()
                         
                         XLT_TEXTO = DatContaCorrente.Recordset.Fields!banc_cd_codigo
                         
+                        'XLT_TEXTO = Format(DatContaCorrente.Recordset.Fields!banc_cd_codigo, "000") & _
+                                    Format(XLI_LOTE, "0000") & _
+                                    "3" & _
+                                    Format(XLI_NUMREG, "00000") & _
+                                    "O" & _
+                                    "000" & _
+                                    ValidaBloquetoSegmentoO(TDBGrid1.Columns("Nº Bloqueto").Value) & _
+                                    Mid(DatEscolheEmpresa.Recordset.Fields!empr_tx_RazaoSocial, 1, 30) & Space(30 - Len(Mid(DatEscolheEmpresa.Recordset.Fields!empr_tx_RazaoSocial, 1, 30))) & _
+                                    Format(TDBGrid1.Columns("Venc.").Value, "ddMMyyyy") & _
+                                    "REA" & _
+                                    "000000000000000" & _
+                                    Format((xlf_valor * 100), "000000000000000") & _
+                                    Format(TDBGrid1.Columns("Venc.").Value, "ddMMyyyy") & _
+                                    Space(30) & _
+                                    TDBGrid1.Columns("Parcela").Value & _
+                                    Space(20 - Len(TDBGrid1.Columns("Parcela").Value)) & _
+                                    Space(46)
+                        
+                        'FORMATO ALTERADO POR JEFERSON
                         XLT_TEXTO = Format(DatContaCorrente.Recordset.Fields!banc_cd_codigo, "000") & _
+                                    Format(XLI_LOTE, "0000") & _
+                                    "3" & _
+                                    Format(XLI_NUMREG, "00000") & _
+                                    "O" & _
+                                    "000" & _
+                                    ValidaBloquetoSegmentoO(TDBGrid1.Columns("Nº Bloqueto").Value) & _
+                                    Mid(DatEscolheEmpresa.Recordset.Fields!empr_tx_RazaoSocial, 1, 30) & Space(30 - Len(Mid(DatEscolheEmpresa.Recordset.Fields!empr_tx_RazaoSocial, 1, 30))) & _
+                                    Format(TDBGrid1.Columns("Venc.").Value, "ddMMyyyy") & _
+                                    "REA" & _
+                                    "000000000000000" & _
+                                    Format((xlf_valor * 100), "000000000000000") & _
+                                    Format(TDBGrid1.Columns("Venc.").Value, "ddMMyyyy") & _
+                                    "000000000000000" & _
+                                    Space(3) & _
+                                    "000000000" & _
+                                    Space(3) & _
+                                    Space(20) & _
+                                    Space(21) & _
+                                    Space(15) & _
+                                    Space(10)
+                                    
+                                    
+                        Print #1, funTiraAcento(XLT_TEXTO, True)
+                    
+                     ElseIf Mid(TDBGrid1.Columns("Forma Pagto.").Value, 1, 2) = "91" And XLT_TIPOPAGTO = 22 Then
+                     'GNRE E TRIBUTOS COM CÓDIGO DE BARRAS
+                     '******DETALHE SEGMENTO O - Pagamentos de Contas de Concessionárias e Tributos com Código de Barra *******
+                        
+                        xlf_valor = (CDbl(TDBGrid1.Columns("Valor").Value) + CDbl(TDBGrid1.Columns("DA").Value))
+                        
+                        XLI_NUMREG = XLI_NUMREG + 1
+                        XLI_QTDREGLOTE = XLI_QTDREGLOTE + 1
+                        XLI_QTDREGARQ = XLI_QTDREGARQ + 1
+                        XLF_VALTOTLOTE = XLF_VALTOTLOTE + xlf_valor
+                        
+                        XLT_TEXTO = DatContaCorrente.Recordset.Fields!banc_cd_codigo
+                        
+                        'XLT_TEXTO = Format(DatContaCorrente.Recordset.Fields!banc_cd_codigo, "000") & _
                                     Format(XLI_LOTE, "0000") & _
                                     "3" & _
                                     Format(XLI_NUMREG, "00000") & _
@@ -3355,21 +3413,7 @@ Private Sub CmdExportacao_Click()
                                     Space(20 - Len(TDBGrid1.Columns("Parcela").Value)) & _
                                     Space(46)
                                     
-                        Print #1, funTiraAcento(XLT_TEXTO, True)
-                    
-                     ElseIf Mid(TDBGrid1.Columns("Forma Pagto.").Value, 1, 2) = "91" And XLT_TIPOPAGTO = 22 Then
-                     'GNRE E TRIBUTOS COM CÓDIGO DE BARRAS
-                     '******DETALHE SEGMENTO O - Pagamentos de Contas de Concessionárias e Tributos com Código de Barra *******
-                        
-                        xlf_valor = (CDbl(TDBGrid1.Columns("Valor").Value) + CDbl(TDBGrid1.Columns("DA").Value))
-                        
-                        XLI_NUMREG = XLI_NUMREG + 1
-                        XLI_QTDREGLOTE = XLI_QTDREGLOTE + 1
-                        XLI_QTDREGARQ = XLI_QTDREGARQ + 1
-                        XLF_VALTOTLOTE = XLF_VALTOTLOTE + xlf_valor
-                        
-                        XLT_TEXTO = DatContaCorrente.Recordset.Fields!banc_cd_codigo
-                        
+                        'FORMATO ALTERADO POR JEFERSON
                         XLT_TEXTO = Format(DatContaCorrente.Recordset.Fields!banc_cd_codigo, "000") & _
                                     Format(XLI_LOTE, "0000") & _
                                     "3" & _
@@ -3380,13 +3424,18 @@ Private Sub CmdExportacao_Click()
                                     Mid(DatEscolheEmpresa.Recordset.Fields!empr_tx_RazaoSocial, 1, 30) & Space(30 - Len(Mid(DatEscolheEmpresa.Recordset.Fields!empr_tx_RazaoSocial, 1, 30))) & _
                                     Format(TDBGrid1.Columns("Venc.").Value, "ddMMyyyy") & _
                                     "REA" & _
-                                    Format((xlf_valor * 100), "000000000000000") & _
+                                    "000000000000000" & _
                                     Format((xlf_valor * 100), "000000000000000") & _
                                     Format(TDBGrid1.Columns("Venc.").Value, "ddMMyyyy") & _
-                                    Space(30) & _
-                                    TDBGrid1.Columns("Parcela").Value & _
-                                    Space(20 - Len(TDBGrid1.Columns("Parcela").Value)) & _
-                                    Space(46)
+                                    "000000000000000" & _
+                                    Space(3) & _
+                                    "000000000" & _
+                                    Space(3) & _
+                                    Space(20) & _
+                                    Space(21) & _
+                                    Space(15) & _
+                                    Space(10)
+                                                                    
                                     
                         Print #1, funTiraAcento(XLT_TEXTO, True)
                         
