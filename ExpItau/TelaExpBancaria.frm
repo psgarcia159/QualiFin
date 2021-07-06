@@ -976,7 +976,7 @@ Begin VB.Form TelaExpBancaria
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   102301697
+            Format          =   111280129
             CurrentDate     =   37455
          End
          Begin MSComCtl2.DTPicker dtpFim 
@@ -990,7 +990,7 @@ Begin VB.Form TelaExpBancaria
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   102301697
+            Format          =   111280129
             CurrentDate     =   37455
          End
          Begin VB.Label Lblinicio 
@@ -2986,7 +2986,7 @@ Private Sub CmdExportacao_Click()
     End If
     
     XLT_TEXTO = Format(DatContaCorrente.Recordset.Fields!banc_cd_codigo, "000") & _
-                  "0001" & _
+                  "0000" & _
                   "0" & _
                   Space(6) & _
                   "080" & _
@@ -3304,7 +3304,7 @@ Private Sub CmdExportacao_Click()
                         
                         XLT_TEXTO = DatContaCorrente.Recordset.Fields!banc_cd_codigo
                         
-                        XLT_TEXTO = Format(DatContaCorrente.Recordset.Fields!banc_cd_codigo, "000") & _
+                        'XLT_TEXTO = Format(DatContaCorrente.Recordset.Fields!banc_cd_codigo, "000") & _
                                     Format(XLI_LOTE, "0000") & _
                                     "3" & _
                                     Format(XLI_NUMREG, "00000") & _
@@ -3322,6 +3322,29 @@ Private Sub CmdExportacao_Click()
                                     TDBGrid1.Columns("Parcela").Value & _
                                     Space(20 - Len(TDBGrid1.Columns("Parcela").Value)) & _
                                     Space(46)
+                                    
+                        'FORMATO ALTERADO POR JEFERSON
+                        XLT_TEXTO = Format(DatContaCorrente.Recordset.Fields!banc_cd_codigo, "000") & _
+                                    Format(XLI_LOTE, "0000") & _
+                                    "3" & _
+                                    Format(XLI_NUMREG, "00000") & _
+                                    "O" & _
+                                    "000" & _
+                                    ValidaBloquetoSegmentoO(TDBGrid1.Columns("Nº Bloqueto").Value) & _
+                                    Mid(DatEscolheEmpresa.Recordset.Fields!empr_tx_RazaoSocial, 1, 30) & Space(30 - Len(Mid(DatEscolheEmpresa.Recordset.Fields!empr_tx_RazaoSocial, 1, 30))) & _
+                                    Format(TDBGrid1.Columns("Venc.").Value, "ddMMyyyy") & _
+                                    "REA" & _
+                                    "000000000000000" & _
+                                    Format((xlf_valor * 100), "000000000000000") & _
+                                    Format(TDBGrid1.Columns("Venc.").Value, "ddMMyyyy") & _
+                                    "000000000000000" & _
+                                    Space(3) & _
+                                    "000000000" & _
+                                    Space(3) & _
+                                    Space(20) & _
+                                    Space(21) & _
+                                    Space(15) & _
+                                    Space(10)
                                     
                         Print #1, funTiraAcento(XLT_TEXTO, True)
                         

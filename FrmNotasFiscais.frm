@@ -23,7 +23,7 @@ Begin VB.Form FrmNotasFiscais
    Begin MSAdodcLib.Adodc DatContaContabilCredito 
       Height          =   495
       Left            =   6360
-      Top             =   5160
+      Top             =   5520
       Visible         =   0   'False
       Width           =   2415
       _ExtentX        =   4260
@@ -138,46 +138,46 @@ Begin VB.Form FrmNotasFiscais
       TabCaption(1)   =   "Composição de Duplicata"
       TabPicture(1)   =   "FrmNotasFiscais.frx":001C
       Tab(1).ControlEnabled=   0   'False
-      Tab(1).Control(0)=   "PnlCompDuplicata"
-      Tab(1).Control(1)=   "CmdInsereduplicata"
-      Tab(1).Control(2)=   "CmdAlteraduplicata"
-      Tab(1).Control(3)=   "CmdExcluiduplicata"
-      Tab(1).Control(4)=   "TDBGrid2"
-      Tab(1).Control(5)=   "PnlDados1"
-      Tab(1).Control(6)=   "PnlDados1_1"
-      Tab(1).Control(7)=   "CmdDuplMultiplas"
-      Tab(1).Control(8)=   "LblValorTotal"
-      Tab(1).Control(9)=   "Label14"
+      Tab(1).Control(0)=   "Label14"
+      Tab(1).Control(1)=   "LblValorTotal"
+      Tab(1).Control(2)=   "CmdDuplMultiplas"
+      Tab(1).Control(3)=   "PnlDados1_1"
+      Tab(1).Control(4)=   "PnlDados1"
+      Tab(1).Control(5)=   "TDBGrid2"
+      Tab(1).Control(6)=   "CmdExcluiduplicata"
+      Tab(1).Control(7)=   "CmdAlteraduplicata"
+      Tab(1).Control(8)=   "CmdInsereduplicata"
+      Tab(1).Control(9)=   "PnlCompDuplicata"
       Tab(1).ControlCount=   10
       TabCaption(2)   =   "Descontos"
       TabPicture(2)   =   "FrmNotasFiscais.frx":0038
       Tab(2).ControlEnabled=   0   'False
-      Tab(2).Control(0)=   "PnlDados2_2"
-      Tab(2).Control(1)=   "PnlDados2"
-      Tab(2).Control(2)=   "TDBGrid1"
-      Tab(2).Control(3)=   "pandescontos"
-      Tab(2).Control(4)=   "CmdInsereDesconto"
-      Tab(2).Control(5)=   "CmdExcluiDesconto"
-      Tab(2).Control(6)=   "CmdAlteraDesconto"
-      Tab(2).Control(7)=   "CmdExcluirTodos"
+      Tab(2).Control(0)=   "CmdExcluirTodos"
+      Tab(2).Control(1)=   "CmdAlteraDesconto"
+      Tab(2).Control(2)=   "CmdExcluiDesconto"
+      Tab(2).Control(3)=   "CmdInsereDesconto"
+      Tab(2).Control(4)=   "pandescontos"
+      Tab(2).Control(5)=   "TDBGrid1"
+      Tab(2).Control(6)=   "PnlDados2"
+      Tab(2).Control(7)=   "PnlDados2_2"
       Tab(2).ControlCount=   8
       TabCaption(3)   =   "Distribuição"
       TabPicture(3)   =   "FrmNotasFiscais.frx":0054
       Tab(3).ControlEnabled=   0   'False
-      Tab(3).Control(0)=   "CmdImportarPlanilha"
-      Tab(3).Control(1)=   "PanDistribuicao"
-      Tab(3).Control(2)=   "PainelCriterios"
-      Tab(3).Control(3)=   "TDBGrid3"
-      Tab(3).Control(4)=   "CmdCriterio"
-      Tab(3).Control(5)=   "CmdAlteraDistribuicao"
-      Tab(3).Control(6)=   "CmdRemoverDistribuicao"
-      Tab(3).Control(7)=   "CmdInsereDistribuicao"
-      Tab(3).Control(8)=   "PnlDados3"
-      Tab(3).Control(9)=   "PnlDados3_3"
-      Tab(3).Control(10)=   "Label11"
-      Tab(3).Control(11)=   "LblValorTotalDistrib"
-      Tab(3).Control(12)=   "Label13"
-      Tab(3).Control(13)=   "LblValorNota"
+      Tab(3).Control(0)=   "LblValorNota"
+      Tab(3).Control(1)=   "Label13"
+      Tab(3).Control(2)=   "LblValorTotalDistrib"
+      Tab(3).Control(3)=   "Label11"
+      Tab(3).Control(4)=   "PnlDados3_3"
+      Tab(3).Control(5)=   "PnlDados3"
+      Tab(3).Control(6)=   "CmdInsereDistribuicao"
+      Tab(3).Control(7)=   "CmdRemoverDistribuicao"
+      Tab(3).Control(8)=   "CmdAlteraDistribuicao"
+      Tab(3).Control(9)=   "CmdCriterio"
+      Tab(3).Control(10)=   "TDBGrid3"
+      Tab(3).Control(11)=   "PainelCriterios"
+      Tab(3).Control(12)=   "PanDistribuicao"
+      Tab(3).Control(13)=   "CmdImportarPlanilha"
       Tab(3).ControlCount=   14
       Begin VB.CommandButton CmdExcluirTodos 
          Caption         =   "Excluir Todos"
@@ -1574,7 +1574,7 @@ Begin VB.Form FrmNotasFiscais
                _ExtentY        =   556
                _Version        =   393216
                DateIsNull      =   -1  'True
-               Format          =   104464385
+               Format          =   105644033
                CurrentDate     =   37460
             End
             Begin MSComCtl2.DTPicker DtpPagamento 
@@ -1587,7 +1587,7 @@ Begin VB.Form FrmNotasFiscais
                _ExtentY        =   556
                _Version        =   393216
                CheckBox        =   -1  'True
-               Format          =   104464385
+               Format          =   105644033
                CurrentDate     =   37603
             End
             Begin VB.Label LblVencimento2 
@@ -1915,7 +1915,7 @@ Begin VB.Form FrmNotasFiscais
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   104464385
+            Format          =   105644033
             CurrentDate     =   37460
          End
          Begin MSDataListLib.DataCombo CboFornecedor 
@@ -1982,7 +1982,7 @@ Begin VB.Form FrmNotasFiscais
             _ExtentX        =   2249
             _ExtentY        =   556
             _Version        =   393216
-            Format          =   104464385
+            Format          =   105644033
             CurrentDate     =   37460
          End
          Begin VB.Label LblPrazo 
@@ -2325,43 +2325,54 @@ Begin VB.Form FrmNotasFiscais
          _ExtentY        =   4471
          _Version        =   393216
          Tabs            =   2
-         Tab             =   1
          TabsPerRow      =   2
          TabHeight       =   520
          Enabled         =   0   'False
          TabCaption(0)   =   "Apropriação"
          TabPicture(0)   =   "FrmNotasFiscais.frx":1817
-         Tab(0).ControlEnabled=   0   'False
-         Tab(0).Control(0)=   "chkSigiloso"
-         Tab(0).Control(1)=   "CboIdentificador2"
-         Tab(0).Control(2)=   "Mskconta"
-         Tab(0).Control(3)=   "MskPcr"
-         Tab(0).Control(4)=   "CboPcr"
-         Tab(0).Control(5)=   "CmdLimparIdentif"
-         Tab(0).Control(6)=   "CmdLimparCR"
+         Tab(0).ControlEnabled=   -1  'True
+         Tab(0).Control(0)=   "LblPcr"
+         Tab(0).Control(0).Enabled=   0   'False
+         Tab(0).Control(1)=   "LblConta"
+         Tab(0).Control(1).Enabled=   0   'False
+         Tab(0).Control(2)=   "LblIdentificador2"
+         Tab(0).Control(2).Enabled=   0   'False
+         Tab(0).Control(3)=   "lblContaCredito"
+         Tab(0).Control(3).Enabled=   0   'False
+         Tab(0).Control(4)=   "cboPlanoContasCredito"
+         Tab(0).Control(4).Enabled=   0   'False
+         Tab(0).Control(5)=   "MskcontaCredito"
+         Tab(0).Control(5).Enabled=   0   'False
+         Tab(0).Control(6)=   "CboPlanoContas"
+         Tab(0).Control(6).Enabled=   0   'False
          Tab(0).Control(7)=   "CmdLimparCC"
-         Tab(0).Control(8)=   "CboPlanoContas"
-         Tab(0).Control(9)=   "MskcontaCredito"
-         Tab(0).Control(10)=   "cboPlanoContasCredito"
-         Tab(0).Control(11)=   "lblContaCredito"
-         Tab(0).Control(12)=   "LblIdentificador2"
-         Tab(0).Control(13)=   "LblConta"
-         Tab(0).Control(14)=   "LblPcr"
+         Tab(0).Control(7).Enabled=   0   'False
+         Tab(0).Control(8)=   "CmdLimparCR"
+         Tab(0).Control(8).Enabled=   0   'False
+         Tab(0).Control(9)=   "CmdLimparIdentif"
+         Tab(0).Control(9).Enabled=   0   'False
+         Tab(0).Control(10)=   "CboPcr"
+         Tab(0).Control(10).Enabled=   0   'False
+         Tab(0).Control(11)=   "MskPcr"
+         Tab(0).Control(11).Enabled=   0   'False
+         Tab(0).Control(12)=   "Mskconta"
+         Tab(0).Control(12).Enabled=   0   'False
+         Tab(0).Control(13)=   "CboIdentificador2"
+         Tab(0).Control(13).Enabled=   0   'False
+         Tab(0).Control(14)=   "chkSigiloso"
+         Tab(0).Control(14).Enabled=   0   'False
          Tab(0).ControlCount=   15
          TabCaption(1)   =   "Pagamento"
          TabPicture(1)   =   "FrmNotasFiscais.frx":1833
-         Tab(1).ControlEnabled=   -1  'True
+         Tab(1).ControlEnabled=   0   'False
          Tab(1).Control(0)=   "LblBcForn"
-         Tab(1).Control(0).Enabled=   0   'False
          Tab(1).Control(1)=   "CboBancoForn1"
-         Tab(1).Control(1).Enabled=   0   'False
          Tab(1).Control(2)=   "PanPagto1"
-         Tab(1).Control(2).Enabled=   0   'False
          Tab(1).ControlCount=   3
          Begin VB.CheckBox chkSigiloso 
             Caption         =   "Não exibir este lançamento na listagem"
             Height          =   255
-            Left            =   -73080
+            Left            =   1920
             TabIndex        =   164
             Top             =   2160
             Width           =   3135
@@ -2369,7 +2380,7 @@ Begin VB.Form FrmNotasFiscais
          Begin MSDataListLib.DataCombo CboIdentificador2 
             Bindings        =   "FrmNotasFiscais.frx":184F
             Height          =   315
-            Left            =   -73080
+            Left            =   1920
             TabIndex        =   17
             Top             =   1395
             Width           =   7050
@@ -2384,7 +2395,7 @@ Begin VB.Form FrmNotasFiscais
          End
          Begin Threed.SSPanel PanPagto1 
             Height          =   1440
-            Left            =   60
+            Left            =   -74940
             TabIndex        =   111
             Top             =   360
             Width           =   9015
@@ -2455,7 +2466,7 @@ Begin VB.Form FrmNotasFiscais
                _Version        =   393216
                CheckBox        =   -1  'True
                DateIsNull      =   -1  'True
-               Format          =   104464385
+               Format          =   105644033
                CurrentDate     =   37460
             End
             Begin MSComCtl2.DTPicker DtpPagtoParcelaUnica 
@@ -2469,7 +2480,7 @@ Begin VB.Form FrmNotasFiscais
                _Version        =   393216
                CheckBox        =   -1  'True
                DateIsNull      =   -1  'True
-               Format          =   104464385
+               Format          =   105644033
                CurrentDate     =   37460
             End
             Begin Threed.SSCommand CmdEntMultiplas 
@@ -2635,7 +2646,7 @@ Begin VB.Form FrmNotasFiscais
          End
          Begin MSMask.MaskEdBox Mskconta 
             Height          =   315
-            Left            =   -73080
+            Left            =   1920
             TabIndex        =   15
             Top             =   1005
             Width           =   855
@@ -2649,7 +2660,7 @@ Begin VB.Form FrmNotasFiscais
          Begin MSDataListLib.DataCombo CboBancoForn1 
             Bindings        =   "FrmNotasFiscais.frx":1920
             Height          =   330
-            Left            =   1920
+            Left            =   -73080
             TabIndex        =   24
             Top             =   1781
             Width           =   7050
@@ -2673,7 +2684,7 @@ Begin VB.Form FrmNotasFiscais
          End
          Begin MSMask.MaskEdBox MskPcr 
             Height          =   330
-            Left            =   -73080
+            Left            =   1920
             TabIndex        =   13
             Top             =   600
             Width           =   855
@@ -2686,7 +2697,7 @@ Begin VB.Form FrmNotasFiscais
          Begin MSDataListLib.DataCombo CboPcr 
             Bindings        =   "FrmNotasFiscais.frx":1941
             Height          =   330
-            Left            =   -72120
+            Left            =   2880
             TabIndex        =   14
             Top             =   600
             Width           =   6075
@@ -2710,7 +2721,7 @@ Begin VB.Form FrmNotasFiscais
          End
          Begin Threed.SSCommand CmdLimparIdentif 
             Height          =   330
-            Left            =   -66000
+            Left            =   9000
             TabIndex        =   149
             Top             =   1395
             Width           =   360
@@ -2723,7 +2734,7 @@ Begin VB.Form FrmNotasFiscais
          End
          Begin Threed.SSCommand CmdLimparCR 
             Height          =   330
-            Left            =   -66000
+            Left            =   9000
             TabIndex        =   152
             Top             =   600
             Width           =   360
@@ -2736,7 +2747,7 @@ Begin VB.Form FrmNotasFiscais
          End
          Begin Threed.SSCommand CmdLimparCC 
             Height          =   330
-            Left            =   -66000
+            Left            =   9000
             TabIndex        =   153
             Top             =   1005
             Width           =   360
@@ -2750,7 +2761,7 @@ Begin VB.Form FrmNotasFiscais
          Begin MSDataListLib.DataCombo CboPlanoContas 
             Bindings        =   "FrmNotasFiscais.frx":2982
             Height          =   330
-            Left            =   -72120
+            Left            =   2880
             TabIndex        =   16
             Top             =   1005
             Width           =   6090
@@ -2774,7 +2785,7 @@ Begin VB.Form FrmNotasFiscais
          End
          Begin MSMask.MaskEdBox MskcontaCredito 
             Height          =   315
-            Left            =   -73080
+            Left            =   1920
             TabIndex        =   171
             Top             =   1800
             Width           =   855
@@ -2788,7 +2799,7 @@ Begin VB.Form FrmNotasFiscais
          Begin MSDataListLib.DataCombo cboPlanoContasCredito 
             Bindings        =   "FrmNotasFiscais.frx":2999
             Height          =   330
-            Left            =   -72120
+            Left            =   2880
             TabIndex        =   172
             Top             =   1800
             Width           =   6090
@@ -2823,7 +2834,7 @@ Begin VB.Form FrmNotasFiscais
                Strikethrough   =   0   'False
             EndProperty
             Height          =   195
-            Left            =   -74760
+            Left            =   240
             TabIndex        =   173
             Top             =   1845
             Width           =   1605
@@ -2844,7 +2855,7 @@ Begin VB.Form FrmNotasFiscais
             EndProperty
             ForeColor       =   &H00000000&
             Height          =   255
-            Left            =   -74325
+            Left            =   675
             TabIndex        =   148
             Top             =   1440
             Width           =   1155
@@ -2862,7 +2873,7 @@ Begin VB.Form FrmNotasFiscais
                Strikethrough   =   0   'False
             EndProperty
             Height          =   195
-            Left            =   -74760
+            Left            =   240
             TabIndex        =   75
             Top             =   1050
             Width           =   1605
@@ -2880,7 +2891,7 @@ Begin VB.Form FrmNotasFiscais
                Strikethrough   =   0   'False
             EndProperty
             Height          =   315
-            Left            =   -74760
+            Left            =   240
             TabIndex        =   74
             Top             =   660
             Width           =   1605
@@ -2901,7 +2912,7 @@ Begin VB.Form FrmNotasFiscais
             EndProperty
             ForeColor       =   &H00000000&
             Height          =   315
-            Left            =   150
+            Left            =   -74850
             TabIndex        =   73
             Top             =   1800
             Width           =   1725
@@ -3049,7 +3060,7 @@ Begin VB.Form FrmNotasFiscais
             _ExtentY        =   556
             _Version        =   393216
             DateIsNull      =   -1  'True
-            Format          =   104464385
+            Format          =   105644033
             CurrentDate     =   37460
          End
          Begin VB.Label LblVlDesc 
@@ -5116,7 +5127,7 @@ Sub HabilitaControles()
         DtpEmissao.Enabled = False
         TxtValor.Enabled = True
         CboHistorico.Enabled = True
-        TxtHistorico.Enabled = True
+        txtHistorico.Enabled = True
         CmdLimparHistorico.Enabled = True
         LblValorLiquido1.Enabled = True
         
@@ -5167,7 +5178,7 @@ Sub HabilitaControles()
         DtpEmissao.Enabled = True
         TxtValor.Enabled = True
         CboHistorico.Enabled = True
-        TxtHistorico.Enabled = True
+        txtHistorico.Enabled = True
         CmdLimparHistorico.Enabled = True
         LblValorLiquido1.Enabled = True
         If XInserir = "I" Then
@@ -5252,7 +5263,7 @@ End Sub
 
 Sub DesabilitaRealizado(XLT_DOCUMENTO As String, XLB_TRUEFALSE As Boolean)
     If XLT_DOCUMENTO = "Nota" Or XLT_DOCUMENTO = "Estoque" Then
-        CmdGravar.Enabled = False
+        cmdGravar.Enabled = False
         PanNotasFiscais.Enabled = True
         CboStatus.Enabled = False
         CboTipoDoc.Enabled = False
@@ -5264,7 +5275,7 @@ Sub DesabilitaRealizado(XLT_DOCUMENTO As String, XLB_TRUEFALSE As Boolean)
         DtpEmissao.Enabled = False
         TxtValor.Enabled = False
         CboHistorico.Enabled = False
-        TxtHistorico.Enabled = False
+        txtHistorico.Enabled = False
         CmdLimparHistorico.Enabled = False
         TabAuxiliar.Enabled = True
         
@@ -5795,7 +5806,7 @@ Sub PrepararInsercao()
         DtpEntrada.Value = Format$(Now, "dd/mm/yy")
         DtpEmissao.Value = Format$(Now, "dd/mm/yy")
         TxtValor.Text = ""
-        TxtHistorico.Text = ""
+        txtHistorico.Text = ""
         CboHistorico.Text = ""
         LblValorLiquido1.Caption = ""
         
@@ -6172,7 +6183,7 @@ End Sub
 Private Sub CboHistorico_Change()
     If CboHistorico.Text <> "" And Not IsNull(CboHistorico.SelectedItem) Then
         DatHistorico.Recordset.Bookmark = CboHistorico.SelectedItem
-        TxtHistorico.Text = CboHistorico.BoundText
+        txtHistorico.Text = CboHistorico.BoundText
     End If
 End Sub
 
@@ -6700,7 +6711,7 @@ Private Sub CmdAlteraDistribuicao_Click()
         CboIdentificador.Text = TDBGrid3.Columns(9).Text
         
         DesabilitaBotoes
-        CmdGravar.Enabled = False
+        cmdGravar.Enabled = False
         
         If MskPcr2.Enabled = True Then MskPcr2.SetFocus
         
@@ -7014,7 +7025,7 @@ TrataErro:
     PanEntMultiplas.Enabled = False
     PanEntMultiplas.Visible = False
     TabNotasFiscais.Enabled = True
-    CmdGravar.Enabled = True
+    cmdGravar.Enabled = True
     CmdDesistir.Enabled = True
     
 End Sub
@@ -7356,7 +7367,7 @@ Private Sub botao_conf_Click()
     MskConta2.Mask = ""
     MskConta2.Text = ""
     CboPlanoContas2.Text = ""
-    CmdGravar.Enabled = True
+    cmdGravar.Enabled = True
     
 End Sub
 
@@ -7777,7 +7788,7 @@ Private Sub CmdConfirmar_Click()
     PainelCriterios.Visible = False
         
     CmdInsereDistribuicao.Enabled = False
-    CmdGravar.Enabled = True
+    cmdGravar.Enabled = True
 
 End Sub
 
@@ -7795,7 +7806,7 @@ Private Sub CmdDesiste_Click()
     PanEntMultiplas.Enabled = False
     PanEntMultiplas.Visible = False
     TabNotasFiscais.Enabled = True
-    CmdGravar.Enabled = True
+    cmdGravar.Enabled = True
     CmdDesistir.Enabled = True
     If XFT_NOTADUPLICATA = "N" Then
         XFT_INSPARCMULTIPLA = "I"
@@ -7854,7 +7865,7 @@ Private Sub CmdEntMultiplas_Click()
         CmdDesiste.Visible = True
     End If
     TabNotasFiscais.Enabled = False
-    CmdGravar.Enabled = False
+    cmdGravar.Enabled = False
     CmdDesistir.Enabled = False
     XFT_NOTADUPLICATA = "N" ' Gerar várias notas fiscais
     
@@ -8124,14 +8135,14 @@ Public Sub Grava()
     
     Reload = True
     
-    CmdGravar.Enabled = False
+    cmdGravar.Enabled = False
     
     Me.MousePointer = vbHourglass
     
     TabNotasFiscais.Tab = 0
     If ChecarCamposOrelhaPrincipal Then
         Me.MousePointer = vbDefault
-        CmdGravar.Enabled = True
+        cmdGravar.Enabled = True
         Exit Sub
     End If
     
@@ -8139,7 +8150,7 @@ Public Sub Grava()
     If FunVerificaDuplicataCancelada = False Then
         MsgBox "Notas Fiscais com duplicatas canceladas não podem ser alteradas!", vbCritical, "AVISO"
         Me.MousePointer = vbDefault
-        CmdGravar.Enabled = True
+        cmdGravar.Enabled = True
         Exit Sub
     End If
     
@@ -8163,7 +8174,7 @@ Public Sub Grava()
                                 " WHERE nofi_cd_NotaFiscal = " & Chave & "")
         End If
         Me.MousePointer = vbDefault
-        CmdGravar.Enabled = True
+        cmdGravar.Enabled = True
         Unload Me
         Exit Sub
     End If
@@ -8188,7 +8199,7 @@ Public Sub Grava()
                                             MsgBox "Não é possível cadastrar/alterar a Nota nessa data, pois o mês contábil já foi fechado. " _
                                                 + Chr(13) + "Entre em contato com a Contabilidade.", vbCritical, "ATENÇÃO"
                                             Me.MousePointer = vbDefault
-                                            CmdGravar.Enabled = True
+                                            cmdGravar.Enabled = True
                                             Exit Sub
                                         End If
                                     End If
@@ -8201,7 +8212,7 @@ Public Sub Grava()
                                         MsgBox "Não é possível cadastrar/alterar a Nota nessa data, pois o mês contábil já foi fechado. " _
                                             + Chr(13) + "Entre em contato com a Contabilidade.", vbCritical, "ATENÇÃO"
                                         Me.MousePointer = vbDefault
-                                        CmdGravar.Enabled = True
+                                        cmdGravar.Enabled = True
                                         Exit Sub
                                     End If
                                 End If
@@ -8240,7 +8251,7 @@ Public Sub Grava()
                 MsgBox "Não é possível cadastrar/alterar a Nota nessa data, pois o mês contábil já foi fechado. " _
                     + Chr(13) + "Entre em contato com a Contabilidade.", vbCritical, "ATENÇÃO"
                 Me.MousePointer = vbDefault
-                CmdGravar.Enabled = True
+                cmdGravar.Enabled = True
                 Exit Sub
             End If
         End If
@@ -8261,7 +8272,7 @@ Public Sub Grava()
                     MsgBox "Não é possível cadastrar/alterar a Nota nessa data, pois o mês contábil já foi fechado. " _
                         + Chr(13) + "Entre em contato com a Contabilidade.", vbCritical, "ATENÇÃO"
                     Me.MousePointer = vbDefault
-                    CmdGravar.Enabled = True
+                    cmdGravar.Enabled = True
                     Exit Sub
                 Else
                     If Tipo = 1 Then ' Se gera duplicata automaticamente entao Tipo =1
@@ -8281,14 +8292,14 @@ Public Sub Grava()
                                         If MsgBox("O fornecedor não possui Conta Contábil para provisão." _
                                             + Chr(13) + "Clique em 'Sim' para cadastrá-la ou 'Não' para sair do cadastro da nota.", vbQuestion + vbYesNo, "ATENÇÃO") = vbNo Then
                                             Me.MousePointer = vbDefault
-                                            CmdGravar.Enabled = True
+                                            cmdGravar.Enabled = True
                                             GoTo FimGrava
                                         End If
                                     Else
                                         If MsgBox("O Cliente não possui Conta Contábil para provisão." _
                                             + Chr(13) + "Clique em 'Sim' para cadastrá-la ou 'Não' para sair do cadastro da nota.", vbQuestion + vbYesNo, "ATENÇÃO") = vbNo Then
                                             Me.MousePointer = vbDefault
-                                            CmdGravar.Enabled = True
+                                            cmdGravar.Enabled = True
                                             Exit Sub
                                         End If
                                     End If
@@ -8334,14 +8345,14 @@ Public Sub Grava()
                 If MsgBox("O fornecedor não possui Conta Contábil para Adiantamento." _
                     + Chr(13) + "Clique em 'Sim' para cadastrá-la ou 'Não' para sair do cadastro do Adiantamento.", vbQuestion + vbYesNo, "ATENÇÃO") = vbNo Then
                     Me.MousePointer = vbDefault
-                    CmdGravar.Enabled = True
+                    cmdGravar.Enabled = True
                     Exit Sub
                 End If
             Else
                 If MsgBox("O Cliente não possui Conta Contábil para Adiantamento." _
                     + Chr(13) + "Clique em 'Sim' para cadastrá-la ou 'Não' para sair do cadastro do Adiantamento.", vbQuestion + vbYesNo, "ATENÇÃO") = vbNo Then
                     Me.MousePointer = vbDefault
-                    CmdGravar.Enabled = True
+                    cmdGravar.Enabled = True
                     Exit Sub
                 End If
             End If
@@ -8366,20 +8377,20 @@ Public Sub Grava()
     If XDistribuido = "N" And (Trim(MskPcr.Text) = "" And Mskconta.Text = "") Then 'Alterado em 31/07/08 - Larissa
         MsgBox "É necessário realizar Distribuição", vbCritical, "ATENÇÃO"
         Me.MousePointer = vbDefault
-        CmdGravar.Enabled = True
+        cmdGravar.Enabled = True
         Exit Sub
     ElseIf ChkDistribuicao.Value = 1 Then
         If Vetor3(0, 0) <> Empty Then
             If TxtValor.Text <> funSomaColuna(Vetor3, 4) Then
                 MsgBox "A soma das distribuições é diferente do valor bruto da Nota!", vbCritical, "ATENÇÃO"
                 Me.MousePointer = vbDefault
-                CmdGravar.Enabled = True
+                cmdGravar.Enabled = True
                 Exit Sub
             End If
         Else
             MsgBox "É necessário realizar Distribuição", vbCritical, "ATENÇÃO"
             Me.MousePointer = vbDefault
-            CmdGravar.Enabled = True
+            cmdGravar.Enabled = True
             Exit Sub
         End If
     End If
@@ -8388,7 +8399,7 @@ Public Sub Grava()
         'Verifica se o total da nota é igual a soma das duplicatas com os descontos ou se alterou o valor da nota
         If VerificaValores Then
             Me.MousePointer = vbDefault
-            CmdGravar.Enabled = True
+            cmdGravar.Enabled = True
             Exit Sub
         End If
     End If
@@ -8397,7 +8408,7 @@ Public Sub Grava()
     
     If Not ConsistenciaStatus Then
         Me.MousePointer = vbDefault
-        CmdGravar.Enabled = True
+        cmdGravar.Enabled = True
         Exit Sub
     End If
     
@@ -8413,7 +8424,7 @@ Public Sub Grava()
             MsgBox "Não é possível alterar o status da Nota de compromissado para previsto, pois o mês contábil da provisão já foi fechado. " _
                     + Chr(13) + "Entre em contato com a Contabilidade.", vbCritical, "ATENÇÃO"
             Me.MousePointer = vbDefault
-            CmdGravar.Enabled = True
+            cmdGravar.Enabled = True
             Exit Sub
         End If
     End If
@@ -9067,18 +9078,18 @@ Public Sub Grava()
     
     
     If XInserir = "A" Then
-        If CmdNovo.Enabled = False Then
+        If cmdNovo.Enabled = False Then
             Me.MousePointer = vbDefault
-            CmdGravar.Enabled = True
+            cmdGravar.Enabled = True
             
         Else
             Me.MousePointer = vbDefault
-            CmdGravar.Enabled = False '26/11/09 - Patrícia
+            cmdGravar.Enabled = False '26/11/09 - Patrícia
         End If
     Else
         XInserir = "A"
         NumDocAnt = MskNumdocumento.Text
-        CmdNovo.Enabled = True
+        cmdNovo.Enabled = True
         
         If Not EntrouDesc Then
             Sql = "SELECT DescontosNF.*,DescontosImpostos.desc_tx_descricao FROM DescontosNF LEFT JOIN DescontosImpostos ON DescontosNF.desc_cd_desconto = DescontosImpostos.desc_cd_desconto WHERE DescontosNF.deen_nr_fatura = " & NFatura
@@ -9088,7 +9099,7 @@ Public Sub Grava()
         CarregaVetorDescAcresc Sql, Array("dupl_cd_duplicata", "deac_cd_descacresc", "dude_vl_descacresc"), Vetor4, 3
             
         Me.MousePointer = vbDefault
-        CmdGravar.Enabled = False 'Daniel Coelho 09/02/2012
+        cmdGravar.Enabled = False 'Daniel Coelho 09/02/2012
     End If
         
     XFT_NOVO = 0 '13/11/09 - Patrícia
@@ -9218,14 +9229,14 @@ Private Sub cmdGravar_Click()
     
     Reload = True
     
-    CmdGravar.Enabled = False
+    cmdGravar.Enabled = False
     
     Me.MousePointer = vbHourglass
     
     TabNotasFiscais.Tab = 0
     If ChecarCamposOrelhaPrincipal Then
         Me.MousePointer = vbDefault
-        CmdGravar.Enabled = True
+        cmdGravar.Enabled = True
         Exit Sub
     End If
     
@@ -9233,7 +9244,7 @@ Private Sub cmdGravar_Click()
     If FunVerificaDuplicataCancelada = False Then
         MsgBox "Notas Fiscais com duplicatas canceladas não podem ser alteradas!", vbCritical, "AVISO"
         Me.MousePointer = vbDefault
-        CmdGravar.Enabled = True
+        cmdGravar.Enabled = True
         Exit Sub
     End If
     
@@ -9257,7 +9268,7 @@ Private Sub cmdGravar_Click()
                                 " WHERE nofi_cd_NotaFiscal = " & Chave & "")
         End If
         Me.MousePointer = vbDefault
-        CmdGravar.Enabled = True
+        cmdGravar.Enabled = True
         Unload Me
         Exit Sub
     End If
@@ -9282,7 +9293,7 @@ Private Sub cmdGravar_Click()
                                             MsgBox "Não é possível cadastrar/alterar a Nota nessa data, pois o mês contábil já foi fechado. " _
                                                 + Chr(13) + "Entre em contato com a Contabilidade.", vbCritical, "ATENÇÃO"
                                             Me.MousePointer = vbDefault
-                                            CmdGravar.Enabled = True
+                                            cmdGravar.Enabled = True
                                             Exit Sub
                                         End If
                                     End If
@@ -9295,7 +9306,7 @@ Private Sub cmdGravar_Click()
                                         MsgBox "Não é possível cadastrar/alterar a Nota nessa data, pois o mês contábil já foi fechado. " _
                                             + Chr(13) + "Entre em contato com a Contabilidade.", vbCritical, "ATENÇÃO"
                                         Me.MousePointer = vbDefault
-                                        CmdGravar.Enabled = True
+                                        cmdGravar.Enabled = True
                                         Exit Sub
                                     End If
                                 End If
@@ -9334,7 +9345,7 @@ Private Sub cmdGravar_Click()
                 MsgBox "Não é possível cadastrar/alterar a Nota nessa data, pois o mês contábil já foi fechado. " _
                     + Chr(13) + "Entre em contato com a Contabilidade.", vbCritical, "ATENÇÃO"
                 Me.MousePointer = vbDefault
-                CmdGravar.Enabled = True
+                cmdGravar.Enabled = True
                 Exit Sub
             End If
         End If
@@ -9355,7 +9366,7 @@ Private Sub cmdGravar_Click()
                     MsgBox "Não é possível cadastrar/alterar a Nota nessa data, pois o mês contábil já foi fechado. " _
                         + Chr(13) + "Entre em contato com a Contabilidade.", vbCritical, "ATENÇÃO"
                     Me.MousePointer = vbDefault
-                    CmdGravar.Enabled = True
+                    cmdGravar.Enabled = True
                     Exit Sub
                 Else
                     If Tipo = 1 Then ' Se gera duplicata automaticamente entao Tipo =1
@@ -9375,14 +9386,14 @@ Private Sub cmdGravar_Click()
                                         If MsgBox("O fornecedor não possui Conta Contábil para provisão." _
                                             + Chr(13) + "Clique em 'Sim' para cadastrá-la ou 'Não' para sair do cadastro da nota.", vbQuestion + vbYesNo, "ATENÇÃO") = vbNo Then
                                             Me.MousePointer = vbDefault
-                                            CmdGravar.Enabled = True
+                                            cmdGravar.Enabled = True
                                             Exit Sub
                                         End If
                                     Else
                                         If MsgBox("O Cliente não possui Conta Contábil para provisão." _
                                             + Chr(13) + "Clique em 'Sim' para cadastrá-la ou 'Não' para sair do cadastro da nota.", vbQuestion + vbYesNo, "ATENÇÃO") = vbNo Then
                                             Me.MousePointer = vbDefault
-                                            CmdGravar.Enabled = True
+                                            cmdGravar.Enabled = True
                                             Exit Sub
                                         End If
                                     End If
@@ -9428,14 +9439,14 @@ Private Sub cmdGravar_Click()
                 If MsgBox("O fornecedor não possui Conta Contábil para Adiantamento." _
                     + Chr(13) + "Clique em 'Sim' para cadastrá-la ou 'Não' para sair do cadastro do Adiantamento.", vbQuestion + vbYesNo, "ATENÇÃO") = vbNo Then
                     Me.MousePointer = vbDefault
-                    CmdGravar.Enabled = True
+                    cmdGravar.Enabled = True
                     Exit Sub
                 End If
             Else
                 If MsgBox("O Cliente não possui Conta Contábil para Adiantamento." _
                     + Chr(13) + "Clique em 'Sim' para cadastrá-la ou 'Não' para sair do cadastro do Adiantamento.", vbQuestion + vbYesNo, "ATENÇÃO") = vbNo Then
                     Me.MousePointer = vbDefault
-                    CmdGravar.Enabled = True
+                    cmdGravar.Enabled = True
                     Exit Sub
                 End If
             End If
@@ -9460,20 +9471,20 @@ Private Sub cmdGravar_Click()
     If XDistribuido = "N" And (Trim(MskPcr.Text) = "" And Mskconta.Text = "") Then 'Alterado em 31/07/08 - Larissa
         MsgBox "É necessário realizar Distribuição", vbCritical, "ATENÇÃO"
         Me.MousePointer = vbDefault
-        CmdGravar.Enabled = True
+        cmdGravar.Enabled = True
         Exit Sub
     ElseIf ChkDistribuicao.Value = 1 Then
         If Vetor3(0, 0) <> Empty Then
             If TxtValor.Text <> funSomaColuna(Vetor3, 4) Then
                 MsgBox "A soma das distribuições é diferente do valor bruto da Nota!", vbCritical, "ATENÇÃO"
                 Me.MousePointer = vbDefault
-                CmdGravar.Enabled = True
+                cmdGravar.Enabled = True
                 Exit Sub
             End If
         Else
             MsgBox "É necessário realizar Distribuição", vbCritical, "ATENÇÃO"
             Me.MousePointer = vbDefault
-            CmdGravar.Enabled = True
+            cmdGravar.Enabled = True
             Exit Sub
         End If
     End If
@@ -9482,7 +9493,7 @@ Private Sub cmdGravar_Click()
         'Verifica se o total da nota é igual a soma das duplicatas com os descontos ou se alterou o valor da nota
         If VerificaValores Then
             Me.MousePointer = vbDefault
-            CmdGravar.Enabled = True
+            cmdGravar.Enabled = True
             Exit Sub
         End If
     End If
@@ -9491,7 +9502,7 @@ Private Sub cmdGravar_Click()
     
     If Not ConsistenciaStatus Then
         Me.MousePointer = vbDefault
-        CmdGravar.Enabled = True
+        cmdGravar.Enabled = True
         Exit Sub
     End If
     
@@ -9507,7 +9518,7 @@ Private Sub cmdGravar_Click()
             MsgBox "Não é possível alterar o status da Nota de compromissado para previsto, pois o mês contábil da provisão já foi fechado. " _
                     + Chr(13) + "Entre em contato com a Contabilidade.", vbCritical, "ATENÇÃO"
             Me.MousePointer = vbDefault
-            CmdGravar.Enabled = True
+            cmdGravar.Enabled = True
             Exit Sub
         End If
     End If
@@ -10180,19 +10191,19 @@ Private Sub cmdGravar_Click()
     End If
     
     If XInserir = "A" Then
-        If CmdNovo.Enabled = False Then
+        If cmdNovo.Enabled = False Then
             Me.MousePointer = vbDefault
-            CmdGravar.Enabled = True
+            cmdGravar.Enabled = True
             Call CmdDesistir_Click
         Else
             Me.MousePointer = vbDefault
-            CmdGravar.Enabled = False '26/11/09 - Patrícia
+            cmdGravar.Enabled = False '26/11/09 - Patrícia
             Call CmdDesistir_Click
         End If
     Else
         XInserir = "A"
         NumDocAnt = MskNumdocumento.Text
-        CmdNovo.Enabled = True
+        cmdNovo.Enabled = True
         
         If Not EntrouDesc Then
             Sql = "SELECT DescontosNF.*,DescontosImpostos.desc_tx_descricao FROM DescontosNF LEFT JOIN DescontosImpostos ON DescontosNF.desc_cd_desconto = DescontosImpostos.desc_cd_desconto WHERE DescontosNF.deen_nr_fatura = " & NFatura
@@ -10202,7 +10213,7 @@ Private Sub cmdGravar_Click()
         CarregaVetorDescAcresc Sql, Array("dupl_cd_duplicata", "deac_cd_descacresc", "dude_vl_descacresc"), Vetor4, 3
             
         Me.MousePointer = vbDefault
-        CmdGravar.Enabled = False 'Daniel Coelho 09/02/2012
+        cmdGravar.Enabled = False 'Daniel Coelho 09/02/2012
     End If
         
     XFT_NOVO = 0 '13/11/09 - Patrícia
@@ -10674,7 +10685,7 @@ End Sub
 
 Private Sub cmdNovo_Click()
 If XFT_NOVO <> 1 Then
-    CmdGravar.Enabled = True
+    cmdGravar.Enabled = True
     XFT_NOVO = 1
     Chave = -1
     XInserir = "I"
@@ -10708,7 +10719,7 @@ If XFT_NOVO <> 1 Then
     DtpEmissao.Enabled = False
     TxtValor.Enabled = False
     CboHistorico.Enabled = False
-    TxtHistorico.Enabled = False
+    txtHistorico.Enabled = False
     CmdLimparHistorico.Enabled = False
     LblValorLiquido1.Enabled = False
     ChkDistribuicao.Value = 0
@@ -10727,7 +10738,7 @@ If XFT_NOVO <> 1 Then
     EntrouDupl = False
     EntrouDist = False
 
-    CmdNovo.Enabled = False
+    cmdNovo.Enabled = False
     CboStatus.SetFocus
     
     
@@ -10879,7 +10890,7 @@ Private Sub CmdSairDistribuicao_Click()
     End If
     
     HabilitaBotoes
-    CmdGravar.Enabled = True
+    cmdGravar.Enabled = True
     
     MskPcr2.Mask = ""
     MskPcr2.Text = ""
@@ -10925,7 +10936,7 @@ Private Sub CmdSairEntMult_Click()
     PanEntMultiplas.Visible = False
     PanEntMultiplas.Enabled = False
     TabNotasFiscais.Enabled = True
-    CmdGravar.Enabled = True
+    cmdGravar.Enabled = True
     CmdDesistir.Enabled = True
 End Sub
 
@@ -11102,7 +11113,11 @@ Private Sub Form_Load()
             End If
         End If
     End If
-        
+    
+    cboPlanoContasCredito.Visible = False
+    MskcontaCredito.Visible = False
+    lblContaCredito.Visible = False
+    
     If EntSaida = "E" Then
         FrmNotasFiscais.Caption = "Cadastro de Contas a Receber"
         LblNomeFantasia.Caption = "Cliente:"
@@ -11149,9 +11164,11 @@ Private Sub Form_Load()
         subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' and (plco_tx_recdesp= 'D' or plco_tx_recdesp= 'G') AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
         subConectarControleDadosNV DatFornecedor, "SELECT * FROM ConsGENFornCli WHERE focl_tx_classe = 'F' and empr_cd_empresa = " & PCodEmpresa & " ORDER BY focl_tx_razaosocial ", Estatico
         subConectarControleDadosNV DatContaContabilCredito, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' and (plco_tx_recdesp= 'D' or plco_tx_recdesp= 'G') AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
-        cboPlanoContasCredito.Visible = True
-        MskcontaCredito.Visible = True
-        lblContaCredito.Visible = True
+        If PCliente = "QUALIDADOS" Then
+            cboPlanoContasCredito.Visible = True
+            MskcontaCredito.Visible = True
+            lblContaCredito.Visible = True
+        End If
         CboTipoPagto1.RemoveItem (5)
         CboTipoPagto2.RemoveItem (5)
     End If
@@ -11202,7 +11219,7 @@ Private Sub Form_Load()
                 If (ResEstoque!empr_tx_AltNotasEstoque) = "S" Then
                     ChkDistribuicao.Enabled = True
                     'Habilita botão gravar - Cássio Medeiros 04/08/2014
-                    CmdGravar.Enabled = True
+                    cmdGravar.Enabled = True
                     
                     If ChkDistribuicao.Value = 0 Then
                         Mskconta.Enabled = True
@@ -11231,7 +11248,7 @@ Private Sub Form_Load()
             CmdAlteraDistribuicao.Enabled = False
             CmdAlteraDesconto.Enabled = False
             CmdInsereDesconto.Enabled = False
-            CmdGravar.Enabled = False
+            cmdGravar.Enabled = False
         Else
             If Status <> "2" Then
                 HabilitaControles
@@ -12094,15 +12111,15 @@ End Sub
 
 
 Private Sub TxtHistorico_GotFocus()
-    Call subSelecionaTXT(TxtHistorico)
+    Call subSelecionaTXT(txtHistorico)
 End Sub
 
 Private Sub TxtHistorico_LostFocus()
-    If TxtHistorico.Text <> "" Then
-        CboHistorico.BoundText = TxtHistorico.Text
+    If txtHistorico.Text <> "" Then
+        CboHistorico.BoundText = txtHistorico.Text
         If CboHistorico.Text = "" Then
             MsgBox "Não existe Histórico com este código.", vbCritical + vbOKOnly, "ATENÇÃO"
-            TxtHistorico.SetFocus
+            txtHistorico.SetFocus
         End If
     End If
 End Sub
