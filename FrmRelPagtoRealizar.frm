@@ -235,7 +235,7 @@ Begin VB.Form FrmRelPagtoRealizar
          _Version        =   393216
          CheckBox        =   -1  'True
          DateIsNull      =   -1  'True
-         Format          =   105381889
+         Format          =   104464385
          CurrentDate     =   37459
       End
       Begin MSComCtl2.DTPicker dtpIniEmissao 
@@ -249,7 +249,7 @@ Begin VB.Form FrmRelPagtoRealizar
          _Version        =   393216
          CheckBox        =   -1  'True
          DateIsNull      =   -1  'True
-         Format          =   105381889
+         Format          =   104464385
          CurrentDate     =   37459
       End
       Begin VB.Label LblFimEmissao 
@@ -940,7 +940,7 @@ Begin VB.Form FrmRelPagtoRealizar
          _Version        =   393216
          CheckBox        =   -1  'True
          DateIsNull      =   -1  'True
-         Format          =   105381889
+         Format          =   104464385
          CurrentDate     =   37459
       End
       Begin MSComCtl2.DTPicker dtpFim 
@@ -954,7 +954,7 @@ Begin VB.Form FrmRelPagtoRealizar
          _Version        =   393216
          CheckBox        =   -1  'True
          DateIsNull      =   -1  'True
-         Format          =   105381889
+         Format          =   104464385
          CurrentDate     =   37459
       End
       Begin VB.Label LblInicio 
@@ -1468,19 +1468,19 @@ Private Sub CmdImprimir_Click()
         End If
     End If
     
-    If XExibir4 <> "" Then
-        XGT_CONJUNCAO = " AND "
-        XGT_SELECAO = XGT_SELECAO & XGT_CONJUNCAO & "ConsFINRelFinanceiros.tido_cd_TipoDoc IN (" & XExibir & ", " & XExibir2 & ", " & XExibir3 & ", " & XExibir4 & ")"
-    ElseIf XExibir3 <> "" Then
-        XGT_CONJUNCAO = " AND "
-        XGT_SELECAO = XGT_SELECAO & XGT_CONJUNCAO & "ConsFINRelFinanceiros.tido_cd_TipoDoc IN (" & XExibir & ", " & XExibir2 & ", " & XExibir3 & ")"
-    ElseIf XExibir2 <> "" Then
-        XGT_CONJUNCAO = " AND "
-        XGT_SELECAO = XGT_SELECAO & XGT_CONJUNCAO & "ConsFINRelFinanceiros.tido_cd_TipoDoc IN (" & XExibir & ", " & XExibir2 & ")"
-    ElseIf XExibir <> "" And XExibir <> "T" Then
-        XGT_CONJUNCAO = " AND "
-        XGT_SELECAO = XGT_SELECAO & XGT_CONJUNCAO & "ConsFINRelFinanceiros.tido_cd_TipoDoc IN (" & XExibir & ")"
-    End If
+'    If XExibir4 <> "" Then
+'        XGT_CONJUNCAO = " AND "
+'        XGT_SELECAO = XGT_SELECAO & XGT_CONJUNCAO & "ConsFINRelFinanceiros.tido_cd_TipoDoc IN (" & XExibir & ", " & XExibir2 & ", " & XExibir3 & ", " & XExibir4 & ")"
+'    ElseIf XExibir3 <> "" Then
+'        XGT_CONJUNCAO = " AND "
+'        XGT_SELECAO = XGT_SELECAO & XGT_CONJUNCAO & "ConsFINRelFinanceiros.tido_cd_TipoDoc IN (" & XExibir & ", " & XExibir2 & ", " & XExibir3 & ")"
+'    ElseIf XExibir2 <> "" Then
+'        XGT_CONJUNCAO = " AND "
+'        XGT_SELECAO = XGT_SELECAO & XGT_CONJUNCAO & "ConsFINRelFinanceiros.tido_cd_TipoDoc IN (" & XExibir & ", " & XExibir2 & ")"
+'    ElseIf XExibir <> "" And XExibir <> "T" Then
+'        XGT_CONJUNCAO = " AND "
+'        XGT_SELECAO = XGT_SELECAO & XGT_CONJUNCAO & "ConsFINRelFinanceiros.tido_cd_TipoDoc IN (" & XExibir & ")"
+'    End If
     
     'Recupera os códigos das empresas selecionadas
     XLT_EMPRESAS = BuscarEmpresasSelecionadas
