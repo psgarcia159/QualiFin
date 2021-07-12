@@ -235,7 +235,7 @@ Begin VB.Form FrmRelPagtoRealizar
          _Version        =   393216
          CheckBox        =   -1  'True
          DateIsNull      =   -1  'True
-         Format          =   37552129
+         Format          =   112918529
          CurrentDate     =   37459
       End
       Begin MSComCtl2.DTPicker dtpIniEmissao 
@@ -249,7 +249,7 @@ Begin VB.Form FrmRelPagtoRealizar
          _Version        =   393216
          CheckBox        =   -1  'True
          DateIsNull      =   -1  'True
-         Format          =   37552129
+         Format          =   112918529
          CurrentDate     =   37459
       End
       Begin VB.Label LblFimEmissao 
@@ -940,7 +940,7 @@ Begin VB.Form FrmRelPagtoRealizar
          _Version        =   393216
          CheckBox        =   -1  'True
          DateIsNull      =   -1  'True
-         Format          =   37552129
+         Format          =   112918529
          CurrentDate     =   37459
       End
       Begin MSComCtl2.DTPicker dtpFim 
@@ -954,7 +954,7 @@ Begin VB.Form FrmRelPagtoRealizar
          _Version        =   393216
          CheckBox        =   -1  'True
          DateIsNull      =   -1  'True
-         Format          =   37552129
+         Format          =   112918529
          CurrentDate     =   37459
       End
       Begin VB.Label LblInicio 
@@ -1358,7 +1358,7 @@ Private Sub CmdImprimir_Click()
     If Trim$(CboPcr.Text) <> "" Then
         DatPcr.Recordset.Bookmark = CboPcr.SelectedItem
         XGT_SELECAO = XGT_SELECAO & XGT_CONJUNCAO & _
-            "ConsFINRelFinanceiros.cere_cd_pcr = '" & DatPcr.Recordset.Fields("cere_cd_pcr") & "'"
+            "ConsFINRelFinanceiros.cere_cd_estruturado = '" & DatPcr.Recordset.Fields("cere_cd_estruturado") & "'"
         FiltroCentroCusto = "Centro de Custo: " + DatPcr.Recordset.Fields("cere_cd_estruturado") + _
             " - " + DatPcr.Recordset.Fields("cere_tx_descricao")
     Else
