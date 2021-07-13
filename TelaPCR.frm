@@ -35,7 +35,7 @@ Begin VB.Form TelaPCR
       BackColor       =   14737632
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "MS Sans Serif"
-         Size            =   9.75
+         Size            =   9.76
          Charset         =   0
          Weight          =   700
          Underline       =   0   'False
@@ -45,6 +45,97 @@ Begin VB.Form TelaPCR
       BorderWidth     =   1
       BevelInner      =   1
       Alignment       =   0
+      Begin Threed.SSPanel pnCopiarCentroResultado 
+         Height          =   3975
+         Left            =   240
+         TabIndex        =   88
+         Top             =   2040
+         Width           =   6615
+         _Version        =   65536
+         _ExtentX        =   11668
+         _ExtentY        =   7011
+         _StockProps     =   15
+         BackColor       =   14737632
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Begin VB.CommandButton CmdConfimarCopia 
+            BackColor       =   &H00E0E0E0&
+            Caption         =   "&Confirmar"
+            BeginProperty Font 
+               Name            =   "MS Sans Serif"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   700
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            Height          =   375
+            Left            =   4080
+            TabIndex        =   93
+            Top             =   3360
+            Width           =   975
+         End
+         Begin VB.CommandButton CmdRetornarCopia 
+            BackColor       =   &H00E0E0E0&
+            Caption         =   "&Retornar"
+            BeginProperty Font 
+               Name            =   "MS Sans Serif"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   700
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            Height          =   375
+            Left            =   5385
+            TabIndex        =   92
+            Top             =   3360
+            Width           =   975
+         End
+         Begin VB.Frame fraEmpresa 
+            BackColor       =   &H00E0E0E0&
+            BeginProperty Font 
+               Name            =   "MS Sans Serif"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   700
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            Height          =   2895
+            Left            =   105
+            TabIndex        =   89
+            Top             =   240
+            Width           =   6255
+            Begin VB.ListBox lsbEmpresas 
+               Height          =   2085
+               Left            =   120
+               Style           =   1  'Checkbox
+               TabIndex        =   91
+               Top             =   555
+               Width           =   6000
+            End
+            Begin VB.CheckBox ChkSelecionarEmpresas 
+               BackColor       =   &H00E0E0E0&
+               Caption         =   "Selecionar todas"
+               Height          =   255
+               Left            =   160
+               TabIndex        =   90
+               Top             =   240
+               Width           =   2415
+            End
+         End
+      End
       Begin VB.Frame Frame2 
          BackColor       =   &H00E0E0E0&
          Caption         =   "Conta Corrente Fundo Fixo"
@@ -697,7 +788,7 @@ Begin VB.Form TelaPCR
          _Version        =   393216
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
-         Format          =   147980289
+         Format          =   106496001
          CurrentDate     =   40827
       End
       Begin MSAdodcLib.Adodc DatGestor 
@@ -2392,6 +2483,62 @@ End Sub
 
 
 
+Private Sub CmdConfimarCopia_Click()
+    Dim XLI_I As Integer
+    Dim XLI_CODEMPRESA As Integer
+    Dim XLT_CODESTRUTADOPC As String
+    Dim XLT_SQL As String
+    Dim XLO_PLANOCONTAS As ADODB.Recordset
+    Dim XLB_TRANSATIVA As Boolean
+    Dim XLT_LISTAEMPRESAS As String
+             
+    On Error GoTo Erro
+    
+    TelaPCR.MousePointer = vbHourglass
+    
+    XLB_TRANSATIVA = False
+    
+    XLT_CODESTRUTADOPC = MskPcr.Text
+    XLT_LISTAEMPRESAS = ""
+    Conexao.BeginTrans
+    XLB_TRANSATIVA = True
+    
+    For XLI_I = 0 To lsbEmpresas.ListCount - 1
+        
+        If lsbEmpresas.Selected(XLI_I) Then
+            XLI_CODEMPRESA = CInt(RTrim(LTrim(Split(lsbEmpresas.List(XLI_I), "-")(0))))
+            If XLT_LISTAEMPRESAS = "" Then
+                XLT_LISTAEMPRESAS = CStr(XLI_CODEMPRESA)
+            Else
+                XLT_LISTAEMPRESAS = XLT_LISTAEMPRESAS & "," & CStr(XLI_CODEMPRESA)
+            End If
+                           
+        End If
+
+    Next XLI_I
+    
+'    XLT_SQL = "EXEC pr_ins_replicacentroresultado" & "@codigoestruturado=" & XLT_CODESTRUTADOPC & " , @listaempresas =" & XLT_LISTAEMPRESAS & " , @empr_cd_Empresa_Origem=1"
+'    SubQOpenRecordset XLO_PLANOCONTAS, XLT_SQL, Estatico
+    
+    XLT_SQL = "EXEC pr_ins_replicacentroresultado @codigoestruturado = '" & XLT_CODESTRUTADOPC & "', @listaempresas = '" & XLT_LISTAEMPRESAS & "', @empr_cd_Empresa_Origem=1"
+    SubQOpenRecordset XLO_PLANOCONTAS, XLT_SQL, Estatico
+    
+    TelaPCR.MousePointer = vbDefault
+    
+    Conexao.CommitTrans
+        
+    MsgBox "Cópia realizada com sucesso!", vbInformation, "Informação"
+    
+    Exit Sub
+    
+Erro:
+
+  If XLB_TRANSATIVA Then Conexao.RollbackTrans
+    MsgBox Err.Number & " - " & Err.Description, vbCritical, "ATENÇÃO"
+    TelaPCR.MousePointer = vbDefault
+  Exit Sub
+End Sub
+
 Private Sub CmdLimparContaCorrenteFF_Click()
     CboContaCorrenteFF.BoundText = 0
     CboContaCorrenteFF.Text = ""
@@ -2400,6 +2547,10 @@ End Sub
 Private Sub CmdLimparFilial_Click()
     CboFilial.BoundText = 0
     CboFilial.Text = ""
+End Sub
+
+Private Sub CmdRetornarCopia_Click()
+    FechaTela
 End Sub
 
 Private Sub txtInssFaturamento_KeyPress(KeyAscii As Integer)
@@ -3012,12 +3163,20 @@ Private Sub CmdConfirmar_Click()
         End If
     End If
     
-    PanTipo.Visible = False
-    PanTipo.Enabled = False
-    PanBotoes.Enabled = True
-    HabilitaBotoes
-    TDBGrid1.Enabled = True
-    TDBGrid1.SetFocus
+    If MsgBox("Centro Resultado criado com sucesso, deseja replicar para Filiais?", vbYesNo, "Replicar para Filiais") = vbYes Then  'COPIAR PARA EMPRESA COM MESMO CGCRAIZ
+
+        pnCopiarCentroResultado.Enabled = True
+        'pnCopiarCentroResultado.Top = (TelaPCR.Height - pnCopiarCentroResultado.Height) / 2
+        'pnCopiarCentroResultado.Left = (TelaPCR.Width - pnCopiarCentroResultado.Width) / 2
+        pnCopiarCentroResultado.Visible = True
+
+        lsbEmpresas.Clear
+        CarregaListaEmpresas
+        ChkSelecionarEmpresas.Value = 0
+        ChkSelecionarEmpresas.Caption = "Selecionar todas"
+    Else
+        FechaTela
+    End If
     
     Me.MousePointer = vbDefault
     Exit Sub
@@ -3690,7 +3849,8 @@ Private Sub Form_Load()
     Set Formulario = TelaPCR
     
     Call subAjustaTelaLoc
-    
+    pnCopiarCentroResultado.Enabled = False
+    pnCopiarCentroResultado.Visible = False
     subManutencaoJanelasAtivas "I", "Telapcr"
     
     subConectarControleDados DatLinhaNegocio, "SELECT * FROM LinhaNegocio WHERE empr_cd_empresa =  " & CStr(PCodEmpresa), Estatico
@@ -3793,3 +3953,45 @@ Private Sub txtPercentualCOFINS_LostFocus()
     End If
 End Sub
 
+
+Private Sub CarregaListaEmpresas()
+    Dim XLO_EMPRESA As ADODB.Recordset
+    Dim XLT_SQL As String
+    Dim XLI_I As Integer
+    
+    XLT_SQL = "SELECT Empresas.empr_cd_Empresa, Empresas.empr_tx_Fantasia, Empresas.empr_tx_RazaoSocial, Empresas.empr_tx_CGC " & _
+    "FROM Empresas " & _
+    "INNER JOIN FuncionarioEmpresa ON FuncionarioEmpresa.empr_cd_empresa = Empresas.empr_cd_Empresa " & _
+    "WHERE func_cd_operador = " & func_cd_operador & " AND Empresas.empr_cd_Empresa <> " & PCodEmpresa & " AND Empresas.empr_tx_CGC LIKE '%" & Mid(XGT_CGC, 1, 10) & "%' ORDER BY empr_tx_Fantasia"
+
+    SubQOpenRecordset XLO_EMPRESA, XLT_SQL, Estatico
+
+    If Not XLO_EMPRESA.EOF Then
+        XLO_EMPRESA.MoveFirst
+        While Not XLO_EMPRESA.EOF
+
+          'Adiciona a empresa à lista
+          lsbEmpresas.AddItem (XLO_EMPRESA.Fields("empr_cd_Empresa").Value & " - " & XLO_EMPRESA.Fields("empr_tx_Fantasia").Value & " (" & XLO_EMPRESA.Fields("empr_tx_CGC").Value & ")")
+
+          XLI_I = XLI_I + 1
+          XLO_EMPRESA.MoveNext
+
+        Wend
+
+    End If
+
+  XLO_EMPRESA.Close
+  Set XLO_EMPRESA = Nothing
+
+End Sub
+
+Private Sub FechaTela()
+    pnCopiarCentroResultado.Visible = False
+    pnCopiarCentroResultado.Enabled = False
+    PanTipo.Visible = False
+    PanTipo.Enabled = False
+    PanBotoes.Enabled = True
+    HabilitaBotoes
+    TDBGrid1.Enabled = True
+    TDBGrid1.SetFocus
+End Sub
