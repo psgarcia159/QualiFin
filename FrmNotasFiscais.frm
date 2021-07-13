@@ -10,14 +10,14 @@ Object = "{DEF7CADD-83C0-11D0-A0F1-00A024703500}#7.0#0"; "todg7.ocx"
 Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "MSCOMCT2.OCX"
 Begin VB.Form FrmNotasFiscais 
    Caption         =   "Cadastro de Contas a Pagar"
-   ClientHeight    =   6360
+   ClientHeight    =   6795
    ClientLeft      =   60
    ClientTop       =   1305
    ClientWidth     =   10065
    LinkTopic       =   "Form1"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   ScaleHeight     =   6360
+   ScaleHeight     =   6795
    ScaleWidth      =   10065
    StartUpPosition =   1  'CenterOwner
    Begin MSAdodcLib.Adodc DatContaContabilCredito 
@@ -138,46 +138,46 @@ Begin VB.Form FrmNotasFiscais
       TabCaption(1)   =   "Composição de Duplicata"
       TabPicture(1)   =   "FrmNotasFiscais.frx":001C
       Tab(1).ControlEnabled=   0   'False
-      Tab(1).Control(0)=   "Label14"
-      Tab(1).Control(1)=   "LblValorTotal"
-      Tab(1).Control(2)=   "CmdDuplMultiplas"
-      Tab(1).Control(3)=   "PnlDados1_1"
-      Tab(1).Control(4)=   "PnlDados1"
-      Tab(1).Control(5)=   "TDBGrid2"
-      Tab(1).Control(6)=   "CmdExcluiduplicata"
-      Tab(1).Control(7)=   "CmdAlteraduplicata"
-      Tab(1).Control(8)=   "CmdInsereduplicata"
-      Tab(1).Control(9)=   "PnlCompDuplicata"
+      Tab(1).Control(0)=   "PnlCompDuplicata"
+      Tab(1).Control(1)=   "CmdInsereduplicata"
+      Tab(1).Control(2)=   "CmdAlteraduplicata"
+      Tab(1).Control(3)=   "CmdExcluiduplicata"
+      Tab(1).Control(4)=   "TDBGrid2"
+      Tab(1).Control(5)=   "PnlDados1"
+      Tab(1).Control(6)=   "PnlDados1_1"
+      Tab(1).Control(7)=   "CmdDuplMultiplas"
+      Tab(1).Control(8)=   "LblValorTotal"
+      Tab(1).Control(9)=   "Label14"
       Tab(1).ControlCount=   10
       TabCaption(2)   =   "Descontos"
       TabPicture(2)   =   "FrmNotasFiscais.frx":0038
       Tab(2).ControlEnabled=   0   'False
-      Tab(2).Control(0)=   "CmdExcluirTodos"
-      Tab(2).Control(1)=   "CmdAlteraDesconto"
-      Tab(2).Control(2)=   "CmdExcluiDesconto"
-      Tab(2).Control(3)=   "CmdInsereDesconto"
-      Tab(2).Control(4)=   "pandescontos"
-      Tab(2).Control(5)=   "TDBGrid1"
-      Tab(2).Control(6)=   "PnlDados2"
-      Tab(2).Control(7)=   "PnlDados2_2"
+      Tab(2).Control(0)=   "PnlDados2_2"
+      Tab(2).Control(1)=   "PnlDados2"
+      Tab(2).Control(2)=   "TDBGrid1"
+      Tab(2).Control(3)=   "pandescontos"
+      Tab(2).Control(4)=   "CmdInsereDesconto"
+      Tab(2).Control(5)=   "CmdExcluiDesconto"
+      Tab(2).Control(6)=   "CmdAlteraDesconto"
+      Tab(2).Control(7)=   "CmdExcluirTodos"
       Tab(2).ControlCount=   8
       TabCaption(3)   =   "Distribuição"
       TabPicture(3)   =   "FrmNotasFiscais.frx":0054
       Tab(3).ControlEnabled=   0   'False
-      Tab(3).Control(0)=   "LblValorNota"
-      Tab(3).Control(1)=   "Label13"
-      Tab(3).Control(2)=   "LblValorTotalDistrib"
-      Tab(3).Control(3)=   "Label11"
-      Tab(3).Control(4)=   "PnlDados3_3"
-      Tab(3).Control(5)=   "PnlDados3"
-      Tab(3).Control(6)=   "CmdInsereDistribuicao"
-      Tab(3).Control(7)=   "CmdRemoverDistribuicao"
-      Tab(3).Control(8)=   "CmdAlteraDistribuicao"
-      Tab(3).Control(9)=   "CmdCriterio"
-      Tab(3).Control(10)=   "TDBGrid3"
-      Tab(3).Control(11)=   "PainelCriterios"
-      Tab(3).Control(12)=   "PanDistribuicao"
-      Tab(3).Control(13)=   "CmdImportarPlanilha"
+      Tab(3).Control(0)=   "CmdImportarPlanilha"
+      Tab(3).Control(1)=   "PanDistribuicao"
+      Tab(3).Control(2)=   "PainelCriterios"
+      Tab(3).Control(3)=   "TDBGrid3"
+      Tab(3).Control(4)=   "CmdCriterio"
+      Tab(3).Control(5)=   "CmdAlteraDistribuicao"
+      Tab(3).Control(6)=   "CmdRemoverDistribuicao"
+      Tab(3).Control(7)=   "CmdInsereDistribuicao"
+      Tab(3).Control(8)=   "PnlDados3"
+      Tab(3).Control(9)=   "PnlDados3_3"
+      Tab(3).Control(10)=   "Label11"
+      Tab(3).Control(11)=   "LblValorTotalDistrib"
+      Tab(3).Control(12)=   "Label13"
+      Tab(3).Control(13)=   "LblValorNota"
       Tab(3).ControlCount=   14
       Begin VB.CommandButton CmdExcluirTodos 
          Caption         =   "Excluir Todos"
@@ -1574,7 +1574,7 @@ Begin VB.Form FrmNotasFiscais
                _ExtentY        =   556
                _Version        =   393216
                DateIsNull      =   -1  'True
-               Format          =   105644033
+               Format          =   109248513
                CurrentDate     =   37460
             End
             Begin MSComCtl2.DTPicker DtpPagamento 
@@ -1587,7 +1587,7 @@ Begin VB.Form FrmNotasFiscais
                _ExtentY        =   556
                _Version        =   393216
                CheckBox        =   -1  'True
-               Format          =   105644033
+               Format          =   109248513
                CurrentDate     =   37603
             End
             Begin VB.Label LblVencimento2 
@@ -1915,7 +1915,7 @@ Begin VB.Form FrmNotasFiscais
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   105644033
+            Format          =   109248513
             CurrentDate     =   37460
          End
          Begin MSDataListLib.DataCombo CboFornecedor 
@@ -1982,7 +1982,7 @@ Begin VB.Form FrmNotasFiscais
             _ExtentX        =   2249
             _ExtentY        =   556
             _Version        =   393216
-            Format          =   105644033
+            Format          =   109248513
             CurrentDate     =   37460
          End
          Begin VB.Label LblPrazo 
@@ -2339,35 +2339,37 @@ Begin VB.Form FrmNotasFiscais
          Tab(0).Control(2).Enabled=   0   'False
          Tab(0).Control(3)=   "lblContaCredito"
          Tab(0).Control(3).Enabled=   0   'False
-         Tab(0).Control(4)=   "cboPlanoContasCredito"
+         Tab(0).Control(4)=   "CmdLimparIdentCcredito"
          Tab(0).Control(4).Enabled=   0   'False
-         Tab(0).Control(5)=   "MskcontaCredito"
+         Tab(0).Control(5)=   "cboPlanoContasCredito"
          Tab(0).Control(5).Enabled=   0   'False
-         Tab(0).Control(6)=   "CboPlanoContas"
+         Tab(0).Control(6)=   "MskcontaCredito"
          Tab(0).Control(6).Enabled=   0   'False
-         Tab(0).Control(7)=   "CmdLimparCC"
+         Tab(0).Control(7)=   "CboPlanoContas"
          Tab(0).Control(7).Enabled=   0   'False
-         Tab(0).Control(8)=   "CmdLimparCR"
+         Tab(0).Control(8)=   "CmdLimparCC"
          Tab(0).Control(8).Enabled=   0   'False
-         Tab(0).Control(9)=   "CmdLimparIdentif"
+         Tab(0).Control(9)=   "CmdLimparCR"
          Tab(0).Control(9).Enabled=   0   'False
-         Tab(0).Control(10)=   "CboPcr"
+         Tab(0).Control(10)=   "CmdLimparIdentif"
          Tab(0).Control(10).Enabled=   0   'False
-         Tab(0).Control(11)=   "MskPcr"
+         Tab(0).Control(11)=   "CboPcr"
          Tab(0).Control(11).Enabled=   0   'False
-         Tab(0).Control(12)=   "Mskconta"
+         Tab(0).Control(12)=   "MskPcr"
          Tab(0).Control(12).Enabled=   0   'False
-         Tab(0).Control(13)=   "CboIdentificador2"
+         Tab(0).Control(13)=   "Mskconta"
          Tab(0).Control(13).Enabled=   0   'False
-         Tab(0).Control(14)=   "chkSigiloso"
+         Tab(0).Control(14)=   "CboIdentificador2"
          Tab(0).Control(14).Enabled=   0   'False
-         Tab(0).ControlCount=   15
+         Tab(0).Control(15)=   "chkSigiloso"
+         Tab(0).Control(15).Enabled=   0   'False
+         Tab(0).ControlCount=   16
          TabCaption(1)   =   "Pagamento"
          TabPicture(1)   =   "FrmNotasFiscais.frx":1833
          Tab(1).ControlEnabled=   0   'False
-         Tab(1).Control(0)=   "LblBcForn"
+         Tab(1).Control(0)=   "PanPagto1"
          Tab(1).Control(1)=   "CboBancoForn1"
-         Tab(1).Control(2)=   "PanPagto1"
+         Tab(1).Control(2)=   "LblBcForn"
          Tab(1).ControlCount=   3
          Begin VB.CheckBox chkSigiloso 
             Caption         =   "Não exibir este lançamento na listagem"
@@ -2466,7 +2468,7 @@ Begin VB.Form FrmNotasFiscais
                _Version        =   393216
                CheckBox        =   -1  'True
                DateIsNull      =   -1  'True
-               Format          =   105644033
+               Format          =   109248513
                CurrentDate     =   37460
             End
             Begin MSComCtl2.DTPicker DtpPagtoParcelaUnica 
@@ -2480,7 +2482,7 @@ Begin VB.Form FrmNotasFiscais
                _Version        =   393216
                CheckBox        =   -1  'True
                DateIsNull      =   -1  'True
-               Format          =   105644033
+               Format          =   109248513
                CurrentDate     =   37460
             End
             Begin Threed.SSCommand CmdEntMultiplas 
@@ -2821,6 +2823,19 @@ Begin VB.Form FrmNotasFiscais
                Strikethrough   =   0   'False
             EndProperty
          End
+         Begin Threed.SSCommand CmdLimparIdentCcredito 
+            Height          =   330
+            Left            =   9000
+            TabIndex        =   174
+            Top             =   1800
+            Width           =   360
+            _Version        =   65536
+            _ExtentX        =   635
+            _ExtentY        =   582
+            _StockProps     =   78
+            MouseIcon       =   "FrmNotasFiscais.frx":29BF
+            Picture         =   "FrmNotasFiscais.frx":2E11
+         End
          Begin VB.Label lblContaCredito 
             Alignment       =   1  'Right Justify
             Caption         =   "Conta Crédito:"
@@ -3035,7 +3050,7 @@ Begin VB.Form FrmNotasFiscais
             _Version        =   393216
          End
          Begin MSDataListLib.DataCombo CboDescontos 
-            Bindings        =   "FrmNotasFiscais.frx":29BF
+            Bindings        =   "FrmNotasFiscais.frx":2F23
             Height          =   315
             Left            =   1575
             TabIndex        =   43
@@ -3060,7 +3075,7 @@ Begin VB.Form FrmNotasFiscais
             _ExtentY        =   556
             _Version        =   393216
             DateIsNull      =   -1  'True
-            Format          =   105644033
+            Format          =   109248513
             CurrentDate     =   37460
          End
          Begin VB.Label LblVlDesc 
@@ -5994,7 +6009,13 @@ Private Sub CboFornecedor_Change()
         If Not IsNull(DatFornecedor.Recordset.Fields("CodRedRecDesp")) Then
             CboPlanoContas.BoundText = DatFornecedor.Recordset.Fields("CodRedRecDesp")
         End If
-  
+        
+        If (EntSaida = "S") And (PCliente = "QUALIDADOS") Then
+            If Not IsNull(DatFornecedor.Recordset.Fields("CodRedCusto")) Then
+                cboPlanoContasCredito.BoundText = DatFornecedor.Recordset.Fields("CodRedCusto")
+            End If
+        End If
+        
         If (XInserir <> "A") Then
             If Tipo = "1" And DatFornecedor.Recordset.Fields("focl_tx_classe") = "F" Then
                 
@@ -10677,6 +10698,12 @@ Private Sub CmdLimparHistorico_Click()
     CboHistorico.Text = ""
 End Sub
 
+
+Private Sub CmdLimparIdentCcredito_Click()
+    MskcontaCredito.Text = ""
+    cboPlanoContasCredito.BoundText = 0
+    cboPlanoContasCredito.Text = ""
+End Sub
 
 Private Sub CmdLimparIdentif_Click()
     CboIdentificador2.BoundText = 0

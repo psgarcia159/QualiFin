@@ -1,10 +1,10 @@
 VERSION 5.00
-Object = "{BDC217C8-ED16-11CD-956C-0000C04E4C0A}#1.1#0"; "tabctl32.ocx"
-Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "msmask32.ocx"
+Object = "{BDC217C8-ED16-11CD-956C-0000C04E4C0A}#1.1#0"; "TABCTL32.OCX"
+Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "MSMASK32.OCX"
 Object = "{0BA686C6-F7D3-101A-993E-0000C0EF6F5E}#1.0#0"; "THREED32.OCX"
-Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "msadodc.ocx"
-Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "msdatlst.ocx"
-Object = "{3B7C8863-D78F-101B-B9B5-04021C009402}#1.2#0"; "richtx32.ocx"
+Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "MSADODC.OCX"
+Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "MSDATLST.OCX"
+Object = "{3B7C8863-D78F-101B-B9B5-04021C009402}#1.2#0"; "RICHTX32.OCX"
 Begin VB.Form FrmPlanoContas 
    BorderStyle     =   1  'Fixed Single
    Caption         =   "Cadastro de Plano de Contas"
@@ -28,9 +28,9 @@ Begin VB.Form FrmPlanoContas
    ScaleWidth      =   7635
    Begin Threed.SSPanel PanCopiarContaContabilParaCGCRaiz 
       Height          =   4515
-      Left            =   840
+      Left            =   720
       TabIndex        =   69
-      Top             =   2880
+      Top             =   2160
       Visible         =   0   'False
       Width           =   6615
       _Version        =   65536
@@ -830,6 +830,7 @@ Begin VB.Form FrmPlanoContas
             _ExtentX        =   12197
             _ExtentY        =   2408
             _Version        =   393217
+            Enabled         =   -1  'True
             HideSelection   =   0   'False
             TextRTF         =   $"FrmPlanoContas.frx":116F
             BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
@@ -1613,7 +1614,7 @@ Private Sub CmdConfirmar_Click()
   XLI_TAMNIVEL = FunTamanhoNivel(MskPlanoC.Text, XLI_ULTNIVEL)
     
   'Tipo da conta
-  If optAnalitico Then
+  If OptAnalitico Then
       XLT_TIPO = "A"
   Else 'Sintético
       XLT_TIPO = "S"
@@ -1984,9 +1985,9 @@ Private Sub Form_Load()
     
     'Tipo de conta (Analítico / Sintético)
     If XLO_RSCONTA("plco_tx_tipo").Value = "A" Then
-      optAnalitico.Value = True
+      OptAnalitico.Value = True
     Else
-      optSintetico.Value = True
+      OptSintetico.Value = True
     End If
        
     'Classificação Empreendimento/Obra - Inserido em 09/06/08 - Patrícia
@@ -2087,8 +2088,8 @@ Private Sub Form_Load()
 '**Inicio - Larissa Moura 28/05/08
     'Desabilita a opção de mudar o tipo da conta contábil
     FraTipo.Enabled = False
-    optAnalitico.Enabled = False
-    optSintetico.Enabled = False
+    OptAnalitico.Enabled = False
+    OptSintetico.Enabled = False
 '**Fim - Larissa Moura 28/05/08
 End Sub
 
@@ -2135,12 +2136,12 @@ Private Sub MskPlanoC_LostFocus()
 
     For x = LBound(VLT_MSKDIGITADA) To UBound(VLT_MSKDIGITADA)
         If Trim(VLT_MSKDIGITADA(x)) = "" Then
-            optSintetico.Value = True
+            OptSintetico.Value = True
             Exit Sub
         End If
     Next
     
-    optAnalitico.Value = True
+    OptAnalitico.Value = True
 End Sub
 
 Private Sub OptInvestimento_Click()
