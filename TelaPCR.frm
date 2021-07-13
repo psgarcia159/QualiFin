@@ -788,7 +788,7 @@ Begin VB.Form TelaPCR
          _Version        =   393216
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
-         Format          =   106496001
+         Format          =   30081025
          CurrentDate     =   40827
       End
       Begin MSAdodcLib.Adodc DatGestor 
@@ -2483,6 +2483,19 @@ End Sub
 
 
 
+Private Sub ChkSelecionarEmpresas_Click()
+    Dim XLI_I As Integer
+    For XLI_I = 0 To lsbEmpresas.ListCount - 1
+        lsbEmpresas.Selected(XLI_I) = ChkSelecionarEmpresas.Value
+    Next XLI_I
+
+    If ChkSelecionarEmpresas.Value = 1 Then
+        ChkSelecionarEmpresas.Caption = "Remover seleção"
+    Else
+        ChkSelecionarEmpresas.Caption = "Selecionar todas"
+    End If
+End Sub
+
 Private Sub CmdConfimarCopia_Click()
     Dim XLI_I As Integer
     Dim XLI_CODEMPRESA As Integer
@@ -2516,10 +2529,7 @@ Private Sub CmdConfimarCopia_Click()
         End If
 
     Next XLI_I
-    
-'    XLT_SQL = "EXEC pr_ins_replicacentroresultado" & "@codigoestruturado=" & XLT_CODESTRUTADOPC & " , @listaempresas =" & XLT_LISTAEMPRESAS & " , @empr_cd_Empresa_Origem=1"
-'    SubQOpenRecordset XLO_PLANOCONTAS, XLT_SQL, Estatico
-    
+        
     XLT_SQL = "EXEC pr_ins_replicacentroresultado @codigoestruturado = '" & XLT_CODESTRUTADOPC & "', @listaempresas = '" & XLT_LISTAEMPRESAS & "', @empr_cd_Empresa_Origem=1"
     SubQOpenRecordset XLO_PLANOCONTAS, XLT_SQL, Estatico
     
@@ -2528,6 +2538,7 @@ Private Sub CmdConfimarCopia_Click()
     Conexao.CommitTrans
         
     MsgBox "Cópia realizada com sucesso!", vbInformation, "Informação"
+    FechaTela
     
     Exit Sub
     
@@ -2537,6 +2548,7 @@ Erro:
     MsgBox Err.Number & " - " & Err.Description, vbCritical, "ATENÇÃO"
     TelaPCR.MousePointer = vbDefault
   Exit Sub
+  
 End Sub
 
 Private Sub CmdLimparContaCorrenteFF_Click()
