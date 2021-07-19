@@ -74,7 +74,7 @@ Sub SubContabilizarConsolidado(XLL_CODCCORRENTE As Long, XLT_TIPOPAGTO As String
         
     SubQOpenRecordset XLO_PARCELA, XLT_SQL, Estatico
     XLT_TIPO = XLO_PARCELA!dupl_tx_debcred
-    XLL_CODDUPL = XLO_PARCELA!dupl_cd_Duplicata
+    XLL_CODDUPL = XLO_PARCELA!dupl_cd_duplicata
     If XLT_TIPO = "D" Then
         If XLO_PARCELA!dupl_vl_valor > 0 Then
             XLT_CONTACREDITO = XLO_PARCELA!plcocontacc
@@ -155,7 +155,7 @@ Sub SubContabilizarConsolidadoComHistoricoNotas(XLL_CODCCORRENTE As Long, XLT_TI
         
     SubQOpenRecordset XLO_PARCELA, XLT_SQL, Estatico
     XLT_TIPO = XLO_PARCELA!dupl_tx_debcred
-    XLL_CODDUPL = XLO_PARCELA!dupl_cd_Duplicata
+    XLL_CODDUPL = XLO_PARCELA!dupl_cd_duplicata
     If XLT_TIPO = "D" Then
         If XLO_PARCELA!dupl_vl_valor > 0 Then
             XLT_CONTACREDITO = XLO_PARCELA!plcocontacc
@@ -384,7 +384,7 @@ Sub SubContabilizarParcela(XLL_CODDUPLICATA As Long, XLD_PAGTOREC As Date, XLB_C
         'Apagar os Lançamentos contábeis relacionados com esta Duplicata para gravar novos
         If XLB_CONSOLIDADO = False Then
             XLT_SQL = "DELETE FROM Lancamentos " & _
-                        "WHERE lanc_cd_OrigemFin = " & XLO_PARCELA!dupl_cd_Duplicata & " AND " & _
+                        "WHERE lanc_cd_OrigemFin = " & XLO_PARCELA!dupl_cd_duplicata & " AND " & _
                                 "lanc_tx_Origem = 'FD' AND " & _
                                 "empr_cd_empresa = " & PCodEmpresa
             Conexao.Execute XLT_SQL
@@ -503,7 +503,7 @@ Sub SubContabilizarParcela(XLL_CODDUPLICATA As Long, XLD_PAGTOREC As Date, XLB_C
         
         XLI_CONTDESC = 0
         XLF_TOTALDISTRIB = 0
-        XLL_CODDUPLANT = XLO_PARCELA!dupl_cd_Duplicata
+        XLL_CODDUPLANT = XLO_PARCELA!dupl_cd_duplicata
         
         '*************novo 03/01/06***************
         XLF_TOTALGERALDISTRIB = 0
@@ -539,7 +539,7 @@ Sub SubContabilizarParcela(XLL_CODDUPLICATA As Long, XLD_PAGTOREC As Date, XLB_C
                 Else 'se for igual é preciso testar se o cod de duplicata é diferente, pois
                      'ocorreram casos na APAE onde o usuário gerou duas parcelas com vencimento, pagto, C/C tudo igual!
                      '(Não foi possível imaginar o motivo pelo qual o usuário fez isso, mas já que existiu foi preciso incluir mais esta checagem a fim de evitar diferenças no Qualicont)
-                    If XLL_CODDUPLANT <> XLO_PARCELA!dupl_cd_Duplicata Then
+                    If XLL_CODDUPLANT <> XLO_PARCELA!dupl_cd_duplicata Then
                         XLB_CONTABILIZOUDESCACRESC = False
                         XLF_TOTALGERALDISTRIB = 0
                         'If XLB_PROVISIONADO = True Then
@@ -557,13 +557,13 @@ Sub SubContabilizarParcela(XLL_CODDUPLICATA As Long, XLD_PAGTOREC As Date, XLB_C
                 
                 '********************novo 03/01/06************************
                 XLL_FATURAATUAL = XLO_PARCELA!dupl_nr_fatura
-                XLL_CODDUPLATUAL = XLO_PARCELA!dupl_cd_Duplicata
+                XLL_CODDUPLATUAL = XLO_PARCELA!dupl_cd_duplicata
                 XLO_PARCELA.MoveNext
                 If Not XLO_PARCELA.EOF Then
                     If XLL_FATURAATUAL <> XLO_PARCELA!dupl_nr_fatura Then
                         XLB_ULTIMOLANC = True
                     Else
-                        If XLL_CODDUPLATUAL <> XLO_PARCELA!dupl_cd_Duplicata Then
+                        If XLL_CODDUPLATUAL <> XLO_PARCELA!dupl_cd_duplicata Then
                             XLB_ULTIMOLANC = True
                         End If
                     End If
@@ -574,8 +574,8 @@ Sub SubContabilizarParcela(XLL_CODDUPLICATA As Long, XLD_PAGTOREC As Date, XLB_C
                 '********************************************************
                 
                 XLL_FATURA = XLO_PARCELA!dupl_nr_fatura
-                XLL_DUPLICATA = XLO_PARCELA!dupl_cd_Duplicata
-                XLL_CODDUPLANT = XLO_PARCELA!dupl_cd_Duplicata
+                XLL_DUPLICATA = XLO_PARCELA!dupl_cd_duplicata
+                XLL_CODDUPLANT = XLO_PARCELA!dupl_cd_duplicata
                 SubQOpenRecordset XLO_CHECK, "SELECT count(dupl_cd_Duplicata) as Registros FROM ConsFINExpContabilidade2 " & _
                                 " WHERE dupl_cd_duplicata = " & XLL_DUPLICATA & "" & _
                                 " and empr_cd_empresa = " & PCodEmpresa & "", Estatico
@@ -814,7 +814,7 @@ Sub SubContabilizarParcela(XLL_CODDUPLICATA As Long, XLD_PAGTOREC As Date, XLB_C
                                                     "" & FunNuloBanco(XLT_CONTACREDITO) & "," & FunNuloBanco(XLT_CONTADEBITO) & "," & _
                                                     "'" & FunNulo(Left(FunTrataString(XLT_HISTORICO), 255)) & "'," & FunTrataFloat(XLF_VALOR) & "," & _
                                                     "" & PCodEmpresa & ",'" & FunNulo(FunTrataString(XLO_PARCELA!nofi_tx_historico)) & "'," & _
-                                                    "" & FunNuloBanco(XLO_PARCELA!iden_cd_Projeto) & "," & XLO_PARCELA!dupl_cd_Duplicata & ",'FD')"
+                                                    "" & FunNuloBanco(XLO_PARCELA!iden_cd_Projeto) & "," & XLO_PARCELA!dupl_cd_duplicata & ",'FD')"
                                                     
                                                     
                                         Conexao.Execute XLT_SQL
@@ -1047,7 +1047,12 @@ Sub SubContabilizarParcela(XLL_CODDUPLICATA As Long, XLD_PAGTOREC As Date, XLB_C
                             XLT_HISTORICO = Mid("PAGTO. " + XLO_PARCELA!nofi_nr_documento + "-" + XLO_PARCELA!dupl_tx_docpagrec + "-" + FunNulo(XLO_PARCELA!focl_tx_RazaoSocial), 1, 255)
                             'XLT_HISTORICO = Mid(XLO_PARCELA!tido_tx_descricao + "-Doc: " + XLO_PARCELA!nofi_nr_documento + "-" + "PAGTO. " + XLO_PARCELA!dupl_tx_docpagrec + "-" + FunNulo(XLO_PARCELA!focl_tx_RazaoSocial), 1, 255)
                         Else
-                            XLT_HISTORICO = Mid("RECEB. DE " + XLO_PARCELA!nofi_nr_documento + "-" + XLO_PARCELA!focl_tx_RazaoSocial + "-" + Left((XLO_PARCELA!nofi_tx_historico), Len(XLO_PARCELA!nofi_tx_historico) - Len(FunNulo(XLO_PARCELA!focl_tx_fantasia)) - 2), 1, 255)
+                            If Len(XLO_PARCELA!nofi_tx_historico) < Len(FunNulo(XLO_PARCELA!focl_tx_fantasia)) Then
+                                XLT_HISTORICO = Mid("RECEB. DE " + XLO_PARCELA!nofi_nr_documento + "-" + XLO_PARCELA!focl_tx_RazaoSocial + "-" + XLO_PARCELA!nofi_tx_historico, 1, 255)
+                            Else
+                                XLT_HISTORICO = Mid("RECEB. DE " + XLO_PARCELA!nofi_nr_documento + "-" + XLO_PARCELA!focl_tx_RazaoSocial + "-" + Left((XLO_PARCELA!nofi_tx_historico), Len(XLO_PARCELA!nofi_tx_historico) - Len(FunNulo(XLO_PARCELA!focl_tx_fantasia)) - 2), 1, 255)
+                            End If
+                            
                             'XLT_HISTORICO = Mid(XLO_PARCELA!tido_tx_descricao + "-Doc: " + XLO_PARCELA!nofi_nr_documento + "-" + "RECEB. DE " + XLO_PARCELA!focl_tx_RazaoSocial + "-" + Left((XLO_PARCELA!nofi_tx_historico), Len(XLO_PARCELA!nofi_tx_historico) - Len(FunNulo(XLO_PARCELA!focl_tx_fantasia)) - 2), 1, 255)
                         End If
 '                    Else
@@ -1081,7 +1086,7 @@ Sub SubContabilizarParcela(XLL_CODDUPLICATA As Long, XLD_PAGTOREC As Date, XLB_C
                                 "" & FunNuloBanco(XLT_CONTACREDITO) & "," & FunNuloBanco(XLT_CONTADEBITO) & "," & _
                                 "'" & FunNulo(Left(FunTrataString(XLT_HISTORICO), 255)) & "'," & FunTrataFloat(XLF_VALOR) & "," & _
                                 "" & PCodEmpresa & ",'" & FunTrataString(FunNulo(XLO_PARCELA!nofi_tx_historico)) & "'," & _
-                                "" & FunNuloBanco(XLO_PARCELA!iden_cd_Projeto) & "," & XLO_PARCELA!dupl_cd_Duplicata & ",'FD')"
+                                "" & FunNuloBanco(XLO_PARCELA!iden_cd_Projeto) & "," & XLO_PARCELA!dupl_cd_duplicata & ",'FD')"
                     
                     Else
                             XLT_SQL = "INSERT INTO Lancamentos(lanc_nr_Lote, lanc_cd_Lanc, " & _
@@ -1097,7 +1102,7 @@ Sub SubContabilizarParcela(XLL_CODDUPLICATA As Long, XLD_PAGTOREC As Date, XLB_C
                                 "" & FunNuloBanco(XLT_CONTADEBITO) & "," & FunNuloBanco(XLT_CONTACREDITO) & "," & _
                                 "'" & FunNulo(Left(FunTrataString(XLT_HISTORICO), 255)) & "'," & FunTrataFloat(XLF_VALOR * (-1)) & "," & _
                                 "" & PCodEmpresa & ",'" & FunTrataString(FunNulo(XLO_PARCELA!nofi_tx_historico)) & "'," & _
-                                "" & FunNuloBanco(XLO_PARCELA!iden_cd_Projeto) & "," & XLO_PARCELA!dupl_cd_Duplicata & ",'FD')"
+                                "" & FunNuloBanco(XLO_PARCELA!iden_cd_Projeto) & "," & XLO_PARCELA!dupl_cd_duplicata & ",'FD')"
                     End If
                     
                     Conexao.Execute XLT_SQL
@@ -1295,7 +1300,7 @@ Sub SubContabilizarParcela(XLL_CODDUPLICATA As Long, XLD_PAGTOREC As Date, XLB_C
                                                 "" & FunNuloBanco(XLT_CONTACREDITO) & "," & FunNuloBanco(XLT_CONTADEBITO) & "," & _
                                                 "'" & FunNulo(FunTrataString(XLT_HISTORICO)) & "'," & FunTrataFloat(XLF_VALOR) & "," & _
                                                 "" & PCodEmpresa & ",'" & FunTrataString(FunNulo(XLO_PARCELA!nofi_tx_historico)) & "'," & _
-                                                "" & FunNuloBanco(XLO_PARCELA!iden_cd_Projeto) & "," & XLO_PARCELA!dupl_cd_Duplicata & ",'FD')"
+                                                "" & FunNuloBanco(XLO_PARCELA!iden_cd_Projeto) & "," & XLO_PARCELA!dupl_cd_duplicata & ",'FD')"
                                 Else
                                 
                                             XLT_SQL = "INSERT INTO Lancamentos(lanc_nr_Lote, lanc_cd_Lanc, " & _
@@ -1311,7 +1316,7 @@ Sub SubContabilizarParcela(XLL_CODDUPLICATA As Long, XLD_PAGTOREC As Date, XLB_C
                                                 "" & FunNuloBanco(XLT_CONTADEBITO) & "," & FunNuloBanco(XLT_CONTACREDITO) & "," & _
                                                 "'" & FunNulo(FunTrataString(XLT_HISTORICO)) & "'," & FunTrataFloat(XLF_VALOR * (-1)) & "," & _
                                                 "" & PCodEmpresa & ",'" & FunTrataString(FunNulo(XLO_PARCELA!nofi_tx_historico)) & "'," & _
-                                                "" & FunNuloBanco(XLO_PARCELA!iden_cd_Projeto) & "," & XLO_PARCELA!dupl_cd_Duplicata & ",'FD')"
+                                                "" & FunNuloBanco(XLO_PARCELA!iden_cd_Projeto) & "," & XLO_PARCELA!dupl_cd_duplicata & ",'FD')"
                                 
                                 End If
                                 Conexao.Execute XLT_SQL
@@ -1548,7 +1553,7 @@ Sub SubContabilizarParcela(XLL_CODDUPLICATA As Long, XLD_PAGTOREC As Date, XLB_C
                                 "" & FunNuloBanco(XLT_CONTACREDITO) & "," & FunNuloBanco(XLT_CONTADEBITO) & "," & _
                                 "'" & FunNulo(FunTrataString(XLT_HISTORICO)) & "'," & FunTrataFloat(XLF_VALOR) & "," & _
                                 "" & PCodEmpresa & ",'" & FunNulo(FunTrataString(FunNulo(XLO_PARCELA!nofi_tx_historico))) & "'," & _
-                                "" & FunNuloBanco(XLO_PARCELA!iden_cd_Projeto) & "," & XLO_PARCELA!dupl_cd_Duplicata & ",'FD')"
+                                "" & FunNuloBanco(XLO_PARCELA!iden_cd_Projeto) & "," & XLO_PARCELA!dupl_cd_duplicata & ",'FD')"
                         Else
                             XLT_SQL = "INSERT INTO Lancamentos(lanc_nr_Lote, lanc_cd_Lanc, " & _
                                 " lanc_dt_Data, " & _
@@ -1563,7 +1568,7 @@ Sub SubContabilizarParcela(XLL_CODDUPLICATA As Long, XLD_PAGTOREC As Date, XLB_C
                                 "" & FunNuloBanco(XLT_CONTADEBITO) & "," & FunNuloBanco(XLT_CONTACREDITO) & "," & _
                                 "'" & FunNulo(FunTrataString(XLT_HISTORICO)) & "'," & FunTrataFloat(XLF_VALOR * (-1)) & "," & _
                                 "" & PCodEmpresa & ",'" & FunNulo(FunTrataString(FunNulo(XLO_PARCELA!nofi_tx_historico))) & "'," & _
-                                "" & FunNuloBanco(XLO_PARCELA!iden_cd_Projeto) & "," & XLO_PARCELA!dupl_cd_Duplicata & ",'FD')"
+                                "" & FunNuloBanco(XLO_PARCELA!iden_cd_Projeto) & "," & XLO_PARCELA!dupl_cd_duplicata & ",'FD')"
                         
                         End If
                         Conexao.Execute XLT_SQL
@@ -1652,7 +1657,7 @@ Sub SubContabilizarParcela(XLL_CODDUPLICATA As Long, XLD_PAGTOREC As Date, XLB_C
                                             "" & FunNuloBanco(XLT_CONTACREDITOCC) & "," & FunNuloBanco(XLT_CONTADEBITOCC) & "," & _
                                             "'" & FunNulo(XLT_HISTBANCO) & "'," & FunTrataFloat(XLF_VALORBANCO) & "," & _
                                             "" & PCodEmpresa & ",'" & FunTrataString(FunNulo(XLO_PARCELA!nofi_tx_historico)) & "'," & _
-                                            "" & FunNuloBanco(XLO_PARCELA!iden_cd_Projeto) & "," & XLO_PARCELA!dupl_cd_Duplicata & ",'FD')"
+                                            "" & FunNuloBanco(XLO_PARCELA!iden_cd_Projeto) & "," & XLO_PARCELA!dupl_cd_duplicata & ",'FD')"
                             Else
                                 XLT_SQL = "INSERT INTO Lancamentos(lanc_nr_Lote, lanc_cd_Lanc, " & _
                                             " lanc_dt_Data, " & _
@@ -1665,7 +1670,7 @@ Sub SubContabilizarParcela(XLL_CODDUPLICATA As Long, XLD_PAGTOREC As Date, XLB_C
                                             "" & FunNuloBanco(XLT_CONTADEBITOCC) & "," & FunNuloBanco(XLT_CONTACREDITOCC) & "," & _
                                             "'" & FunNulo(XLT_HISTBANCO) & "'," & FunTrataFloat(XLF_VALORBANCO * (-1)) & "," & _
                                             "" & PCodEmpresa & ",'" & FunTrataString(FunNulo(XLO_PARCELA!nofi_tx_historico)) & "'," & _
-                                            "" & FunNuloBanco(XLO_PARCELA!iden_cd_Projeto) & "," & XLO_PARCELA!dupl_cd_Duplicata & ",'FD')"
+                                            "" & FunNuloBanco(XLO_PARCELA!iden_cd_Projeto) & "," & XLO_PARCELA!dupl_cd_duplicata & ",'FD')"
                                             
                             End If
                             Conexao.Execute XLT_SQL
@@ -2437,7 +2442,7 @@ End Sub
                         "" & FunNuloBanco(XLT_CONTACREDITO) & "," & FunNuloBanco(XLT_CONTADEBITO) & "," & _
                         "'" & FunTrataString(FunNulo(XLT_HISTORICO)) & "'," & FunTrataFloat(XLF_VALOR) & "," & _
                         "" & PCodEmpresa & ",'" & FunTrataString(FunNulo(XLO_PARCELA!nofi_tx_historico)) & "'," & _
-                        "" & FunNuloBanco(XLO_PARCELA!iden_cd_Projeto) & "," & XLO_PARCELA!dupl_cd_Duplicata & ",'FE')"
+                        "" & FunNuloBanco(XLO_PARCELA!iden_cd_Projeto) & "," & XLO_PARCELA!dupl_cd_duplicata & ",'FE')"
         
         Conexao.Execute XLT_SQL
                             
@@ -2483,7 +2488,7 @@ End Sub
                         "" & FunNuloBanco(XLT_CONTACREDITO) & "," & FunNuloBanco(XLT_CONTADEBITO) & "," & _
                         "'" & FunTrataString(FunNulo(XLT_HISTORICO)) & "'," & FunTrataFloat(XLF_VALOR) & "," & _
                         "" & PCodEmpresa & ",'" & FunTrataString(FunNulo(XLO_PARCELA!nofi_tx_historico)) & "'," & _
-                        "" & FunNuloBanco(XLO_PARCELA!iden_cd_Projeto) & "," & XLO_PARCELA!dupl_cd_Duplicata & ",'FE')"
+                        "" & FunNuloBanco(XLO_PARCELA!iden_cd_Projeto) & "," & XLO_PARCELA!dupl_cd_duplicata & ",'FE')"
             
             Conexao.Execute XLT_SQL
         
@@ -2540,7 +2545,7 @@ End Sub
                                 "" & FunNuloBanco(XLT_CONTACREDITO) & "," & FunNuloBanco(XLT_CONTADEBITO) & "," & _
                                 "'" & FunTrataString(FunNulo(XLT_HISTORICO)) & "'," & FunTrataFloat(XLF_VALOR) & "," & _
                                 "" & PCodEmpresa & ",'" & FunTrataString(FunNulo(XLO_PARCELA!nofi_tx_historico)) & "'," & _
-                                "" & FunNuloBanco(XLO_PARCELA!iden_cd_Projeto) & "," & XLO_PARCELA!dupl_cd_Duplicata & ",'FE')"
+                                "" & FunNuloBanco(XLO_PARCELA!iden_cd_Projeto) & "," & XLO_PARCELA!dupl_cd_duplicata & ",'FE')"
                       
                       Conexao.Execute XLT_SQL
                       XLO_CHECK.MoveNext

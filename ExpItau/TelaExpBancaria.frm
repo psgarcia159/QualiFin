@@ -976,7 +976,7 @@ Begin VB.Form TelaExpBancaria
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   111280129
+            Format          =   104595457
             CurrentDate     =   37455
          End
          Begin MSComCtl2.DTPicker dtpFim 
@@ -990,7 +990,7 @@ Begin VB.Form TelaExpBancaria
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   111280129
+            Format          =   104595457
             CurrentDate     =   37455
          End
          Begin VB.Label Lblinicio 
@@ -3070,7 +3070,7 @@ Private Sub CmdExportacao_Click()
              'VERSÃO DO LAYOUT
              If XLT_FORMAPAGTO = "13" Or XLT_FORMAPAGTO = "16" Or XLT_FORMAPAGTO = "17" Or XLT_FORMAPAGTO = "91" _
                Or XLT_FORMAPAGTO = "18" Or XLT_FORMAPAGTO = "19" Or XLT_FORMAPAGTO = "21" Or XLT_FORMAPAGTO = "22" _
-               Or XLT_FORMAPAGTO = "25" Or XLT_FORMAPAGTO = "35" Then
+               Or XLT_FORMAPAGTO = "25" Or XLT_FORMAPAGTO = "35" Or XLT_FORMAPAGTO = "30" Or XLT_FORMAPAGTO = "31" Then
                 XLT_TEXTO = XLT_TEXTO & "030"
              Else
                 XLT_TEXTO = XLT_TEXTO & "040"

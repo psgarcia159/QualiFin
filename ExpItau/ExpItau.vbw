@@ -18,4 +18,4 @@ FrmVisRelatoriosImprimeDireto = 0, 0, 0, 0, C, 94, 139, 691, 583, C
 ModuloLog = 0, 0, 0, 0, C
 FrmImpressora = 0, 0, 0, 0, C, 175, 175, 2051, 838, C
 FrmImportacao = -5, 46, 656, 402, C, 22, 22, 664, 466, C
-TelaExpBancaria = 185, 80, 1844, 856, Z, 316, 62, 1401, 624, C
+TelaExpBancaria = 6, 4, 2048, 948, , 316, 62, 1401, 624, C
