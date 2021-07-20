@@ -90,7 +90,7 @@ Begin VB.Form FrmExpDominio
          _ExtentY        =   556
          _Version        =   393216
          CustomFormat    =   "dd/MM/yyyy"
-         Format          =   106299393
+         Format          =   105447425
          CurrentDate     =   43101
       End
       Begin MSComCtl2.DTPicker dtpFim 
@@ -103,7 +103,7 @@ Begin VB.Form FrmExpDominio
          _ExtentY        =   556
          _Version        =   393216
          CustomFormat    =   "dd/MM/yyyy"
-         Format          =   106299393
+         Format          =   105447425
          CurrentDate     =   43101
       End
       Begin VB.Label Label2 
@@ -207,7 +207,7 @@ Dim XLT_CONTA_CREDITO As String
     XLT_TEXTO = "1300" & "|" & _
         IIf(FunNulo(XLO_EXPORTACAO!DAT_EMISSAO) = "", "", Format((XLO_EXPORTACAO!DAT_EMISSAO), "dd/MM/yyyy")) & "|" & _
         IIf(FunNulo(XLO_EXPORTACAO!CONTA_DEBITO) = "", "", (XLO_EXPORTACAO!CONTA_DEBITO)) & "|" & _
-        XLT_CONTA_CREDITO & "|TESTE|" & _
+        XLT_CONTA_CREDITO & "|" & _
         IIf(FunNulo(XLO_EXPORTACAO!VAL_CONTABIL) = "", FunZeros(7), (XLO_EXPORTACAO!VAL_CONTABIL)) & "|" & _
         "" & "|" & _
         IIf(FunNulo(XLO_EXPORTACAO!Historico) = "", "", (XLO_EXPORTACAO!Historico)) & "|" & _
