@@ -1574,7 +1574,7 @@ Begin VB.Form FrmNotasFiscais
                _ExtentY        =   556
                _Version        =   393216
                DateIsNull      =   -1  'True
-               Format          =   104923137
+               Format          =   105906177
                CurrentDate     =   37460
             End
             Begin MSComCtl2.DTPicker DtpPagamento 
@@ -1587,7 +1587,7 @@ Begin VB.Form FrmNotasFiscais
                _ExtentY        =   556
                _Version        =   393216
                CheckBox        =   -1  'True
-               Format          =   104923137
+               Format          =   105906177
                CurrentDate     =   37603
             End
             Begin VB.Label LblVencimento2 
@@ -1915,7 +1915,7 @@ Begin VB.Form FrmNotasFiscais
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   104923137
+            Format          =   105906177
             CurrentDate     =   37460
          End
          Begin MSDataListLib.DataCombo CboFornecedor 
@@ -1982,7 +1982,7 @@ Begin VB.Form FrmNotasFiscais
             _ExtentX        =   2249
             _ExtentY        =   556
             _Version        =   393216
-            Format          =   104923137
+            Format          =   105906177
             CurrentDate     =   37460
          End
          Begin VB.Label LblPrazo 
@@ -2468,7 +2468,7 @@ Begin VB.Form FrmNotasFiscais
                _Version        =   393216
                CheckBox        =   -1  'True
                DateIsNull      =   -1  'True
-               Format          =   104923137
+               Format          =   105906177
                CurrentDate     =   37460
             End
             Begin MSComCtl2.DTPicker DtpPagtoParcelaUnica 
@@ -2482,7 +2482,7 @@ Begin VB.Form FrmNotasFiscais
                _Version        =   393216
                CheckBox        =   -1  'True
                DateIsNull      =   -1  'True
-               Format          =   104923137
+               Format          =   105906177
                CurrentDate     =   37460
             End
             Begin Threed.SSCommand CmdEntMultiplas 
@@ -3075,7 +3075,7 @@ Begin VB.Form FrmNotasFiscais
             _ExtentY        =   556
             _Version        =   393216
             DateIsNull      =   -1  'True
-            Format          =   104923137
+            Format          =   105906177
             CurrentDate     =   37460
          End
          Begin VB.Label LblVlDesc 
@@ -6010,9 +6010,11 @@ Private Sub CboFornecedor_Change()
             CboPlanoContas.BoundText = DatFornecedor.Recordset.Fields("CodRedRecDesp")
         End If
         
-        If (EntSaida = "S") And (PCliente = "QUALIDADOS") Then
-            If Not IsNull(DatFornecedor.Recordset.Fields("CodRedCusto")) Then
-                cboPlanoContasCredito.BoundText = DatFornecedor.Recordset.Fields("CodRedCusto")
+        If (XInserir = "I") Then
+            If (EntSaida = "S") And (PCliente = "QUALIDADOS") Then
+                If Not IsNull(DatFornecedor.Recordset.Fields("CodRedCusto")) Then
+                    cboPlanoContasCredito.BoundText = DatFornecedor.Recordset.Fields("CodRedCusto")
+                End If
             End If
         End If
         
@@ -8785,7 +8787,7 @@ Public Sub Grava()
             SubQOpenRecordset RESFAT2, XLT_SQL, Estatico
             While Not RESFAT2.EOF
                     Sql = "DELETE FROM Lancamentos " & _
-                        "WHERE lanc_cd_OrigemFin = " & RESFAT2!dupl_cd_duplicata & " AND " & _
+                        "WHERE lanc_cd_OrigemFin = " & RESFAT2!dupl_cd_Duplicata & " AND " & _
                                 "lanc_tx_Origem = 'FD' AND " & _
                                 "empr_cd_empresa = " & PCodEmpresa
                     Conexao.Execute Sql
@@ -9026,9 +9028,9 @@ Public Sub Grava()
                         SubQOpenRecordset ResFat, XLT_SQL, Estatico
                         If ResFat!ContReg > 1 Then
                             'SE ESTÁ ALTERANDO UM CONSOLIDADO NÃO DEVE APAGAR NEM RECADASTRAR A PARTE DO VALOR CONSOLIDADO
-                            SubContabilizarParcela ResFormulario!dupl_cd_duplicata, ResFormulario!dupl_dt_pagrec, True, False
+                            SubContabilizarParcela ResFormulario!dupl_cd_Duplicata, ResFormulario!dupl_dt_pagrec, True, False
                         Else
-                            SubContabilizarParcela ResFormulario!dupl_cd_duplicata, ResFormulario!dupl_dt_pagrec, False, False
+                            SubContabilizarParcela ResFormulario!dupl_cd_Duplicata, ResFormulario!dupl_dt_pagrec, False, False
                         End If
                     End If
                 End If
@@ -9057,9 +9059,9 @@ Public Sub Grava()
                     If ResFat!ContReg > 1 Then
                         'SE ESTÁ ALTERANDO UM CONSOLIDADO NÃO DEVE APAGAR NEM RECADASTRAR
                         'A PARTE DO VALOR CONSOLIDADO
-                        SubContabilizarParcela ResFormulario!dupl_cd_duplicata, ResFormulario!dupl_dt_pagrec, True, False
+                        SubContabilizarParcela ResFormulario!dupl_cd_Duplicata, ResFormulario!dupl_dt_pagrec, True, False
                     Else
-                        SubContabilizarParcela ResFormulario!dupl_cd_duplicata, ResFormulario!dupl_dt_pagrec, False, False
+                        SubContabilizarParcela ResFormulario!dupl_cd_Duplicata, ResFormulario!dupl_dt_pagrec, False, False
                     End If
                 End If
                 ResFormulario.MoveNext
@@ -9889,7 +9891,7 @@ Private Sub cmdGravar_Click()
             SubQOpenRecordset RESFAT2, XLT_SQL, Estatico
             While Not RESFAT2.EOF
                     Sql = "DELETE FROM Lancamentos " & _
-                        "WHERE lanc_cd_OrigemFin = " & RESFAT2!dupl_cd_duplicata & " AND " & _
+                        "WHERE lanc_cd_OrigemFin = " & RESFAT2!dupl_cd_Duplicata & " AND " & _
                                 "lanc_tx_Origem = 'FD' AND " & _
                                 "empr_cd_empresa = " & PCodEmpresa
                     Conexao.Execute Sql
@@ -10131,9 +10133,9 @@ Private Sub cmdGravar_Click()
                         SubQOpenRecordset ResFat, XLT_SQL, Estatico
                         If ResFat!ContReg > 1 Then
                             'SE ESTÁ ALTERANDO UM CONSOLIDADO NÃO DEVE APAGAR NEM RECADASTRAR A PARTE DO VALOR CONSOLIDADO
-                            SubContabilizarParcela ResFormulario!dupl_cd_duplicata, ResFormulario!dupl_dt_pagrec, True, False
+                            SubContabilizarParcela ResFormulario!dupl_cd_Duplicata, ResFormulario!dupl_dt_pagrec, True, False
                         Else
-                            SubContabilizarParcela ResFormulario!dupl_cd_duplicata, ResFormulario!dupl_dt_pagrec, False, False
+                            SubContabilizarParcela ResFormulario!dupl_cd_Duplicata, ResFormulario!dupl_dt_pagrec, False, False
                         End If
                     End If
                 End If
@@ -10162,9 +10164,9 @@ Private Sub cmdGravar_Click()
                     If ResFat!ContReg > 1 Then
                         'SE ESTÁ ALTERANDO UM CONSOLIDADO NÃO DEVE APAGAR NEM RECADASTRAR
                         'A PARTE DO VALOR CONSOLIDADO
-                        SubContabilizarParcela ResFormulario!dupl_cd_duplicata, ResFormulario!dupl_dt_pagrec, True, False
+                        SubContabilizarParcela ResFormulario!dupl_cd_Duplicata, ResFormulario!dupl_dt_pagrec, True, False
                     Else
-                        SubContabilizarParcela ResFormulario!dupl_cd_duplicata, ResFormulario!dupl_dt_pagrec, False, False
+                        SubContabilizarParcela ResFormulario!dupl_cd_Duplicata, ResFormulario!dupl_dt_pagrec, False, False
                     End If
                 End If
                 ResFormulario.MoveNext
@@ -10264,14 +10266,14 @@ Sub GravaVetorDuplDescAcresc()
         AchouDupl = False
         For x = 0 To Vetor2.UpperBound(1)
             If Vetor2(x, 15) <> Empty Then
-                If ResFormulario!dupl_cd_duplicata = CLng(Vetor2(x, 15)) Then
+                If ResFormulario!dupl_cd_Duplicata = CLng(Vetor2(x, 15)) Then
                     AchouDupl = True
                     x = Vetor2.UpperBound(1)
                 End If
             End If
         Next
         If AchouDupl = False Then
-            Conexao.Execute "DELETE from Duplicatas WHERE dupl_cd_duplicata = " & ResFormulario!dupl_cd_duplicata
+            Conexao.Execute "DELETE from Duplicatas WHERE dupl_cd_duplicata = " & ResFormulario!dupl_cd_Duplicata
         End If
         ResFormulario.MoveNext
     Wend

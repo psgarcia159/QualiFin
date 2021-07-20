@@ -90,7 +90,7 @@ Begin VB.Form FrmExpDominio
          _ExtentY        =   556
          _Version        =   393216
          CustomFormat    =   "dd/MM/yyyy"
-         Format          =   81133569
+         Format          =   106299393
          CurrentDate     =   43101
       End
       Begin MSComCtl2.DTPicker dtpFim 
@@ -103,7 +103,7 @@ Begin VB.Form FrmExpDominio
          _ExtentY        =   556
          _Version        =   393216
          CustomFormat    =   "dd/MM/yyyy"
-         Format          =   81133569
+         Format          =   106299393
          CurrentDate     =   43101
       End
       Begin VB.Label Label2 
@@ -194,12 +194,20 @@ End Function
 Public Function REGISTRO1300(XLO_EXPORTACAO As ADODB.Recordset)
 
 Dim XLT_TEXTO As String
+Dim XLT_CONTA_CREDITO As String
 
     '**********IDENTIFICADOR - RATEIO SERVIÇO**********
+    
+    If FunNulo(XLO_EXPORTACAO!CONTA_CREDITO_SAIDA) <> "" Then
+        XLT_CONTA_CREDITO = XLO_EXPORTACAO!CONTA_CREDITO_SAIDA
+    Else
+        XLT_CONTA_CREDITO = "20004"
+    End If
+    
     XLT_TEXTO = "1300" & "|" & _
         IIf(FunNulo(XLO_EXPORTACAO!DAT_EMISSAO) = "", "", Format((XLO_EXPORTACAO!DAT_EMISSAO), "dd/MM/yyyy")) & "|" & _
         IIf(FunNulo(XLO_EXPORTACAO!CONTA_DEBITO) = "", "", (XLO_EXPORTACAO!CONTA_DEBITO)) & "|" & _
-        "20004" & "|" & _
+        XLT_CONTA_CREDITO & "|TESTE|" & _
         IIf(FunNulo(XLO_EXPORTACAO!VAL_CONTABIL) = "", FunZeros(7), (XLO_EXPORTACAO!VAL_CONTABIL)) & "|" & _
         "" & "|" & _
         IIf(FunNulo(XLO_EXPORTACAO!Historico) = "", "", (XLO_EXPORTACAO!Historico)) & "|" & _
