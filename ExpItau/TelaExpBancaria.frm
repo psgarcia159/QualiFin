@@ -7,15 +7,15 @@ Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "MSDATLST.OCX"
 Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "MSCOMCT2.OCX"
 Begin VB.Form TelaExpBancaria 
    Caption         =   "Exportação Bancária - ITAÚ"
-   ClientHeight    =   5190
+   ClientHeight    =   5220
    ClientLeft      =   75
    ClientTop       =   1470
-   ClientWidth     =   8970
+   ClientWidth     =   8925
    Icon            =   "TelaExpBancaria.frx":0000
    LinkTopic       =   "Form1"
    LockControls    =   -1  'True
-   ScaleHeight     =   5190
-   ScaleWidth      =   8970
+   ScaleHeight     =   5220
+   ScaleWidth      =   8925
    WindowState     =   2  'Maximized
    Begin TrueDBGrid70.TDBGrid TDBGrid1Antigo 
       Height          =   3090
@@ -976,7 +976,7 @@ Begin VB.Form TelaExpBancaria
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   104595457
+            Format          =   112918529
             CurrentDate     =   37455
          End
          Begin MSComCtl2.DTPicker dtpFim 
@@ -990,7 +990,7 @@ Begin VB.Form TelaExpBancaria
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   104595457
+            Format          =   112918529
             CurrentDate     =   37455
          End
          Begin VB.Label Lblinicio 
@@ -2834,6 +2834,8 @@ Private Sub CmdExportacao_Click()
     Dim XLF_VALTOTACRESCIMOS As Double 'Valor total atualização monetária/multa/mora - apenas segmento N
     Dim XLT_CPFCNPJCONTRIBUINTE As String 'CPF/CNPJ Contribuinte impostos
     Dim XLO_BANCOS As New ADODB.Recordset
+    Dim XLT_CGC_SACADA As String
+    Dim XLT_CGC_CEDENTE As String
     
     
     If FunObrigatorioCBO(CboCCorrente, "Selecione uma Conta Corrente.") Then Exit Sub
@@ -2877,21 +2879,12 @@ Private Sub CmdExportacao_Click()
                     MsgBox "O código do banco no bloqueto não é válido. Certifique de que você selecionou a forma de pagamento adequada para o bloqueto no Proc. Pagto.: " + TDBGrid1.Columns("Proc. Pagto.").Value, vbInformation + vbOKOnly, "ATENÇÃO"
                     TDBGrid1.SetFocus
                     Exit Sub
-'                'linha digitável
-'                ElseIf Len(TDBGrid1.Columns("Nº Bloqueto").Value) > 44 And CDate(TDBGrid1.Columns("Venc.")) <> DataFatorVencimento(CInt(Mid(TDBGrid1.Columns("Nº Bloqueto").Value, 34, 4))) Then
-'                    MsgBox "A data de vencimento do bloqueto não corresponde com data de vencimento do Proc. Pagto.: " + TDBGrid1.Columns("Proc. Pagto.").Value, vbInformation + vbOKOnly, "ATENÇÃO"
-'                    TDBGrid1.SetFocus
-'                    Exit Sub
-'                'leitura ótica
-'                ElseIf Len(TDBGrid1.Columns("Nº Bloqueto").Value) = 44 And CDate(TDBGrid1.Columns("Venc.")) <> DataFatorVencimento(CInt(Mid(TDBGrid1.Columns("Nº Bloqueto").Value, 6, 4))) Then
-'                    MsgBox "A data de vencimento do bloqueto não corresponde ao Proc. Pagto.: " + TDBGrid1.Columns("Proc. Pagto.").Value, vbInformation + vbOKOnly, "ATENÇÃO"
-'                    TDBGrid1.SetFocus
-'                    Exit Sub
                 End If
             End If
             XLB_SELECIONADO = True
         ElseIf TDBGrid1.Columns("Exp.").Value <> "0" And Mid(TDBGrid1.Columns("Forma Pagto.").Value, 1, 2) = "10" Then
             XLB_SELECIONADO = True
+        
         ElseIf TDBGrid1.Columns("Exp.").Value <> "0" And Mid(TDBGrid1.Columns("Forma Pagto.").Value, 1, 2) = "17" Then
             If TDBGrid1.Columns("Cod GPS/Receita").Value = "" _
                 Or TDBGrid1.Columns("CPF/CNPJ Contribuinte").Value = "" _
@@ -2926,12 +2919,11 @@ Private Sub CmdExportacao_Click()
             End If
             XLB_SELECIONADO = True
         ElseIf TDBGrid1.Columns("Exp.").Value <> "0" And Mid(TDBGrid1.Columns("Forma Pagto.").Value, 1, 2) = "35" Then
-            If TDBGrid1.Columns("Cod GPS/Receita").Value = "" _
-                Or TDBGrid1.Columns("CPF/CNPJ Contribuinte").Value = "" _
+             If TDBGrid1.Columns("CPF/CNPJ Contribuinte").Value = "" _
                 Or TDBGrid1.Columns("Nº Bloqueto").Value = "" _
                 Or Len(TDBGrid1.Columns("Nº Bloqueto").Value) < 48 _
                 Or TDBGrid1.Columns("Ident. FGTS").Value = "" Then
-                MsgBox "Verifique se os campos Cód. GPS/Receita, CPF/CNPJ Contribuinte, Nº Bloqueto ou Ident. FGTS foram informados para o Proc. Pagto.: " + TDBGrid1.Columns("Proc. Pagto.").Value & ". O campo Nº Bloqueto deve conter 48 caracteres.", vbInformation + vbOKOnly, "ATENÇÃO"
+                MsgBox "Verifique se os campos CPF/CNPJ Contribuinte, Nº Bloqueto ou Ident. FGTS foram informados para o Proc. Pagto.: " + TDBGrid1.Columns("Proc. Pagto.").Value & ". O campo Nº Bloqueto deve conter 48 caracteres.", vbInformation + vbOKOnly, "ATENÇÃO"
                 TDBGrid1.SetFocus
                 Exit Sub
             End If
@@ -2975,10 +2967,9 @@ Private Sub CmdExportacao_Click()
     Conexao.BeginTrans
     
     
-    
     '**********HEADER DE ARQUIVO**********
     XLT_CGC = Mid(CboEscolheEmpresa.BoundText, 1, 2) + Mid(CboEscolheEmpresa.BoundText, 4, 3) + Mid(CboEscolheEmpresa.BoundText, 8, 3) + Mid(CboEscolheEmpresa.BoundText, 12, 4) + Mid(CboEscolheEmpresa.BoundText, 17, 2)
-    
+    XLT_CGC_SACADA = Mid(CboEscolheEmpresa.BoundText, 1, 2) + Mid(CboEscolheEmpresa.BoundText, 4, 3) + Mid(CboEscolheEmpresa.BoundText, 8, 3) + Mid(CboEscolheEmpresa.BoundText, 12, 4) + Mid(CboEscolheEmpresa.BoundText, 17, 2)
     If PCodEmpresa < 10 Then
         XLT_CODEMPRESA = "0" & PCodEmpresa
     Else
@@ -3110,9 +3101,6 @@ Private Sub CmdExportacao_Click()
                      If Mid(TDBGrid1.Columns("Forma Pagto.").Value, 1, 2) <= 10 Or _
                         Mid(TDBGrid1.Columns("Forma Pagto.").Value, 1, 2) = 41 Or _
                         Mid(TDBGrid1.Columns("Forma Pagto.").Value, 1, 2) = 43 Then
-'                    If Mid(TDBGrid1.Columns("Forma Pagto.").Value, 1, 2) <> 30 And Mid(TDBGrid1.Columns("Forma Pagto.").Value, 1, 2) <> 31 And Mid(TDBGrid1.Columns("Forma Pagto.").Value, 1, 2) <> 13 _
-'                        And Mid(TDBGrid1.Columns("Forma Pagto.").Value, 1, 2) <> 91 Then
-                    
                     
                         If TDBGrid1.Columns("TipoForn").Value = "J" _
                             Or TDBGrid1.Columns("TipoForn").Value = "3" _
@@ -3514,7 +3502,7 @@ Private Sub CmdExportacao_Click()
                                 XLT_TEXTO = XLT_TEXTO & _
                                             "02" & _
                                             TDBGrid1.Columns("Cod GPS/Receita").Value & _
-                                            "1" & _
+                                            "2" & _
                                             XLT_CPFCNPJCONTRIBUINTE & _
                                             Format(TDBGrid1.Columns("Competência").Value, "ddMMyyyy")
                                 
@@ -3757,7 +3745,56 @@ Private Sub CmdExportacao_Click()
                                     Space(13) & _
                                     Space(15) & _
                                     Space(10)
+                        
                         Print #1, funTiraAcento(XLT_TEXTO, True)
+                        
+                        'DETALHE SEGMENTO J52 OBRIGATORIO PARA BOLETO E OUTROS BANCOS
+                        
+                        If TDBGrid1.Columns("TipoForn").Value = "J" _
+                            Or TDBGrid1.Columns("TipoForn").Value = "3" _
+                            Or TDBGrid1.Columns("TipoForn").Value = "4" Then
+                                XLT_TIPOFORN = "2"
+                        Else
+                            XLT_TIPOFORN = "1"
+                        End If
+                        
+                        If TDBGrid1.Columns("TipoForn").Value = "F" Then
+                            XLT_CGC_CEDENTE = Format(Mid(TDBGrid1.Columns("CGC_CPF").Value, 1, 3) + _
+                                    Mid(TDBGrid1.Columns("CGC_CPF").Value, 5, 3) + _
+                                    Mid(TDBGrid1.Columns("CGC_CPF").Value, 9, 3) + _
+                                    Mid(TDBGrid1.Columns("CGC_CPF").Value, 13, 2), "00000000000000")
+                        Else
+                            XLT_CGC_CEDENTE = Mid(TDBGrid1.Columns("CGC_CPF").Value, 1, 2) + _
+                                    Mid(TDBGrid1.Columns("CGC_CPF").Value, 4, 3) + _
+                                    Mid(TDBGrid1.Columns("CGC_CPF").Value, 8, 3) + _
+                                    Mid(TDBGrid1.Columns("CGC_CPF").Value, 12, 4) + _
+                                    Mid(TDBGrid1.Columns("CGC_CPF").Value, 17, 2)
+                        End If
+                        
+                        
+                        XLT_TEXTO = Format(DatContaCorrente.Recordset.Fields!banc_cd_codigo, "000") & _
+                                    Format(XLI_LOTE, "0000") & _
+                                    "3" & _
+                                    Format(XLI_NUMREG, "00000") & _
+                                    "J" & _
+                                    "000" & _
+                                    "52" & _
+                                    "2" & _
+                                    Format(XLT_CGC_SACADA, "000000000000000") & _
+                                    Mid(DatEscolheEmpresa.Recordset.Fields!empr_tx_RazaoSocial, 1, 40) & Space(40 - Len(Mid(DatEscolheEmpresa.Recordset.Fields!empr_tx_RazaoSocial, 1, 40))) & _
+                                    XLT_TIPOFORN & _
+                                    Format(XLT_CGC_CEDENTE, "000000000000000") & _
+                                    Mid(TDBGrid1.Columns("Fornecedor").Value, 1, 40) & Space(40 - Len(Mid(TDBGrid1.Columns("Fornecedor").Value, 1, 40))) & _
+                                    Space(1) & _
+                                    Space(15) & _
+                                    Space(40) & _
+                                    Space(53)
+                        Print #1, funTiraAcento(XLT_TEXTO, True)
+                        
+                        'INCREMENTO NO NUMERO DE REGISTRO APOS ENTRAR NO SEGMENTO J52
+                        XLI_QTDREGLOTE = XLI_QTDREGLOTE + 1
+                        XLI_QTDREGARQ = XLI_QTDREGARQ + 1
+                                    
                     End If
                 
                     '******DUPLICATA*******
