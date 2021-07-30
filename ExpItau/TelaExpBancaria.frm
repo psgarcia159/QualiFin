@@ -976,7 +976,7 @@ Begin VB.Form TelaExpBancaria
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   112918529
+            Format          =   106692609
             CurrentDate     =   37455
          End
          Begin MSComCtl2.DTPicker dtpFim 
@@ -990,7 +990,7 @@ Begin VB.Form TelaExpBancaria
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   112918529
+            Format          =   106692609
             CurrentDate     =   37455
          End
          Begin VB.Label Lblinicio 
@@ -3058,7 +3058,7 @@ Private Sub CmdExportacao_Click()
             'Forma de pagamento
             XLT_TEXTO = XLT_TEXTO & XLT_TIPOPAGTO & XLT_FORMAPAGTO
              
-             'VERSÃO DO LAYOUT
+            'VERSÃO DO LAYOUT
              If XLT_FORMAPAGTO = "13" Or XLT_FORMAPAGTO = "16" Or XLT_FORMAPAGTO = "17" Or XLT_FORMAPAGTO = "91" _
                Or XLT_FORMAPAGTO = "18" Or XLT_FORMAPAGTO = "19" Or XLT_FORMAPAGTO = "21" Or XLT_FORMAPAGTO = "22" _
                Or XLT_FORMAPAGTO = "25" Or XLT_FORMAPAGTO = "35" Or XLT_FORMAPAGTO = "30" Or XLT_FORMAPAGTO = "31" Then
@@ -3503,7 +3503,7 @@ Private Sub CmdExportacao_Click()
                                             "02" & _
                                             TDBGrid1.Columns("Cod GPS/Receita").Value & _
                                             "2" & _
-                                            XLT_CPFCNPJCONTRIBUINTE & _
+                                            Format(XLT_CPFCNPJCONTRIBUINTE, "00000000000000") & _
                                             Format(TDBGrid1.Columns("Competência").Value, "ddMMyyyy")
                                 
                                 '047 - 063 Número de referência
@@ -3575,8 +3575,8 @@ Private Sub CmdExportacao_Click()
                             XLT_TEXTO = XLT_TEXTO & _
                                         "03" & _
                                         TDBGrid1.Columns("Cod GPS/Receita").Value & _
-                                        "1" & _
-                                        XLT_CPFCNPJCONTRIBUINTE & _
+                                        "2" & _
+                                        Format(XLT_CPFCNPJCONTRIBUINTE, "00000000000000") & _
                                         Format(TDBGrid1.Columns("Competência").Value, "ddMMyyyy")
                             
                             '047 - 055 Valor da receita bruta acumulada
@@ -3661,7 +3661,7 @@ Private Sub CmdExportacao_Click()
                                         "11" & _
                                         TDBGrid1.Columns("Cod GPS/Receita").Value & _
                                         "1" & _
-                                        XLT_CPFCNPJCONTRIBUINTE & _
+                                        Format(XLT_CPFCNPJCONTRIBUINTE, "00000000000000") & _
                                         TDBGrid1.Columns("Nº Bloqueto").Value & _
                                         Format(TDBGrid1.Columns("Ident. FGTS").Value, "0000000000000000") & _
                                         "00000000000" & _
