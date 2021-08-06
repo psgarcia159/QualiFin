@@ -976,7 +976,7 @@ Begin VB.Form TelaExpBancaria
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   105512961
+            Format          =   104595457
             CurrentDate     =   37455
          End
          Begin MSComCtl2.DTPicker dtpFim 
@@ -990,7 +990,7 @@ Begin VB.Form TelaExpBancaria
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   105512961
+            Format          =   104595457
             CurrentDate     =   37455
          End
          Begin VB.Label Lblinicio 
@@ -2836,6 +2836,8 @@ Private Sub CmdExportacao_Click()
     Dim XLO_BANCOS As New ADODB.Recordset
     Dim XLT_CGC_SACADA As String
     Dim XLT_CGC_CEDENTE As String
+    Dim XLT_TIPO_CHAVE_PIX As String
+    Dim XLT_CHAVE_PIX As String
     
     
     If FunObrigatorioCBO(CboCCorrente, "Selecione uma Conta Corrente.") Then Exit Sub
@@ -3217,6 +3219,32 @@ Private Sub CmdExportacao_Click()
                                     IIf(Len(Mid(TDBGrid1.Columns("Finalidade TED").Value, 1, 5)) > 0, Mid(TDBGrid1.Columns("Finalidade TED").Value, 1, 5), Space(5)) & Space(5) & _
                                     Mid(TDBGrid1.Columns("Aviso").Value, 1, 1) + Space(10)
                         Print #1, funTiraAcento(XLT_TEXTO, True)
+                        
+                        'TIPO CHAVE PIX
+                        '01 - Telefone
+                        '02 - E-mail
+                        '03 - CPF/CNPJ
+                        '04 - Chave Aleatoria
+                        'REGISTRO DETALHE B PARA TRANSFERÊNCIA VIA PIX
+                        If Mid(TDBGrid1.Columns("Forma Pagto.").Value, 1, 2) = 45 Then
+                            XLI_QTDREGLOTE = XLI_QTDREGLOTE + 1
+                            XLI_QTDREGARQ = XLI_QTDREGARQ + 1
+                            XLT_TEXTO = Format(DatContaCorrente.Recordset.Fields!banc_cd_codigo, "000") & _
+                            Format(XLI_LOTE, "0000") & _
+                            "3" & _
+                            Format(XLI_NUMREG, "00000") & _
+                            "B" & _
+                            XLT_TIPO_CHAVE_PIX & _
+                            Space(1) & _
+                            XLT_TIPOFORN & _
+                            Format(XLT_CGC_CEDENTE, "000000000000000") & _
+                            Space(30) & _
+                            Space(55) & _
+                            Mid(XLT_CHAVE_PIX, 1, 100) & Space(100 - Len(Mid(XLT_CHAVE_PIX, 1, 100))) & _
+                            Space(3) & _
+                            Space(10)
+                            Print #1, funTiraAcento(XLT_TEXTO, True)
+                        End If
                         '********************************************************************************************************************
                         
                         If Mid(TDBGrid1.Columns("Aviso").Value, 1, 1) <> 0 Then
