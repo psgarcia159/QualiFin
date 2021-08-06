@@ -976,7 +976,7 @@ Begin VB.Form TelaExpBancaria
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   106692609
+            Format          =   105512961
             CurrentDate     =   37455
          End
          Begin MSComCtl2.DTPicker dtpFim 
@@ -990,7 +990,7 @@ Begin VB.Form TelaExpBancaria
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   106692609
+            Format          =   105512961
             CurrentDate     =   37455
          End
          Begin VB.Label Lblinicio 
@@ -2922,6 +2922,7 @@ Private Sub CmdExportacao_Click()
              If TDBGrid1.Columns("CPF/CNPJ Contribuinte").Value = "" _
                 Or TDBGrid1.Columns("Nº Bloqueto").Value = "" _
                 Or Len(TDBGrid1.Columns("Nº Bloqueto").Value) < 48 _
+                Or TDBGrid1.Columns("Cod GPS/Receita").Value = "" _
                 Or TDBGrid1.Columns("Ident. FGTS").Value = "" Then
                 MsgBox "Verifique se os campos CPF/CNPJ Contribuinte, Nº Bloqueto ou Ident. FGTS foram informados para o Proc. Pagto.: " + TDBGrid1.Columns("Proc. Pagto.").Value & ". O campo Nº Bloqueto deve conter 48 caracteres.", vbInformation + vbOKOnly, "ATENÇÃO"
                 TDBGrid1.SetFocus
@@ -3574,7 +3575,7 @@ Private Sub CmdExportacao_Click()
                             '39 - 46 Período de apuração
                             XLT_TEXTO = XLT_TEXTO & _
                                         "03" & _
-                                        TDBGrid1.Columns("Cod GPS/Receita").Value & _
+                                        "6106" & _
                                         "2" & _
                                         Format(XLT_CPFCNPJCONTRIBUINTE, "00000000000000") & _
                                         Format(TDBGrid1.Columns("Competência").Value, "ddMMyyyy")
@@ -3659,7 +3660,7 @@ Private Sub CmdExportacao_Click()
                             '166 - 195 Complemneto do Registro
                             XLT_TEXTO = XLT_TEXTO & _
                                         "11" & _
-                                        TDBGrid1.Columns("Cod GPS/Receita").Value & _
+                                        Format(TDBGrid1.Columns("Cod GPS/Receita").Value, "0000") & _
                                         "1" & _
                                         Format(XLT_CPFCNPJCONTRIBUINTE, "00000000000000") & _
                                         TDBGrid1.Columns("Nº Bloqueto").Value & _
