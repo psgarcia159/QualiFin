@@ -31,6 +31,7 @@ Begin VB.Form FrmFornecedores
       _ExtentY        =   13044
       _Version        =   393216
       Tabs            =   5
+      Tab             =   1
       TabsPerRow      =   5
       TabHeight       =   420
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
@@ -44,15 +45,16 @@ Begin VB.Form FrmFornecedores
       EndProperty
       TabCaption(0)   =   "&Dados Gerais"
       TabPicture(0)   =   "FrmFornecedores.frx":0000
-      Tab(0).ControlEnabled=   -1  'True
+      Tab(0).ControlEnabled=   0   'False
       Tab(0).Control(0)=   "PanDadosGerais"
-      Tab(0).Control(0).Enabled=   0   'False
       Tab(0).ControlCount=   1
       TabCaption(1)   =   "&Financeiros/Contábeis"
       TabPicture(1)   =   "FrmFornecedores.frx":001C
-      Tab(1).ControlEnabled=   0   'False
+      Tab(1).ControlEnabled=   -1  'True
       Tab(1).Control(0)=   "PanDadosFinanceiros"
+      Tab(1).Control(0).Enabled=   0   'False
       Tab(1).Control(1)=   "PanCadBancoForn"
+      Tab(1).Control(1).Enabled=   0   'False
       Tab(1).ControlCount=   2
       TabCaption(2)   =   "Descontos/I&mpostos"
       TabPicture(2)   =   "FrmFornecedores.frx":0038
@@ -167,7 +169,7 @@ Begin VB.Form FrmFornecedores
             CheckBox        =   -1  'True
             CustomFormat    =   "dd/MM/yy"
             DateIsNull      =   -1  'True
-            Format          =   86376449
+            Format          =   105054209
             CurrentDate     =   37825.4625578704
          End
          Begin VB.Label lblDataPesquisaUltimaQualificacao 
@@ -181,9 +183,9 @@ Begin VB.Form FrmFornecedores
       End
       Begin Threed.SSPanel PanCadBancoForn 
          Height          =   1545
-         Left            =   -74160
+         Left            =   1680
          TabIndex        =   102
-         Top             =   4920
+         Top             =   5760
          Visible         =   0   'False
          Width           =   7770
          _Version        =   65536
@@ -552,7 +554,7 @@ Begin VB.Form FrmFornecedores
                _Version        =   393216
                CheckBox        =   -1  'True
                DateIsNull      =   -1  'True
-               Format          =   86376449
+               Format          =   105054209
                CurrentDate     =   39057
             End
             Begin VB.TextBox TxtRG 
@@ -607,7 +609,7 @@ Begin VB.Form FrmFornecedores
                _Version        =   393216
                CheckBox        =   -1  'True
                DateIsNull      =   -1  'True
-               Format          =   86376449
+               Format          =   105054209
                CurrentDate     =   37180
             End
             Begin MSDataListLib.DataCombo CboProfissao 
@@ -1096,7 +1098,7 @@ Begin VB.Form FrmFornecedores
                _Version        =   393216
                CheckBox        =   -1  'True
                DateIsNull      =   -1  'True
-               Format          =   86376449
+               Format          =   105054209
                CurrentDate     =   37180
             End
             Begin MSDataListLib.DataCombo CboProfConjuge 
@@ -1448,7 +1450,7 @@ Begin VB.Form FrmFornecedores
       End
       Begin Threed.SSPanel PanDadosGerais 
          Height          =   7020
-         Left            =   180
+         Left            =   -74820
          TabIndex        =   207
          Top             =   300
          Width           =   10230
@@ -2949,14 +2951,14 @@ Begin VB.Form FrmFornecedores
          End
       End
       Begin Threed.SSPanel PanDadosFinanceiros 
-         Height          =   4755
-         Left            =   -74940
+         Height          =   5355
+         Left            =   60
          TabIndex        =   206
          Top             =   300
          Width           =   10230
          _Version        =   65536
          _ExtentX        =   18045
-         _ExtentY        =   8387
+         _ExtentY        =   9446
          _StockProps     =   15
          BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
             Name            =   "MS Sans Serif"
@@ -2967,6 +2969,22 @@ Begin VB.Form FrmFornecedores
             Italic          =   0   'False
             Strikethrough   =   0   'False
          EndProperty
+         Begin VB.ComboBox cboTipoChavePix 
+            Height          =   315
+            ItemData        =   "FrmFornecedores.frx":179A
+            Left            =   1680
+            List            =   "FrmFornecedores.frx":17AA
+            TabIndex        =   243
+            Top             =   4845
+            Width           =   1935
+         End
+         Begin VB.TextBox txtChavePix 
+            Height          =   285
+            Left            =   4800
+            TabIndex        =   242
+            Top             =   4845
+            Width           =   5295
+         End
          Begin Threed.SSPanel PanIcms 
             Height          =   510
             Left            =   7560
@@ -3075,7 +3093,7 @@ Begin VB.Form FrmFornecedores
                PromptChar      =   "_"
             End
             Begin MSDataListLib.DataCombo CboProvAdiant 
-               Bindings        =   "FrmFornecedores.frx":179A
+               Bindings        =   "FrmFornecedores.frx":17DB
                Height          =   330
                Left            =   2925
                TabIndex        =   75
@@ -3100,7 +3118,7 @@ Begin VB.Form FrmFornecedores
                EndProperty
             End
             Begin MSDataListLib.DataCombo CboCusto 
-               Bindings        =   "FrmFornecedores.frx":17B6
+               Bindings        =   "FrmFornecedores.frx":17F7
                Height          =   330
                Left            =   2925
                TabIndex        =   71
@@ -3125,7 +3143,7 @@ Begin VB.Form FrmFornecedores
                EndProperty
             End
             Begin MSDataListLib.DataCombo CboDespRec 
-               Bindings        =   "FrmFornecedores.frx":17CD
+               Bindings        =   "FrmFornecedores.frx":180E
                Height          =   330
                Left            =   2925
                TabIndex        =   67
@@ -3160,8 +3178,8 @@ Begin VB.Form FrmFornecedores
                _ExtentY        =   556
                _StockProps     =   78
                ForeColor       =   -2147483630
-               MouseIcon       =   "FrmFornecedores.frx":17E6
-               Picture         =   "FrmFornecedores.frx":1C38
+               MouseIcon       =   "FrmFornecedores.frx":1827
+               Picture         =   "FrmFornecedores.frx":1C79
             End
             Begin Threed.SSCommand CmdLimparPcr 
                Height          =   315
@@ -3174,8 +3192,8 @@ Begin VB.Form FrmFornecedores
                _ExtentY        =   556
                _StockProps     =   78
                ForeColor       =   -2147483630
-               MouseIcon       =   "FrmFornecedores.frx":1D4A
-               Picture         =   "FrmFornecedores.frx":219C
+               MouseIcon       =   "FrmFornecedores.frx":1D8B
+               Picture         =   "FrmFornecedores.frx":21DD
             End
             Begin Threed.SSCommand CmdLimparProvAdiant 
                Height          =   315
@@ -3188,8 +3206,8 @@ Begin VB.Form FrmFornecedores
                _ExtentY        =   556
                _StockProps     =   78
                ForeColor       =   -2147483630
-               MouseIcon       =   "FrmFornecedores.frx":22AE
-               Picture         =   "FrmFornecedores.frx":2700
+               MouseIcon       =   "FrmFornecedores.frx":22EF
+               Picture         =   "FrmFornecedores.frx":2741
             End
             Begin Threed.SSCommand CmdLimparCusto 
                Height          =   315
@@ -3202,8 +3220,8 @@ Begin VB.Form FrmFornecedores
                _ExtentY        =   556
                _StockProps     =   78
                ForeColor       =   -2147483630
-               MouseIcon       =   "FrmFornecedores.frx":2812
-               Picture         =   "FrmFornecedores.frx":2C64
+               MouseIcon       =   "FrmFornecedores.frx":2853
+               Picture         =   "FrmFornecedores.frx":2CA5
             End
             Begin MSMask.MaskEdBox MskPcr 
                Height          =   330
@@ -3218,7 +3236,7 @@ Begin VB.Form FrmFornecedores
                PromptChar      =   " "
             End
             Begin MSDataListLib.DataCombo CboPcr 
-               Bindings        =   "FrmFornecedores.frx":2D76
+               Bindings        =   "FrmFornecedores.frx":2DB7
                Height          =   330
                Left            =   2925
                TabIndex        =   79
@@ -3385,9 +3403,9 @@ Begin VB.Form FrmFornecedores
             EndProperty
             Begin VB.ComboBox CboTipoPagamento 
                Height          =   315
-               ItemData        =   "FrmFornecedores.frx":2D8B
+               ItemData        =   "FrmFornecedores.frx":2DCC
                Left            =   2010
-               List            =   "FrmFornecedores.frx":2DA1
+               List            =   "FrmFornecedores.frx":2DE2
                Style           =   2  'Dropdown List
                TabIndex        =   83
                Top             =   90
@@ -3802,6 +3820,57 @@ Begin VB.Form FrmFornecedores
             MaxLength       =   19
             PromptChar      =   "_"
          End
+         Begin VB.Label Label3 
+            Caption         =   "Chave PIX"
+            BeginProperty Font 
+               Name            =   "MS Sans Serif"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   700
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            Height          =   255
+            Left            =   3720
+            TabIndex        =   241
+            Top             =   4875
+            Width           =   1455
+         End
+         Begin VB.Label Label2 
+            Caption         =   "Tipo  Chave PIX"
+            BeginProperty Font 
+               Name            =   "MS Sans Serif"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   700
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            Height          =   375
+            Left            =   0
+            TabIndex        =   240
+            Top             =   0
+            Width           =   1935
+         End
+         Begin VB.Label Label1 
+            Caption         =   "Tipo  Chave PIX"
+            BeginProperty Font 
+               Name            =   "MS Sans Serif"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   700
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            Height          =   255
+            Left            =   120
+            TabIndex        =   239
+            Top             =   4875
+            Width           =   1935
+         End
          Begin VB.Label LblNit 
             Caption         =   "NIT:"
             BeginProperty Font 
@@ -4059,7 +4128,7 @@ Begin VB.Form FrmFornecedores
             _Version        =   393216
          End
          Begin MSDataListLib.DataCombo CboDescontosImpostos 
-            Bindings        =   "FrmFornecedores.frx":2DE9
+            Bindings        =   "FrmFornecedores.frx":2E2A
             Height          =   315
             Left            =   3240
             TabIndex        =   119
@@ -4440,7 +4509,7 @@ Attribute VB_Exposed = False
 
 Option Explicit
 
-Dim ResCGCCPF As adodb.Recordset  'Necessário para realizar a consistência do CGCCPF, tipo e classe
+Dim ResCGCCPF As ADODB.Recordset  'Necessário para realizar a consistência do CGCCPF, tipo e classe
 Dim ChecaCGCCPF As Boolean 'Esta variável irá checar se o CGC e CPF já foi preenchido
 Dim CodigoDocumento As Long 'Armazena a chave
 
@@ -4509,7 +4578,7 @@ Sub DesabHabCampos(XHab As Boolean)
     MskEstado.Enabled = XHab
     MskCep.Enabled = XHab
         
-    TxtEmail.Enabled = XHab
+    TxtEMail.Enabled = XHab
     TxtInscricaoEstadual.Enabled = XHab
     TxtIMunicipal.Enabled = XHab
     TxtContatoComercial.Enabled = XHab
@@ -4782,11 +4851,14 @@ Sub PreencheCampos()
         TxtNumPorta.Text = FunNulo(XLO_FORNCLI!focl_nr_porta)
         TxtBairro.Text = FunNulo(XLO_FORNCLI!focl_tx_Bairro)
         TxtCidade.Text = FunNulo(XLO_FORNCLI!focl_tx_cidade)
-        TxtEmail.Text = FunNulo(XLO_FORNCLI!focl_tx_email)
+        TxtEMail.Text = FunNulo(XLO_FORNCLI!focl_tx_email)
         TxtIMunicipal.Text = FunNulo(XLO_FORNCLI!focl_tx_imunicipal)
         txtNumEndereco.Text = FunNulo(XLO_FORNCLI!focl_tx_EnderecoNumero)
         cboNaturezaJuridica.ListIndex = FunNuloVal(XLO_FORNCLI!focl_nr_NaturezaJuridica)
         cboRegimeApuracao.ListIndex = FunNuloVal(XLO_FORNCLI!focl_nr_RegimeApuracao)
+        TxtBairro.Text = FunNulo(XLO_FORNCLI!focl_tx_Bairro)
+        cboTipoChavePix.Text = FunNulo(XLO_FORNCLI!focl_tx_tipochavepix)
+        txtChavePix.Text = FunNulo(XLO_FORNCLI!focl_tx_chavepix)
         If XLO_FORNCLI!focl_bl_ContribuinteICMS = 0 Then
             chkContICMS.Value = vbUnchecked
         Else
@@ -4979,7 +5051,7 @@ Sub PreencheCampos()
             
             If XGT_NomeAplic = "CAPI" Or XGB_PCAPI Then 'MÓDULO CAPI
             
-                Dim XLO_CLIENTECAPI As adodb.Recordset
+                Dim XLO_CLIENTECAPI As ADODB.Recordset
                 
                 If XLO_FORNCLI!focl_tx_tipo = "J" Then
                                         
@@ -5129,7 +5201,7 @@ Sub PrepararInsercao()
     TxtNumPorta.Text = ""
     TxtBairro.Text = ""
     TxtCidade.Text = ""
-    TxtEmail.Text = ""
+    TxtEMail.Text = ""
     'Adicionado no dia 14/08/2018 - Samuel Jesus. Solicitação feita por Daniela para atender ao E-Social
     TxtPis.Mask = "###.###.###-##"
     txtNumEndereco.Text = ""
@@ -5631,7 +5703,7 @@ Private Sub CmdExcluir_Click()
    
 End Sub
 
-Private Sub CmdGravar_Click()
+Private Sub cmdGravar_Click()
     Dim Sql As String
     Dim XLT_QUALIFICACAO As String
     Dim TipoPag As Byte
@@ -5749,7 +5821,7 @@ Private Sub CmdGravar_Click()
     ResFormulario!focl_nr_porta = FunNulo(TxtNumPorta.Text)
     ResFormulario!focl_tx_Bairro = FunNulo(TxtBairro.Text)
     ResFormulario!focl_tx_cidade = FunNulo(TxtCidade.Text)
-    ResFormulario!focl_tx_email = FunNulo(TxtEmail.Text)
+    ResFormulario!focl_tx_email = FunNulo(TxtEMail.Text)
     ResFormulario!focl_tx_estado = FunNulo(MskEstado.Text)
     ResFormulario!focl_tx_cep = FunNulo(MskCep.Text)
     ResFormulario!focl_tx_fone = FunNulo(MskFoneResid.Text)
@@ -5769,6 +5841,9 @@ Private Sub CmdGravar_Click()
     ResFormulario!focl_tx_EnderecoNumero = funNull(txtNumEndereco.Text)
     ResFormulario!focl_nr_NaturezaJuridica = FunNulo(cboNaturezaJuridica.ListIndex)
     ResFormulario!focl_nr_RegimeApuracao = FunNulo(cboRegimeApuracao.ListIndex)
+    ResFormulario!focl_tx_tipochavepix = FunNulo(cboTipoChavePix.Text)
+    ResFormulario!focl_tx_chavepix = FunNulo(txtChavePix.Text)
+    
     If (chkContICMS.Value = 1) Then
         ResFormulario!focl_bl_ContribuinteICMS = 1
     Else
@@ -5923,7 +5998,7 @@ Private Sub CmdGravar_Click()
 'MsgBox "Marca 18"
         If ResFormulario.EOF Then
             ResFormulario.AddNew
-            ResFormulario!empr_cd_Empresa = PCodEmpresa
+            ResFormulario!empr_cd_empresa = PCodEmpresa
             ResFormulario!focl_cd_forncli = CodigoDocumento
         End If
 'MsgBox "Marca 19"
@@ -5943,7 +6018,7 @@ Private Sub CmdGravar_Click()
         SubQOpenRecordset ResPadrao, "SELECT empr_cd_empresa FROM Empresas where empr_cd_empresa <>" & PCodEmpresa, Estatico
 'MsgBox "Marca 21"
         While Not ResPadrao.EOF
-            XCodEmpresa = ResPadrao!empr_cd_Empresa
+            XCodEmpresa = ResPadrao!empr_cd_empresa
             Sql = "INSERT INTO PlccustoForncli (focl_cd_forncli, empr_cd_empresa) " & _
                   "VALUES (" & CodigoDocumento & "," & XCodEmpresa & ")"
             
@@ -6239,13 +6314,13 @@ Private Sub Command1_Click()
         While Not resformulario3.EOF
             Sql = "SELECT focl_cd_FornCli, empr_cd_Empresa" & _
                 " FROM  dbo.PlCCustoFornCli " & _
-                " Where (empr_cd_Empresa = " & resformulario3!empr_cd_Empresa & ") and focl_cd_forncli = " & ResFormulario!focl_cd_forncli & ""
+                " Where (empr_cd_Empresa = " & resformulario3!empr_cd_empresa & ") and focl_cd_forncli = " & ResFormulario!focl_cd_forncli & ""
         
             SubQOpenRecordset resformulario2, Sql, Dinamico
             
             If resformulario2.EOF Then
                 resformulario2.AddNew
-                resformulario2!empr_cd_Empresa = resformulario3!empr_cd_Empresa
+                resformulario2!empr_cd_empresa = resformulario3!empr_cd_empresa
                 resformulario2!focl_cd_forncli = ResFormulario!focl_cd_forncli
         
                 resformulario2.Update
@@ -6281,6 +6356,8 @@ Private Sub Form_Activate()
         OptPF.Value = True
     End If
 End Sub
+
+
 
 Private Sub Form_Load()
     
@@ -6463,7 +6540,7 @@ End Sub
 
 
 
-Private Sub Frame2_DragDrop(Source As Control, X As Single, Y As Single)
+Private Sub Frame2_DragDrop(Source As Control, x As Single, y As Single)
 
 End Sub
 
@@ -6477,7 +6554,7 @@ End Sub
 
 Private Sub MskAtividadePrincipal_LostFocus()
     Dim XLI_CODCNAE As Integer
-    Dim ResAtividade As adodb.Recordset ' Declaração em 27/06/08 - Patrícia
+    Dim ResAtividade As ADODB.Recordset ' Declaração em 27/06/08 - Patrícia
     
     'Criação de linhas de código em 27/06/08 - Patrícia
     If MskAtividadePrincipal.Text <> "" Then
