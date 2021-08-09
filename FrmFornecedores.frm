@@ -169,7 +169,7 @@ Begin VB.Form FrmFornecedores
             CheckBox        =   -1  'True
             CustomFormat    =   "dd/MM/yy"
             DateIsNull      =   -1  'True
-            Format          =   105054209
+            Format          =   108920833
             CurrentDate     =   37825.4625578704
          End
          Begin VB.Label lblDataPesquisaUltimaQualificacao 
@@ -554,7 +554,7 @@ Begin VB.Form FrmFornecedores
                _Version        =   393216
                CheckBox        =   -1  'True
                DateIsNull      =   -1  'True
-               Format          =   105054209
+               Format          =   108920833
                CurrentDate     =   39057
             End
             Begin VB.TextBox TxtRG 
@@ -609,7 +609,7 @@ Begin VB.Form FrmFornecedores
                _Version        =   393216
                CheckBox        =   -1  'True
                DateIsNull      =   -1  'True
-               Format          =   105054209
+               Format          =   108920833
                CurrentDate     =   37180
             End
             Begin MSDataListLib.DataCombo CboProfissao 
@@ -1098,7 +1098,7 @@ Begin VB.Form FrmFornecedores
                _Version        =   393216
                CheckBox        =   -1  'True
                DateIsNull      =   -1  'True
-               Format          =   105054209
+               Format          =   108920833
                CurrentDate     =   37180
             End
             Begin MSDataListLib.DataCombo CboProfConjuge 
@@ -3093,7 +3093,7 @@ Begin VB.Form FrmFornecedores
                PromptChar      =   "_"
             End
             Begin MSDataListLib.DataCombo CboProvAdiant 
-               Bindings        =   "FrmFornecedores.frx":17DB
+               Bindings        =   "FrmFornecedores.frx":17EF
                Height          =   330
                Left            =   2925
                TabIndex        =   75
@@ -3118,7 +3118,7 @@ Begin VB.Form FrmFornecedores
                EndProperty
             End
             Begin MSDataListLib.DataCombo CboCusto 
-               Bindings        =   "FrmFornecedores.frx":17F7
+               Bindings        =   "FrmFornecedores.frx":180B
                Height          =   330
                Left            =   2925
                TabIndex        =   71
@@ -3143,7 +3143,7 @@ Begin VB.Form FrmFornecedores
                EndProperty
             End
             Begin MSDataListLib.DataCombo CboDespRec 
-               Bindings        =   "FrmFornecedores.frx":180E
+               Bindings        =   "FrmFornecedores.frx":1822
                Height          =   330
                Left            =   2925
                TabIndex        =   67
@@ -3178,8 +3178,8 @@ Begin VB.Form FrmFornecedores
                _ExtentY        =   556
                _StockProps     =   78
                ForeColor       =   -2147483630
-               MouseIcon       =   "FrmFornecedores.frx":1827
-               Picture         =   "FrmFornecedores.frx":1C79
+               MouseIcon       =   "FrmFornecedores.frx":183B
+               Picture         =   "FrmFornecedores.frx":1C8D
             End
             Begin Threed.SSCommand CmdLimparPcr 
                Height          =   315
@@ -3192,8 +3192,8 @@ Begin VB.Form FrmFornecedores
                _ExtentY        =   556
                _StockProps     =   78
                ForeColor       =   -2147483630
-               MouseIcon       =   "FrmFornecedores.frx":1D8B
-               Picture         =   "FrmFornecedores.frx":21DD
+               MouseIcon       =   "FrmFornecedores.frx":1D9F
+               Picture         =   "FrmFornecedores.frx":21F1
             End
             Begin Threed.SSCommand CmdLimparProvAdiant 
                Height          =   315
@@ -3206,8 +3206,8 @@ Begin VB.Form FrmFornecedores
                _ExtentY        =   556
                _StockProps     =   78
                ForeColor       =   -2147483630
-               MouseIcon       =   "FrmFornecedores.frx":22EF
-               Picture         =   "FrmFornecedores.frx":2741
+               MouseIcon       =   "FrmFornecedores.frx":2303
+               Picture         =   "FrmFornecedores.frx":2755
             End
             Begin Threed.SSCommand CmdLimparCusto 
                Height          =   315
@@ -3220,8 +3220,8 @@ Begin VB.Form FrmFornecedores
                _ExtentY        =   556
                _StockProps     =   78
                ForeColor       =   -2147483630
-               MouseIcon       =   "FrmFornecedores.frx":2853
-               Picture         =   "FrmFornecedores.frx":2CA5
+               MouseIcon       =   "FrmFornecedores.frx":2867
+               Picture         =   "FrmFornecedores.frx":2CB9
             End
             Begin MSMask.MaskEdBox MskPcr 
                Height          =   330
@@ -3236,7 +3236,7 @@ Begin VB.Form FrmFornecedores
                PromptChar      =   " "
             End
             Begin MSDataListLib.DataCombo CboPcr 
-               Bindings        =   "FrmFornecedores.frx":2DB7
+               Bindings        =   "FrmFornecedores.frx":2DCB
                Height          =   330
                Left            =   2925
                TabIndex        =   79
@@ -3403,9 +3403,9 @@ Begin VB.Form FrmFornecedores
             EndProperty
             Begin VB.ComboBox CboTipoPagamento 
                Height          =   315
-               ItemData        =   "FrmFornecedores.frx":2DCC
+               ItemData        =   "FrmFornecedores.frx":2DE0
                Left            =   2010
-               List            =   "FrmFornecedores.frx":2DE2
+               List            =   "FrmFornecedores.frx":2DF6
                Style           =   2  'Dropdown List
                TabIndex        =   83
                Top             =   90
@@ -4128,7 +4128,7 @@ Begin VB.Form FrmFornecedores
             _Version        =   393216
          End
          Begin MSDataListLib.DataCombo CboDescontosImpostos 
-            Bindings        =   "FrmFornecedores.frx":2E2A
+            Bindings        =   "FrmFornecedores.frx":2E3E
             Height          =   315
             Left            =   3240
             TabIndex        =   119
@@ -4578,7 +4578,7 @@ Sub DesabHabCampos(XHab As Boolean)
     MskEstado.Enabled = XHab
     MskCep.Enabled = XHab
         
-    TxtEMail.Enabled = XHab
+    TxtEmail.Enabled = XHab
     TxtInscricaoEstadual.Enabled = XHab
     TxtIMunicipal.Enabled = XHab
     TxtContatoComercial.Enabled = XHab
@@ -4593,7 +4593,7 @@ Sub DesabHabCampos(XHab As Boolean)
     LblEstado.Enabled = XHab
     LblCep.Enabled = XHab
     lblCodigoMunicipioIbge.Enabled = XHab
-    LblEMail.Enabled = XHab
+    LblEmail.Enabled = XHab
     LblFoneResid.Enabled = XHab
     LblFoneCom.Enabled = XHab
     LblFax.Enabled = XHab
@@ -4615,7 +4615,7 @@ Sub DesabHabCampos(XHab As Boolean)
     FraEndereco.Enabled = XHab
     FraContato.Enabled = XHab
     
-    CmdGravar.Enabled = XHab
+    cmdGravar.Enabled = XHab
     
     If FornClie = "C" Then
         LblPCR2.Enabled = XHab
@@ -4689,7 +4689,7 @@ Sub HabilitaCampos(classe As String, Tipo As String)
             TxtIMunicipal.Visible = True
             FraContato.Visible = False
             FraCGCCPF.Top = 500
-            LblPis.Visible = True
+            lblPIS.Visible = True
             LblNit.Visible = True
             TxtNit.Visible = True
             TxtPis.Visible = True
@@ -4770,7 +4770,7 @@ Sub HabilitaCampos(classe As String, Tipo As String)
             LblIMunicipal.Enabled = True
             TxtIMunicipal.Enabled = True
             'Adicionado no dia 14/08/2018 - Samuel Jesus. Solicitação feita por Daniela para atender ao E-Social
-            LblPis.Enabled = True
+            lblPIS.Enabled = True
             TxtPis.Enabled = True
         Else 'Pessoa Jurídica
             FrmFornecedores.Caption = "Cadastro de Clientes (Pessoa Jurídica)"
@@ -4851,7 +4851,7 @@ Sub PreencheCampos()
         TxtNumPorta.Text = FunNulo(XLO_FORNCLI!focl_nr_porta)
         TxtBairro.Text = FunNulo(XLO_FORNCLI!focl_tx_Bairro)
         TxtCidade.Text = FunNulo(XLO_FORNCLI!focl_tx_cidade)
-        TxtEMail.Text = FunNulo(XLO_FORNCLI!focl_tx_email)
+        TxtEmail.Text = FunNulo(XLO_FORNCLI!focl_tx_email)
         TxtIMunicipal.Text = FunNulo(XLO_FORNCLI!focl_tx_imunicipal)
         txtNumEndereco.Text = FunNulo(XLO_FORNCLI!focl_tx_EnderecoNumero)
         cboNaturezaJuridica.ListIndex = FunNuloVal(XLO_FORNCLI!focl_nr_NaturezaJuridica)
@@ -4867,7 +4867,7 @@ Sub PreencheCampos()
             
         If XGT_NomeAplic = "CAPI" Then
             If Not IsNull(XLO_FORNCLI!focl_tx_pais) Then
-                txtPais.Text = FunNulo(XLO_FORNCLI!focl_tx_pais)
+                TxtPais.Text = FunNulo(XLO_FORNCLI!focl_tx_pais)
             End If
         End If
         TxtObservacoes.Text = FunNulo(XLO_FORNCLI!focl_tx_Observacoes)
@@ -5165,7 +5165,7 @@ Sub PreencheCampos()
                     End If
                     
                     If Not IsNull(XLO_CLIENTECAPI!clie_tx_paisresidencial) Then
-                        txtPais.Text = XLO_CLIENTECAPI!clie_tx_paisresidencial
+                        TxtPais.Text = XLO_CLIENTECAPI!clie_tx_paisresidencial
                     End If
                     'EVERALDO - 06/12/2006 - Alterações COAF - FIM
                     
@@ -5201,7 +5201,7 @@ Sub PrepararInsercao()
     TxtNumPorta.Text = ""
     TxtBairro.Text = ""
     TxtCidade.Text = ""
-    TxtEMail.Text = ""
+    TxtEmail.Text = ""
     'Adicionado no dia 14/08/2018 - Samuel Jesus. Solicitação feita por Daniela para atender ao E-Social
     TxtPis.Mask = "###.###.###-##"
     txtNumEndereco.Text = ""
@@ -5439,11 +5439,11 @@ Private Sub CmdAlteraBanco_Click()
     PanCadBancoForn.Visible = True
     PanCadBancoForn.Enabled = True
      
-    CboBanco.BoundText = TDBGrid3.Columns(0).Text
+    cboBanco.BoundText = TDBGrid3.Columns(0).Text
     TxtCodAgencia.Text = TDBGrid3.Columns(2).Text
     TxtDag.Text = TDBGrid3.Columns(3).Text
     TxtNomeAgencia.Text = TDBGrid3.Columns(4).Text
-    TxtContaCorrente.Text = TDBGrid3.Columns(5).Text
+    txtContaCorrente.Text = TDBGrid3.Columns(5).Text
     TxtDac.Text = TDBGrid3.Columns(6).Text
     
 Exit Sub
@@ -5664,14 +5664,14 @@ Private Sub CmdConfirmar_Click()
     
     If XBanco = "I" Then
         Bcpadrao = "N"
-        subInsereRegistroVetor Array(CboBanco.BoundText, CboBanco.Text, TxtCodAgencia.Text, TxtDag.Text, TxtNomeAgencia.Text, TxtContaCorrente.Text, TxtDac.Text, Bcpadrao, "", ""), Vetor3, TDBGrid3
+        subInsereRegistroVetor Array(cboBanco.BoundText, cboBanco.Text, TxtCodAgencia.Text, TxtDag.Text, TxtNomeAgencia.Text, txtContaCorrente.Text, TxtDac.Text, Bcpadrao, "", ""), Vetor3, TDBGrid3
     ElseIf XBanco = "A" Then
-        TDBGrid3.Columns(0).Text = CboBanco.BoundText
-        TDBGrid3.Columns(1).Text = CboBanco.Text
+        TDBGrid3.Columns(0).Text = cboBanco.BoundText
+        TDBGrid3.Columns(1).Text = cboBanco.Text
         TDBGrid3.Columns(2).Text = TxtCodAgencia.Text
         TDBGrid3.Columns(3).Text = TxtDag.Text
         TDBGrid3.Columns(4).Text = TxtNomeAgencia.Text
-        TDBGrid3.Columns(5).Text = TxtContaCorrente.Text
+        TDBGrid3.Columns(5).Text = txtContaCorrente.Text
         TDBGrid3.Columns(6).Text = TxtDac.Text
         TDBGrid3.Update
     End If
@@ -5742,7 +5742,7 @@ Private Sub cmdGravar_Click()
         If FunObrigatorioTXT(TxtEndereco, "O preenchimento do endereço é obrigatório") Then Exit Sub
         If FunObrigatorioTXT(TxtBairro, "O preenchimento do bairro é obrigatório") Then Exit Sub
         If FunObrigatorioTXT(TxtCidade, "O preenchimento do cidade é obrigatório") Then Exit Sub
-        If FunObrigatorioTXT(txtPais, "O preenchimento do país é obrigatório") Then Exit Sub
+        If FunObrigatorioTXT(TxtPais, "O preenchimento do país é obrigatório") Then Exit Sub
     End If
          
 'MsgBox "Marca 1"
@@ -5821,7 +5821,7 @@ Private Sub cmdGravar_Click()
     ResFormulario!focl_nr_porta = FunNulo(TxtNumPorta.Text)
     ResFormulario!focl_tx_Bairro = FunNulo(TxtBairro.Text)
     ResFormulario!focl_tx_cidade = FunNulo(TxtCidade.Text)
-    ResFormulario!focl_tx_email = FunNulo(TxtEMail.Text)
+    ResFormulario!focl_tx_email = FunNulo(TxtEmail.Text)
     ResFormulario!focl_tx_estado = FunNulo(MskEstado.Text)
     ResFormulario!focl_tx_cep = FunNulo(MskCep.Text)
     ResFormulario!focl_tx_fone = FunNulo(MskFoneResid.Text)
@@ -5837,7 +5837,7 @@ Private Sub cmdGravar_Click()
     ResFormulario!focl_nr_codatividade = FunNulo(TxtCodAtividade.Text)
     ResFormulario!focl_tx_Qualificacoes = FunNulo(XLT_QUALIFICACAO)
     ResFormulario!focl_tx_Observacoes = FunNulo(TxtObservacoes.Text)
-    ResFormulario!focl_tx_pais = FunNulo(txtPais.Text)
+    ResFormulario!focl_tx_pais = FunNulo(TxtPais.Text)
     ResFormulario!focl_tx_EnderecoNumero = funNull(txtNumEndereco.Text)
     ResFormulario!focl_nr_NaturezaJuridica = FunNulo(cboNaturezaJuridica.ListIndex)
     ResFormulario!focl_nr_RegimeApuracao = FunNulo(cboRegimeApuracao.ListIndex)
@@ -6122,7 +6122,7 @@ Private Sub cmdGravar_Click()
         XLO_CAPI!clie_nr_IdConjuge = FunNulo(TxtRGConjuge.Text)
         XLO_CAPI!clie_tx_OrgEmissorConjuge = FunNulo(TxtOrgEmissorConjuge.Text)
         XLO_CAPI!clie_nr_CPFConjuge = FunNulo(MskCPFConjuge.Text)
-        XLO_CAPI!clie_tx_paisresidencial = FunNulo(txtPais.Text)
+        XLO_CAPI!clie_tx_paisresidencial = FunNulo(TxtPais.Text)
         
         XLO_CAPI.Update
         XLO_CAPI.Close ' inserido em 10/10/08 - Patrícia
@@ -6208,11 +6208,11 @@ Private Sub CmdInsereBanco_Click()
     PanCadBancoForn.Enabled = True
     'PanCadBancoForn.Left = PanBancoForn.Left
     'PanCadBancoForn.Top = PanBancoForn.Top
-    CboBanco.Text = ""
-    CboBanco.SetFocus
+    cboBanco.Text = ""
+    cboBanco.SetFocus
     TxtCodAgencia.Text = ""
     TxtNomeAgencia.Text = ""
-    TxtContaCorrente.Text = ""
+    txtContaCorrente.Text = ""
     TxtDac.Text = ""
 End Sub
 
@@ -6416,7 +6416,7 @@ Private Sub Form_Load()
         LblProvAdiant.Caption = "Conta Adiantamento:"
         
         If Pessoa = "F" Then
-            LblPis.Visible = True
+            lblPIS.Visible = True
             LblNit.Visible = True
             TxtNit.Visible = True
             TxtPis.Visible = True
@@ -6486,7 +6486,7 @@ Private Sub Form_Load()
             PanDadosFinanceiros.Enabled = False
             FraDescontos.Enabled = False
             PanDadosPessoais.Enabled = True
-            CmdGravar.Visible = False
+            cmdGravar.Visible = False
         End If
     End If
     
