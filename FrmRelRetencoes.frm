@@ -151,7 +151,7 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
-         Format          =   103546883
+         Format          =   102301699
          CurrentDate     =   37687.732337963
       End
       Begin MSComCtl2.DTPicker dtpFimEmissao 
@@ -166,7 +166,7 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
-         Format          =   103546883
+         Format          =   102301699
          CurrentDate     =   37687.7326273148
       End
       Begin VB.Label Label5 
@@ -216,7 +216,7 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
-         Format          =   103546883
+         Format          =   102301699
          CurrentDate     =   37687.7326273148
       End
       Begin MSComCtl2.DTPicker dtpFimPagamento 
@@ -231,7 +231,7 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
-         Format          =   103546883
+         Format          =   102301699
          CurrentDate     =   37687.7326273148
       End
       Begin VB.Label Label3 
@@ -331,7 +331,7 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "MM/yyyy"
          DateIsNull      =   -1  'True
-         Format          =   103546883
+         Format          =   102301699
          CurrentDate     =   37460
       End
       Begin VB.Label LblMesRecolhimento 
@@ -372,7 +372,7 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
-         Format          =   103546883
+         Format          =   102301699
          CurrentDate     =   37687.732337963
       End
       Begin MSComCtl2.DTPicker dtpFim 
@@ -387,7 +387,7 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
-         Format          =   103546883
+         Format          =   102301699
          CurrentDate     =   37687.7326273148
       End
       Begin VB.Label LblInicio 
@@ -884,7 +884,10 @@ Private Sub CmdImprimir_Click()
   Dim FiltroIdentificador As String
   Dim XLT_CAMPOSCONSULTA As String 'Variavel utilizada para definir os campos da consulta quando o usuário não selecionar a opção de impressão "Por centro de custo". 'Larissa - 04/06/2008
   Dim XLT_EMPRESASSELECIONADAS As String
-  Dim XGT_Retencoes As String
+  Dim XLT_Retencoes As String
+  Dim XLT_Codigo_RetencoesIRRF As String
+  Dim XLT_Codigo_RetencoesPIS As String
+  
   
   FrmRelRetencoes.MousePointer = vbHourglass
   XGT_SELECAO = ""
@@ -1040,35 +1043,41 @@ Private Sub CmdImprimir_Click()
   Else
     FiltroDarf = "Documento: Geral"
   End If
-  
-    XGT_Retencoes = "("
-    'Base Retenções
-    If chkIRRF.Value = Checked Then
-        XGT_Retencoes = XGT_Retencoes & PreencheBaseFiltro(XGT_Retencoes, "2")
-    End If
-        
-    If chkINSS.Value = Checked Then
-        XGT_Retencoes = XGT_Retencoes & PreencheBaseFiltro(XGT_Retencoes, "3")
-    End If
-  
-    If chkPis.Value = Checked Then
-        XGT_Retencoes = XGT_Retencoes & PreencheBaseFiltro(XGT_Retencoes, "4")
-    End If
-  
-    If chkCofins.Value = Checked Then
-        XGT_Retencoes = XGT_Retencoes & PreencheBaseFiltro(XGT_Retencoes, "5")
-    End If
-  
-    If chkCsll.Value = Checked Then
-        XGT_Retencoes = XGT_Retencoes & PreencheBaseFiltro(XGT_Retencoes, "6")
-    End If
-    XGT_Retencoes = XGT_Retencoes & ")"
     
-    If Len(XGT_Retencoes) > 2 Then
-        XGT_SELECAO = XGT_SELECAO & XGT_CONJUNCAO & "ConsFINRelRetencoes.desc_tx_tipobase IN " & XGT_Retencoes & ""
+    'Base Retenções
+    XLT_Retencoes = "("
+    If chkIRRF.Value = Checked Then
+        XLT_Retencoes = XLT_Retencoes & PreencheBaseFiltro(XLT_Retencoes, "2")
+    End If
+    If chkINSS.Value = Checked Then
+        XLT_Retencoes = XLT_Retencoes & PreencheBaseFiltro(XLT_Retencoes, "3")
+    End If
+    If chkPis.Value = Checked Then
+        XLT_Retencoes = XLT_Retencoes & PreencheBaseFiltro(XLT_Retencoes, "4")
+    End If
+    If chkCofins.Value = Checked Then
+        XLT_Retencoes = XLT_Retencoes & PreencheBaseFiltro(XLT_Retencoes, "5")
+    End If
+    If chkCsll.Value = Checked Then
+        XLT_Retencoes = XLT_Retencoes & PreencheBaseFiltro(XLT_Retencoes, "6")
+    End If
+    XLT_Retencoes = XLT_Retencoes & ")"
+    If Len(XLT_Retencoes) > 2 Then
+        XGT_SELECAO = XGT_SELECAO & XGT_CONJUNCAO & "ConsFINRelRetencoes.desc_tx_tipobase IN " & XLT_Retencoes & ""
         XGT_CONJUNCAO = " AND "
     End If
     
+    'Codigo Das Retenções
+    If Trim$(txtCodigoIRRF.Text) <> "" Then
+        XLT_Codigo_RetencoesIRRF = "(" & Trim$(txtCodigoIRRF.Text) & ")"
+        XGT_SELECAO = XGT_SELECAO & XGT_CONJUNCAO & "((ConsFINRelRetencoes.desc_nr_atividade_IRRF IN " & XLT_Codigo_RetencoesIRRF & ") OR (ConsFINRelRetencoes.desc_nr_atividade_IRRF IS NULL))"
+        XGT_CONJUNCAO = " AND "
+    End If
+    If Trim$(txtCodigoPIS.Text) <> "" Then
+        XLT_Codigo_RetencoesPIS = "(" & Trim$(txtCodigoPIS.Text) & ")"
+        XGT_SELECAO = XGT_SELECAO & XGT_CONJUNCAO & "((ConsFINRelRetencoes.desc_nr_atividade_PIS_COFINS_CSLL IN " & XLT_Codigo_RetencoesPIS & ") OR (ConsFINRelRetencoes.desc_nr_atividade_PIS_COFINS_CSLL IS NULL))"
+        XGT_CONJUNCAO = " AND "
+    End If
     
   '----------Alteração: 02/09/2016 - Filipe Roger----------
   XLT_EMPRESASSELECIONADAS = BuscaEmpresasSelecionadas
