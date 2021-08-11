@@ -982,7 +982,7 @@ Begin VB.Form TelaExpBancaria
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   105709569
+            Format          =   103481345
             CurrentDate     =   37455
          End
          Begin MSComCtl2.DTPicker dtpFim 
@@ -996,7 +996,7 @@ Begin VB.Form TelaExpBancaria
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   105709569
+            Format          =   103481345
             CurrentDate     =   37455
          End
          Begin VB.Label Lblinicio 
@@ -3336,6 +3336,7 @@ Private Sub CmdExportacao_Click()
                             XLT_CHAVE_PIX = TDBGrid1.Columns("focl_tx_chavepix").Value
                             XLI_QTDREGLOTE = XLI_QTDREGLOTE + 1
                             XLI_QTDREGARQ = XLI_QTDREGARQ + 1
+                            
                             XLT_TEXTO = Format(DatContaCorrente.Recordset.Fields!banc_cd_codigo, "000") & _
                             Format(XLI_LOTE, "0000") & _
                             "3" & _
@@ -3344,9 +3345,9 @@ Private Sub CmdExportacao_Click()
                             XLT_TIPO_CHAVE_PIX & _
                             Space(1) & _
                             XLT_TIPOFORN & _
-                            Format(XLT_CGC_CEDENTE, "000000000000000") & _
+                            Format(XLT_CGC_CEDENTE, "00000000000000") & _
                             Space(30) & _
-                            Space(55) & _
+                            Space(65) & _
                             Mid(XLT_CHAVE_PIX, 1, 100) & Space(100 - Len(Mid(XLT_CHAVE_PIX, 1, 100))) & _
                             Space(3) & _
                             Space(10)
