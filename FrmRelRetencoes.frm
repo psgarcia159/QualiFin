@@ -22,14 +22,14 @@ Begin VB.Form FrmRelRetencoes
    Begin VB.TextBox txtCodigoPIS 
       Height          =   375
       Left            =   2760
-      TabIndex        =   52
+      TabIndex        =   51
       Top             =   3840
       Width           =   3615
    End
    Begin VB.TextBox txtCodigoIRRF 
       Height          =   375
       Left            =   120
-      TabIndex        =   51
+      TabIndex        =   50
       Top             =   3840
       Width           =   2175
    End
@@ -151,7 +151,7 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
-         Format          =   102301699
+         Format          =   110886915
          CurrentDate     =   37687.732337963
       End
       Begin MSComCtl2.DTPicker dtpFimEmissao 
@@ -166,7 +166,7 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
-         Format          =   102301699
+         Format          =   110886915
          CurrentDate     =   37687.7326273148
       End
       Begin VB.Label Label5 
@@ -216,7 +216,7 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
-         Format          =   102301699
+         Format          =   110886915
          CurrentDate     =   37687.7326273148
       End
       Begin MSComCtl2.DTPicker dtpFimPagamento 
@@ -231,7 +231,7 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
-         Format          =   102301699
+         Format          =   110886915
          CurrentDate     =   37687.7326273148
       End
       Begin VB.Label Label3 
@@ -331,7 +331,7 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "MM/yyyy"
          DateIsNull      =   -1  'True
-         Format          =   102301699
+         Format          =   110886915
          CurrentDate     =   37460
       End
       Begin VB.Label LblMesRecolhimento 
@@ -372,7 +372,7 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
-         Format          =   102301699
+         Format          =   110886915
          CurrentDate     =   37687.732337963
       End
       Begin MSComCtl2.DTPicker dtpFim 
@@ -387,7 +387,7 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
-         Format          =   102301699
+         Format          =   110886915
          CurrentDate     =   37687.7326273148
       End
       Begin VB.Label LblInicio 
@@ -750,26 +750,9 @@ Begin VB.Form FrmRelRetencoes
       EndProperty
       Height          =   255
       Left            =   2760
-      TabIndex        =   50
+      TabIndex        =   49
       Top             =   3480
       Width           =   3495
-   End
-   Begin VB.Label Label7 
-      Caption         =   "Código Retenção IRRF"
-      BeginProperty Font 
-         Name            =   "MS Sans Serif"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   700
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      Height          =   375
-      Left            =   0
-      TabIndex        =   49
-      Top             =   0
-      Width           =   2535
    End
    Begin VB.Label Label6 
       Caption         =   "Código Retenção IRRF"
@@ -887,7 +870,9 @@ Private Sub CmdImprimir_Click()
   Dim XLT_Retencoes As String
   Dim XLT_Codigo_RetencoesIRRF As String
   Dim XLT_Codigo_RetencoesPIS As String
-  
+  Dim XLO_REGISTRO As ADODB.Recordset
+  Dim XLT_SQL As String
+  Dim PCEmpresaCNO As String
   
   FrmRelRetencoes.MousePointer = vbHourglass
   XGT_SELECAO = ""
@@ -1079,6 +1064,11 @@ Private Sub CmdImprimir_Click()
         XGT_CONJUNCAO = " AND "
     End If
     
+    XLT_SQL = "SELECT empr_tx_codigoCNO FROM empresas WHERE empr_cd_empresa = " & CStr(PCodEmpresa)
+    SubQOpenRecordset XLO_REGISTRO, XLT_SQL, Estatico
+    PCEmpresaCNO = XLO_REGISTRO!empr_tx_codigoCNO
+    
+    
   '----------Alteração: 02/09/2016 - Filipe Roger----------
   XLT_EMPRESASSELECIONADAS = BuscaEmpresasSelecionadas
   
@@ -1186,6 +1176,7 @@ Private Sub CmdImprimir_Click()
     .GetItemByName("FiltroStatus").Text = Chr(34) + XLT_FILTROSTATUS + Chr(34)
     .GetItemByName("FiltroIdentificador").Text = Chr(34) + FiltroIdentificador + Chr(34)
     .GetItemByName("CodEmpresa").Text = Chr(34) + CStr(PCodEmpresa) + Chr(34)
+    .GetItemByName("FiltroCNO").Text = Chr(34) + "CNO: " + CStr(PCEmpresaCNO) + Chr(34)
     '----------Alteração: 02/09/2016 - Filipe Roger----------
     .GetItemByName("FiltroEmpresa").Text = Chr(34) & "Empresas: " & XLT_FILTROEMPRESA & Chr(34)
     '--------------------------------------------------------
