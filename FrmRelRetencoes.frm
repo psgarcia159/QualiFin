@@ -3,11 +3,11 @@ Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "MSMASK32.OCX"
 Object = "{0BA686C6-F7D3-101A-993E-0000C0EF6F5E}#1.0#0"; "THREED32.OCX"
 Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "MSADODC.OCX"
 Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "MSDATLST.OCX"
-Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "MSCOMCT2.ocx"
+Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "MSCOMCT2.OCX"
 Begin VB.Form FrmRelRetencoes 
    BorderStyle     =   3  'Fixed Dialog
    Caption         =   "Retenções"
-   ClientHeight    =   7200
+   ClientHeight    =   9165
    ClientLeft      =   3240
    ClientTop       =   2250
    ClientWidth     =   6825
@@ -15,10 +15,81 @@ Begin VB.Form FrmRelRetencoes
    LinkTopic       =   "Form1"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   ScaleHeight     =   7200
+   ScaleHeight     =   9165
    ScaleWidth      =   6825
    ShowInTaskbar   =   0   'False
    StartUpPosition =   1  'CenterOwner
+   Begin VB.TextBox txtCodigoPIS 
+      Height          =   375
+      Left            =   2760
+      TabIndex        =   52
+      Top             =   3840
+      Width           =   3615
+   End
+   Begin VB.TextBox txtCodigoIRRF 
+      Height          =   375
+      Left            =   120
+      TabIndex        =   51
+      Top             =   3840
+      Width           =   2175
+   End
+   Begin VB.Frame Frame4 
+      Caption         =   "Base Retenção"
+      BeginProperty Font 
+         Name            =   "MS Sans Serif"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Height          =   735
+      Left            =   60
+      TabIndex        =   42
+      Top             =   2640
+      Width           =   6735
+      Begin VB.CheckBox chkCsll 
+         Caption         =   "CSLL"
+         Height          =   195
+         Left            =   5640
+         TabIndex        =   47
+         Top             =   360
+         Width           =   735
+      End
+      Begin VB.CheckBox chkCofins 
+         Caption         =   "COFINS"
+         Height          =   195
+         Left            =   4080
+         TabIndex        =   46
+         Top             =   360
+         Width           =   1095
+      End
+      Begin VB.CheckBox chkPis 
+         Caption         =   "PIS"
+         Height          =   255
+         Left            =   3000
+         TabIndex        =   45
+         Top             =   360
+         Width           =   615
+      End
+      Begin VB.CheckBox chkINSS 
+         Caption         =   "INSS"
+         Height          =   195
+         Left            =   360
+         TabIndex        =   44
+         Top             =   360
+         Width           =   855
+      End
+      Begin VB.CheckBox chkIRRF 
+         Caption         =   "IRRF"
+         Height          =   255
+         Left            =   1680
+         TabIndex        =   43
+         Top             =   360
+         Width           =   855
+      End
+   End
    Begin VB.Frame fraEmpresa 
       Caption         =   "Empresas"
       BeginProperty Font 
@@ -66,7 +137,7 @@ Begin VB.Form FrmRelRetencoes
       Height          =   780
       Left            =   60
       TabIndex        =   34
-      Top             =   3495
+      Top             =   5175
       Width           =   4350
       Begin MSComCtl2.DTPicker dtpInicioEmissao 
          Height          =   315
@@ -80,7 +151,7 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
-         Format          =   66453507
+         Format          =   103546883
          CurrentDate     =   37687.732337963
       End
       Begin MSComCtl2.DTPicker dtpFimEmissao 
@@ -95,7 +166,7 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
-         Format          =   66453507
+         Format          =   103546883
          CurrentDate     =   37687.7326273148
       End
       Begin VB.Label Label5 
@@ -131,7 +202,7 @@ Begin VB.Form FrmRelRetencoes
       Height          =   780
       Left            =   60
       TabIndex        =   29
-      Top             =   4320
+      Top             =   6000
       Width           =   4350
       Begin MSComCtl2.DTPicker dtpInicioPagamento 
          Height          =   315
@@ -145,7 +216,7 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
-         Format          =   66453507
+         Format          =   103546883
          CurrentDate     =   37687.7326273148
       End
       Begin MSComCtl2.DTPicker dtpFimPagamento 
@@ -160,7 +231,7 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
-         Format          =   66453507
+         Format          =   103546883
          CurrentDate     =   37687.7326273148
       End
       Begin VB.Label Label3 
@@ -187,14 +258,14 @@ Begin VB.Form FrmRelRetencoes
       Height          =   255
       Left            =   120
       TabIndex        =   22
-      Top             =   6720
+      Top             =   8400
       Width           =   1995
    End
    Begin VB.Frame Frame2 
       Height          =   75
       Left            =   60
       TabIndex        =   25
-      Top             =   6000
+      Top             =   7680
       Width           =   6675
    End
    Begin VB.Frame fraStatus 
@@ -246,7 +317,7 @@ Begin VB.Form FrmRelRetencoes
       Height          =   780
       Left            =   4560
       TabIndex        =   11
-      Top             =   2700
+      Top             =   4380
       Width           =   2230
       Begin MSComCtl2.DTPicker dtpMesAno 
          Height          =   315
@@ -260,7 +331,7 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "MM/yyyy"
          DateIsNull      =   -1  'True
-         Format          =   66453507
+         Format          =   103546883
          CurrentDate     =   37460
       End
       Begin VB.Label LblMesRecolhimento 
@@ -287,7 +358,7 @@ Begin VB.Form FrmRelRetencoes
       Height          =   780
       Left            =   60
       TabIndex        =   6
-      Top             =   2700
+      Top             =   4380
       Width           =   4350
       Begin MSComCtl2.DTPicker dtpInicio 
          Height          =   315
@@ -301,7 +372,7 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
-         Format          =   66453507
+         Format          =   103546883
          CurrentDate     =   37687.732337963
       End
       Begin MSComCtl2.DTPicker dtpFim 
@@ -316,7 +387,7 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
-         Format          =   66453507
+         Format          =   103546883
          CurrentDate     =   37687.7326273148
       End
       Begin VB.Label LblInicio 
@@ -376,7 +447,7 @@ Begin VB.Form FrmRelRetencoes
       Height          =   360
       Left            =   4080
       TabIndex        =   23
-      Top             =   6720
+      Top             =   8400
       Width           =   1200
       _Version        =   65536
       _ExtentX        =   2117
@@ -398,7 +469,7 @@ Begin VB.Form FrmRelRetencoes
       Height          =   360
       Left            =   5520
       TabIndex        =   24
-      Top             =   6720
+      Top             =   8400
       Width           =   1200
       _Version        =   65536
       _ExtentX        =   2117
@@ -419,7 +490,7 @@ Begin VB.Form FrmRelRetencoes
    Begin MSAdodcLib.Adodc DatFornecedor 
       Height          =   330
       Left            =   1440
-      Top             =   7080
+      Top             =   8760
       Visible         =   0   'False
       Width           =   1200
       _ExtentX        =   2117
@@ -468,7 +539,7 @@ Begin VB.Form FrmRelRetencoes
       Height          =   315
       Left            =   1320
       TabIndex        =   20
-      Top             =   5580
+      Top             =   7260
       Width           =   4950
       _ExtentX        =   8731
       _ExtentY        =   556
@@ -482,7 +553,7 @@ Begin VB.Form FrmRelRetencoes
    Begin MSAdodcLib.Adodc DatRetencao 
       Height          =   330
       Left            =   2100
-      Top             =   4320
+      Top             =   6000
       Visible         =   0   'False
       Width           =   1305
       _ExtentX        =   2302
@@ -532,7 +603,7 @@ Begin VB.Form FrmRelRetencoes
       Height          =   315
       Left            =   1320
       TabIndex        =   15
-      Top             =   5175
+      Top             =   6855
       Width           =   2715
       _ExtentX        =   4789
       _ExtentY        =   556
@@ -547,7 +618,7 @@ Begin VB.Form FrmRelRetencoes
       Height          =   315
       Left            =   4080
       TabIndex        =   16
-      Top             =   5160
+      Top             =   6840
       Width           =   375
       _Version        =   65536
       _ExtentX        =   661
@@ -560,7 +631,7 @@ Begin VB.Form FrmRelRetencoes
       Height          =   315
       Left            =   6360
       TabIndex        =   21
-      Top             =   5580
+      Top             =   7260
       Width           =   375
       _Version        =   65536
       _ExtentX        =   661
@@ -573,7 +644,7 @@ Begin VB.Form FrmRelRetencoes
       Height          =   315
       Left            =   5640
       TabIndex        =   18
-      Top             =   5175
+      Top             =   6855
       Width           =   1110
       _ExtentX        =   1958
       _ExtentY        =   556
@@ -584,7 +655,7 @@ Begin VB.Form FrmRelRetencoes
    Begin MSAdodcLib.Adodc DatIdentificador 
       Height          =   330
       Left            =   120
-      Top             =   7080
+      Top             =   8760
       Visible         =   0   'False
       Width           =   1200
       _ExtentX        =   2117
@@ -633,7 +704,7 @@ Begin VB.Form FrmRelRetencoes
       Height          =   315
       Left            =   1320
       TabIndex        =   26
-      Top             =   6240
+      Top             =   7920
       Width           =   4950
       _ExtentX        =   8731
       _ExtentY        =   556
@@ -657,7 +728,7 @@ Begin VB.Form FrmRelRetencoes
       Height          =   315
       Left            =   6360
       TabIndex        =   28
-      Top             =   6240
+      Top             =   7920
       Width           =   360
       _Version        =   65536
       _ExtentX        =   635
@@ -665,6 +736,57 @@ Begin VB.Form FrmRelRetencoes
       _StockProps     =   78
       MouseIcon       =   "FrmRelRetencoes.frx":0F5F
       Picture         =   "FrmRelRetencoes.frx":13B1
+   End
+   Begin VB.Label Label8 
+      Caption         =   "Código Retenção PIS/COFINS/CSLL"
+      BeginProperty Font 
+         Name            =   "MS Sans Serif"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Height          =   255
+      Left            =   2760
+      TabIndex        =   50
+      Top             =   3480
+      Width           =   3495
+   End
+   Begin VB.Label Label7 
+      Caption         =   "Código Retenção IRRF"
+      BeginProperty Font 
+         Name            =   "MS Sans Serif"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Height          =   375
+      Left            =   0
+      TabIndex        =   49
+      Top             =   0
+      Width           =   2535
+   End
+   Begin VB.Label Label6 
+      Caption         =   "Código Retenção IRRF"
+      BeginProperty Font 
+         Name            =   "MS Sans Serif"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Height          =   375
+      Left            =   120
+      TabIndex        =   48
+      Top             =   3480
+      Width           =   2055
    End
    Begin VB.Label Label1 
       Alignment       =   1  'Right Justify
@@ -684,7 +806,7 @@ Begin VB.Form FrmRelRetencoes
       Height          =   255
       Left            =   0
       TabIndex        =   27
-      Top             =   6300
+      Top             =   7980
       Width           =   1185
    End
    Begin VB.Label LblDarf 
@@ -702,7 +824,7 @@ Begin VB.Form FrmRelRetencoes
       Height          =   255
       Left            =   4440
       TabIndex        =   17
-      Top             =   5220
+      Top             =   6900
       Width           =   1140
    End
    Begin VB.Label LblTipo 
@@ -720,7 +842,7 @@ Begin VB.Form FrmRelRetencoes
       Height          =   225
       Left            =   105
       TabIndex        =   14
-      Top             =   5220
+      Top             =   6900
       Width           =   990
    End
    Begin VB.Label LblNomeFantasia 
@@ -738,7 +860,7 @@ Begin VB.Form FrmRelRetencoes
       Height          =   225
       Left            =   60
       TabIndex        =   19
-      Top             =   5610
+      Top             =   7290
       Width           =   1050
    End
 End
@@ -750,11 +872,11 @@ Attribute VB_Exposed = False
 Option Explicit
 Dim XLT_FILTROEMPRESA As String
 
-Private Sub cmdCancelar_Click()
+Private Sub CmdCancelar_Click()
     Unload Me
 End Sub
 
-Private Sub cmdImprimir_Click()
+Private Sub CmdImprimir_Click()
   Dim XTipo As String
   Dim FiltroPeriodo As String, FiltroFornCli As String, FiltroEspecie As String, _
   FiltroDarf As String, XLT_FILTROSTATUS As String
@@ -762,7 +884,8 @@ Private Sub cmdImprimir_Click()
   Dim FiltroIdentificador As String
   Dim XLT_CAMPOSCONSULTA As String 'Variavel utilizada para definir os campos da consulta quando o usuário não selecionar a opção de impressão "Por centro de custo". 'Larissa - 04/06/2008
   Dim XLT_EMPRESASSELECIONADAS As String
-
+  Dim XGT_Retencoes As String
+  
   FrmRelRetencoes.MousePointer = vbHourglass
   XGT_SELECAO = ""
   XGT_CONJUNCAO = ""
@@ -849,7 +972,7 @@ Private Sub cmdImprimir_Click()
     End If
     
   'Status
-  If fraStatus.Enabled Then
+  If FraStatus.Enabled Then
     If (chkRecolhido.Value = 1) And (chkRecolher.Value <> 1) Then
       XGT_SELECAO = XGT_SELECAO & XGT_CONJUNCAO & "deen_dt_Recolhimento IS NOT NULL"
       XGT_CONJUNCAO = " AND "
@@ -917,7 +1040,36 @@ Private Sub cmdImprimir_Click()
   Else
     FiltroDarf = "Documento: Geral"
   End If
+  
+    XGT_Retencoes = "("
+    'Base Retenções
+    If chkIRRF.Value = Checked Then
+        XGT_Retencoes = XGT_Retencoes & PreencheBaseFiltro(XGT_Retencoes, "2")
+    End If
         
+    If chkINSS.Value = Checked Then
+        XGT_Retencoes = XGT_Retencoes & PreencheBaseFiltro(XGT_Retencoes, "3")
+    End If
+  
+    If chkPis.Value = Checked Then
+        XGT_Retencoes = XGT_Retencoes & PreencheBaseFiltro(XGT_Retencoes, "4")
+    End If
+  
+    If chkCofins.Value = Checked Then
+        XGT_Retencoes = XGT_Retencoes & PreencheBaseFiltro(XGT_Retencoes, "5")
+    End If
+  
+    If chkCsll.Value = Checked Then
+        XGT_Retencoes = XGT_Retencoes & PreencheBaseFiltro(XGT_Retencoes, "6")
+    End If
+    XGT_Retencoes = XGT_Retencoes & ")"
+    
+    If Len(XGT_Retencoes) > 2 Then
+        XGT_SELECAO = XGT_SELECAO & XGT_CONJUNCAO & "ConsFINRelRetencoes.desc_tx_tipobase IN " & XGT_Retencoes & ""
+        XGT_CONJUNCAO = " AND "
+    End If
+    
+    
   '----------Alteração: 02/09/2016 - Filipe Roger----------
   XLT_EMPRESASSELECIONADAS = BuscaEmpresasSelecionadas
   
@@ -1116,7 +1268,7 @@ Private Sub OptEntrada_Click()
   LblDarf.Enabled = False
   MskNumdocumento.Enabled = False
   MskNumdocumento.Text = ""
-  fraStatus.Enabled = False
+  FraStatus.Enabled = False
   'CboRetencao.Enabled = False
   CboIdentificador.Text = ""
 End Sub
@@ -1136,7 +1288,7 @@ Private Sub OptSaida_Click()
     CboFornecedor.Text = ""
     CboRetencao.Enabled = True
     LblDarf.Enabled = True
-    fraStatus.Enabled = True
+    FraStatus.Enabled = True
     MskNumdocumento.Enabled = True
     CboIdentificador.Text = ""
     
@@ -1262,3 +1414,14 @@ Private Sub ChkSelecionarEmpresas_Click()
     
     CboRetencao.Enabled = False
 End Sub
+
+
+Private Function PreencheBaseFiltro(Xretencoes, XBase As String) As String
+    Dim XRetorno As String
+    If Len(Xretencoes) = 1 Then
+        XRetorno = XRetorno & XBase
+    Else
+        XRetorno = XRetorno & "," & XBase
+    End If
+    PreencheBaseFiltro = XRetorno
+End Function
