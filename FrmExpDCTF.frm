@@ -8,20 +8,20 @@ Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "MSCOMCT2.OCX"
 Begin VB.Form FrmExpDCTF 
    BorderStyle     =   3  'Fixed Dialog
    Caption         =   "Exportação da DCTF Mensal"
-   ClientHeight    =   8895
+   ClientHeight    =   9765
    ClientLeft      =   45
    ClientTop       =   330
    ClientWidth     =   12030
    LinkTopic       =   "Form1"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   ScaleHeight     =   8895
+   ScaleHeight     =   9765
    ScaleWidth      =   12030
    ShowInTaskbar   =   0   'False
    StartUpPosition =   2  'CenterScreen
    Begin MSComDlg.CommonDialog DlgSalvar 
-      Left            =   600
-      Top             =   8280
+      Left            =   10680
+      Top             =   4200
       _ExtentX        =   847
       _ExtentY        =   847
       _Version        =   393216
@@ -31,7 +31,7 @@ Begin VB.Form FrmExpDCTF
       Height          =   345
       Left            =   10920
       TabIndex        =   97
-      Top             =   8400
+      Top             =   9240
       Width           =   1020
    End
    Begin VB.CommandButton cmdExportar 
@@ -39,17 +39,17 @@ Begin VB.Form FrmExpDCTF
       Height          =   345
       Left            =   9600
       TabIndex        =   96
-      Top             =   8400
+      Top             =   9240
       Width           =   1020
    End
    Begin TabDlg.SSTab sstExportacaoDCTF 
-      Height          =   8055
+      Height          =   8895
       Left            =   120
       TabIndex        =   0
       Top             =   120
       Width           =   11775
       _ExtentX        =   20770
-      _ExtentY        =   14208
+      _ExtentY        =   15690
       _Version        =   393216
       Style           =   1
       TabHeight       =   520
@@ -70,14 +70,14 @@ Begin VB.Form FrmExpDCTF
       Tab(2).Control(0)=   "sspDadosResponsaveis"
       Tab(2).ControlCount=   1
       Begin Threed.SSPanel sspDadosIniciais 
-         Height          =   5115
+         Height          =   8235
          Left            =   120
          TabIndex        =   22
          Top             =   480
          Width           =   11460
          _Version        =   65536
          _ExtentX        =   20214
-         _ExtentY        =   9022
+         _ExtentY        =   14526
          _StockProps     =   15
          BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
             Name            =   "MS Sans Serif"
@@ -88,6 +88,65 @@ Begin VB.Form FrmExpDCTF
             Italic          =   0   'False
             Strikethrough   =   0   'False
          EndProperty
+         Begin VB.Frame Frame1 
+            Height          =   2895
+            Left            =   120
+            TabIndex        =   102
+            Top             =   5160
+            Width           =   11175
+            Begin VB.ComboBox cboRegimeApuracao 
+               Height          =   315
+               ItemData        =   "FrmExpDCTF.frx":0054
+               Left            =   120
+               List            =   "FrmExpDCTF.frx":0067
+               TabIndex        =   108
+               Top             =   2280
+               Width           =   10935
+            End
+            Begin VB.ComboBox cboSituacaoLei12973 
+               Height          =   315
+               ItemData        =   "FrmExpDCTF.frx":00D8
+               Left            =   120
+               List            =   "FrmExpDCTF.frx":00EB
+               TabIndex        =   106
+               Top             =   1440
+               Width           =   10935
+            End
+            Begin VB.ComboBox cboSituacaoPJMesDeclaracao 
+               Height          =   315
+               ItemData        =   "FrmExpDCTF.frx":01DA
+               Left            =   120
+               List            =   "FrmExpDCTF.frx":01EA
+               TabIndex        =   104
+               Top             =   600
+               Width           =   10935
+            End
+            Begin VB.Label Label3 
+               Caption         =   "Regime Apuração Conribuição PIS/Pasep e/ou Cofins"
+               Height          =   495
+               Left            =   120
+               TabIndex        =   107
+               Top             =   1920
+               Width           =   10935
+            End
+            Begin VB.Label Label2 
+               Caption         =   "Opções Referente a Lei n° 12.973/2014 Para o Ano-Calendário de 2014"
+               ForeColor       =   &H00000000&
+               Height          =   255
+               Left            =   120
+               TabIndex        =   105
+               Top             =   1080
+               Width           =   9255
+            End
+            Begin VB.Label Label1 
+               Caption         =   "Situação PJ no Mês da Declaração"
+               Height          =   255
+               Left            =   120
+               TabIndex        =   103
+               Top             =   240
+               Width           =   2775
+            End
+         End
          Begin VB.Frame frmOutrasDadosIniciais 
             Height          =   2175
             Left            =   120
@@ -111,7 +170,7 @@ Begin VB.Form FrmExpDCTF
                Width           =   5775
             End
             Begin VB.CheckBox chkPatrimonioAfetacao 
-               Caption         =   $"FrmExpDCTF.frx":0054
+               Caption         =   $"FrmExpDCTF.frx":0319
                Height          =   255
                Left            =   120
                TabIndex        =   43
@@ -152,9 +211,9 @@ Begin VB.Form FrmExpDCTF
             Width           =   11115
             Begin VB.ComboBox cboTributacaoLucro 
                Height          =   315
-               ItemData        =   "FrmExpDCTF.frx":00E4
+               ItemData        =   "FrmExpDCTF.frx":03A9
                Left            =   7320
-               List            =   "FrmExpDCTF.frx":0100
+               List            =   "FrmExpDCTF.frx":03C5
                Style           =   2  'Dropdown List
                TabIndex        =   37
                Top             =   600
@@ -162,9 +221,9 @@ Begin VB.Form FrmExpDCTF
             End
             Begin VB.ComboBox cboQualificacaoPJ 
                Height          =   315
-               ItemData        =   "FrmExpDCTF.frx":01A6
+               ItemData        =   "FrmExpDCTF.frx":046B
                Left            =   120
-               List            =   "FrmExpDCTF.frx":01CD
+               List            =   "FrmExpDCTF.frx":0492
                Style           =   2  'Dropdown List
                TabIndex        =   36
                Top             =   600
@@ -189,9 +248,9 @@ Begin VB.Form FrmExpDCTF
          End
          Begin VB.ComboBox cboSituacao 
             Height          =   315
-            ItemData        =   "FrmExpDCTF.frx":0442
+            ItemData        =   "FrmExpDCTF.frx":0707
             Left            =   840
-            List            =   "FrmExpDCTF.frx":045B
+            List            =   "FrmExpDCTF.frx":0720
             Style           =   2  'Dropdown List
             TabIndex        =   33
             Top             =   1200
@@ -272,7 +331,7 @@ Begin VB.Form FrmExpDCTF
                _ExtentY        =   556
                _Version        =   393216
                CustomFormat    =   "dd/MM/yyyy"
-               Format          =   103350275
+               Format          =   103874563
                CurrentDate     =   40179
             End
             Begin VB.Label lblPeriodoBaseInicial 
@@ -1516,6 +1575,20 @@ On Error GoTo HandlerError
         Exit Sub
     End If
     
+    If (FunObrigatorioCBOX(cboSituacaoPJMesDeclaracao, "Situação PJ no Mês da declaração é um campo obrigatório")) Then
+        sstExportacaoDCTF.Tab = 0
+        Exit Sub
+    End If
+    
+    If (FunObrigatorioCBOX(cboSituacaoLei12973, "Opções referente a lei n° 12.973/2014 para o ano-calendário de 2014 é um campo obrigatório")) Then
+        sstExportacaoDCTF.Tab = 0
+        Exit Sub
+    End If
+    
+    If (FunObrigatorioCBOX(cboRegimeApuracao, "Regime Apuração Conribuição PIS/Pasep e/ou Cofins")) Then
+        sstExportacaoDCTF.Tab = 0
+        Exit Sub
+    End If
     Me.MousePointer = vbHourglass
     Dim XLT_SQL As String
     Dim XLO_COMANDO As New ADODB.Command
@@ -1601,6 +1674,9 @@ On Error GoTo HandlerError
         XLO_COMANDO.Parameters(34).Value = LTrim(RTrim(txtEmailResponsavel.Text))
     End If
     
+    XLO_COMANDO.Parameters(36).Value = Mid(cboSituacaoPJMesDeclaracao.Text, 1, 1)
+    XLO_COMANDO.Parameters(37).Value = Mid(cboSituacaoLei12973.Text, 1, 1)
+    XLO_COMANDO.Parameters(38).Value = Mid(cboRegimeApuracao.Text, 1, 1)
      
     Set XLO_EXPORTA = XLO_COMANDO.Execute
             
