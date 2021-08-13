@@ -1,9 +1,9 @@
 VERSION 5.00
-Object = "{BDC217C8-ED16-11CD-956C-0000C04E4C0A}#1.1#0"; "tabctl32.ocx"
-Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "comdlg32.ocx"
-Object = "{6B7E6392-850A-101B-AFC0-4210102A8DA7}#1.3#0"; "comctl32.ocx"
-Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "msmask32.ocx"
-Object = "{0BA686C6-F7D3-101A-993E-0000C0EF6F5E}#1.0#0"; "THREED32.ocx"
+Object = "{BDC217C8-ED16-11CD-956C-0000C04E4C0A}#1.1#0"; "TABCTL32.OCX"
+Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "COMDLG32.OCX"
+Object = "{6B7E6392-850A-101B-AFC0-4210102A8DA7}#1.3#0"; "COMCTL32.OCX"
+Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "MSMASK32.OCX"
+Object = "{0BA686C6-F7D3-101A-993E-0000C0EF6F5E}#1.0#0"; "THREED32.OCX"
 Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "MSCOMCT2.OCX"
 Begin VB.Form FrmExpDCTF 
    BorderStyle     =   3  'Fixed Dialog
@@ -52,12 +52,12 @@ Begin VB.Form FrmExpDCTF
       _ExtentY        =   14208
       _Version        =   393216
       Style           =   1
-      Tab             =   2
       TabHeight       =   520
       TabCaption(0)   =   "Dados Iniciais"
       TabPicture(0)   =   "FrmExpDCTF.frx":0000
-      Tab(0).ControlEnabled=   0   'False
+      Tab(0).ControlEnabled=   -1  'True
       Tab(0).Control(0)=   "sspDadosIniciais"
+      Tab(0).Control(0).Enabled=   0   'False
       Tab(0).ControlCount=   1
       TabCaption(1)   =   "Dados Cadastrais do Estabelecimento Matriz"
       TabPicture(1)   =   "FrmExpDCTF.frx":001C
@@ -66,13 +66,12 @@ Begin VB.Form FrmExpDCTF
       Tab(1).ControlCount=   1
       TabCaption(2)   =   "Dados dos Responsáveis pela Pessoa Jurídica"
       TabPicture(2)   =   "FrmExpDCTF.frx":0038
-      Tab(2).ControlEnabled=   -1  'True
+      Tab(2).ControlEnabled=   0   'False
       Tab(2).Control(0)=   "sspDadosResponsaveis"
-      Tab(2).Control(0).Enabled=   0   'False
       Tab(2).ControlCount=   1
       Begin Threed.SSPanel sspDadosIniciais 
          Height          =   5115
-         Left            =   -74880
+         Left            =   120
          TabIndex        =   22
          Top             =   480
          Width           =   11460
@@ -273,7 +272,7 @@ Begin VB.Form FrmExpDCTF
                _ExtentY        =   556
                _Version        =   393216
                CustomFormat    =   "dd/MM/yyyy"
-               Format          =   101974019
+               Format          =   103350275
                CurrentDate     =   40179
             End
             Begin VB.Label lblPeriodoBaseInicial 
@@ -682,7 +681,7 @@ Begin VB.Form FrmExpDCTF
       End
       Begin Threed.SSPanel sspDadosResponsaveis 
          Height          =   7395
-         Left            =   120
+         Left            =   -74880
          TabIndex        =   77
          Top             =   480
          Width           =   11460
@@ -1671,7 +1670,7 @@ HandlerError:
     funTrataErros (ComMensagem)
 End Sub
 
-Private Sub cmdCancelar_Click()
+Private Sub CmdCancelar_Click()
     Unload Me
 End Sub
 
