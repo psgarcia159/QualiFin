@@ -20,12 +20,12 @@ Begin VB.Form TelaPCR
    Visible         =   0   'False
    WindowState     =   2  'Maximized
    Begin Threed.SSPanel PanTipo 
-      Height          =   9050
-      Left            =   1560
+      Height          =   9045
+      Left            =   5160
       TabIndex        =   8
       Top             =   840
       Visible         =   0   'False
-      Width           =   7000
+      Width           =   7005
       _Version        =   65536
       _ExtentX        =   12347
       _ExtentY        =   15963
@@ -45,11 +45,28 @@ Begin VB.Form TelaPCR
       BorderWidth     =   1
       BevelInner      =   1
       Alignment       =   0
+      Begin VB.CommandButton CmdInativar 
+         Caption         =   "&Inativar Múltiplos"
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   375
+         Left            =   2880
+         TabIndex        =   94
+         Top             =   8520
+         Width           =   1815
+      End
       Begin Threed.SSPanel pnCopiarCentroResultado 
          Height          =   3975
          Left            =   240
          TabIndex        =   88
-         Top             =   2040
+         Top             =   2160
          Width           =   6615
          _Version        =   65536
          _ExtentX        =   11668
@@ -113,7 +130,7 @@ Begin VB.Form TelaPCR
                Strikethrough   =   0   'False
             EndProperty
             Height          =   2895
-            Left            =   105
+            Left            =   120
             TabIndex        =   89
             Top             =   240
             Width           =   6255
@@ -788,7 +805,7 @@ Begin VB.Form TelaPCR
          _Version        =   393216
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
-         Format          =   30081025
+         Format          =   104202241
          CurrentDate     =   40827
       End
       Begin MSAdodcLib.Adodc DatGestor 
@@ -1445,9 +1462,9 @@ Begin VB.Form TelaPCR
             Strikethrough   =   0   'False
          EndProperty
          Height          =   330
-         Left            =   135
+         Left            =   120
          TabIndex        =   0
-         Top             =   15
+         Top             =   0
          Width           =   1020
       End
       Begin VB.CommandButton CmdAlterar 
@@ -2308,6 +2325,7 @@ Dim FRM_SQLAtivo As String        'Atualizar o SQL Ativo após modificações de fi
 
 Dim XFV_CONTASCONTABEISDISPONIVEIS As XArray
 Dim XFV_CONTASCONTABEISVINCULADAS As XArray
+Dim FRM_OrigemEvento As String  'Identifica se a origem é do cmdInativar
 
 
 
@@ -2511,7 +2529,7 @@ Private Sub CmdConfimarCopia_Click()
     
     XLB_TRANSATIVA = False
     
-    XLT_CODESTRUTADOPC = MskPcr.Text
+    XLT_CODESTRUTADOPC = MskPCR.Text
     XLT_LISTAEMPRESAS = ""
     Conexao.BeginTrans
     XLB_TRANSATIVA = True
@@ -2529,9 +2547,13 @@ Private Sub CmdConfimarCopia_Click()
         End If
 
     Next XLI_I
-        
-    XLT_SQL = "EXEC pr_ins_replicacentroresultado @codigoestruturado = '" & XLT_CODESTRUTADOPC & "', @listaempresas = '" & XLT_LISTAEMPRESAS & "', @empr_cd_Empresa_Origem=1"
-    SubQOpenRecordset XLO_PLANOCONTAS, XLT_SQL, Estatico
+    If FRM_OrigemEvento = "CmdConfirmar" Then
+        XLT_SQL = "EXEC pr_ins_replicacentroresultado @codigoestruturado = '" & XLT_CODESTRUTADOPC & "', @listaempresas = '" & XLT_LISTAEMPRESAS & "', @empr_cd_Empresa_Origem=1"
+        SubQOpenRecordset XLO_PLANOCONTAS, XLT_SQL, Estatico
+    ElseIf FRM_OrigemEvento = "CmdInativar" Then
+        XLT_SQL = "EXEC pr_upd_inativacentroresultado @codigoestruturado = '" & XLT_CODESTRUTADOPC & "', @listaempresas = '" & XLT_LISTAEMPRESAS & "', @empr_cd_Empresa_Origem=1"
+        SubQOpenRecordset XLO_PLANOCONTAS, XLT_SQL, Estatico
+    End If
     
     TelaPCR.MousePointer = vbDefault
     
@@ -2549,6 +2571,20 @@ Erro:
     TelaPCR.MousePointer = vbDefault
   Exit Sub
   
+End Sub
+
+Private Sub CmdInativar_Click()
+    FRM_OrigemEvento = "CmdInativar"
+    pnCopiarCentroResultado.Enabled = True
+    'pnCopiarCentroResultado.Top = (TelaPCR.Height - pnCopiarCentroResultado.Height) / 2
+    'pnCopiarCentroResultado.Left = (TelaPCR.Width - pnCopiarCentroResultado.Width) / 2
+    pnCopiarCentroResultado.Visible = True
+
+    lsbEmpresas.Clear
+    CarregaListaEmpresas
+    ChkSelecionarEmpresas.Value = 0
+    ChkSelecionarEmpresas.Caption = "Selecionar todas"
+
 End Sub
 
 Private Sub CmdLimparContaCorrenteFF_Click()
@@ -2610,19 +2646,20 @@ Private Sub CmdAlterar_Click()
     TelaPCR.MousePointer = vbHourglass
     PanBotoes.Enabled = False
     PanTipo.Enabled = True
+    CmdInativar.Visible = True
     PanTipo.Tag = Adodc1.Recordset.Fields("cere_cd_PCR")
     PanTipo.Top = (TDBGrid1.Height - PanTipo.Height) / 10
     PanTipo.Left = (TDBGrid1.Width - PanTipo.Width) / 2
     PanTipo.Caption = " Alteração de Centro de Custo"
     PanTipo.Visible = True
     LblExemplo.Caption = "(Ex.: " & pPCRmascara & ")"
-    MskPcr.Mask = ""
-    MskPcr.Text = ""
-    MskPcr.Mask = pPCRmascara
-    MskPcr.PromptInclude = False
-    MskPcr.Text = Adodc1.Recordset.Fields("cere_cd_estruturado")
-    MskPcr.Enabled = False
-    MskPcr.PromptInclude = True
+    MskPCR.Mask = ""
+    MskPCR.Text = ""
+    MskPCR.Mask = pPCRmascara
+    MskPCR.PromptInclude = False
+    MskPCR.Text = Adodc1.Recordset.Fields("cere_cd_estruturado")
+    MskPCR.Enabled = False
+    MskPCR.PromptInclude = True
     TxtDescricao.Text = Adodc1.Recordset.Fields("cere_tx_descricao")
     TxtResponsavel.Text = FunNulo(Adodc1.Recordset.Fields("cere_tx_responsavel"))
     TxtEndereco.Text = FunNulo(Adodc1.Recordset.Fields("cere_tx_endereco"))
@@ -2695,9 +2732,9 @@ Private Sub CmdAlterar_Click()
   
     
     If Adodc1.Recordset.Fields("cere_tx_tipo") = "A" Then
-        optAnalitico.Value = True
+        OptAnalitico.Value = True
     Else
-        optSintetico.Value = True
+        OptSintetico.Value = True
     End If
         
     If Adodc1.Recordset.Fields("cere_tx_classe") = "Rateio" Then
@@ -2725,12 +2762,12 @@ Private Sub CmdAlterar_Click()
                 " OR cere_cd_PcrDebitar='" & Adodc1.Recordset.Fields("cere_cd_pcr") & "'", Estatico
     If Not XLO_NOTA.EOF Then
         FraTipo.Enabled = False
-        optAnalitico.Enabled = False
-        optSintetico.Enabled = False
+        OptAnalitico.Enabled = False
+        OptSintetico.Enabled = False
     Else
         FraTipo.Enabled = True
-        optAnalitico.Enabled = True
-        optSintetico.Enabled = True
+        OptAnalitico.Enabled = True
+        OptSintetico.Enabled = True
     End If
     XLO_NOTA.Close
     
@@ -2842,8 +2879,8 @@ Private Sub CmdConfirmar_Click()
     
       
     'Validação da Máscara
-    If Me.optAnalitico.Value = True Then
-        If Len(Trim(Me.MskPcr)) <> Len(pPCRmascara) Then
+    If Me.OptAnalitico.Value = True Then
+        If Len(Trim(Me.MskPCR)) <> Len(pPCRmascara) Then
             MsgBox "Esta máscara não é analítica! Favor verificar!", vbCritical + vbOKOnly, "ATENÇÃO"
             Me.MousePointer = vbDefault
             Exit Sub
@@ -2851,7 +2888,7 @@ Private Sub CmdConfirmar_Click()
     End If
     
     VLT_MSKPADRAO() = Split(pPCRmascara, ".")
-    VLT_MSKDIGITADA() = Split(Me.MskPcr, ".")
+    VLT_MSKDIGITADA() = Split(Me.MskPCR, ".")
     
     For x = LBound(VLT_MSKPADRAO) To UBound(VLT_MSKPADRAO)
         If Trim(VLT_MSKDIGITADA(x)) <> "" Then
@@ -2864,14 +2901,14 @@ Private Sub CmdConfirmar_Click()
     Next
     
     'Verifica se uma conta anterior já foi cadastrada
-    XLT_NIVELSUPER = FunVerificaContaAnt(MskPcr.Text)
+    XLT_NIVELSUPER = FunVerificaContaAnt(MskPCR.Text)
     If XLT_NIVELSUPER <> "" Then
         XGT_SQL = "SELECT * FROM CentroResultados WHERE cere_cd_estruturado = '" & _
         XLT_NIVELSUPER & "'"
         SubQOpenRecordset XLO_EXISTE, XGT_SQL, Estatico
         If XLO_EXISTE.EOF Then
            MsgBox "O cadastro de uma conta de um nível acima é obrigatório.", vbCritical + vbOKOnly, "ATENÇÃO"
-           MskPcr.SetFocus
+           MskPCR.SetFocus
            XLO_EXISTE.Close
            Exit Sub
         End If
@@ -2892,24 +2929,24 @@ Private Sub CmdConfirmar_Click()
     
     
     'Função para verificar preenchimento dos campos obrigatórios
-    MskPcr.PromptInclude = False
-    XLT_CODESTRUTSM = MskPcr.Text
-    If MskPcr.Text = "" Or TxtDescricao.Text = "" Then
+    MskPCR.PromptInclude = False
+    XLT_CODESTRUTSM = MskPCR.Text
+    If MskPCR.Text = "" Or TxtDescricao.Text = "" Then
         MsgBox "O preenchimento dos campos Centro de Custo e  Descrição são obrigatórios.", _
         vbCritical + vbOKOnly, "ATENÇÃO"
-         MskPcr.PromptInclude = True
+         MskPCR.PromptInclude = True
         Me.MousePointer = vbDefault
         Exit Sub
     End If
-    MskPcr.PromptInclude = True
+    MskPCR.PromptInclude = True
     
     If PanTipo.Tag = "I" Then
         XGT_SQL = "SELECT * FROM CentroResultados WHERE cere_cd_estruturado = '" & _
-        MskPcr.Text & "' and empr_cd_empresa=" & PCodEmpresa
+        MskPCR.Text & "' and empr_cd_empresa=" & PCodEmpresa
         SubQOpenRecordset XLO_EXISTE, XGT_SQL, Dinamico
         If Not XLO_EXISTE.EOF Then
             MsgBox "Este Centro de Custo já foi cadastrado. Tente outro.", vbCritical + vbOKOnly, "ATENÇÃO"
-            MskPcr.SetFocus
+            MskPCR.SetFocus
             XLO_EXISTE.Close
             Me.MousePointer = vbDefault
             Exit Sub
@@ -2917,7 +2954,7 @@ Private Sub CmdConfirmar_Click()
         XLO_EXISTE.Close
     End If
         
-   If optAnalitico Then
+   If OptAnalitico Then
         XLT_TIPO = "A"
    Else
         XLT_TIPO = "S"
@@ -2953,8 +2990,8 @@ Private Sub CmdConfirmar_Click()
         Exit Sub
    End If
 
-    XLI_ULTNIVEL = FunDefineUltimoNivel(MskPcr.Text)
-    XLI_TAMNIVEL = FunTamanhoNivel(MskPcr.Text, XLI_ULTNIVEL)
+    XLI_ULTNIVEL = FunDefineUltimoNivel(MskPCR.Text)
+    XLI_TAMNIVEL = FunTamanhoNivel(MskPCR.Text, XLI_ULTNIVEL)
     'ALMOXARIFADO
     If XGT_NomeAplic = "QUALIEST" Or _
        XGT_NomeAplic = "ADMGENERICO" Or _
@@ -3023,7 +3060,7 @@ Private Sub CmdConfirmar_Click()
         XGT_SQL = XGT_SQL & _
                   "VALUES (" & _
                       Str(XLL_ULTPCR) & ",'" & _
-                      MskPcr.Text & "','" & _
+                      MskPCR.Text & "','" & _
                       XLT_CODESTRUTSM & "','" & _
                       FunNulo(TxtDescricao.Text) & "','" & _
                       FunNulo(TxtResponsavel.Text) & "','" & _
@@ -3174,22 +3211,22 @@ Private Sub CmdConfirmar_Click()
             Adodc1.Recordset.Bookmark = cboLocalizar.SelectedItem
         End If
     End If
+    If PanTipo.Tag = "I" Then
+        If MsgBox("Centro Resultado criado com sucesso, deseja replicar para Filiais?", vbYesNo, "Replicar para Filiais") = vbYes Then  'COPIAR PARA EMPRESA COM MESMO CGCRAIZ
+            FRM_OrigemEvento = "CmdConfirmar"
+            pnCopiarCentroResultado.Enabled = True
+            'pnCopiarCentroResultado.Top = (TelaPCR.Height - pnCopiarCentroResultado.Height) / 2
+            'pnCopiarCentroResultado.Left = (TelaPCR.Width - pnCopiarCentroResultado.Width) / 2
+            pnCopiarCentroResultado.Visible = True
     
-    If MsgBox("Centro Resultado criado com sucesso, deseja replicar para Filiais?", vbYesNo, "Replicar para Filiais") = vbYes Then  'COPIAR PARA EMPRESA COM MESMO CGCRAIZ
-
-        pnCopiarCentroResultado.Enabled = True
-        'pnCopiarCentroResultado.Top = (TelaPCR.Height - pnCopiarCentroResultado.Height) / 2
-        'pnCopiarCentroResultado.Left = (TelaPCR.Width - pnCopiarCentroResultado.Width) / 2
-        pnCopiarCentroResultado.Visible = True
-
-        lsbEmpresas.Clear
-        CarregaListaEmpresas
-        ChkSelecionarEmpresas.Value = 0
-        ChkSelecionarEmpresas.Caption = "Selecionar todas"
-    Else
-        FechaTela
+            lsbEmpresas.Clear
+            CarregaListaEmpresas
+            ChkSelecionarEmpresas.Value = 0
+            ChkSelecionarEmpresas.Caption = "Selecionar todas"
+        Else
+            FechaTela
+        End If
     End If
-    
     Me.MousePointer = vbDefault
     Exit Sub
     
@@ -3650,6 +3687,7 @@ Private Sub CmdInserir_Click()
     TelaPCR.MousePointer = vbHourglass
     PanBotoes.Enabled = False
     PanTipo.Enabled = True
+    CmdInativar.Visible = False
     PanTipo.Tag = "I"
     PanTipo.Top = (TDBGrid1.Height - PanTipo.Height) / 10
 '    PanTipo.Top = (PanTipo.Height - TDBGrid1.Height) / 10
@@ -3657,13 +3695,13 @@ Private Sub CmdInserir_Click()
     PanTipo.Caption = " Inserção de Centro de Custo"
     PanTipo.Visible = True
     LblExemplo.Caption = "(Ex.: " & pPCRmascara & ")"
-    MskPcr.Enabled = True
-    MskPcr.PromptInclude = False
-    MskPcr.Text = ""
-      MskPcr.PromptInclude = True
+    MskPCR.Enabled = True
+    MskPCR.PromptInclude = False
+    MskPCR.Text = ""
+      MskPCR.PromptInclude = True
     'MskPcr.Mask = ""
     'MskPcr.Text = ""
-    MskPcr.Mask = pPCRmascara
+    MskPCR.Mask = pPCRmascara
     TxtDescricao.Text = ""
     TxtResponsavel.Text = ""
     TxtEndereco.Text = ""
@@ -3714,7 +3752,7 @@ Private Sub CmdInserir_Click()
     OptNaoRateio.Value = False
     OptRecEscritural.Value = False
     TDBGrid1.Enabled = False
-    MskPcr.SetFocus
+    MskPCR.SetFocus
     TelaPCR.MousePointer = vbDefault
 End Sub
 Private Sub CmdInserir_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
@@ -3815,7 +3853,7 @@ End Sub
 
 
 Private Sub optAnalitico_Click()
-    If optAnalitico.Value = True Then
+    If OptAnalitico.Value = True Then
         FraAlmoxafidadoCentral.Enabled = True
         FraControlaEstoque.Enabled = True
      End If
@@ -3823,7 +3861,7 @@ Private Sub optAnalitico_Click()
 End Sub
 
 Private Sub optSintetico_Click()
-    If optSintetico.Value = True Then
+    If OptSintetico.Value = True Then
         OptNaoAlmoxarifado.Value = True
         FraAlmoxafidadoCentral.Enabled = False
       End If
@@ -3971,11 +4009,17 @@ Private Sub CarregaListaEmpresas()
     Dim XLT_SQL As String
     Dim XLI_I As Integer
     
-    XLT_SQL = "SELECT Empresas.empr_cd_Empresa, Empresas.empr_tx_Fantasia, Empresas.empr_tx_RazaoSocial, Empresas.empr_tx_CGC " & _
-    "FROM Empresas " & _
-    "INNER JOIN FuncionarioEmpresa ON FuncionarioEmpresa.empr_cd_empresa = Empresas.empr_cd_Empresa " & _
-    "WHERE func_cd_operador = " & func_cd_operador & " AND Empresas.empr_cd_Empresa <> " & PCodEmpresa & " AND Empresas.empr_tx_CGC LIKE '%" & Mid(XGT_CGC, 1, 10) & "%' ORDER BY empr_tx_Fantasia"
-
+    If FRM_OrigemEvento = "CmdConfirmar" Then
+        XLT_SQL = "SELECT Empresas.empr_cd_Empresa, Empresas.empr_tx_Fantasia, Empresas.empr_tx_RazaoSocial, Empresas.empr_tx_CGC " & _
+        "FROM Empresas " & _
+        "INNER JOIN FuncionarioEmpresa ON FuncionarioEmpresa.empr_cd_empresa = Empresas.empr_cd_Empresa " & _
+        "WHERE func_cd_operador = " & func_cd_operador & " AND Empresas.empr_cd_Empresa <> " & PCodEmpresa & " AND Empresas.empr_tx_CGC LIKE '%" & Mid(XGT_CGC, 1, 10) & "%' ORDER BY empr_tx_Fantasia"
+    ElseIf FRM_OrigemEvento = "CmdInativar" Then
+        XLT_SQL = "SELECT Empresas.empr_cd_Empresa, Empresas.empr_tx_Fantasia, Empresas.empr_tx_RazaoSocial, Empresas.empr_tx_CGC " & _
+        "FROM Empresas " & _
+        "INNER JOIN FuncionarioEmpresa ON FuncionarioEmpresa.empr_cd_empresa = Empresas.empr_cd_Empresa " & _
+        "WHERE func_cd_operador = " & func_cd_operador & " ORDER BY empr_tx_Fantasia"
+    End If
     SubQOpenRecordset XLO_EMPRESA, XLT_SQL, Estatico
 
     If Not XLO_EMPRESA.EOF Then
