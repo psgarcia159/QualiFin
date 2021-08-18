@@ -982,7 +982,7 @@ Begin VB.Form TelaExpBancaria
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   103481345
+            Format          =   102432769
             CurrentDate     =   37455
          End
          Begin MSComCtl2.DTPicker dtpFim 
@@ -996,7 +996,7 @@ Begin VB.Form TelaExpBancaria
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   103481345
+            Format          =   102432769
             CurrentDate     =   37455
          End
          Begin VB.Label Lblinicio 
@@ -3161,6 +3161,10 @@ Private Sub CmdExportacao_Click()
                 XLT_TIPOPAGTO = 22
             End If
             
+            If XLT_FORMAPAGTO = 45 Then
+                XLT_TIPOPAGTO = 20
+            End If
+            
             'Forma de pagamento
             XLT_TEXTO = XLT_TEXTO & XLT_TIPOPAGTO & XLT_FORMAPAGTO
              
@@ -3303,8 +3307,8 @@ Private Sub CmdExportacao_Click()
                                     "3" & _
                                     Format(XLI_NUMREG, "00000") & _
                                     "A" & _
-                                    XLT_CONTCPFCGC & _
                                     "000" & _
+                                    "009" & _
                                     XLT_BANCO & _
                                     XLT_AGENCONTA & Space(20 - Len(XLT_AGENCONTA)) & _
                                     Mid(TDBGrid1.Columns("Fornecedor").Value, 1, 30) & _
@@ -3312,8 +3316,11 @@ Private Sub CmdExportacao_Click()
                                     TDBGrid1.Columns("Proc. Pagto.").Value & _
                                     Space(20 - Len(TDBGrid1.Columns("Proc. Pagto.").Value)) & _
                                     Format(TDBGrid1.Columns("Venc."), "ddMMyyyy") & _
-                                    "REA" & _
-                                    "000000000000000" & _
+                                    "REA"
+                        XLT_TEXTO = XLT_TEXTO & _
+                                    "00000000" & _
+                                    "04" & _
+                                    "00000" & _
                                     Format((xlf_valor * 100), "000000000000000") & _
                                     Space(15) & Space(5) & _
                                     Format(TDBGrid1.Columns("Venc."), "ddMMyyyy") & _
