@@ -982,7 +982,7 @@ Begin VB.Form TelaExpBancaria
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   102432769
+            Format          =   103677953
             CurrentDate     =   37455
          End
          Begin MSComCtl2.DTPicker dtpFim 
@@ -996,7 +996,7 @@ Begin VB.Form TelaExpBancaria
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   102432769
+            Format          =   103677953
             CurrentDate     =   37455
          End
          Begin VB.Label Lblinicio 
@@ -3343,6 +3343,20 @@ Private Sub CmdExportacao_Click()
                             XLT_CHAVE_PIX = TDBGrid1.Columns("focl_tx_chavepix").Value
                             XLI_QTDREGLOTE = XLI_QTDREGLOTE + 1
                             XLI_QTDREGARQ = XLI_QTDREGARQ + 1
+                            'XLT_CGC_CEDENTE = TDBGrid1.Columns("CGC_CPF").Value
+                            
+                            If TDBGrid1.Columns("TipoForn").Value = "F" Then
+                                XLT_CGC_CEDENTE = Format(Mid(TDBGrid1.Columns("CGC_CPF").Value, 1, 3) + _
+                                    Mid(TDBGrid1.Columns("CGC_CPF").Value, 5, 3) + _
+                                    Mid(TDBGrid1.Columns("CGC_CPF").Value, 9, 3) + _
+                                    Mid(TDBGrid1.Columns("CGC_CPF").Value, 13, 2), "00000000000000")
+                            Else
+                                XLT_CGC_CEDENTE = Mid(TDBGrid1.Columns("CGC_CPF").Value, 1, 2) + _
+                                    Mid(TDBGrid1.Columns("CGC_CPF").Value, 4, 3) + _
+                                    Mid(TDBGrid1.Columns("CGC_CPF").Value, 8, 3) + _
+                                    Mid(TDBGrid1.Columns("CGC_CPF").Value, 12, 4) + _
+                                    Mid(TDBGrid1.Columns("CGC_CPF").Value, 17, 2)
+                            End If
                             
                             XLT_TEXTO = Format(DatContaCorrente.Recordset.Fields!banc_cd_codigo, "000") & _
                             Format(XLI_LOTE, "0000") & _
