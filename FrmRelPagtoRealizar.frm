@@ -235,7 +235,7 @@ Begin VB.Form FrmRelPagtoRealizar
          _Version        =   393216
          CheckBox        =   -1  'True
          DateIsNull      =   -1  'True
-         Format          =   112918529
+         Format          =   103088129
          CurrentDate     =   37459
       End
       Begin MSComCtl2.DTPicker dtpIniEmissao 
@@ -249,7 +249,7 @@ Begin VB.Form FrmRelPagtoRealizar
          _Version        =   393216
          CheckBox        =   -1  'True
          DateIsNull      =   -1  'True
-         Format          =   112918529
+         Format          =   103088129
          CurrentDate     =   37459
       End
       Begin VB.Label LblFimEmissao 
@@ -940,7 +940,7 @@ Begin VB.Form FrmRelPagtoRealizar
          _Version        =   393216
          CheckBox        =   -1  'True
          DateIsNull      =   -1  'True
-         Format          =   112918529
+         Format          =   103088129
          CurrentDate     =   37459
       End
       Begin MSComCtl2.DTPicker dtpFim 
@@ -954,7 +954,7 @@ Begin VB.Form FrmRelPagtoRealizar
          _Version        =   393216
          CheckBox        =   -1  'True
          DateIsNull      =   -1  'True
-         Format          =   112918529
+         Format          =   103088129
          CurrentDate     =   37459
       End
       Begin VB.Label LblInicio 
@@ -1385,101 +1385,103 @@ Private Sub CmdImprimir_Click()
         FiltroIdentificador = "Identificador: Geral"
     End If
     
-    If ChkNFservico.Value = ChkTarifasBancarias.Value And ChkNFservico.Value = ChkImpostos.Value And ChkNFservico.Value = ChkTransfBancaria.Value Then
-        If ChkNFservico.Value = 1 Then
-            XExibir = 112 'TARIFAS BANCÁRIAS
-            XExibir2 = 113 'IMPOSTOS
-            XExibir3 = 124 'NOTA FISCAL FATURA DE SERVIÇO
-            XExibir4 = 89 'TRANSFERÊNCIA BANCÁRIA
-        Else
-            XExibir = "T"
-        End If
-    Else
-        If ChkNFservico.Value = 1 Then
-            If ChkTarifasBancarias.Value = 1 Then  'NF Fatura Serviço e TARIFAS BANCÁRIAS
-                XExibir = 124
-                XExibir2 = 112
-            ElseIf ChkImpostos.Value = 1 Then  'NF Fatura Serviço e Impostos
-                XExibir = 124
-                XExibir2 = 113
-            ElseIf ChkTransfBancaria.Value = 1 Then ' NF Fatura Serviço e Transf. Bancária
-                XExibir = 124
-                XExibir2 = 89
-            Else
-                XExibir = 124 'NF Fatura Serviço
-            End If
-        ElseIf ChkTarifasBancarias.Value = 1 Then
-            If ChkImpostos.Value = 1 Then   'TARIFAS BANCÁRIAS e Impostos
-                XExibir = 112
-                XExibir2 = 113
-            ElseIf ChkTransfBancaria.Value = 1 Then 'TARIFAS BANCÁRIAS e Transf. Bancária
-                XExibir = 112
-                XExibir2 = 89
-            Else
+    If (PCliente = "QUALIDADOS") Then
+        If ChkNFservico.Value = ChkTarifasBancarias.Value And ChkNFservico.Value = ChkImpostos.Value And ChkNFservico.Value = ChkTransfBancaria.Value Then
+            If ChkNFservico.Value = 1 Then
                 XExibir = 112 'TARIFAS BANCÁRIAS
-            End If
-        ElseIf ChkImpostos.Value = 1 Then
-            If ChkTransfBancaria.Value = 1 Then
-                XExibir = 113 'Impostos e Transf. Bancária
-                XExibir2 = 89
+                XExibir2 = 113 'IMPOSTOS
+                XExibir3 = 124 'NOTA FISCAL FATURA DE SERVIÇO
+                XExibir4 = 89 'TRANSFERÊNCIA BANCÁRIA
             Else
-                XExibir = 113 'Impostos
+                XExibir = "T"
             End If
-        End If
-        
-        If ChkTransfBancaria.Value = 1 And XExibir = "" And XExibir2 = "" Then
-            XExibir = 89
-        End If
-    End If
-    
-    If XExibir <> "T" Then
-        If ChkNFservico.Value = 1 Then
-            If ChkTarifasBancarias.Value = 1 Then
-                If ChkImpostos.Value = 1 Then
+        Else
+            If ChkNFservico.Value = 1 Then
+                If ChkTarifasBancarias.Value = 1 Then  'NF Fatura Serviço e TARIFAS BANCÁRIAS
                     XExibir = 124
                     XExibir2 = 112
-                    XExibir3 = 113
-                End If
-            End If
-            If ChkTransfBancaria.Value = 1 Then
-                If ChkImpostos.Value = 1 Then
+                ElseIf ChkImpostos.Value = 1 Then  'NF Fatura Serviço e Impostos
+                    XExibir = 124
+                    XExibir2 = 113
+                ElseIf ChkTransfBancaria.Value = 1 Then ' NF Fatura Serviço e Transf. Bancária
                     XExibir = 124
                     XExibir2 = 89
-                    XExibir3 = 113
+                Else
+                    XExibir = 124 'NF Fatura Serviço
+                End If
+            ElseIf ChkTarifasBancarias.Value = 1 Then
+                If ChkImpostos.Value = 1 Then   'TARIFAS BANCÁRIAS e Impostos
+                    XExibir = 112
+                    XExibir2 = 113
+                ElseIf ChkTransfBancaria.Value = 1 Then 'TARIFAS BANCÁRIAS e Transf. Bancária
+                    XExibir = 112
+                    XExibir2 = 89
+                Else
+                    XExibir = 112 'TARIFAS BANCÁRIAS
+                End If
+            ElseIf ChkImpostos.Value = 1 Then
+                If ChkTransfBancaria.Value = 1 Then
+                    XExibir = 113 'Impostos e Transf. Bancária
+                    XExibir2 = 89
+                Else
+                    XExibir = 113 'Impostos
                 End If
             End If
-            If ChkTarifasBancarias.Value = 1 Then
+            
+            If ChkTransfBancaria.Value = 1 And XExibir = "" And XExibir2 = "" Then
+                XExibir = 89
+            End If
+        End If
+        
+        If XExibir <> "T" Then
+            If ChkNFservico.Value = 1 Then
+                If ChkTarifasBancarias.Value = 1 Then
+                    If ChkImpostos.Value = 1 Then
+                        XExibir = 124
+                        XExibir2 = 112
+                        XExibir3 = 113
+                    End If
+                End If
                 If ChkTransfBancaria.Value = 1 Then
-                    XExibir = 124
-                    XExibir2 = 112
-                    XExibir3 = 89
+                    If ChkImpostos.Value = 1 Then
+                        XExibir = 124
+                        XExibir2 = 89
+                        XExibir3 = 113
+                    End If
+                End If
+                If ChkTarifasBancarias.Value = 1 Then
+                    If ChkTransfBancaria.Value = 1 Then
+                        XExibir = 124
+                        XExibir2 = 112
+                        XExibir3 = 89
+                    End If
+                End If
+            End If
+            
+            If ChkTarifasBancarias.Value = 1 Then
+                If ChkImpostos.Value = 1 Then
+                    If ChkTransfBancaria.Value = 1 Then
+                        XExibir = 112
+                        XExibir2 = 113
+                        XExibir3 = 89
+                    End If
                 End If
             End If
         End If
         
-        If ChkTarifasBancarias.Value = 1 Then
-            If ChkImpostos.Value = 1 Then
-                If ChkTransfBancaria.Value = 1 Then
-                    XExibir = 112
-                    XExibir2 = 113
-                    XExibir3 = 89
-                End If
-            End If
+        If XExibir4 <> "" Then
+            XGT_CONJUNCAO = " AND "
+            XGT_SELECAO = XGT_SELECAO & XGT_CONJUNCAO & "ConsFINRelFinanceiros.tido_cd_TipoDoc IN (" & XExibir & ", " & XExibir2 & ", " & XExibir3 & ", " & XExibir4 & ")"
+        ElseIf XExibir3 <> "" Then
+            XGT_CONJUNCAO = " AND "
+            XGT_SELECAO = XGT_SELECAO & XGT_CONJUNCAO & "ConsFINRelFinanceiros.tido_cd_TipoDoc IN (" & XExibir & ", " & XExibir2 & ", " & XExibir3 & ")"
+        ElseIf XExibir2 <> "" Then
+            XGT_CONJUNCAO = " AND "
+            XGT_SELECAO = XGT_SELECAO & XGT_CONJUNCAO & "ConsFINRelFinanceiros.tido_cd_TipoDoc IN (" & XExibir & ", " & XExibir2 & ")"
+        ElseIf XExibir <> "" And XExibir <> "T" Then
+            XGT_CONJUNCAO = " AND "
+            XGT_SELECAO = XGT_SELECAO & XGT_CONJUNCAO & "ConsFINRelFinanceiros.tido_cd_TipoDoc IN (" & XExibir & ")"
         End If
-    End If
-    
-    If XExibir4 <> "" Then
-        XGT_CONJUNCAO = " AND "
-        XGT_SELECAO = XGT_SELECAO & XGT_CONJUNCAO & "ConsFINRelFinanceiros.tido_cd_TipoDoc IN (" & XExibir & ", " & XExibir2 & ", " & XExibir3 & ", " & XExibir4 & ")"
-    ElseIf XExibir3 <> "" Then
-        XGT_CONJUNCAO = " AND "
-        XGT_SELECAO = XGT_SELECAO & XGT_CONJUNCAO & "ConsFINRelFinanceiros.tido_cd_TipoDoc IN (" & XExibir & ", " & XExibir2 & ", " & XExibir3 & ")"
-    ElseIf XExibir2 <> "" Then
-        XGT_CONJUNCAO = " AND "
-        XGT_SELECAO = XGT_SELECAO & XGT_CONJUNCAO & "ConsFINRelFinanceiros.tido_cd_TipoDoc IN (" & XExibir & ", " & XExibir2 & ")"
-    ElseIf XExibir <> "" And XExibir <> "T" Then
-        XGT_CONJUNCAO = " AND "
-        XGT_SELECAO = XGT_SELECAO & XGT_CONJUNCAO & "ConsFINRelFinanceiros.tido_cd_TipoDoc IN (" & XExibir & ")"
     End If
     
     'Recupera os códigos das empresas selecionadas
