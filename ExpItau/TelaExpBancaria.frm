@@ -7,15 +7,15 @@ Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "MSDATLST.OCX"
 Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "MSCOMCT2.OCX"
 Begin VB.Form TelaExpBancaria 
    Caption         =   "Exportação Bancária - ITAÚ"
-   ClientHeight    =   5220
+   ClientHeight    =   9075
    ClientLeft      =   75
    ClientTop       =   1470
-   ClientWidth     =   8925
+   ClientWidth     =   16800
    Icon            =   "TelaExpBancaria.frx":0000
    LinkTopic       =   "Form1"
    LockControls    =   -1  'True
-   ScaleHeight     =   5220
-   ScaleWidth      =   8925
+   ScaleHeight     =   9075
+   ScaleWidth      =   16800
    WindowState     =   2  'Maximized
    Begin TrueDBGrid70.TDBGrid TDBGrid1Antigo 
       Height          =   3090
@@ -75,126 +75,132 @@ Begin VB.Form TelaExpBancaria
       Columns(6).ValueItems(0).DisplayValue.vt=   8
       Columns(6).ValueItems(0)._PropDict=   "_DefaultItem,517,2"
       Columns(6).ValueItems(1)._DefaultItem=   0
-      Columns(6).ValueItems(1).Value=   "02 - CHEQUE PAGAMENTO/ADMINISTRATIVO"
+      Columns(6).ValueItems(1).Value=   "45 - PIX"
       Columns(6).ValueItems(1).Value.vt=   8
-      Columns(6).ValueItems(1).DisplayValue=   "02 - CHEQUE PAGAMENTO/ADMINISTRATIVO"
+      Columns(6).ValueItems(1).DisplayValue=   "45 - PIX"
       Columns(6).ValueItems(1).DisplayValue.vt=   8
       Columns(6).ValueItems(1)._PropDict=   "_DefaultItem,517,2"
       Columns(6).ValueItems(2)._DefaultItem=   0
-      Columns(6).ValueItems(2).Value=   "03 - DOC ""C"" - OUTRO TITULAR"
+      Columns(6).ValueItems(2).Value=   "02 - CHEQUE PAGAMENTO/ADMINISTRATIVO"
       Columns(6).ValueItems(2).Value.vt=   8
-      Columns(6).ValueItems(2).DisplayValue=   "03 - DOC C"
+      Columns(6).ValueItems(2).DisplayValue=   "02 - CHEQUE PAGAMENTO/ADMINISTRATIVO"
       Columns(6).ValueItems(2).DisplayValue.vt=   8
       Columns(6).ValueItems(2)._PropDict=   "_DefaultItem,517,2"
       Columns(6).ValueItems(3)._DefaultItem=   0
-      Columns(6).ValueItems(3).Value=   "05 - CRÉDITO EM CONTA POUPANÇA NO ITAÚ"
+      Columns(6).ValueItems(3).Value=   "03 - DOC ""C"" - OUTRO TITULAR"
       Columns(6).ValueItems(3).Value.vt=   8
-      Columns(6).ValueItems(3).DisplayValue=   "05 - CRÉDITO EM CONTA POUPANÇA NO ITAÚ"
+      Columns(6).ValueItems(3).DisplayValue=   "03 - DOC C"
       Columns(6).ValueItems(3).DisplayValue.vt=   8
       Columns(6).ValueItems(3)._PropDict=   "_DefaultItem,517,2"
       Columns(6).ValueItems(4)._DefaultItem=   0
-      Columns(6).ValueItems(4).Value=   "06 - CRÉDITO EM CONTA CORRENTE DE MESMA TITULARIDADE"
+      Columns(6).ValueItems(4).Value=   "05 - CRÉDITO EM CONTA POUPANÇA NO ITAÚ"
       Columns(6).ValueItems(4).Value.vt=   8
-      Columns(6).ValueItems(4).DisplayValue=   "06 - CRÉDITO EM CONTA POUPANÇA DE MESMA TITULARIDADE"
+      Columns(6).ValueItems(4).DisplayValue=   "05 - CRÉDITO EM CONTA POUPANÇA NO ITAÚ"
       Columns(6).ValueItems(4).DisplayValue.vt=   8
       Columns(6).ValueItems(4)._PropDict=   "_DefaultItem,517,2"
       Columns(6).ValueItems(5)._DefaultItem=   0
-      Columns(6).ValueItems(5).Value=   "07 - DOC ""D"" - MESMO TITULAR"
+      Columns(6).ValueItems(5).Value=   "06 - CRÉDITO EM CONTA CORRENTE DE MESMA TITULARIDADE"
       Columns(6).ValueItems(5).Value.vt=   8
-      Columns(6).ValueItems(5).DisplayValue=   "07 - DOC ""D"""
+      Columns(6).ValueItems(5).DisplayValue=   "06 - CRÉDITO EM CONTA POUPANÇA DE MESMA TITULARIDADE"
       Columns(6).ValueItems(5).DisplayValue.vt=   8
       Columns(6).ValueItems(5)._PropDict=   "_DefaultItem,517,2"
       Columns(6).ValueItems(6)._DefaultItem=   0
-      Columns(6).ValueItems(6).Value=   "10 - ORDEM DE PAGAMENTO A DISPOSIÇÃO"
+      Columns(6).ValueItems(6).Value=   "07 - DOC ""D"" - MESMO TITULAR"
       Columns(6).ValueItems(6).Value.vt=   8
-      Columns(6).ValueItems(6).DisplayValue=   "10 - ORDEM DE PAGAMENTO A DISPOSIÇÃO"
+      Columns(6).ValueItems(6).DisplayValue=   "07 - DOC ""D"""
       Columns(6).ValueItems(6).DisplayValue.vt=   8
       Columns(6).ValueItems(6)._PropDict=   "_DefaultItem,517,2"
       Columns(6).ValueItems(7)._DefaultItem=   0
-      Columns(6).ValueItems(7).Value=   "13 - PAGTO DE CONCESSIONÁRIAS"
+      Columns(6).ValueItems(7).Value=   "10 - ORDEM DE PAGAMENTO A DISPOSIÇÃO"
       Columns(6).ValueItems(7).Value.vt=   8
-      Columns(6).ValueItems(7).DisplayValue=   "13 - PAGAMENTO DE CONCESSIONÁRIAS"
+      Columns(6).ValueItems(7).DisplayValue=   "10 - ORDEM DE PAGAMENTO A DISPOSIÇÃO"
       Columns(6).ValueItems(7).DisplayValue.vt=   8
       Columns(6).ValueItems(7)._PropDict=   "_DefaultItem,517,2"
       Columns(6).ValueItems(8)._DefaultItem=   0
-      Columns(6).ValueItems(8).Value=   "16 - DARF NORMAL"
+      Columns(6).ValueItems(8).Value=   "13 - PAGTO DE CONCESSIONÁRIAS"
       Columns(6).ValueItems(8).Value.vt=   8
-      Columns(6).ValueItems(8).DisplayValue=   "16 - DARF NORMAL"
+      Columns(6).ValueItems(8).DisplayValue=   "13 - PAGAMENTO DE CONCESSIONÁRIAS"
       Columns(6).ValueItems(8).DisplayValue.vt=   8
       Columns(6).ValueItems(8)._PropDict=   "_DefaultItem,517,2"
       Columns(6).ValueItems(9)._DefaultItem=   0
-      Columns(6).ValueItems(9).Value=   "17 - GPS - GUIA DA PREVIDÊNCIA SOCIAL"
+      Columns(6).ValueItems(9).Value=   "16 - DARF NORMAL"
       Columns(6).ValueItems(9).Value.vt=   8
-      Columns(6).ValueItems(9).DisplayValue=   "17 - GPS - GUIA DA PREVIDÊNCIA SOCIAL"
+      Columns(6).ValueItems(9).DisplayValue=   "16 - DARF NORMAL"
       Columns(6).ValueItems(9).DisplayValue.vt=   8
       Columns(6).ValueItems(9)._PropDict=   "_DefaultItem,517,2"
       Columns(6).ValueItems(10)._DefaultItem=   0
-      Columns(6).ValueItems(10).Value=   "18 - DARF SIMPLES"
+      Columns(6).ValueItems(10).Value=   "17 - GPS - GUIA DA PREVIDÊNCIA SOCIAL"
       Columns(6).ValueItems(10).Value.vt=   8
-      Columns(6).ValueItems(10).DisplayValue=   "18 - DARF SIMPLES"
+      Columns(6).ValueItems(10).DisplayValue=   "17 - GPS - GUIA DA PREVIDÊNCIA SOCIAL"
       Columns(6).ValueItems(10).DisplayValue.vt=   8
       Columns(6).ValueItems(10)._PropDict=   "_DefaultItem,517,2"
       Columns(6).ValueItems(11)._DefaultItem=   0
-      Columns(6).ValueItems(11).Value=   "19 - IPTU/ISS/OUTROS TRIBUTOS MUNICIPAIS"
+      Columns(6).ValueItems(11).Value=   "18 - DARF SIMPLES"
       Columns(6).ValueItems(11).Value.vt=   8
-      Columns(6).ValueItems(11).DisplayValue=   "19 - IPTU/ISS/OUTROS TRIBUTOS MUNICIPAIS"
+      Columns(6).ValueItems(11).DisplayValue=   "18 - DARF SIMPLES"
       Columns(6).ValueItems(11).DisplayValue.vt=   8
       Columns(6).ValueItems(11)._PropDict=   "_DefaultItem,517,2"
       Columns(6).ValueItems(12)._DefaultItem=   0
-      Columns(6).ValueItems(12).Value=   "21 - DARJ"
+      Columns(6).ValueItems(12).Value=   "19 - IPTU/ISS/OUTROS TRIBUTOS MUNICIPAIS"
       Columns(6).ValueItems(12).Value.vt=   8
-      Columns(6).ValueItems(12).DisplayValue=   "21 - DARJ"
+      Columns(6).ValueItems(12).DisplayValue=   "19 - IPTU/ISS/OUTROS TRIBUTOS MUNICIPAIS"
       Columns(6).ValueItems(12).DisplayValue.vt=   8
       Columns(6).ValueItems(12)._PropDict=   "_DefaultItem,517,2"
       Columns(6).ValueItems(13)._DefaultItem=   0
-      Columns(6).ValueItems(13).Value=   "22 - GARE - SP ICMS"
+      Columns(6).ValueItems(13).Value=   "21 - DARJ"
       Columns(6).ValueItems(13).Value.vt=   8
-      Columns(6).ValueItems(13).DisplayValue=   "22 - GARE - SP ICMS"
+      Columns(6).ValueItems(13).DisplayValue=   "21 - DARJ"
       Columns(6).ValueItems(13).DisplayValue.vt=   8
       Columns(6).ValueItems(13)._PropDict=   "_DefaultItem,517,2"
       Columns(6).ValueItems(14)._DefaultItem=   0
-      Columns(6).ValueItems(14).Value=   "25 - IPVA"
+      Columns(6).ValueItems(14).Value=   "22 - GARE - SP ICMS"
       Columns(6).ValueItems(14).Value.vt=   8
-      Columns(6).ValueItems(14).DisplayValue=   "25 - IPVA"
+      Columns(6).ValueItems(14).DisplayValue=   "22 - GARE - SP ICMS"
       Columns(6).ValueItems(14).DisplayValue.vt=   8
       Columns(6).ValueItems(14)._PropDict=   "_DefaultItem,517,2"
       Columns(6).ValueItems(15)._DefaultItem=   0
-      Columns(6).ValueItems(15).Value=   "30 - PAGTO DE TÍTULOS EM COBRANÇA NO ITAÚ"
+      Columns(6).ValueItems(15).Value=   "25 - IPVA"
       Columns(6).ValueItems(15).Value.vt=   8
-      Columns(6).ValueItems(15).DisplayValue=   "30 - PAGTO DE TÍTULOS EM COBRANÇA NO ITAÚ"
+      Columns(6).ValueItems(15).DisplayValue=   "25 - IPVA"
       Columns(6).ValueItems(15).DisplayValue.vt=   8
       Columns(6).ValueItems(15)._PropDict=   "_DefaultItem,517,2"
       Columns(6).ValueItems(16)._DefaultItem=   0
-      Columns(6).ValueItems(16).Value=   "31 - PAGTO DE TÍTULOS EM COBRANÇA EM OUTROS BANCOS"
+      Columns(6).ValueItems(16).Value=   "30 - PAGTO DE TÍTULOS EM COBRANÇA NO ITAÚ"
       Columns(6).ValueItems(16).Value.vt=   8
-      Columns(6).ValueItems(16).DisplayValue=   "31 - PAGTO DE TÍTULOS EM COBRANÇA EM OUTROS "
+      Columns(6).ValueItems(16).DisplayValue=   "30 - PAGTO DE TÍTULOS EM COBRANÇA NO ITAÚ"
       Columns(6).ValueItems(16).DisplayValue.vt=   8
       Columns(6).ValueItems(16)._PropDict=   "_DefaultItem,517,2"
       Columns(6).ValueItems(17)._DefaultItem=   0
-      Columns(6).ValueItems(17).Value=   "35 - FGTS - GFIP"
+      Columns(6).ValueItems(17).Value=   "31 - PAGTO DE TÍTULOS EM COBRANÇA EM OUTROS BANCOS"
       Columns(6).ValueItems(17).Value.vt=   8
-      Columns(6).ValueItems(17).DisplayValue=   "35 - FGTS - GFIP"
+      Columns(6).ValueItems(17).DisplayValue=   "31 - PAGTO DE TÍTULOS EM COBRANÇA EM OUTROS "
       Columns(6).ValueItems(17).DisplayValue.vt=   8
       Columns(6).ValueItems(17)._PropDict=   "_DefaultItem,517,2"
       Columns(6).ValueItems(18)._DefaultItem=   0
-      Columns(6).ValueItems(18).Value=   "41 - TED ""C"" - OUTRO TITULAR"
+      Columns(6).ValueItems(18).Value=   "35 - FGTS - GFIP"
       Columns(6).ValueItems(18).Value.vt=   8
-      Columns(6).ValueItems(18).DisplayValue=   "41 - TED ""C"" - OUTRO TITULAR"
+      Columns(6).ValueItems(18).DisplayValue=   "35 - FGTS - GFIP"
       Columns(6).ValueItems(18).DisplayValue.vt=   8
       Columns(6).ValueItems(18)._PropDict=   "_DefaultItem,517,2"
       Columns(6).ValueItems(19)._DefaultItem=   0
-      Columns(6).ValueItems(19).Value=   "43 - TED ""D"" - MESMO TITULAR"
+      Columns(6).ValueItems(19).Value=   "41 - TED ""C"" - OUTRO TITULAR"
       Columns(6).ValueItems(19).Value.vt=   8
-      Columns(6).ValueItems(19).DisplayValue=   "43 - TED ""D"" - MESMO TITULAR"
+      Columns(6).ValueItems(19).DisplayValue=   "41 - TED ""C"" - OUTRO TITULAR"
       Columns(6).ValueItems(19).DisplayValue.vt=   8
       Columns(6).ValueItems(19)._PropDict=   "_DefaultItem,517,2"
       Columns(6).ValueItems(20)._DefaultItem=   0
-      Columns(6).ValueItems(20).Value=   "91 - GNRE E TRIBUTOS COM CÓDIGO DE BARRAS"
+      Columns(6).ValueItems(20).Value=   "43 - TED ""D"" - MESMO TITULAR"
       Columns(6).ValueItems(20).Value.vt=   8
-      Columns(6).ValueItems(20).DisplayValue=   "91 - GNRE E TRIBUTOS COM CÓDIGO DE BARRAS"
+      Columns(6).ValueItems(20).DisplayValue=   "43 - TED ""D"" - MESMO TITULAR"
       Columns(6).ValueItems(20).DisplayValue.vt=   8
       Columns(6).ValueItems(20)._PropDict=   "_DefaultItem,517,2"
-      Columns(6).ValueItems.Count=   21
+      Columns(6).ValueItems(21)._DefaultItem=   0
+      Columns(6).ValueItems(21).Value=   "91 - GNRE E TRIBUTOS COM CÓDIGO DE BARRAS"
+      Columns(6).ValueItems(21).Value.vt=   8
+      Columns(6).ValueItems(21).DisplayValue=   "91 - GNRE E TRIBUTOS COM CÓDIGO DE BARRAS"
+      Columns(6).ValueItems(21).DisplayValue.vt=   8
+      Columns(6).ValueItems(21)._PropDict=   "_DefaultItem,517,2"
+      Columns(6).ValueItems.Count=   22
       Columns(6).Caption=   "Forma Pagto."
       Columns(6).FooterText=   "T"
       Columns(6).DataField=   "FORMAPAGTO"
@@ -976,7 +982,7 @@ Begin VB.Form TelaExpBancaria
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   106692609
+            Format          =   103677953
             CurrentDate     =   37455
          End
          Begin MSComCtl2.DTPicker dtpFim 
@@ -990,7 +996,7 @@ Begin VB.Form TelaExpBancaria
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   106692609
+            Format          =   103677953
             CurrentDate     =   37455
          End
          Begin VB.Label Lblinicio 
@@ -1485,7 +1491,13 @@ Begin VB.Form TelaExpBancaria
       Columns(6).ValueItems(17).DisplayValue=   "91 - GNRE E TRIBUTOS COM CÓDIGO DE BARRAS"
       Columns(6).ValueItems(17).DisplayValue.vt=   8
       Columns(6).ValueItems(17)._PropDict=   "_DefaultItem,517,2"
-      Columns(6).ValueItems.Count=   18
+      Columns(6).ValueItems(18)._DefaultItem=   0
+      Columns(6).ValueItems(18).Value=   "45 - PIX"
+      Columns(6).ValueItems(18).Value.vt=   8
+      Columns(6).ValueItems(18).DisplayValue=   "45 - PIX"
+      Columns(6).ValueItems(18).DisplayValue.vt=   8
+      Columns(6).ValueItems(18)._PropDict=   "_DefaultItem,517,2"
+      Columns(6).ValueItems.Count=   19
       Columns(6).Caption=   "Forma Pagto."
       Columns(6).FooterText=   "T"
       Columns(6).DataField=   "FORMAPAGTO"
@@ -1763,7 +1775,42 @@ Begin VB.Form TelaExpBancaria
       Columns(29).DataField=   ""
       Columns(29).DataWidth=   16
       Columns(29)._PropDict=   "_MaxComboItems,516,2;_VlistStyle,514,3"
-      Columns.Count   =   30
+      Columns(30)._VlistStyle=   1
+      Columns(30)._MaxComboItems=   5
+      Columns(30).ValueItems(0)._DefaultItem=   0
+      Columns(30).ValueItems(0).Value=   "01 - Telefone"
+      Columns(30).ValueItems(0).Value.vt=   8
+      Columns(30).ValueItems(0).DisplayValue=   "01 - Telefone"
+      Columns(30).ValueItems(0).DisplayValue.vt=   8
+      Columns(30).ValueItems(0)._PropDict=   "_DefaultItem,517,2"
+      Columns(30).ValueItems(1)._DefaultItem=   0
+      Columns(30).ValueItems(1).Value=   "02 - E-mail"
+      Columns(30).ValueItems(1).Value.vt=   8
+      Columns(30).ValueItems(1).DisplayValue=   "02 - E-mail"
+      Columns(30).ValueItems(1).DisplayValue.vt=   8
+      Columns(30).ValueItems(1)._PropDict=   "_DefaultItem,517,2"
+      Columns(30).ValueItems(2)._DefaultItem=   0
+      Columns(30).ValueItems(2).Value=   "03 - CPF/CNPJ"
+      Columns(30).ValueItems(2).Value.vt=   8
+      Columns(30).ValueItems(2).DisplayValue=   "03 - CPF/CNPJ"
+      Columns(30).ValueItems(2).DisplayValue.vt=   8
+      Columns(30).ValueItems(2)._PropDict=   "_DefaultItem,517,2"
+      Columns(30).ValueItems(3)._DefaultItem=   0
+      Columns(30).ValueItems(3).Value=   "04 - Chave Aleatoria"
+      Columns(30).ValueItems(3).Value.vt=   8
+      Columns(30).ValueItems(3).DisplayValue=   "04 - Chave Aleatoria"
+      Columns(30).ValueItems(3).DisplayValue.vt=   8
+      Columns(30).ValueItems(3)._PropDict=   "_DefaultItem,517,2"
+      Columns(30).ValueItems.Count=   4
+      Columns(30).Caption=   "Tipo Chave Pix"
+      Columns(30).DataField=   "focl_tx_tipochavepix"
+      Columns(30)._PropDict=   "_MaxComboItems,516,2;_VlistStyle,514,3"
+      Columns(31)._VlistStyle=   0
+      Columns(31)._MaxComboItems=   5
+      Columns(31).Caption=   "Chave PIX"
+      Columns(31).DataField=   "focl_tx_chavepix"
+      Columns(31)._PropDict=   "_MaxComboItems,516,2;_VlistStyle,514,3"
+      Columns.Count   =   32
       Splits(0)._UserFlags=   0
       Splits(0).ExtendRightColumn=   -1  'True
       Splits(0).MarqueeStyle=   4
@@ -1771,7 +1818,7 @@ Begin VB.Form TelaExpBancaria
       Splits(0).DividerColor=   12632256
       Splits(0).SpringMode=   0   'False
       Splits(0)._PropDict=   "_ColumnProps,515,0;_UserFlags,518,3"
-      Splits(0)._ColumnProps(0)=   "Columns.Count=30"
+      Splits(0)._ColumnProps(0)=   "Columns.Count=32"
       Splits(0)._ColumnProps(1)=   "Column(0).Width=1667"
       Splits(0)._ColumnProps(2)=   "Column(0).DividerColor=0"
       Splits(0)._ColumnProps(3)=   "Column(0)._WidthInPix=1588"
@@ -2020,6 +2067,23 @@ Begin VB.Form TelaExpBancaria
       Splits(0)._ColumnProps(246)=   "Column(29).Visible=0"
       Splits(0)._ColumnProps(247)=   "Column(29).WrapText=1"
       Splits(0)._ColumnProps(248)=   "Column(29).Order=30"
+      Splits(0)._ColumnProps(249)=   "Column(30).Width=2725"
+      Splits(0)._ColumnProps(250)=   "Column(30).DividerColor=0"
+      Splits(0)._ColumnProps(251)=   "Column(30)._WidthInPix=2646"
+      Splits(0)._ColumnProps(252)=   "Column(30)._EditAlways=0"
+      Splits(0)._ColumnProps(253)=   "Column(30)._ColStyle=20"
+      Splits(0)._ColumnProps(254)=   "Column(30).Visible=0"
+      Splits(0)._ColumnProps(255)=   "Column(30).WrapText=1"
+      Splits(0)._ColumnProps(256)=   "Column(30).Button=1"
+      Splits(0)._ColumnProps(257)=   "Column(30).Order=31"
+      Splits(0)._ColumnProps(258)=   "Column(31).Width=2725"
+      Splits(0)._ColumnProps(259)=   "Column(31).DividerColor=0"
+      Splits(0)._ColumnProps(260)=   "Column(31)._WidthInPix=2646"
+      Splits(0)._ColumnProps(261)=   "Column(31)._EditAlways=0"
+      Splits(0)._ColumnProps(262)=   "Column(31)._ColStyle=20"
+      Splits(0)._ColumnProps(263)=   "Column(31).Visible=0"
+      Splits(0)._ColumnProps(264)=   "Column(31).WrapText=1"
+      Splits(0)._ColumnProps(265)=   "Column(31).Order=32"
       Splits(1)._UserFlags=   0
       Splits(1).ExtendRightColumn=   -1  'True
       Splits(1).MarqueeStyle=   4
@@ -2027,7 +2091,7 @@ Begin VB.Form TelaExpBancaria
       Splits(1).DividerColor=   12632256
       Splits(1).SpringMode=   0   'False
       Splits(1)._PropDict=   "_ColumnProps,515,0;_UserFlags,518,3"
-      Splits(1)._ColumnProps(0)=   "Columns.Count=30"
+      Splits(1)._ColumnProps(0)=   "Columns.Count=32"
       Splits(1)._ColumnProps(1)=   "Column(0).Width=1667"
       Splits(1)._ColumnProps(2)=   "Column(0).DividerColor=0"
       Splits(1)._ColumnProps(3)=   "Column(0)._WidthInPix=1588"
@@ -2264,6 +2328,21 @@ Begin VB.Form TelaExpBancaria
       Splits(1)._ColumnProps(234)=   "Column(29)._ColStyle=532"
       Splits(1)._ColumnProps(235)=   "Column(29).WrapText=1"
       Splits(1)._ColumnProps(236)=   "Column(29).Order=30"
+      Splits(1)._ColumnProps(237)=   "Column(30).Width=2725"
+      Splits(1)._ColumnProps(238)=   "Column(30).DividerColor=0"
+      Splits(1)._ColumnProps(239)=   "Column(30)._WidthInPix=2646"
+      Splits(1)._ColumnProps(240)=   "Column(30)._EditAlways=0"
+      Splits(1)._ColumnProps(241)=   "Column(30)._ColStyle=20"
+      Splits(1)._ColumnProps(242)=   "Column(30).WrapText=1"
+      Splits(1)._ColumnProps(243)=   "Column(30).Button=1"
+      Splits(1)._ColumnProps(244)=   "Column(30).Order=31"
+      Splits(1)._ColumnProps(245)=   "Column(31).Width=2725"
+      Splits(1)._ColumnProps(246)=   "Column(31).DividerColor=0"
+      Splits(1)._ColumnProps(247)=   "Column(31)._WidthInPix=2646"
+      Splits(1)._ColumnProps(248)=   "Column(31)._EditAlways=0"
+      Splits(1)._ColumnProps(249)=   "Column(31)._ColStyle=20"
+      Splits(1)._ColumnProps(250)=   "Column(31).WrapText=1"
+      Splits(1)._ColumnProps(251)=   "Column(31).Order=32"
       Splits.Count    =   2
       PrintInfos(0)._StateFlags=   3
       PrintInfos(0).Name=   "piInternal 0"
@@ -2440,159 +2519,175 @@ Begin VB.Form TelaExpBancaria
       _StyleDefs(153) =   "Splits(0).Columns(29).HeadingStyle:id=143,.parent=14,.alignment=2"
       _StyleDefs(154) =   "Splits(0).Columns(29).FooterStyle:id=144,.parent=15"
       _StyleDefs(155) =   "Splits(0).Columns(29).EditorStyle:id=145,.parent=17"
-      _StyleDefs(156) =   "Splits(1).Style:id=147,.parent=1,.valignment=2,.wraptext=-1"
-      _StyleDefs(157) =   "Splits(1).CaptionStyle:id=156,.parent=4"
-      _StyleDefs(158) =   "Splits(1).HeadingStyle:id=148,.parent=2"
-      _StyleDefs(159) =   "Splits(1).FooterStyle:id=149,.parent=3"
-      _StyleDefs(160) =   "Splits(1).InactiveStyle:id=150,.parent=5"
-      _StyleDefs(161) =   "Splits(1).SelectedStyle:id=152,.parent=6"
-      _StyleDefs(162) =   "Splits(1).EditorStyle:id=151,.parent=7"
-      _StyleDefs(163) =   "Splits(1).HighlightRowStyle:id=153,.parent=8,.bgcolor=&H0&"
-      _StyleDefs(164) =   "Splits(1).EvenRowStyle:id=154,.parent=9"
-      _StyleDefs(165) =   "Splits(1).OddRowStyle:id=155,.parent=10"
-      _StyleDefs(166) =   "Splits(1).RecordSelectorStyle:id=157,.parent=11"
-      _StyleDefs(167) =   "Splits(1).FilterBarStyle:id=158,.parent=12"
-      _StyleDefs(168) =   "Splits(1).Columns(0).Style:id=162,.parent=147,.alignment=2"
-      _StyleDefs(169) =   "Splits(1).Columns(0).HeadingStyle:id=159,.parent=148,.alignment=2"
-      _StyleDefs(170) =   "Splits(1).Columns(0).FooterStyle:id=160,.parent=149"
-      _StyleDefs(171) =   "Splits(1).Columns(0).EditorStyle:id=161,.parent=151"
-      _StyleDefs(172) =   "Splits(1).Columns(1).Style:id=166,.parent=147,.alignment=2"
-      _StyleDefs(173) =   "Splits(1).Columns(1).HeadingStyle:id=163,.parent=148,.alignment=2"
-      _StyleDefs(174) =   "Splits(1).Columns(1).FooterStyle:id=164,.parent=149"
-      _StyleDefs(175) =   "Splits(1).Columns(1).EditorStyle:id=165,.parent=151"
-      _StyleDefs(176) =   "Splits(1).Columns(2).Style:id=170,.parent=147,.alignment=2,.locked=-1"
-      _StyleDefs(177) =   "Splits(1).Columns(2).HeadingStyle:id=167,.parent=148,.alignment=2"
-      _StyleDefs(178) =   "Splits(1).Columns(2).FooterStyle:id=168,.parent=149"
-      _StyleDefs(179) =   "Splits(1).Columns(2).EditorStyle:id=169,.parent=151"
-      _StyleDefs(180) =   "Splits(1).Columns(3).Style:id=174,.parent=147,.alignment=0,.locked=-1"
-      _StyleDefs(181) =   "Splits(1).Columns(3).HeadingStyle:id=171,.parent=148,.alignment=2"
-      _StyleDefs(182) =   "Splits(1).Columns(3).FooterStyle:id=172,.parent=149"
-      _StyleDefs(183) =   "Splits(1).Columns(3).EditorStyle:id=173,.parent=151"
-      _StyleDefs(184) =   "Splits(1).Columns(4).Style:id=178,.parent=147,.alignment=1,.locked=-1"
-      _StyleDefs(185) =   "Splits(1).Columns(4).HeadingStyle:id=175,.parent=148,.alignment=1"
-      _StyleDefs(186) =   "Splits(1).Columns(4).FooterStyle:id=176,.parent=149"
-      _StyleDefs(187) =   "Splits(1).Columns(4).EditorStyle:id=177,.parent=151"
-      _StyleDefs(188) =   "Splits(1).Columns(5).Style:id=182,.parent=147,.alignment=1,.locked=-1"
-      _StyleDefs(189) =   "Splits(1).Columns(5).HeadingStyle:id=179,.parent=148,.alignment=1"
-      _StyleDefs(190) =   "Splits(1).Columns(5).FooterStyle:id=180,.parent=149"
-      _StyleDefs(191) =   "Splits(1).Columns(5).EditorStyle:id=181,.parent=151"
-      _StyleDefs(192) =   "Splits(1).Columns(6).Style:id=186,.parent=147,.alignment=0,.locked=0"
-      _StyleDefs(193) =   "Splits(1).Columns(6).HeadingStyle:id=183,.parent=148,.alignment=2"
-      _StyleDefs(194) =   "Splits(1).Columns(6).FooterStyle:id=184,.parent=149"
-      _StyleDefs(195) =   "Splits(1).Columns(6).EditorStyle:id=185,.parent=151"
-      _StyleDefs(196) =   "Splits(1).Columns(7).Style:id=190,.parent=147"
-      _StyleDefs(197) =   "Splits(1).Columns(7).HeadingStyle:id=187,.parent=148"
-      _StyleDefs(198) =   "Splits(1).Columns(7).FooterStyle:id=188,.parent=149,.alignment=2"
-      _StyleDefs(199) =   "Splits(1).Columns(7).EditorStyle:id=189,.parent=151"
-      _StyleDefs(200) =   "Splits(1).Columns(8).Style:id=194,.parent=147"
-      _StyleDefs(201) =   "Splits(1).Columns(8).HeadingStyle:id=191,.parent=148,.alignment=2"
-      _StyleDefs(202) =   "Splits(1).Columns(8).FooterStyle:id=192,.parent=149"
-      _StyleDefs(203) =   "Splits(1).Columns(8).EditorStyle:id=193,.parent=151"
-      _StyleDefs(204) =   "Splits(1).Columns(9).Style:id=198,.parent=147,.alignment=0,.locked=0"
-      _StyleDefs(205) =   "Splits(1).Columns(9).HeadingStyle:id=195,.parent=148,.alignment=2"
-      _StyleDefs(206) =   "Splits(1).Columns(9).FooterStyle:id=196,.parent=149"
-      _StyleDefs(207) =   "Splits(1).Columns(9).EditorStyle:id=197,.parent=151"
-      _StyleDefs(208) =   "Splits(1).Columns(10).Style:id=202,.parent=147,.alignment=0,.locked=0"
-      _StyleDefs(209) =   "Splits(1).Columns(10).HeadingStyle:id=199,.parent=148,.alignment=2"
-      _StyleDefs(210) =   "Splits(1).Columns(10).FooterStyle:id=200,.parent=149"
-      _StyleDefs(211) =   "Splits(1).Columns(10).EditorStyle:id=201,.parent=151"
-      _StyleDefs(212) =   "Splits(1).Columns(11).Style:id=206,.parent=147,.alignment=0,.locked=-1"
-      _StyleDefs(213) =   "Splits(1).Columns(11).HeadingStyle:id=203,.parent=148,.alignment=2"
-      _StyleDefs(214) =   "Splits(1).Columns(11).FooterStyle:id=204,.parent=149"
-      _StyleDefs(215) =   "Splits(1).Columns(11).EditorStyle:id=205,.parent=151"
-      _StyleDefs(216) =   "Splits(1).Columns(12).Style:id=210,.parent=147"
-      _StyleDefs(217) =   "Splits(1).Columns(12).HeadingStyle:id=207,.parent=148"
-      _StyleDefs(218) =   "Splits(1).Columns(12).FooterStyle:id=208,.parent=149"
-      _StyleDefs(219) =   "Splits(1).Columns(12).EditorStyle:id=209,.parent=151"
-      _StyleDefs(220) =   "Splits(1).Columns(13).Style:id=214,.parent=147,.alignment=1"
-      _StyleDefs(221) =   "Splits(1).Columns(13).HeadingStyle:id=211,.parent=148,.alignment=2"
-      _StyleDefs(222) =   "Splits(1).Columns(13).FooterStyle:id=212,.parent=149"
-      _StyleDefs(223) =   "Splits(1).Columns(13).EditorStyle:id=213,.parent=151"
-      _StyleDefs(224) =   "Splits(1).Columns(14).Style:id=218,.parent=147,.alignment=1"
-      _StyleDefs(225) =   "Splits(1).Columns(14).HeadingStyle:id=215,.parent=148,.alignment=2"
-      _StyleDefs(226) =   "Splits(1).Columns(14).FooterStyle:id=216,.parent=149"
-      _StyleDefs(227) =   "Splits(1).Columns(14).EditorStyle:id=217,.parent=151"
-      _StyleDefs(228) =   "Splits(1).Columns(15).Style:id=222,.parent=147,.alignment=1"
-      _StyleDefs(229) =   "Splits(1).Columns(15).HeadingStyle:id=219,.parent=148,.alignment=2"
-      _StyleDefs(230) =   "Splits(1).Columns(15).FooterStyle:id=220,.parent=149"
-      _StyleDefs(231) =   "Splits(1).Columns(15).EditorStyle:id=221,.parent=151"
-      _StyleDefs(232) =   "Splits(1).Columns(16).Style:id=226,.parent=147,.alignment=1"
-      _StyleDefs(233) =   "Splits(1).Columns(16).HeadingStyle:id=223,.parent=148,.alignment=2"
-      _StyleDefs(234) =   "Splits(1).Columns(16).FooterStyle:id=224,.parent=149"
-      _StyleDefs(235) =   "Splits(1).Columns(16).EditorStyle:id=225,.parent=151"
-      _StyleDefs(236) =   "Splits(1).Columns(17).Style:id=230,.parent=147"
-      _StyleDefs(237) =   "Splits(1).Columns(17).HeadingStyle:id=227,.parent=148"
-      _StyleDefs(238) =   "Splits(1).Columns(17).FooterStyle:id=228,.parent=149"
-      _StyleDefs(239) =   "Splits(1).Columns(17).EditorStyle:id=229,.parent=151"
-      _StyleDefs(240) =   "Splits(1).Columns(18).Style:id=234,.parent=147"
-      _StyleDefs(241) =   "Splits(1).Columns(18).HeadingStyle:id=231,.parent=148"
-      _StyleDefs(242) =   "Splits(1).Columns(18).FooterStyle:id=232,.parent=149"
-      _StyleDefs(243) =   "Splits(1).Columns(18).EditorStyle:id=233,.parent=151"
-      _StyleDefs(244) =   "Splits(1).Columns(19).Style:id=238,.parent=147"
-      _StyleDefs(245) =   "Splits(1).Columns(19).HeadingStyle:id=235,.parent=148"
-      _StyleDefs(246) =   "Splits(1).Columns(19).FooterStyle:id=236,.parent=149"
-      _StyleDefs(247) =   "Splits(1).Columns(19).EditorStyle:id=237,.parent=151"
-      _StyleDefs(248) =   "Splits(1).Columns(20).Style:id=242,.parent=147"
-      _StyleDefs(249) =   "Splits(1).Columns(20).HeadingStyle:id=239,.parent=148"
-      _StyleDefs(250) =   "Splits(1).Columns(20).FooterStyle:id=240,.parent=149"
-      _StyleDefs(251) =   "Splits(1).Columns(20).EditorStyle:id=241,.parent=151"
-      _StyleDefs(252) =   "Splits(1).Columns(21).Style:id=246,.parent=147"
-      _StyleDefs(253) =   "Splits(1).Columns(21).HeadingStyle:id=243,.parent=148,.alignment=2"
-      _StyleDefs(254) =   "Splits(1).Columns(21).FooterStyle:id=244,.parent=149"
-      _StyleDefs(255) =   "Splits(1).Columns(21).EditorStyle:id=245,.parent=151"
-      _StyleDefs(256) =   "Splits(1).Columns(22).Style:id=250,.parent=147"
-      _StyleDefs(257) =   "Splits(1).Columns(22).HeadingStyle:id=247,.parent=148"
-      _StyleDefs(258) =   "Splits(1).Columns(22).FooterStyle:id=248,.parent=149"
-      _StyleDefs(259) =   "Splits(1).Columns(22).EditorStyle:id=249,.parent=151"
-      _StyleDefs(260) =   "Splits(1).Columns(23).Style:id=278,.parent=147"
-      _StyleDefs(261) =   "Splits(1).Columns(23).HeadingStyle:id=275,.parent=148"
-      _StyleDefs(262) =   "Splits(1).Columns(23).FooterStyle:id=276,.parent=149"
-      _StyleDefs(263) =   "Splits(1).Columns(23).EditorStyle:id=277,.parent=151"
-      _StyleDefs(264) =   "Splits(1).Columns(24).Style:id=286,.parent=147"
-      _StyleDefs(265) =   "Splits(1).Columns(24).HeadingStyle:id=283,.parent=148"
-      _StyleDefs(266) =   "Splits(1).Columns(24).FooterStyle:id=284,.parent=149"
-      _StyleDefs(267) =   "Splits(1).Columns(24).EditorStyle:id=285,.parent=151"
-      _StyleDefs(268) =   "Splits(1).Columns(25).Style:id=254,.parent=147,.alignment=1"
-      _StyleDefs(269) =   "Splits(1).Columns(25).HeadingStyle:id=251,.parent=148,.alignment=2"
-      _StyleDefs(270) =   "Splits(1).Columns(25).FooterStyle:id=252,.parent=149"
-      _StyleDefs(271) =   "Splits(1).Columns(25).EditorStyle:id=253,.parent=151"
-      _StyleDefs(272) =   "Splits(1).Columns(26).Style:id=258,.parent=147,.alignment=1"
-      _StyleDefs(273) =   "Splits(1).Columns(26).HeadingStyle:id=255,.parent=148,.alignment=2"
-      _StyleDefs(274) =   "Splits(1).Columns(26).FooterStyle:id=256,.parent=149"
-      _StyleDefs(275) =   "Splits(1).Columns(26).EditorStyle:id=257,.parent=151"
-      _StyleDefs(276) =   "Splits(1).Columns(27).Style:id=262,.parent=147,.alignment=1"
-      _StyleDefs(277) =   "Splits(1).Columns(27).HeadingStyle:id=259,.parent=148,.alignment=2"
-      _StyleDefs(278) =   "Splits(1).Columns(27).FooterStyle:id=260,.parent=149"
-      _StyleDefs(279) =   "Splits(1).Columns(27).EditorStyle:id=261,.parent=151"
-      _StyleDefs(280) =   "Splits(1).Columns(28).Style:id=266,.parent=147,.alignment=1"
-      _StyleDefs(281) =   "Splits(1).Columns(28).HeadingStyle:id=263,.parent=148,.alignment=2"
-      _StyleDefs(282) =   "Splits(1).Columns(28).FooterStyle:id=264,.parent=149"
-      _StyleDefs(283) =   "Splits(1).Columns(28).EditorStyle:id=265,.parent=151"
-      _StyleDefs(284) =   "Splits(1).Columns(29).Style:id=270,.parent=147"
-      _StyleDefs(285) =   "Splits(1).Columns(29).HeadingStyle:id=267,.parent=148,.alignment=2"
-      _StyleDefs(286) =   "Splits(1).Columns(29).FooterStyle:id=268,.parent=149"
-      _StyleDefs(287) =   "Splits(1).Columns(29).EditorStyle:id=269,.parent=151"
-      _StyleDefs(288) =   "Named:id=33:Normal"
-      _StyleDefs(289) =   ":id=33,.parent=0"
-      _StyleDefs(290) =   "Named:id=34:Heading"
-      _StyleDefs(291) =   ":id=34,.parent=33,.valignment=2,.bgcolor=&H8000000F&,.fgcolor=&H80000012&"
-      _StyleDefs(292) =   ":id=34,.wraptext=-1"
-      _StyleDefs(293) =   "Named:id=35:Footing"
-      _StyleDefs(294) =   ":id=35,.parent=33,.valignment=2,.bgcolor=&H8000000F&,.fgcolor=&H80000012&"
-      _StyleDefs(295) =   "Named:id=36:Selected"
-      _StyleDefs(296) =   ":id=36,.parent=33,.bgcolor=&H8000000D&,.fgcolor=&H8000000E&"
-      _StyleDefs(297) =   "Named:id=37:Caption"
-      _StyleDefs(298) =   ":id=37,.parent=34,.alignment=2"
-      _StyleDefs(299) =   "Named:id=38:HighlightRow"
-      _StyleDefs(300) =   ":id=38,.parent=33,.bgcolor=&H8000000D&,.fgcolor=&H8000000E&"
-      _StyleDefs(301) =   "Named:id=39:EvenRow"
-      _StyleDefs(302) =   ":id=39,.parent=33,.bgcolor=&HFFFF00&"
-      _StyleDefs(303) =   "Named:id=40:OddRow"
-      _StyleDefs(304) =   ":id=40,.parent=33"
-      _StyleDefs(305) =   "Named:id=41:RecordSelector"
-      _StyleDefs(306) =   ":id=41,.parent=34"
-      _StyleDefs(307) =   "Named:id=42:FilterBar"
-      _StyleDefs(308) =   ":id=42,.parent=33"
+      _StyleDefs(156) =   "Splits(0).Columns(30).Style:id=290,.parent=13"
+      _StyleDefs(157) =   "Splits(0).Columns(30).HeadingStyle:id=287,.parent=14"
+      _StyleDefs(158) =   "Splits(0).Columns(30).FooterStyle:id=288,.parent=15"
+      _StyleDefs(159) =   "Splits(0).Columns(30).EditorStyle:id=289,.parent=17"
+      _StyleDefs(160) =   "Splits(0).Columns(31).Style:id=298,.parent=13"
+      _StyleDefs(161) =   "Splits(0).Columns(31).HeadingStyle:id=295,.parent=14"
+      _StyleDefs(162) =   "Splits(0).Columns(31).FooterStyle:id=296,.parent=15"
+      _StyleDefs(163) =   "Splits(0).Columns(31).EditorStyle:id=297,.parent=17"
+      _StyleDefs(164) =   "Splits(1).Style:id=147,.parent=1,.valignment=2,.wraptext=-1"
+      _StyleDefs(165) =   "Splits(1).CaptionStyle:id=156,.parent=4"
+      _StyleDefs(166) =   "Splits(1).HeadingStyle:id=148,.parent=2"
+      _StyleDefs(167) =   "Splits(1).FooterStyle:id=149,.parent=3"
+      _StyleDefs(168) =   "Splits(1).InactiveStyle:id=150,.parent=5"
+      _StyleDefs(169) =   "Splits(1).SelectedStyle:id=152,.parent=6"
+      _StyleDefs(170) =   "Splits(1).EditorStyle:id=151,.parent=7"
+      _StyleDefs(171) =   "Splits(1).HighlightRowStyle:id=153,.parent=8,.bgcolor=&H0&"
+      _StyleDefs(172) =   "Splits(1).EvenRowStyle:id=154,.parent=9"
+      _StyleDefs(173) =   "Splits(1).OddRowStyle:id=155,.parent=10"
+      _StyleDefs(174) =   "Splits(1).RecordSelectorStyle:id=157,.parent=11"
+      _StyleDefs(175) =   "Splits(1).FilterBarStyle:id=158,.parent=12"
+      _StyleDefs(176) =   "Splits(1).Columns(0).Style:id=162,.parent=147,.alignment=2"
+      _StyleDefs(177) =   "Splits(1).Columns(0).HeadingStyle:id=159,.parent=148,.alignment=2"
+      _StyleDefs(178) =   "Splits(1).Columns(0).FooterStyle:id=160,.parent=149"
+      _StyleDefs(179) =   "Splits(1).Columns(0).EditorStyle:id=161,.parent=151"
+      _StyleDefs(180) =   "Splits(1).Columns(1).Style:id=166,.parent=147,.alignment=2"
+      _StyleDefs(181) =   "Splits(1).Columns(1).HeadingStyle:id=163,.parent=148,.alignment=2"
+      _StyleDefs(182) =   "Splits(1).Columns(1).FooterStyle:id=164,.parent=149"
+      _StyleDefs(183) =   "Splits(1).Columns(1).EditorStyle:id=165,.parent=151"
+      _StyleDefs(184) =   "Splits(1).Columns(2).Style:id=170,.parent=147,.alignment=2,.locked=-1"
+      _StyleDefs(185) =   "Splits(1).Columns(2).HeadingStyle:id=167,.parent=148,.alignment=2"
+      _StyleDefs(186) =   "Splits(1).Columns(2).FooterStyle:id=168,.parent=149"
+      _StyleDefs(187) =   "Splits(1).Columns(2).EditorStyle:id=169,.parent=151"
+      _StyleDefs(188) =   "Splits(1).Columns(3).Style:id=174,.parent=147,.alignment=0,.locked=-1"
+      _StyleDefs(189) =   "Splits(1).Columns(3).HeadingStyle:id=171,.parent=148,.alignment=2"
+      _StyleDefs(190) =   "Splits(1).Columns(3).FooterStyle:id=172,.parent=149"
+      _StyleDefs(191) =   "Splits(1).Columns(3).EditorStyle:id=173,.parent=151"
+      _StyleDefs(192) =   "Splits(1).Columns(4).Style:id=178,.parent=147,.alignment=1,.locked=-1"
+      _StyleDefs(193) =   "Splits(1).Columns(4).HeadingStyle:id=175,.parent=148,.alignment=1"
+      _StyleDefs(194) =   "Splits(1).Columns(4).FooterStyle:id=176,.parent=149"
+      _StyleDefs(195) =   "Splits(1).Columns(4).EditorStyle:id=177,.parent=151"
+      _StyleDefs(196) =   "Splits(1).Columns(5).Style:id=182,.parent=147,.alignment=1,.locked=-1"
+      _StyleDefs(197) =   "Splits(1).Columns(5).HeadingStyle:id=179,.parent=148,.alignment=1"
+      _StyleDefs(198) =   "Splits(1).Columns(5).FooterStyle:id=180,.parent=149"
+      _StyleDefs(199) =   "Splits(1).Columns(5).EditorStyle:id=181,.parent=151"
+      _StyleDefs(200) =   "Splits(1).Columns(6).Style:id=186,.parent=147,.alignment=0,.locked=0"
+      _StyleDefs(201) =   "Splits(1).Columns(6).HeadingStyle:id=183,.parent=148,.alignment=2"
+      _StyleDefs(202) =   "Splits(1).Columns(6).FooterStyle:id=184,.parent=149"
+      _StyleDefs(203) =   "Splits(1).Columns(6).EditorStyle:id=185,.parent=151"
+      _StyleDefs(204) =   "Splits(1).Columns(7).Style:id=190,.parent=147"
+      _StyleDefs(205) =   "Splits(1).Columns(7).HeadingStyle:id=187,.parent=148"
+      _StyleDefs(206) =   "Splits(1).Columns(7).FooterStyle:id=188,.parent=149,.alignment=2"
+      _StyleDefs(207) =   "Splits(1).Columns(7).EditorStyle:id=189,.parent=151"
+      _StyleDefs(208) =   "Splits(1).Columns(8).Style:id=194,.parent=147"
+      _StyleDefs(209) =   "Splits(1).Columns(8).HeadingStyle:id=191,.parent=148,.alignment=2"
+      _StyleDefs(210) =   "Splits(1).Columns(8).FooterStyle:id=192,.parent=149"
+      _StyleDefs(211) =   "Splits(1).Columns(8).EditorStyle:id=193,.parent=151"
+      _StyleDefs(212) =   "Splits(1).Columns(9).Style:id=198,.parent=147,.alignment=0,.locked=0"
+      _StyleDefs(213) =   "Splits(1).Columns(9).HeadingStyle:id=195,.parent=148,.alignment=2"
+      _StyleDefs(214) =   "Splits(1).Columns(9).FooterStyle:id=196,.parent=149"
+      _StyleDefs(215) =   "Splits(1).Columns(9).EditorStyle:id=197,.parent=151"
+      _StyleDefs(216) =   "Splits(1).Columns(10).Style:id=202,.parent=147,.alignment=0,.locked=0"
+      _StyleDefs(217) =   "Splits(1).Columns(10).HeadingStyle:id=199,.parent=148,.alignment=2"
+      _StyleDefs(218) =   "Splits(1).Columns(10).FooterStyle:id=200,.parent=149"
+      _StyleDefs(219) =   "Splits(1).Columns(10).EditorStyle:id=201,.parent=151"
+      _StyleDefs(220) =   "Splits(1).Columns(11).Style:id=206,.parent=147,.alignment=0,.locked=-1"
+      _StyleDefs(221) =   "Splits(1).Columns(11).HeadingStyle:id=203,.parent=148,.alignment=2"
+      _StyleDefs(222) =   "Splits(1).Columns(11).FooterStyle:id=204,.parent=149"
+      _StyleDefs(223) =   "Splits(1).Columns(11).EditorStyle:id=205,.parent=151"
+      _StyleDefs(224) =   "Splits(1).Columns(12).Style:id=210,.parent=147"
+      _StyleDefs(225) =   "Splits(1).Columns(12).HeadingStyle:id=207,.parent=148"
+      _StyleDefs(226) =   "Splits(1).Columns(12).FooterStyle:id=208,.parent=149"
+      _StyleDefs(227) =   "Splits(1).Columns(12).EditorStyle:id=209,.parent=151"
+      _StyleDefs(228) =   "Splits(1).Columns(13).Style:id=214,.parent=147,.alignment=1"
+      _StyleDefs(229) =   "Splits(1).Columns(13).HeadingStyle:id=211,.parent=148,.alignment=2"
+      _StyleDefs(230) =   "Splits(1).Columns(13).FooterStyle:id=212,.parent=149"
+      _StyleDefs(231) =   "Splits(1).Columns(13).EditorStyle:id=213,.parent=151"
+      _StyleDefs(232) =   "Splits(1).Columns(14).Style:id=218,.parent=147,.alignment=1"
+      _StyleDefs(233) =   "Splits(1).Columns(14).HeadingStyle:id=215,.parent=148,.alignment=2"
+      _StyleDefs(234) =   "Splits(1).Columns(14).FooterStyle:id=216,.parent=149"
+      _StyleDefs(235) =   "Splits(1).Columns(14).EditorStyle:id=217,.parent=151"
+      _StyleDefs(236) =   "Splits(1).Columns(15).Style:id=222,.parent=147,.alignment=1"
+      _StyleDefs(237) =   "Splits(1).Columns(15).HeadingStyle:id=219,.parent=148,.alignment=2"
+      _StyleDefs(238) =   "Splits(1).Columns(15).FooterStyle:id=220,.parent=149"
+      _StyleDefs(239) =   "Splits(1).Columns(15).EditorStyle:id=221,.parent=151"
+      _StyleDefs(240) =   "Splits(1).Columns(16).Style:id=226,.parent=147,.alignment=1"
+      _StyleDefs(241) =   "Splits(1).Columns(16).HeadingStyle:id=223,.parent=148,.alignment=2"
+      _StyleDefs(242) =   "Splits(1).Columns(16).FooterStyle:id=224,.parent=149"
+      _StyleDefs(243) =   "Splits(1).Columns(16).EditorStyle:id=225,.parent=151"
+      _StyleDefs(244) =   "Splits(1).Columns(17).Style:id=230,.parent=147"
+      _StyleDefs(245) =   "Splits(1).Columns(17).HeadingStyle:id=227,.parent=148"
+      _StyleDefs(246) =   "Splits(1).Columns(17).FooterStyle:id=228,.parent=149"
+      _StyleDefs(247) =   "Splits(1).Columns(17).EditorStyle:id=229,.parent=151"
+      _StyleDefs(248) =   "Splits(1).Columns(18).Style:id=234,.parent=147"
+      _StyleDefs(249) =   "Splits(1).Columns(18).HeadingStyle:id=231,.parent=148"
+      _StyleDefs(250) =   "Splits(1).Columns(18).FooterStyle:id=232,.parent=149"
+      _StyleDefs(251) =   "Splits(1).Columns(18).EditorStyle:id=233,.parent=151"
+      _StyleDefs(252) =   "Splits(1).Columns(19).Style:id=238,.parent=147"
+      _StyleDefs(253) =   "Splits(1).Columns(19).HeadingStyle:id=235,.parent=148"
+      _StyleDefs(254) =   "Splits(1).Columns(19).FooterStyle:id=236,.parent=149"
+      _StyleDefs(255) =   "Splits(1).Columns(19).EditorStyle:id=237,.parent=151"
+      _StyleDefs(256) =   "Splits(1).Columns(20).Style:id=242,.parent=147"
+      _StyleDefs(257) =   "Splits(1).Columns(20).HeadingStyle:id=239,.parent=148"
+      _StyleDefs(258) =   "Splits(1).Columns(20).FooterStyle:id=240,.parent=149"
+      _StyleDefs(259) =   "Splits(1).Columns(20).EditorStyle:id=241,.parent=151"
+      _StyleDefs(260) =   "Splits(1).Columns(21).Style:id=246,.parent=147"
+      _StyleDefs(261) =   "Splits(1).Columns(21).HeadingStyle:id=243,.parent=148,.alignment=2"
+      _StyleDefs(262) =   "Splits(1).Columns(21).FooterStyle:id=244,.parent=149"
+      _StyleDefs(263) =   "Splits(1).Columns(21).EditorStyle:id=245,.parent=151"
+      _StyleDefs(264) =   "Splits(1).Columns(22).Style:id=250,.parent=147"
+      _StyleDefs(265) =   "Splits(1).Columns(22).HeadingStyle:id=247,.parent=148"
+      _StyleDefs(266) =   "Splits(1).Columns(22).FooterStyle:id=248,.parent=149"
+      _StyleDefs(267) =   "Splits(1).Columns(22).EditorStyle:id=249,.parent=151"
+      _StyleDefs(268) =   "Splits(1).Columns(23).Style:id=278,.parent=147"
+      _StyleDefs(269) =   "Splits(1).Columns(23).HeadingStyle:id=275,.parent=148"
+      _StyleDefs(270) =   "Splits(1).Columns(23).FooterStyle:id=276,.parent=149"
+      _StyleDefs(271) =   "Splits(1).Columns(23).EditorStyle:id=277,.parent=151"
+      _StyleDefs(272) =   "Splits(1).Columns(24).Style:id=286,.parent=147"
+      _StyleDefs(273) =   "Splits(1).Columns(24).HeadingStyle:id=283,.parent=148"
+      _StyleDefs(274) =   "Splits(1).Columns(24).FooterStyle:id=284,.parent=149"
+      _StyleDefs(275) =   "Splits(1).Columns(24).EditorStyle:id=285,.parent=151"
+      _StyleDefs(276) =   "Splits(1).Columns(25).Style:id=254,.parent=147,.alignment=1"
+      _StyleDefs(277) =   "Splits(1).Columns(25).HeadingStyle:id=251,.parent=148,.alignment=2"
+      _StyleDefs(278) =   "Splits(1).Columns(25).FooterStyle:id=252,.parent=149"
+      _StyleDefs(279) =   "Splits(1).Columns(25).EditorStyle:id=253,.parent=151"
+      _StyleDefs(280) =   "Splits(1).Columns(26).Style:id=258,.parent=147,.alignment=1"
+      _StyleDefs(281) =   "Splits(1).Columns(26).HeadingStyle:id=255,.parent=148,.alignment=2"
+      _StyleDefs(282) =   "Splits(1).Columns(26).FooterStyle:id=256,.parent=149"
+      _StyleDefs(283) =   "Splits(1).Columns(26).EditorStyle:id=257,.parent=151"
+      _StyleDefs(284) =   "Splits(1).Columns(27).Style:id=262,.parent=147,.alignment=1"
+      _StyleDefs(285) =   "Splits(1).Columns(27).HeadingStyle:id=259,.parent=148,.alignment=2"
+      _StyleDefs(286) =   "Splits(1).Columns(27).FooterStyle:id=260,.parent=149"
+      _StyleDefs(287) =   "Splits(1).Columns(27).EditorStyle:id=261,.parent=151"
+      _StyleDefs(288) =   "Splits(1).Columns(28).Style:id=266,.parent=147,.alignment=1"
+      _StyleDefs(289) =   "Splits(1).Columns(28).HeadingStyle:id=263,.parent=148,.alignment=2"
+      _StyleDefs(290) =   "Splits(1).Columns(28).FooterStyle:id=264,.parent=149"
+      _StyleDefs(291) =   "Splits(1).Columns(28).EditorStyle:id=265,.parent=151"
+      _StyleDefs(292) =   "Splits(1).Columns(29).Style:id=270,.parent=147"
+      _StyleDefs(293) =   "Splits(1).Columns(29).HeadingStyle:id=267,.parent=148,.alignment=2"
+      _StyleDefs(294) =   "Splits(1).Columns(29).FooterStyle:id=268,.parent=149"
+      _StyleDefs(295) =   "Splits(1).Columns(29).EditorStyle:id=269,.parent=151"
+      _StyleDefs(296) =   "Splits(1).Columns(30).Style:id=294,.parent=147"
+      _StyleDefs(297) =   "Splits(1).Columns(30).HeadingStyle:id=291,.parent=148"
+      _StyleDefs(298) =   "Splits(1).Columns(30).FooterStyle:id=292,.parent=149"
+      _StyleDefs(299) =   "Splits(1).Columns(30).EditorStyle:id=293,.parent=151"
+      _StyleDefs(300) =   "Splits(1).Columns(31).Style:id=302,.parent=147"
+      _StyleDefs(301) =   "Splits(1).Columns(31).HeadingStyle:id=299,.parent=148"
+      _StyleDefs(302) =   "Splits(1).Columns(31).FooterStyle:id=300,.parent=149"
+      _StyleDefs(303) =   "Splits(1).Columns(31).EditorStyle:id=301,.parent=151"
+      _StyleDefs(304) =   "Named:id=33:Normal"
+      _StyleDefs(305) =   ":id=33,.parent=0"
+      _StyleDefs(306) =   "Named:id=34:Heading"
+      _StyleDefs(307) =   ":id=34,.parent=33,.valignment=2,.bgcolor=&H8000000F&,.fgcolor=&H80000012&"
+      _StyleDefs(308) =   ":id=34,.wraptext=-1"
+      _StyleDefs(309) =   "Named:id=35:Footing"
+      _StyleDefs(310) =   ":id=35,.parent=33,.valignment=2,.bgcolor=&H8000000F&,.fgcolor=&H80000012&"
+      _StyleDefs(311) =   "Named:id=36:Selected"
+      _StyleDefs(312) =   ":id=36,.parent=33,.bgcolor=&H8000000D&,.fgcolor=&H8000000E&"
+      _StyleDefs(313) =   "Named:id=37:Caption"
+      _StyleDefs(314) =   ":id=37,.parent=34,.alignment=2"
+      _StyleDefs(315) =   "Named:id=38:HighlightRow"
+      _StyleDefs(316) =   ":id=38,.parent=33,.bgcolor=&H8000000D&,.fgcolor=&H8000000E&"
+      _StyleDefs(317) =   "Named:id=39:EvenRow"
+      _StyleDefs(318) =   ":id=39,.parent=33,.bgcolor=&HFFFF00&"
+      _StyleDefs(319) =   "Named:id=40:OddRow"
+      _StyleDefs(320) =   ":id=40,.parent=33"
+      _StyleDefs(321) =   "Named:id=41:RecordSelector"
+      _StyleDefs(322) =   ":id=41,.parent=34"
+      _StyleDefs(323) =   "Named:id=42:FilterBar"
+      _StyleDefs(324) =   ":id=42,.parent=33"
    End
 End
 Attribute VB_Name = "TelaExpBancaria"
@@ -2836,6 +2931,8 @@ Private Sub CmdExportacao_Click()
     Dim XLO_BANCOS As New ADODB.Recordset
     Dim XLT_CGC_SACADA As String
     Dim XLT_CGC_CEDENTE As String
+    Dim XLT_TIPO_CHAVE_PIX As String
+    Dim XLT_CHAVE_PIX As String
     
     
     If FunObrigatorioCBO(CboCCorrente, "Selecione uma Conta Corrente.") Then Exit Sub
@@ -2922,6 +3019,7 @@ Private Sub CmdExportacao_Click()
              If TDBGrid1.Columns("CPF/CNPJ Contribuinte").Value = "" _
                 Or TDBGrid1.Columns("Nº Bloqueto").Value = "" _
                 Or Len(TDBGrid1.Columns("Nº Bloqueto").Value) < 48 _
+                Or TDBGrid1.Columns("Cod GPS/Receita").Value = "" _
                 Or TDBGrid1.Columns("Ident. FGTS").Value = "" Then
                 MsgBox "Verifique se os campos CPF/CNPJ Contribuinte, Nº Bloqueto ou Ident. FGTS foram informados para o Proc. Pagto.: " + TDBGrid1.Columns("Proc. Pagto.").Value & ". O campo Nº Bloqueto deve conter 48 caracteres.", vbInformation + vbOKOnly, "ATENÇÃO"
                 TDBGrid1.SetFocus
@@ -2933,6 +3031,14 @@ Private Sub CmdExportacao_Click()
                 Or TDBGrid1.Columns("CPF/CNPJ Contribuinte").Value = "" _
                 Or TDBGrid1.Columns("Vlr Mora").Value = "" Then
                 MsgBox "Verifique se os campos Cód. GPS/Receita, CPF/CNPJ Contribuinte ou Vlr Mora foram informados para o Proc. Pagto.: " + TDBGrid1.Columns("Proc. Pagto.").Value, vbInformation + vbOKOnly, "ATENÇÃO"
+                TDBGrid1.SetFocus
+                Exit Sub
+            End If
+            XLB_SELECIONADO = True
+        ElseIf TDBGrid1.Columns("Exp.").Value <> "0" And Mid(TDBGrid1.Columns("Forma Pagto.").Value, 1, 2) = "45" Then
+            If TDBGrid1.Columns("focl_tx_tipochavepix").Value = "" _
+                Or TDBGrid1.Columns("focl_tx_chavepix").Value = "" Then
+                MsgBox "Verifique se os campos tipo chave pix e chave pix foram informados para o Proc. Pagto.: " + TDBGrid1.Columns("Proc. Pagto.").Value, vbInformation + vbOKOnly, "ATENÇÃO"
                 TDBGrid1.SetFocus
                 Exit Sub
             End If
@@ -3055,13 +3161,18 @@ Private Sub CmdExportacao_Click()
                 XLT_TIPOPAGTO = 22
             End If
             
+            If XLT_FORMAPAGTO = 45 Then
+                XLT_TIPOPAGTO = 20
+            End If
+            
             'Forma de pagamento
             XLT_TEXTO = XLT_TEXTO & XLT_TIPOPAGTO & XLT_FORMAPAGTO
              
             'VERSÃO DO LAYOUT
              If XLT_FORMAPAGTO = "13" Or XLT_FORMAPAGTO = "16" Or XLT_FORMAPAGTO = "17" Or XLT_FORMAPAGTO = "91" _
                Or XLT_FORMAPAGTO = "18" Or XLT_FORMAPAGTO = "19" Or XLT_FORMAPAGTO = "21" Or XLT_FORMAPAGTO = "22" _
-               Or XLT_FORMAPAGTO = "25" Or XLT_FORMAPAGTO = "35" Or XLT_FORMAPAGTO = "30" Or XLT_FORMAPAGTO = "31" Then
+               Or XLT_FORMAPAGTO = "25" Or XLT_FORMAPAGTO = "35" Or XLT_FORMAPAGTO = "30" Or XLT_FORMAPAGTO = "31" _
+               Or XLT_FORMAPAGTO = "45" Then
                 XLT_TEXTO = XLT_TEXTO & "030"
              Else
                 XLT_TEXTO = XLT_TEXTO & "040"
@@ -3100,7 +3211,8 @@ Private Sub CmdExportacao_Click()
                     
                      If Mid(TDBGrid1.Columns("Forma Pagto.").Value, 1, 2) <= 10 Or _
                         Mid(TDBGrid1.Columns("Forma Pagto.").Value, 1, 2) = 41 Or _
-                        Mid(TDBGrid1.Columns("Forma Pagto.").Value, 1, 2) = 43 Then
+                        Mid(TDBGrid1.Columns("Forma Pagto.").Value, 1, 2) = 43 Or _
+                        Mid(TDBGrid1.Columns("Forma Pagto.").Value, 1, 2) = 45 Then
                     
                         If TDBGrid1.Columns("TipoForn").Value = "J" _
                             Or TDBGrid1.Columns("TipoForn").Value = "3" _
@@ -3195,8 +3307,8 @@ Private Sub CmdExportacao_Click()
                                     "3" & _
                                     Format(XLI_NUMREG, "00000") & _
                                     "A" & _
-                                    XLT_CONTCPFCGC & _
                                     "000" & _
+                                    "009" & _
                                     XLT_BANCO & _
                                     XLT_AGENCONTA & Space(20 - Len(XLT_AGENCONTA)) & _
                                     Mid(TDBGrid1.Columns("Fornecedor").Value, 1, 30) & _
@@ -3204,8 +3316,11 @@ Private Sub CmdExportacao_Click()
                                     TDBGrid1.Columns("Proc. Pagto.").Value & _
                                     Space(20 - Len(TDBGrid1.Columns("Proc. Pagto.").Value)) & _
                                     Format(TDBGrid1.Columns("Venc."), "ddMMyyyy") & _
-                                    "REA" & _
-                                    "000000000000000" & _
+                                    "REA"
+                        XLT_TEXTO = XLT_TEXTO & _
+                                    "00000000" & _
+                                    "04" & _
+                                    "00000" & _
                                     Format((xlf_valor * 100), "000000000000000") & _
                                     Space(15) & Space(5) & _
                                     Format(TDBGrid1.Columns("Venc."), "ddMMyyyy") & _
@@ -3216,6 +3331,49 @@ Private Sub CmdExportacao_Click()
                                     IIf(Len(Mid(TDBGrid1.Columns("Finalidade TED").Value, 1, 5)) > 0, Mid(TDBGrid1.Columns("Finalidade TED").Value, 1, 5), Space(5)) & Space(5) & _
                                     Mid(TDBGrid1.Columns("Aviso").Value, 1, 1) + Space(10)
                         Print #1, funTiraAcento(XLT_TEXTO, True)
+                        
+                        'TIPO CHAVE PIX
+                        '01 - Telefone
+                        '02 - E-mail
+                        '03 - CPF/CNPJ
+                        '04 - Chave Aleatoria
+                        'REGISTRO DETALHE B PARA TRANSFERÊNCIA VIA PIX
+                        If Mid(TDBGrid1.Columns("Forma Pagto.").Value, 1, 2) = "45" Then
+                            XLT_TIPO_CHAVE_PIX = Mid(TDBGrid1.Columns("focl_tx_tipochavepix").Value, 1, 2)
+                            XLT_CHAVE_PIX = TDBGrid1.Columns("focl_tx_chavepix").Value
+                            XLI_QTDREGLOTE = XLI_QTDREGLOTE + 1
+                            XLI_QTDREGARQ = XLI_QTDREGARQ + 1
+                            'XLT_CGC_CEDENTE = TDBGrid1.Columns("CGC_CPF").Value
+                            
+                            If TDBGrid1.Columns("TipoForn").Value = "F" Then
+                                XLT_CGC_CEDENTE = Format(Mid(TDBGrid1.Columns("CGC_CPF").Value, 1, 3) + _
+                                    Mid(TDBGrid1.Columns("CGC_CPF").Value, 5, 3) + _
+                                    Mid(TDBGrid1.Columns("CGC_CPF").Value, 9, 3) + _
+                                    Mid(TDBGrid1.Columns("CGC_CPF").Value, 13, 2), "00000000000000")
+                            Else
+                                XLT_CGC_CEDENTE = Mid(TDBGrid1.Columns("CGC_CPF").Value, 1, 2) + _
+                                    Mid(TDBGrid1.Columns("CGC_CPF").Value, 4, 3) + _
+                                    Mid(TDBGrid1.Columns("CGC_CPF").Value, 8, 3) + _
+                                    Mid(TDBGrid1.Columns("CGC_CPF").Value, 12, 4) + _
+                                    Mid(TDBGrid1.Columns("CGC_CPF").Value, 17, 2)
+                            End If
+                            
+                            XLT_TEXTO = Format(DatContaCorrente.Recordset.Fields!banc_cd_codigo, "000") & _
+                            Format(XLI_LOTE, "0000") & _
+                            "3" & _
+                            Format(XLI_NUMREG, "00000") & _
+                            "B" & _
+                            XLT_TIPO_CHAVE_PIX & _
+                            Space(1) & _
+                            XLT_TIPOFORN & _
+                            Format(XLT_CGC_CEDENTE, "00000000000000") & _
+                            Space(30) & _
+                            Space(65) & _
+                            Mid(XLT_CHAVE_PIX, 1, 100) & Space(100 - Len(Mid(XLT_CHAVE_PIX, 1, 100))) & _
+                            Space(3) & _
+                            Space(10)
+                            Print #1, funTiraAcento(XLT_TEXTO, True)
+                        End If
                         '********************************************************************************************************************
                         
                         If Mid(TDBGrid1.Columns("Aviso").Value, 1, 1) <> 0 Then
@@ -3574,7 +3732,7 @@ Private Sub CmdExportacao_Click()
                             '39 - 46 Período de apuração
                             XLT_TEXTO = XLT_TEXTO & _
                                         "03" & _
-                                        TDBGrid1.Columns("Cod GPS/Receita").Value & _
+                                        "6106" & _
                                         "2" & _
                                         Format(XLT_CPFCNPJCONTRIBUINTE, "00000000000000") & _
                                         Format(TDBGrid1.Columns("Competência").Value, "ddMMyyyy")
@@ -3659,7 +3817,7 @@ Private Sub CmdExportacao_Click()
                             '166 - 195 Complemneto do Registro
                             XLT_TEXTO = XLT_TEXTO & _
                                         "11" & _
-                                        TDBGrid1.Columns("Cod GPS/Receita").Value & _
+                                        Format(TDBGrid1.Columns("Cod GPS/Receita").Value, "0000") & _
                                         "1" & _
                                         Format(XLT_CPFCNPJCONTRIBUINTE, "00000000000000") & _
                                         TDBGrid1.Columns("Nº Bloqueto").Value & _
@@ -4346,7 +4504,10 @@ XFT_SQL = XFT_SQL & _
             "       '' as VALORRECEITAACUMULADA_DAS, " & _
             "       '' as VALORPERCACUMULADO_DAS, " & _
             "       '' as VALORMULTA, " & _
-            "       '' as IDENTFGTS " & _
+            "       '' as IDENTFGTS, "
+XFT_SQL = XFT_SQL & _
+            "       focl_tx_tipochavepix , " & _
+            "       focl_tx_chavepix  " & _
             "FROM ConsFINExpBanco " & XLT_CONDICAO & " ORDER BY dupl_dt_vencimento, focl_tx_RazaoSocial"
                 
     subCarregaVetor XFT_SQL, Array("dupl_dt_vencimento", "EXP", "Parcela", _
@@ -4355,7 +4516,7 @@ XFT_SQL = XFT_SQL & _
                     "banc_cd_Codigo", "bafo_cd_Agencia", "bafo_nr_Conta", "bafo_nr_Dac", _
                     "focl_tx_Tipo", "focl_tx_CGCCPF", "focl_cd_FornCli", "nofi_tx_historico", _
                     "CODRECEITA", "CPFCNPJCONTRIBUINTE", "nofi_dt_entrada", "dupl_vl_valor", "VALOROUTRASENTIDADES", _
-                    "VALORRECEITAACUMULADA_DAS", "VALORPERCACUMULADO_DAS", "VALORMULTA", "IDENTFGTS"), Vetor1, TDBGrid1
+                    "VALORRECEITAACUMULADA_DAS", "VALORPERCACUMULADO_DAS", "VALORMULTA", "IDENTFGTS", "focl_tx_tipochavepix", "focl_tx_chavepix"), Vetor1, TDBGrid1
     
     subCarregaVariaveis XFT_SQL
     
