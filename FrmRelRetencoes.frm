@@ -151,7 +151,7 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
-         Format          =   110886915
+         Format          =   112394243
          CurrentDate     =   37687.732337963
       End
       Begin MSComCtl2.DTPicker dtpFimEmissao 
@@ -166,7 +166,7 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
-         Format          =   110886915
+         Format          =   112394243
          CurrentDate     =   37687.7326273148
       End
       Begin VB.Label Label5 
@@ -216,7 +216,7 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
-         Format          =   110886915
+         Format          =   112394243
          CurrentDate     =   37687.7326273148
       End
       Begin MSComCtl2.DTPicker dtpFimPagamento 
@@ -231,7 +231,7 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
-         Format          =   110886915
+         Format          =   112394243
          CurrentDate     =   37687.7326273148
       End
       Begin VB.Label Label3 
@@ -331,7 +331,7 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "MM/yyyy"
          DateIsNull      =   -1  'True
-         Format          =   110886915
+         Format          =   112394243
          CurrentDate     =   37460
       End
       Begin VB.Label LblMesRecolhimento 
@@ -372,7 +372,7 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
-         Format          =   110886915
+         Format          =   112394243
          CurrentDate     =   37687.732337963
       End
       Begin MSComCtl2.DTPicker dtpFim 
@@ -387,7 +387,7 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
-         Format          =   110886915
+         Format          =   112394243
          CurrentDate     =   37687.7326273148
       End
       Begin VB.Label LblInicio 
@@ -960,7 +960,7 @@ Private Sub CmdImprimir_Click()
     End If
     
   'Status
-  If FraStatus.Enabled Then
+  If fraStatus.Enabled Then
     If (chkRecolhido.Value = 1) And (chkRecolher.Value <> 1) Then
       XGT_SELECAO = XGT_SELECAO & XGT_CONJUNCAO & "deen_dt_Recolhimento IS NOT NULL"
       XGT_CONJUNCAO = " AND "
@@ -1066,7 +1066,9 @@ Private Sub CmdImprimir_Click()
     
     XLT_SQL = "SELECT empr_tx_codigoCNO FROM empresas WHERE empr_cd_empresa = " & CStr(PCodEmpresa)
     SubQOpenRecordset XLO_REGISTRO, XLT_SQL, Estatico
-    PCEmpresaCNO = XLO_REGISTRO!empr_tx_codigoCNO
+    If XLO_REGISTRO!empr_tx_codigoCNO <> "" Then
+        PCEmpresaCNO = XLO_REGISTRO!empr_tx_codigoCNO
+    End If
     
     
   '----------Alteração: 02/09/2016 - Filipe Roger----------
@@ -1176,7 +1178,11 @@ Private Sub CmdImprimir_Click()
     .GetItemByName("FiltroStatus").Text = Chr(34) + XLT_FILTROSTATUS + Chr(34)
     .GetItemByName("FiltroIdentificador").Text = Chr(34) + FiltroIdentificador + Chr(34)
     .GetItemByName("CodEmpresa").Text = Chr(34) + CStr(PCodEmpresa) + Chr(34)
-    .GetItemByName("FiltroCNO").Text = Chr(34) + "CNO: " + CStr(PCEmpresaCNO) + Chr(34)
+    'Alteração: 23/09/2021 - Felipe Andrade - Incluído filtro por empresa, visto que somente Costa Andrade utiliza FiltroCNO no relatório (até o momento)
+    If UCase(PCliente) = "COSTA ANDRADE" Then
+        .GetItemByName("FiltroCNO").Text = Chr(34) + "CNO: " + CStr(PCEmpresaCNO) + Chr(34)
+    End If
+    '--------------------------------------------------------
     '----------Alteração: 02/09/2016 - Filipe Roger----------
     .GetItemByName("FiltroEmpresa").Text = Chr(34) & "Empresas: " & XLT_FILTROEMPRESA & Chr(34)
     '--------------------------------------------------------
@@ -1268,7 +1274,7 @@ Private Sub OptEntrada_Click()
   LblDarf.Enabled = False
   MskNumdocumento.Enabled = False
   MskNumdocumento.Text = ""
-  FraStatus.Enabled = False
+  fraStatus.Enabled = False
   'CboRetencao.Enabled = False
   CboIdentificador.Text = ""
 End Sub
@@ -1288,7 +1294,7 @@ Private Sub OptSaida_Click()
     CboFornecedor.Text = ""
     CboRetencao.Enabled = True
     LblDarf.Enabled = True
-    FraStatus.Enabled = True
+    fraStatus.Enabled = True
     MskNumdocumento.Enabled = True
     CboIdentificador.Text = ""
     
