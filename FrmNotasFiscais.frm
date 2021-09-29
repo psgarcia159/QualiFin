@@ -1574,7 +1574,7 @@ Begin VB.Form FrmNotasFiscais
                _ExtentY        =   556
                _Version        =   393216
                DateIsNull      =   -1  'True
-               Format          =   103022593
+               Format          =   112328705
                CurrentDate     =   37460
             End
             Begin MSComCtl2.DTPicker DtpPagamento 
@@ -1587,7 +1587,7 @@ Begin VB.Form FrmNotasFiscais
                _ExtentY        =   556
                _Version        =   393216
                CheckBox        =   -1  'True
-               Format          =   103022593
+               Format          =   112328705
                CurrentDate     =   37603
             End
             Begin VB.Label LblVencimento2 
@@ -1915,7 +1915,7 @@ Begin VB.Form FrmNotasFiscais
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   103022593
+            Format          =   112328705
             CurrentDate     =   37460
          End
          Begin MSDataListLib.DataCombo CboFornecedor 
@@ -1982,7 +1982,7 @@ Begin VB.Form FrmNotasFiscais
             _ExtentX        =   2249
             _ExtentY        =   556
             _Version        =   393216
-            Format          =   103022593
+            Format          =   112328705
             CurrentDate     =   37460
          End
          Begin VB.Label LblPrazo 
@@ -2468,7 +2468,7 @@ Begin VB.Form FrmNotasFiscais
                _Version        =   393216
                CheckBox        =   -1  'True
                DateIsNull      =   -1  'True
-               Format          =   103022593
+               Format          =   112328705
                CurrentDate     =   37460
             End
             Begin MSComCtl2.DTPicker DtpPagtoParcelaUnica 
@@ -2482,7 +2482,7 @@ Begin VB.Form FrmNotasFiscais
                _Version        =   393216
                CheckBox        =   -1  'True
                DateIsNull      =   -1  'True
-               Format          =   103022593
+               Format          =   112328705
                CurrentDate     =   37460
             End
             Begin Threed.SSCommand CmdEntMultiplas 
@@ -3075,7 +3075,7 @@ Begin VB.Form FrmNotasFiscais
             _ExtentY        =   556
             _Version        =   393216
             DateIsNull      =   -1  'True
-            Format          =   103022593
+            Format          =   112328705
             CurrentDate     =   37460
          End
          Begin VB.Label LblVlDesc 
@@ -12050,6 +12050,14 @@ Private Sub TabNotasFiscais_Click(PreviousTab As Integer)
         'subCarregaVetor Sql, Array("cere_cd_pcr", "cere_cd_estruturado", "plco_cd_conta", "plco_cd_codreduzido", "ValorDistrib", "percentual"), Vetor3, TDBGrid3
         Sql = "SELECT * FROM ConsFINDistribNota WHERE nofi_cd_notafiscal = " & Chave & " ORDER BY cere_cd_Estruturado"
         subCarregaVetor Sql, Array("cere_cd_pcr", "cere_cd_estruturado", "plco_cd_conta", "plco_cd_codreduzido", "ValorDistrib", "dist_vl_GlosaDevolucao", "dist_vl_valor", "percentual", "iden_cd_Projeto", "iden_tx_Descricao"), Vetor3, TDBGrid3
+        
+        '       Incluído por Felipe Andrade - 28/09/2021 - Carregando novamente o DatPcr e DatConta, para servir de fonte de dados do CboPcr2 eCboPlanoContas2
+        subConectarControleDadosNV DatPcr, "SELECT * FROM ConsGENCRcombo WHERE empr_cd_empresa = " & PCodEmpresa & " AND cere_tx_status = 'A' ORDER BY cere_cd_estruturado", Estatico
+            If EntSaida = "E" Then
+                subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' and (plco_tx_recdesp= 'R' or plco_tx_recdesp= 'G') AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
+            ElseIf EntSaida = "S" Then
+                subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' and (plco_tx_recdesp= 'D' or plco_tx_recdesp= 'G') AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
+            End If
         
         EntrouDist = True
         If Vetor3(0, 0) = Empty Then
