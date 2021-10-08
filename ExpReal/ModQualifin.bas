@@ -3325,7 +3325,7 @@ Sub SubProvisao(XLL_FATURA As Long, XLD_COMPETENCIA As Date)
                     Else
                         'Pega o código reduzido da conta Glosa do Sus
                        XGT_CONTAGLOSASUS = ""
-                       GetPrivateProfileString "BancoDeDados", "ContaGlosaSus", "", XGT_CONTAGLOSASUS, 7, App.path + "\QualiAdmFin.INI"
+                       GetPrivateProfileString "BancoDeDados", "ContaGlosaSus", "", XGT_CONTAGLOSASUS, 7, App.Path + "\QualiAdmFin.INI"
                        XGT_CONTAGLOSASUS = Trim(FunStrArqIni(XGT_CONTAGLOSASUS))
                         
                        XLT_SQL = "SELECT plco_cd_Conta FROM PlanoContas WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_cd_codreduzido = '" & Trim(XGT_CONTAGLOSASUS) & "'"
@@ -3737,7 +3737,7 @@ Sub subImprimePP(NumFat As Long, XLB_FATURA As Boolean)
   Dim ResNF As Object
   Dim ResProc As Object
   Dim XFatura As Long
-  Dim Qtd As Integer, X As Integer
+  Dim Qtd As Integer, x As Integer
   Dim XDtVenc As String, Xvalor As String
   Dim Xhistorico As String, Sql As String
   Dim XL0_RSSUBRELATORIO As ADODB.Recordset
@@ -3780,7 +3780,7 @@ Sub subImprimePP(NumFat As Long, XLB_FATURA As Boolean)
   'Inserção dos Registros de Duplicatas
   Sql = "SELECT * FROM ConsFINProcPagto WHERE nofi_nr_fatura = " & NumFat & " order by dupl_nr_duplicata"
   SubQOpenRecordset ResProc, Sql, Estatico
-  X = 1
+  x = 1
   Qtd = ResProc.RecordCount
   
   While Not ResProc.EOF
@@ -3790,9 +3790,9 @@ Sub subImprimePP(NumFat As Long, XLB_FATURA As Boolean)
           Xvalor = ResProc!dupl_vl_valor
           
           Sql = "INSERT INTO ProcPagto_Temp (prte_cd_Controle, prte_tx_descricao,prte_vl_valor,nofi_nr_fatura,prte_nr_parcela) " _
-              & "Values('" & XControle & "','" & Xhistorico & "'," & FunTrataFloat(Xvalor) & "," & XFatura & "," & X & ")"
+              & "Values('" & XControle & "','" & Xhistorico & "'," & FunTrataFloat(Xvalor) & "," & XFatura & "," & x & ")"
           Conexao.Execute Sql
-          X = X + 1
+          x = x + 1
           ResProc.MoveNext
   Wend
         
@@ -3902,12 +3902,12 @@ Sub subImprimePP(NumFat As Long, XLB_FATURA As Boolean)
   
   'Inicio da alteração para imprimir o relatório específico da APAE - Lucas Santiago 20.01.09
   If (UCase(PCliente) = "APAE") Then
-    Set XGR_RELATORIO = XGR_APLICACAO.OpenReport(App.path + "\Relatorios\ProcessoPagto_APAE.rpt")
+    Set XGR_RELATORIO = XGR_APLICACAO.OpenReport(App.Path + "\Relatorios\ProcessoPagto_APAE.rpt")
   'ElseIf (UCase(PCliente) = "COSTA ANDRADE" And Cont > 1) Then
   ElseIf (UCase(PCliente) = "COSTA ANDRADE") Then
-    Set XGR_RELATORIO = XGR_APLICACAO.OpenReport(App.path + "\Relatorios\ProcessoPagtoCA.rpt")
+    Set XGR_RELATORIO = XGR_APLICACAO.OpenReport(App.Path + "\Relatorios\ProcessoPagtoCA.rpt")
   Else
-    Set XGR_RELATORIO = XGR_APLICACAO.OpenReport(App.path + "\Relatorios\ProcessoPagto.rpt")
+    Set XGR_RELATORIO = XGR_APLICACAO.OpenReport(App.Path + "\Relatorios\ProcessoPagto.rpt")
   End If
   'Final da alteração da impressão do relatório específico da APAE
   
@@ -3923,10 +3923,10 @@ Sub subImprimePP(NumFat As Long, XLB_FATURA As Boolean)
     .GetItemByName("Empresa").Text = Chr(34) + PEmpresa + Chr(34)
     .GetItemByName("JaFoiImpresso").Text = Chr(34) + XLT_EXISTE + Chr(34)
     .GetItemByName("Distribuido").Text = Chr(34) + XLT_DISTRIBUIDO + Chr(34)
-    If (UCase(PCliente) = "APAE") Then
-        .GetItemByName("Emitente").Text = Chr(34) + XGT_USUARIO + Chr(34)
-        .GetItemByName("Cargo").Text = Chr(34) + XGT_CARGO + Chr(34)
-    End If
+'    If (UCase(PCliente) = "APAE") Then
+'        .GetItemByName("Emitente").Text = Chr(34) + XGT_USUARIO + Chr(34)
+'        .GetItemByName("Cargo").Text = Chr(34) + XGT_CARGO + Chr(34)
+'    End If
   End With
   FrmVisRelatoriosImprimeDireto.SubAlterarDataSource_Subrelatorios XGR_RELATORIO, XL0_RSSUBRELATORIO, "ProcPagto_Temp"
   FrmVisRelatoriosImprimeDireto.SubAlterarDataSource_Subrelatorios XGR_RELATORIO, XL0_RSSUBRELATORIO2, "ConsFINDistribCopiaCheque"
@@ -3945,7 +3945,7 @@ Sub subImprimePP(NumFat As Long, XLB_FATURA As Boolean)
       
     'Abre o relatório
     FrmVisRelatoriosImprimeDireto.Caption = "Anexo do Processo de Pagamento"
-    Set XLR_RELATORIOANEXO = XGR_APLICACAO.OpenReport(App.path + "\Relatorios\AnexoProcPagto.rpt")
+    Set XLR_RELATORIOANEXO = XGR_APLICACAO.OpenReport(App.Path + "\Relatorios\AnexoProcPagto.rpt")
   
     'Passa o recordset para o relatório
     XLR_RELATORIOANEXO.Database.SetDataSource XLO_RSRELATORIOANEXO, 3, 1
@@ -3970,7 +3970,7 @@ Sub subImprimePP(NumFat As Long, XLB_FATURA As Boolean)
             
       'Abre o relatório
       FrmVisRelatoriosImprimeDireto.Caption = "Relação de Notas da Fatura Nº " + CStr(NumFat)
-      Set XGR_RELATORIO = XGR_APLICACAO.OpenReport(App.path + "\Relatorios\RelNotasProcPagto.rpt")
+      Set XGR_RELATORIO = XGR_APLICACAO.OpenReport(App.Path + "\Relatorios\RelNotasProcPagto.rpt")
       
       'Passa o recordset para o relatório
       XGR_RELATORIO.Database.SetDataSource XGO_RSRELATORIO, 3, 1

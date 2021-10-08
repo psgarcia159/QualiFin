@@ -191,7 +191,11 @@ HelpContextID="0"
 CompatibleMode="0"
 MajorVer=7
 MinorVer=0
+<<<<<<< HEAD
 RevisionVer=69
+=======
+RevisionVer=70
+>>>>>>> remotes/origin/JS01_APAE_RELEASE_ORCADO_REALIZADO
 AutoIncrementVer=0
 ServerSupportFiles=0
 VersionComments="ajuste contas a pagar"

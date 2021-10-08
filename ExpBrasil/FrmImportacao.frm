@@ -115,11 +115,13 @@ Private Sub Form_Activate()
                 XLD_DATAPAG = (Mid(XLT_TEXTO, 155, 2) & "/" & Mid(XLT_TEXTO, 157, 2) & "/" & Mid(XLT_TEXTO, 161, 2))
                 XLF_VALORPAGO = (Mid(XLT_TEXTO, 163, 15) / 100)
             Else
-                XLT_TITULO = Left(Trim(Mid(XLT_TEXTO, 183, 20)), Len(Trim(Mid(XLT_TEXTO, 183, 20))) - 2)
-                XLT_TITULO = Trim(XLT_TITULO)
-                XLT_PARCELA = Right(Trim(Mid(XLT_TEXTO, 183, 20)), 1)
-                XLD_DATAPAG = (Mid(XLT_TEXTO, 145, 2) & "/" & Mid(XLT_TEXTO, 147, 2) & "/" & Mid(XLT_TEXTO, 151, 2))
-                XLF_VALORPAGO = (Mid(XLT_TEXTO, 153, 15) / 100)
+                If Mid(XLT_TEXTO, 14, 1) <> "B" Then
+                    XLT_TITULO = Left(Trim(Mid(XLT_TEXTO, 183, 20)), Len(Trim(Mid(XLT_TEXTO, 183, 20))) - 2)
+                    XLT_TITULO = Trim(XLT_TITULO)
+                    XLT_PARCELA = Right(Trim(Mid(XLT_TEXTO, 183, 20)), 1)
+                    XLD_DATAPAG = (Mid(XLT_TEXTO, 145, 2) & "/" & Mid(XLT_TEXTO, 147, 2) & "/" & Mid(XLT_TEXTO, 151, 2))
+                    XLF_VALORPAGO = (Mid(XLT_TEXTO, 153, 15) / 100)
+                End If
             End If
           
             If Mid(XLT_TEXTO, 231, 2) = "00" And (Mid(XLT_TEXTO, 14, 1) = "A" Or Mid(XLT_TEXTO, 14, 1) = "J") Then
@@ -158,8 +160,8 @@ Private Sub Form_Activate()
                         
                         If Not XLO_PARCELA.EOF Then
                             XLO_PARCELA!dupl_tx_status = "R"
-                            XLO_PARCELA!dupl_dt_pagRec = XLD_DATAPAG
-                            XLO_PARCELA!dupl_tx_DocPagRec = Mid(XGT_ARQUIVO, 1, Len(XGT_ARQUIVO) - 4) + Format(XLI_SEQUENCIA, "00")
+                            XLO_PARCELA!dupl_dt_pagrec = XLD_DATAPAG
+                            XLO_PARCELA!dupl_tx_docpagrec = Mid(XGT_ARQUIVO, 1, Len(XGT_ARQUIVO) - 4) + Format(XLI_SEQUENCIA, "00")
                             XLL_CODDUPL = XLO_PARCELA!dupl_cd_Duplicata
                         End If
                         

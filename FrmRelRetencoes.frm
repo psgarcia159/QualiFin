@@ -151,7 +151,11 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
+<<<<<<< HEAD
          Format          =   112394243
+=======
+         Format          =   122290179
+>>>>>>> remotes/origin/JS01_APAE_RELEASE_ORCADO_REALIZADO
          CurrentDate     =   37687.732337963
       End
       Begin MSComCtl2.DTPicker dtpFimEmissao 
@@ -166,7 +170,11 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
+<<<<<<< HEAD
          Format          =   112394243
+=======
+         Format          =   122290179
+>>>>>>> remotes/origin/JS01_APAE_RELEASE_ORCADO_REALIZADO
          CurrentDate     =   37687.7326273148
       End
       Begin VB.Label Label5 
@@ -216,7 +224,11 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
+<<<<<<< HEAD
          Format          =   112394243
+=======
+         Format          =   122290179
+>>>>>>> remotes/origin/JS01_APAE_RELEASE_ORCADO_REALIZADO
          CurrentDate     =   37687.7326273148
       End
       Begin MSComCtl2.DTPicker dtpFimPagamento 
@@ -231,7 +243,11 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
+<<<<<<< HEAD
          Format          =   112394243
+=======
+         Format          =   122290179
+>>>>>>> remotes/origin/JS01_APAE_RELEASE_ORCADO_REALIZADO
          CurrentDate     =   37687.7326273148
       End
       Begin VB.Label Label3 
@@ -331,7 +347,11 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "MM/yyyy"
          DateIsNull      =   -1  'True
+<<<<<<< HEAD
          Format          =   112394243
+=======
+         Format          =   122290179
+>>>>>>> remotes/origin/JS01_APAE_RELEASE_ORCADO_REALIZADO
          CurrentDate     =   37460
       End
       Begin VB.Label LblMesRecolhimento 
@@ -372,7 +392,11 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
+<<<<<<< HEAD
          Format          =   112394243
+=======
+         Format          =   122290179
+>>>>>>> remotes/origin/JS01_APAE_RELEASE_ORCADO_REALIZADO
          CurrentDate     =   37687.732337963
       End
       Begin MSComCtl2.DTPicker dtpFim 
@@ -387,7 +411,11 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
+<<<<<<< HEAD
          Format          =   112394243
+=======
+         Format          =   122290179
+>>>>>>> remotes/origin/JS01_APAE_RELEASE_ORCADO_REALIZADO
          CurrentDate     =   37687.7326273148
       End
       Begin VB.Label LblInicio 
@@ -1031,19 +1059,19 @@ Private Sub CmdImprimir_Click()
     
     'Base Retenções
     XLT_Retencoes = "("
-    If chkIRRF.Value = Checked Then
+    If ChkIrrf.Value = Checked Then
         XLT_Retencoes = XLT_Retencoes & PreencheBaseFiltro(XLT_Retencoes, "2")
     End If
-    If chkINSS.Value = Checked Then
+    If ChkInss.Value = Checked Then
         XLT_Retencoes = XLT_Retencoes & PreencheBaseFiltro(XLT_Retencoes, "3")
     End If
-    If chkPis.Value = Checked Then
+    If ChkPIS.Value = Checked Then
         XLT_Retencoes = XLT_Retencoes & PreencheBaseFiltro(XLT_Retencoes, "4")
     End If
-    If chkCofins.Value = Checked Then
+    If ChkCofins.Value = Checked Then
         XLT_Retencoes = XLT_Retencoes & PreencheBaseFiltro(XLT_Retencoes, "5")
     End If
-    If chkCsll.Value = Checked Then
+    If ChkCSLL.Value = Checked Then
         XLT_Retencoes = XLT_Retencoes & PreencheBaseFiltro(XLT_Retencoes, "6")
     End If
     XLT_Retencoes = XLT_Retencoes & ")"
@@ -1066,7 +1094,11 @@ Private Sub CmdImprimir_Click()
     
     XLT_SQL = "SELECT empr_tx_codigoCNO FROM empresas WHERE empr_cd_empresa = " & CStr(PCodEmpresa)
     SubQOpenRecordset XLO_REGISTRO, XLT_SQL, Estatico
+<<<<<<< HEAD
     If XLO_REGISTRO!empr_tx_codigoCNO <> "" Then
+=======
+    If (Not (IsNull(XLO_REGISTRO!empr_tx_codigoCNO))) Then
+>>>>>>> remotes/origin/JS01_APAE_RELEASE_ORCADO_REALIZADO
         PCEmpresaCNO = XLO_REGISTRO!empr_tx_codigoCNO
     End If
     
