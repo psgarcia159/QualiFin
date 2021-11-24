@@ -1,10 +1,10 @@
 VERSION 5.00
-Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "COMDLG32.OCX"
-Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "MSMASK32.OCX"
+Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "comdlg32.ocx"
+Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "msmask32.ocx"
 Object = "{0D623638-DBA2-11D1-B5DF-0060976089D0}#7.0#0"; "tdbg7.ocx"
 Object = "{0BA686C6-F7D3-101A-993E-0000C0EF6F5E}#1.0#0"; "THREED32.OCX"
-Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "MSADODC.OCX"
-Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "MSDATLST.OCX"
+Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "msadodc.ocx"
+Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "msdatlst.ocx"
 Object = "{DEF7CADD-83C0-11D0-A0F1-00A024703500}#7.0#0"; "todg7.ocx"
 Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "MSCOMCT2.OCX"
 Begin VB.Form TelaNotasFiscais 
@@ -69,7 +69,7 @@ Begin VB.Form TelaNotasFiscais
          _ExtentY        =   556
          _Version        =   393216
          DateIsNull      =   -1  'True
-         Format          =   99549185
+         Format          =   116129793
          CurrentDate     =   37460
       End
       Begin VB.CommandButton cmdConfirmarCancelamento 
@@ -341,7 +341,7 @@ Begin VB.Form TelaNotasFiscais
          _ExtentY        =   556
          _Version        =   393216
          DateIsNull      =   -1  'True
-         Format          =   99549185
+         Format          =   116129793
          CurrentDate     =   37460
       End
       Begin MSAdodcLib.Adodc DatTipoDoc 
@@ -1423,9 +1423,9 @@ Begin VB.Form TelaNotasFiscais
    Begin TrueOleDBGrid70.TDBGrid TDBGrid1 
       Bindings        =   "TelaNotasFiscais.frx":0622
       Height          =   3435
-      Left            =   60
+      Left            =   0
       TabIndex        =   13
-      Top             =   15
+      Top             =   0
       Width           =   8790
       _ExtentX        =   15505
       _ExtentY        =   6059
@@ -1534,7 +1534,12 @@ Begin VB.Form TelaNotasFiscais
       Columns(15).Caption=   "Provisao"
       Columns(15).DataField=   "Provisao"
       Columns(15)._PropDict=   "_MaxComboItems,516,2;_VlistStyle,514,3"
-      Columns.Count   =   16
+      Columns(16)._VlistStyle=   0
+      Columns(16)._MaxComboItems=   5
+      Columns(16).Caption=   "Nº Chamado"
+      Columns(16).DataField=   "nofi_nr_chamado"
+      Columns(16)._PropDict=   "_MaxComboItems,516,2;_VlistStyle,514,3"
+      Columns.Count   =   17
       Splits(0)._UserFlags=   0
       Splits(0).ExtendRightColumn=   -1  'True
       Splits(0).Locked=   -1  'True
@@ -1545,7 +1550,7 @@ Begin VB.Form TelaNotasFiscais
       Splits(0).DividerColor=   12632256
       Splits(0).SpringMode=   0   'False
       Splits(0)._PropDict=   "_ColumnProps,515,0;_UserFlags,518,3"
-      Splits(0)._ColumnProps(0)=   "Columns.Count=16"
+      Splits(0)._ColumnProps(0)=   "Columns.Count=17"
       Splits(0)._ColumnProps(1)=   "Column(0).Width=2090"
       Splits(0)._ColumnProps(2)=   "Column(0).DividerColor=0"
       Splits(0)._ColumnProps(3)=   "Column(0)._WidthInPix=2011"
@@ -1669,6 +1674,14 @@ Begin VB.Form TelaNotasFiscais
       Splits(0)._ColumnProps(121)=   "Column(15).WrapText=1"
       Splits(0)._ColumnProps(122)=   "Column(15).Order=16"
       Splits(0)._ColumnProps(123)=   "Column(15)._MinWidth=-1"
+      Splits(0)._ColumnProps(124)=   "Column(16).Width=2725"
+      Splits(0)._ColumnProps(125)=   "Column(16).DividerColor=0"
+      Splits(0)._ColumnProps(126)=   "Column(16)._WidthInPix=2646"
+      Splits(0)._ColumnProps(127)=   "Column(16)._EditAlways=0"
+      Splits(0)._ColumnProps(128)=   "Column(16)._ColStyle=20"
+      Splits(0)._ColumnProps(129)=   "Column(16).WrapText=1"
+      Splits(0)._ColumnProps(130)=   "Column(16).Order=17"
+      Splits(0)._ColumnProps(131)=   "Column(16)._MinWidth=1"
       Splits.Count    =   1
       PrintInfos(0)._StateFlags=   3
       PrintInfos(0).Name=   "piInternal 0"
@@ -1791,27 +1804,31 @@ Begin VB.Form TelaNotasFiscais
       _StyleDefs(97)  =   "Splits(0).Columns(15).HeadingStyle:id=91,.parent=14"
       _StyleDefs(98)  =   "Splits(0).Columns(15).FooterStyle:id=92,.parent=15"
       _StyleDefs(99)  =   "Splits(0).Columns(15).EditorStyle:id=93,.parent=17"
-      _StyleDefs(100) =   "Named:id=33:Normal"
-      _StyleDefs(101) =   ":id=33,.parent=0"
-      _StyleDefs(102) =   "Named:id=34:Heading"
-      _StyleDefs(103) =   ":id=34,.parent=33,.valignment=2,.bgcolor=&H8000000F&,.fgcolor=&H80000012&"
-      _StyleDefs(104) =   ":id=34,.wraptext=-1"
-      _StyleDefs(105) =   "Named:id=35:Footing"
-      _StyleDefs(106) =   ":id=35,.parent=33,.valignment=2,.bgcolor=&H8000000F&,.fgcolor=&H80000012&"
-      _StyleDefs(107) =   "Named:id=36:Selected"
-      _StyleDefs(108) =   ":id=36,.parent=33,.bgcolor=&H8000000D&,.fgcolor=&H8000000E&"
-      _StyleDefs(109) =   "Named:id=37:Caption"
-      _StyleDefs(110) =   ":id=37,.parent=34,.alignment=2"
-      _StyleDefs(111) =   "Named:id=38:HighlightRow"
-      _StyleDefs(112) =   ":id=38,.parent=33,.bgcolor=&H8000000D&,.fgcolor=&H8000000E&"
-      _StyleDefs(113) =   "Named:id=39:EvenRow"
-      _StyleDefs(114) =   ":id=39,.parent=33,.bgcolor=&HFFFF00&"
-      _StyleDefs(115) =   "Named:id=40:OddRow"
-      _StyleDefs(116) =   ":id=40,.parent=33"
-      _StyleDefs(117) =   "Named:id=41:RecordSelector"
-      _StyleDefs(118) =   ":id=41,.parent=34"
-      _StyleDefs(119) =   "Named:id=42:FilterBar"
-      _StyleDefs(120) =   ":id=42,.parent=33"
+      _StyleDefs(100) =   "Splits(0).Columns(16).Style:id=102,.parent=13"
+      _StyleDefs(101) =   "Splits(0).Columns(16).HeadingStyle:id=99,.parent=14"
+      _StyleDefs(102) =   "Splits(0).Columns(16).FooterStyle:id=100,.parent=15"
+      _StyleDefs(103) =   "Splits(0).Columns(16).EditorStyle:id=101,.parent=17"
+      _StyleDefs(104) =   "Named:id=33:Normal"
+      _StyleDefs(105) =   ":id=33,.parent=0"
+      _StyleDefs(106) =   "Named:id=34:Heading"
+      _StyleDefs(107) =   ":id=34,.parent=33,.valignment=2,.bgcolor=&H8000000F&,.fgcolor=&H80000012&"
+      _StyleDefs(108) =   ":id=34,.wraptext=-1"
+      _StyleDefs(109) =   "Named:id=35:Footing"
+      _StyleDefs(110) =   ":id=35,.parent=33,.valignment=2,.bgcolor=&H8000000F&,.fgcolor=&H80000012&"
+      _StyleDefs(111) =   "Named:id=36:Selected"
+      _StyleDefs(112) =   ":id=36,.parent=33,.bgcolor=&H8000000D&,.fgcolor=&H8000000E&"
+      _StyleDefs(113) =   "Named:id=37:Caption"
+      _StyleDefs(114) =   ":id=37,.parent=34,.alignment=2"
+      _StyleDefs(115) =   "Named:id=38:HighlightRow"
+      _StyleDefs(116) =   ":id=38,.parent=33,.bgcolor=&H8000000D&,.fgcolor=&H8000000E&"
+      _StyleDefs(117) =   "Named:id=39:EvenRow"
+      _StyleDefs(118) =   ":id=39,.parent=33,.bgcolor=&HFFFF00&"
+      _StyleDefs(119) =   "Named:id=40:OddRow"
+      _StyleDefs(120) =   ":id=40,.parent=33"
+      _StyleDefs(121) =   "Named:id=41:RecordSelector"
+      _StyleDefs(122) =   ":id=41,.parent=34"
+      _StyleDefs(123) =   "Named:id=42:FilterBar"
+      _StyleDefs(124) =   ":id=42,.parent=33"
    End
    Begin MSDataListLib.DataCombo cboLocalizar 
       Bindings        =   "TelaNotasFiscais.frx":0637

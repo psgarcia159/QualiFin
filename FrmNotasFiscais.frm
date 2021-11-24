@@ -1,29 +1,29 @@
 VERSION 5.00
-Object = "{BDC217C8-ED16-11CD-956C-0000C04E4C0A}#1.1#0"; "TABCTL32.OCX"
-Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "COMDLG32.OCX"
-Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "MSMASK32.OCX"
+Object = "{BDC217C8-ED16-11CD-956C-0000C04E4C0A}#1.1#0"; "tabctl32.ocx"
+Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "comdlg32.ocx"
+Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "msmask32.ocx"
 Object = "{0D623638-DBA2-11D1-B5DF-0060976089D0}#7.0#0"; "tdbg7.ocx"
 Object = "{0BA686C6-F7D3-101A-993E-0000C0EF6F5E}#1.0#0"; "THREED32.OCX"
-Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "MSADODC.OCX"
-Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "MSDATLST.OCX"
+Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "msadodc.ocx"
+Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "msdatlst.ocx"
 Object = "{DEF7CADD-83C0-11D0-A0F1-00A024703500}#7.0#0"; "todg7.ocx"
 Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "MSCOMCT2.OCX"
 Begin VB.Form FrmNotasFiscais 
    Caption         =   "Cadastro de Contas a Pagar"
-   ClientHeight    =   6795
+   ClientHeight    =   7260
    ClientLeft      =   60
    ClientTop       =   1305
    ClientWidth     =   10065
    LinkTopic       =   "Form1"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   ScaleHeight     =   6795
+   ScaleHeight     =   7260
    ScaleWidth      =   10065
    StartUpPosition =   1  'CenterOwner
    Begin MSAdodcLib.Adodc DatContaContabilCredito 
       Height          =   495
       Left            =   6360
-      Top             =   5520
+      Top             =   5880
       Visible         =   0   'False
       Width           =   2415
       _ExtentX        =   4260
@@ -89,7 +89,7 @@ Begin VB.Form FrmNotasFiscais
       Height          =   255
       Left            =   120
       TabIndex        =   156
-      Top             =   6120
+      Top             =   6480
       Width           =   1815
    End
    Begin VB.CheckBox ChkDistribuicao 
@@ -108,17 +108,17 @@ Begin VB.Form FrmNotasFiscais
       Height          =   255
       Left            =   120
       TabIndex        =   57
-      Top             =   5835
+      Top             =   6195
       Width           =   1815
    End
    Begin TabDlg.SSTab TabNotasFiscais 
-      Height          =   5505
+      Height          =   5865
       Left            =   120
       TabIndex        =   60
       Top             =   0
       Width           =   9855
       _ExtentX        =   17383
-      _ExtentY        =   9710
+      _ExtentY        =   10345
       _Version        =   393216
       Tabs            =   4
       TabsPerRow      =   4
@@ -1574,7 +1574,7 @@ Begin VB.Form FrmNotasFiscais
                _ExtentY        =   556
                _Version        =   393216
                DateIsNull      =   -1  'True
-               Format          =   103022593
+               Format          =   116588545
                CurrentDate     =   37460
             End
             Begin MSComCtl2.DTPicker DtpPagamento 
@@ -1587,7 +1587,7 @@ Begin VB.Form FrmNotasFiscais
                _ExtentY        =   556
                _Version        =   393216
                CheckBox        =   -1  'True
-               Format          =   103022593
+               Format          =   116588545
                CurrentDate     =   37603
             End
             Begin VB.Label LblVencimento2 
@@ -1736,14 +1736,14 @@ Begin VB.Form FrmNotasFiscais
          Width           =   1080
       End
       Begin Threed.SSPanel PanNotasFiscais 
-         Height          =   1785
+         Height          =   2145
          Left            =   120
          TabIndex        =   61
-         Top             =   1035
+         Top             =   1080
          Width           =   9615
          _Version        =   65536
          _ExtentX        =   16960
-         _ExtentY        =   3149
+         _ExtentY        =   3784
          _StockProps     =   15
          BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
             Name            =   "MS Sans Serif"
@@ -1754,6 +1754,13 @@ Begin VB.Form FrmNotasFiscais
             Italic          =   0   'False
             Strikethrough   =   0   'False
          EndProperty
+         Begin VB.TextBox TxtChamado 
+            Height          =   315
+            Left            =   1440
+            TabIndex        =   176
+            Top             =   1680
+            Width           =   1335
+         End
          Begin VB.TextBox TxtHistorico 
             Height          =   315
             Left            =   1455
@@ -1915,7 +1922,7 @@ Begin VB.Form FrmNotasFiscais
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   103022593
+            Format          =   116588545
             CurrentDate     =   37460
          End
          Begin MSDataListLib.DataCombo CboFornecedor 
@@ -1982,8 +1989,25 @@ Begin VB.Form FrmNotasFiscais
             _ExtentX        =   2249
             _ExtentY        =   556
             _Version        =   393216
-            Format          =   103022593
+            Format          =   116588545
             CurrentDate     =   37460
+         End
+         Begin VB.Label LblNumChamado 
+            Caption         =   "Nº Chamado "
+            BeginProperty Font 
+               Name            =   "MS Sans Serif"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   700
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            Height          =   255
+            Left            =   240
+            TabIndex        =   175
+            Top             =   1680
+            Width           =   1215
          End
          Begin VB.Label LblPrazo 
             Alignment       =   1  'Right Justify
@@ -2319,7 +2343,7 @@ Begin VB.Form FrmNotasFiscais
          Height          =   2535
          Left            =   120
          TabIndex        =   72
-         Top             =   2880
+         Top             =   3240
          Width           =   9615
          _ExtentX        =   16960
          _ExtentY        =   4471
@@ -2468,7 +2492,7 @@ Begin VB.Form FrmNotasFiscais
                _Version        =   393216
                CheckBox        =   -1  'True
                DateIsNull      =   -1  'True
-               Format          =   103022593
+               Format          =   116588545
                CurrentDate     =   37460
             End
             Begin MSComCtl2.DTPicker DtpPagtoParcelaUnica 
@@ -2482,7 +2506,7 @@ Begin VB.Form FrmNotasFiscais
                _Version        =   393216
                CheckBox        =   -1  'True
                DateIsNull      =   -1  'True
-               Format          =   103022593
+               Format          =   116588545
                CurrentDate     =   37460
             End
             Begin Threed.SSCommand CmdEntMultiplas 
@@ -3075,7 +3099,7 @@ Begin VB.Form FrmNotasFiscais
             _ExtentY        =   556
             _Version        =   393216
             DateIsNull      =   -1  'True
-            Format          =   103022593
+            Format          =   116588545
             CurrentDate     =   37460
          End
          Begin VB.Label LblVlDesc 
@@ -4216,7 +4240,7 @@ Begin VB.Form FrmNotasFiscais
       Height          =   330
       Left            =   3840
       TabIndex        =   58
-      Top             =   5880
+      Top             =   6240
       Width           =   1365
       _Version        =   65536
       _ExtentX        =   2408
@@ -4237,7 +4261,7 @@ Begin VB.Form FrmNotasFiscais
       Height          =   330
       Left            =   5520
       TabIndex        =   59
-      Top             =   5880
+      Top             =   6240
       Width           =   1365
       _Version        =   65536
       _ExtentX        =   2408
@@ -4256,8 +4280,8 @@ Begin VB.Form FrmNotasFiscais
    End
    Begin MSAdodcLib.Adodc DatPcr 
       Height          =   330
-      Left            =   7560
-      Top             =   6240
+      Left            =   7680
+      Top             =   6600
       Visible         =   0   'False
       Width           =   2415
       _ExtentX        =   4260
@@ -4398,7 +4422,7 @@ Begin VB.Form FrmNotasFiscais
    Begin MSAdodcLib.Adodc DatBancoFornecedor 
       Height          =   330
       Left            =   8160
-      Top             =   5880
+      Top             =   6240
       Visible         =   0   'False
       Width           =   1815
       _ExtentX        =   3201
@@ -4444,9 +4468,9 @@ Begin VB.Form FrmNotasFiscais
    End
    Begin Threed.SSCommand CmdNovo 
       Height          =   330
-      Left            =   2160
+      Left            =   2280
       TabIndex        =   135
-      Top             =   5880
+      Top             =   6240
       Width           =   1365
       _Version        =   65536
       _ExtentX        =   2408
@@ -4657,8 +4681,8 @@ Begin VB.Form FrmNotasFiscais
    End
    Begin MSAdodcLib.Adodc DatFormaPagamento 
       Height          =   330
-      Left            =   5640
-      Top             =   6240
+      Left            =   5760
+      Top             =   6600
       Visible         =   0   'False
       Width           =   1815
       _ExtentX        =   3201
@@ -5145,6 +5169,8 @@ Sub HabilitaControles()
         txtHistorico.Enabled = True
         CmdLimparHistorico.Enabled = True
         LblValorLiquido1.Enabled = True
+        TxtChamado.Enabled = True
+
         
         TabNotasFiscais.TabEnabled(1) = False
         TabNotasFiscais.TabEnabled(2) = False
@@ -5196,6 +5222,8 @@ Sub HabilitaControles()
         txtHistorico.Enabled = True
         CmdLimparHistorico.Enabled = True
         LblValorLiquido1.Enabled = True
+        TxtChamado.Enabled = True
+        
         If XInserir = "I" Then
             ChkDistribuicao.Value = 0
         End If
@@ -5293,6 +5321,8 @@ Sub DesabilitaRealizado(XLT_DOCUMENTO As String, XLB_TRUEFALSE As Boolean)
         txtHistorico.Enabled = False
         CmdLimparHistorico.Enabled = False
         TabAuxiliar.Enabled = True
+        TxtChamado.Enabled = True
+    
         
         If XLT_DOCUMENTO = "Nota" Then
             ChkDistribuicao.Enabled = True
@@ -5564,6 +5594,10 @@ Sub PreencheCampos(XForm As String)
             TxtValor.Text = Format$(ResNota!nofi_vl_valor, "standard")
         End If
         
+        If Not IsNull(ResNota!nofi_nr_chamado) Then
+            TxtChamado.Text = ResNota!nofi_nr_chamado
+        End If
+        
     End If
     chkSigiloso.Value = IIf(Not IsNull(ResNota!nofi_bl_Sigiloso) And ResNota!nofi_bl_Sigiloso = True, 1, 0)
     ResNota.Close
@@ -5826,6 +5860,7 @@ Sub PrepararInsercao()
         txtHistorico.Text = ""
         CboHistorico.Text = ""
         LblValorLiquido1.Caption = ""
+        TxtChamado.Text = ""
         
         'TabAuxiliar (0)
         MskPcr.Mask = ""
@@ -8586,6 +8621,7 @@ Public Sub Grava()
             ResFormulario!nofi_nr_fatura = xNumFat
             ResFormulario!nofi_tx_tipofatura = XTipoFatura
             ResFormulario!empr_cd_empresa = PCodEmpresa
+            ResFormulario!nofi_nr_chamado = FunNulo(TxtChamado.Text)
             
              If chkSigiloso.Value = Checked Then
             ResFormulario!nofi_bl_Sigiloso = 1
@@ -8676,6 +8712,7 @@ Public Sub Grava()
         ResFormulario!nofi_nr_fatura = xNumFat
         ResFormulario!nofi_tx_tipofatura = XTipoFatura
         ResFormulario!empr_cd_empresa = PCodEmpresa
+        ResFormulario!nofi_nr_chamado = FunNuloVal(TxtChamado.Text)
         
          If chkSigiloso.Value = Checked Then
             ResFormulario!nofi_bl_Sigiloso = 1
@@ -9686,6 +9723,7 @@ Private Sub cmdGravar_Click()
             ResFormulario!nofi_nr_fatura = xNumFat
             ResFormulario!nofi_tx_tipofatura = XTipoFatura
             ResFormulario!empr_cd_empresa = PCodEmpresa
+            ResFormulario!nofi_nr_chamado = FunNuloVal(TxtChamado.Text)
             If (EntSaida = "S") And (PCliente = "QUALIDADOS") Then
                 ResFormulario!plco_cd_contacredito = DatContaContabilCredito.Recordset.Fields("plco_cd_conta")
             End If
@@ -9780,6 +9818,7 @@ Private Sub cmdGravar_Click()
         ResFormulario!nofi_nr_fatura = xNumFat
         ResFormulario!nofi_tx_tipofatura = XTipoFatura
         ResFormulario!empr_cd_empresa = PCodEmpresa
+        ResFormulario!nofi_nr_chamado = FunNuloVal(TxtChamado.Text)
         If (EntSaida = "S") And (PCliente = "QUALIDADOS") Then
             ResFormulario!plco_cd_contacredito = DatContaContabilCredito.Recordset.Fields("plco_cd_conta")
         End If
@@ -11428,6 +11467,10 @@ End Sub
 
 
 
+Private Sub Label4_Click()
+
+End Sub
+
 Private Sub MskConta_GotFocus()
     Call subSelecionaMSK(Mskconta)
 End Sub
@@ -12064,6 +12107,10 @@ End Sub
 
 
 
+
+Private Sub Text1_Change()
+
+End Sub
 
 Private Sub TxtCCorrente_GotFocus()
     Call subSelecionaTXT(TxtCCorrente)
