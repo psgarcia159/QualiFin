@@ -69,7 +69,7 @@ Begin VB.Form TelaNotasFiscais
          _ExtentY        =   556
          _Version        =   393216
          DateIsNull      =   -1  'True
-         Format          =   116129793
+         Format          =   44630017
          CurrentDate     =   37460
       End
       Begin VB.CommandButton cmdConfirmarCancelamento 
@@ -341,7 +341,7 @@ Begin VB.Form TelaNotasFiscais
          _ExtentY        =   556
          _Version        =   393216
          DateIsNull      =   -1  'True
-         Format          =   116129793
+         Format          =   44630017
          CurrentDate     =   37460
       End
       Begin MSAdodcLib.Adodc DatTipoDoc 
@@ -2016,7 +2016,7 @@ Begin VB.Form TelaNotasFiscais
          Height          =   285
          Left            =   5325
          TabIndex        =   9
-         Top             =   630
+         Top             =   600
          Width           =   1335
       End
       Begin VB.CommandButton CmdSair 
@@ -2932,7 +2932,7 @@ Private Sub subHabilitaBotoes()
     If TDBGrid1.Columns("Tipo Doc.") = "NOTA PROMISSÓRIA" Then
         CmdExcluir.Enabled = False
         CmdEstorno.Enabled = False
-        CmdCancela.Enabled = False
+        cmdCancela.Enabled = False
         CmdAlteraDistribuicao.Enabled = False
         CmdDevGlosa.Enabled = False
         CmdPPSequencia.Enabled = False
@@ -4877,6 +4877,7 @@ Private Sub CmdProcPagto_Click()
   Dim XL0_RSTABTEMP As ADODB.Recordset
   Dim XLT_TIPOPAG As String * 1
   Dim Cont As String ' Armazena a quantidade de parcelas.
+  Dim NumChamado As String
     
   '******************************************************************************************
   'Comum a todas as impressões
@@ -4908,6 +4909,8 @@ Private Sub CmdProcPagto_Click()
   'XLD_VALORBRUTO = FunTrataFloat(Adodc1.Recordset.Fields("nofi_vl_valor"))
   XLD_VALORBRUTO = 0
   
+  NumChamado = FunNuloVal(Adodc1.Recordset.Fields("nofi_nr_chamado"))
+  
   'Inserção dos Registros de Duplicatas
   Sql = "SELECT * FROM ConsFINProcPagto WHERE nofi_nr_fatura = " & NumFat & " order by dupl_nr_duplicata"
   SubQOpenRecordset ResProc, Sql, Estatico
@@ -4922,8 +4925,8 @@ Private Sub CmdProcPagto_Click()
     XFatura = ResProc!nofi_nr_fatura
     Xhistorico = ResProc!Historico
     Xvalor = ResProc!dupl_vl_valor
-    Sql = "INSERT INTO ProcPagto_Temp (prte_cd_Controle, prte_tx_descricao,prte_vl_valor,nofi_nr_fatura,prte_nr_parcela) " _
-        & "Values('" & XControle & "','" & FunTrataString(Xhistorico) & "'," & FunTrataFloat(Xvalor) & "," & XFatura & "," & x & ")"
+    Sql = "INSERT INTO ProcPagto_Temp (prte_cd_Controle, prte_tx_descricao,prte_vl_valor,nofi_nr_fatura,prte_nr_parcela, prte_nr_chamado) " _
+        & "Values('" & XControle & "','" & FunTrataString(Xhistorico) & "'," & FunTrataFloat(Xvalor) & "," & XFatura & "," & x & ",'" & FunTrataString(NumChamado) & "')"
     Conexao.Execute Sql
     x = x + 1
     XDtVenc = ResProc!dupl_dt_vencimento
@@ -4943,8 +4946,8 @@ Private Sub CmdProcPagto_Click()
     Xhistorico = FunNulo(ResProc!deac_tx_descricao)
     'Xvalor = ResProc!dude_vl_descacresc
     Xvalor = FunNulo(ResProc!DA)
-    Sql = "INSERT INTO ProcPagto_Temp (prte_cd_Controle, prte_tx_descricao,prte_vl_valor,nofi_nr_fatura) " _
-        & "Values('" & XControle & "','" & Xhistorico & "'," & FunTrataFloat(Xvalor) & "," & XFatura & ")"
+    Sql = "INSERT INTO ProcPagto_Temp (prte_cd_Controle, prte_tx_descricao,prte_vl_valor,nofi_nr_fatura, prte_nr_chamado) " _
+        & "Values('" & XControle & "','" & Xhistorico & "'," & FunTrataFloat(Xvalor) & "," & XFatura & ",'" & FunTrataString(NumChamado) & "')"
     Conexao.Execute Sql
     ResProc.MoveNext
   Loop
@@ -4959,8 +4962,8 @@ Private Sub CmdProcPagto_Click()
     XFatura = ResProc!nofi_nr_fatura
     Xhistorico = FunNulo(ResProc!desc_tx_descricao)
     Xvalor = FunNulo(ResProc!deen_vl_valor)
-    Sql = "INSERT INTO ProcPagto_Temp (prte_cd_Controle, prte_tx_descricao,prte_vl_valor,nofi_nr_fatura) " _
-        & "Values('" & XControle & "','" & Xhistorico & "'," & FunTrataFloat(Xvalor) & "," & XFatura & ")"
+    Sql = "INSERT INTO ProcPagto_Temp (prte_cd_Controle, prte_tx_descricao,prte_vl_valor,nofi_nr_fatura, prte_nr_chamado) " _
+        & "Values('" & XControle & "','" & Xhistorico & "'," & FunTrataFloat(Xvalor) & "," & XFatura & ",'" & FunTrataString(NumChamado) & "')"
     Conexao.Execute Sql
     ResProc.MoveNext
   Loop
@@ -4975,13 +4978,15 @@ Private Sub CmdProcPagto_Click()
     'XFatura = ResProc!nofi_nr_fatura
     Xhistorico = FunNulo(ResProc!nofi_tx_historico)
     Xvalor = FunNulo(ResProc!nofi_vl_valor)
-    Sql = "INSERT INTO ProcPagto_Temp (prte_cd_Controle, prte_tx_descricao,prte_vl_valor,nofi_nr_fatura) " _
-        & "Values('" & XControle & "','" & Xhistorico & "'," & FunTrataFloat(Xvalor) & "," & XFatura & ")"
+    NumChamado = FunNulo(ResProc!nofi_nr_chamado)
+    Sql = "INSERT INTO ProcPagto_Temp (prte_cd_Controle, prte_tx_descricao,prte_vl_valor,nofi_nr_fatura,prte_nr_chamado) " _
+        & "Values('" & XControle & "','" & Xhistorico & "'," & FunTrataFloat(Xvalor) & "," & XFatura & ",'" & FunTrataString(NumChamado) & "')"
     Conexao.Execute Sql
     ResProc.MoveNext
   Loop
   ResProc.Close
   Set ResProc = Nothing
+  
   
   'Verifica se Foi distribuído
   'SubQOpenRecordset ResNF, "SELECT nofi_tx_distribuir FROM NotasFiscais WHERE nofi_nr_Fatura = " & NumFat & "", Estatico
@@ -5098,6 +5103,7 @@ Private Sub CmdProcPagto_Click()
         .GetItemByName("Empresa").Text = Chr(34) + PEmpresa + Chr(34)
         .GetItemByName("JaFoiImpresso").Text = Chr(34) + XLT_EXISTE + Chr(34)
         .GetItemByName("Distribuido").Text = Chr(34) + XLT_DISTRIBUIDO + Chr(34)
+        .GetItemByName("NumChamado").Text = Chr(34) + NumChamado + Chr(34)
         If (UCase(PCliente) = "APAE") Then
             .GetItemByName("Emitente").Text = Chr(34) + XGT_USUARIO + Chr(34)
             .GetItemByName("Cargo").Text = Chr(34) + XGT_CARGO + Chr(34)
@@ -5489,7 +5495,7 @@ Private Sub TDBGrid1_RowColChange(LastRow As Variant, ByVal LastCol As Integer)
         If Adodc1.Recordset.Fields("tido_tx_Descricao") = "NOTA PROMISSÓRIA" Then
             CmdExcluir.Enabled = False
             CmdEstorno.Enabled = False
-            CmdCancela.Enabled = False
+            cmdCancela.Enabled = False
             CmdAlteraDistribuicao.Enabled = False
             CmdDevGlosa.Enabled = False
             CmdPPSequencia.Enabled = False
@@ -5497,7 +5503,7 @@ Private Sub TDBGrid1_RowColChange(LastRow As Variant, ByVal LastCol As Integer)
         Else
             CmdExcluir.Enabled = True
             CmdEstorno.Enabled = True
-            CmdCancela.Enabled = True
+            cmdCancela.Enabled = True
             CmdAlteraDistribuicao.Enabled = True
             CmdDevGlosa.Enabled = True
             CmdPPSequencia.Enabled = True

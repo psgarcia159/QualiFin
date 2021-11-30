@@ -1,8 +1,8 @@
 VERSION 5.00
-Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "COMDLG32.OCX"
+Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "comdlg32.ocx"
 Object = "{0BA686C6-F7D3-101A-993E-0000C0EF6F5E}#1.0#0"; "THREED32.OCX"
-Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "MSADODC.OCX"
-Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "MSDATLST.OCX"
+Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "msadodc.ocx"
+Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "msdatlst.ocx"
 Object = "{DEF7CADD-83C0-11D0-A0F1-00A024703500}#7.0#0"; "todg7.ocx"
 Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "MSCOMCT2.OCX"
 Begin VB.Form TelaDuplicatas 
@@ -120,7 +120,7 @@ Begin VB.Form TelaDuplicatas
             _ExtentY        =   556
             _Version        =   393216
             CustomFormat    =   "dd/MM/yy"
-            Format          =   146669569
+            Format          =   116064257
             CurrentDate     =   37460
          End
          Begin VB.Label LblTipoResiduo 
@@ -329,7 +329,7 @@ Begin VB.Form TelaDuplicatas
             _ExtentY        =   556
             _Version        =   393216
             CustomFormat    =   "dd/MM/yy"
-            Format          =   146669569
+            Format          =   116064257
             CurrentDate     =   37460
          End
          Begin MSAdodcLib.Adodc DatTipoDoc 
@@ -596,7 +596,7 @@ Begin VB.Form TelaDuplicatas
          _ExtentY        =   556
          _Version        =   393216
          DateIsNull      =   -1  'True
-         Format          =   146669569
+         Format          =   116064257
          CurrentDate     =   37460
       End
       Begin VB.Label LblEstorno 
@@ -855,7 +855,7 @@ Begin VB.Form TelaDuplicatas
          _ExtentY        =   556
          _Version        =   393216
          DateIsNull      =   -1  'True
-         Format          =   146669569
+         Format          =   116064257
          CurrentDate     =   37460
       End
       Begin VB.Label lblCancelamento 
@@ -1015,7 +1015,7 @@ Begin VB.Form TelaDuplicatas
             _ExtentY        =   556
             _Version        =   393216
             DateIsNull      =   -1  'True
-            Format          =   146669569
+            Format          =   116064257
             CurrentDate     =   37460
          End
          Begin VB.Label LblVencimento2 
@@ -1296,7 +1296,7 @@ Begin VB.Form TelaDuplicatas
          _ExtentY        =   556
          _Version        =   393216
          DateIsNull      =   -1  'True
-         Format          =   146669569
+         Format          =   116064257
          CurrentDate     =   37460
       End
       Begin MSDataListLib.DataCombo CboFormaPagamento 
@@ -1770,7 +1770,7 @@ Begin VB.Form TelaDuplicatas
          _ExtentY        =   556
          _Version        =   393216
          DateIsNull      =   -1  'True
-         Format          =   146669569
+         Format          =   116064257
          CurrentDate     =   37460
       End
       Begin VB.Label Label11 
