@@ -1574,7 +1574,7 @@ Begin VB.Form FrmNotasFiscais
                _ExtentY        =   556
                _Version        =   393216
                DateIsNull      =   -1  'True
-               Format          =   112328705
+               Format          =   82509825
                CurrentDate     =   37460
             End
             Begin MSComCtl2.DTPicker DtpPagamento 
@@ -1587,7 +1587,7 @@ Begin VB.Form FrmNotasFiscais
                _ExtentY        =   556
                _Version        =   393216
                CheckBox        =   -1  'True
-               Format          =   112328705
+               Format          =   82509825
                CurrentDate     =   37603
             End
             Begin VB.Label LblVencimento2 
@@ -1915,7 +1915,7 @@ Begin VB.Form FrmNotasFiscais
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   112328705
+            Format          =   82509825
             CurrentDate     =   37460
          End
          Begin MSDataListLib.DataCombo CboFornecedor 
@@ -1982,7 +1982,7 @@ Begin VB.Form FrmNotasFiscais
             _ExtentX        =   2249
             _ExtentY        =   556
             _Version        =   393216
-            Format          =   112328705
+            Format          =   82509825
             CurrentDate     =   37460
          End
          Begin VB.Label LblPrazo 
@@ -2468,7 +2468,7 @@ Begin VB.Form FrmNotasFiscais
                _Version        =   393216
                CheckBox        =   -1  'True
                DateIsNull      =   -1  'True
-               Format          =   112328705
+               Format          =   82509825
                CurrentDate     =   37460
             End
             Begin MSComCtl2.DTPicker DtpPagtoParcelaUnica 
@@ -2482,7 +2482,7 @@ Begin VB.Form FrmNotasFiscais
                _Version        =   393216
                CheckBox        =   -1  'True
                DateIsNull      =   -1  'True
-               Format          =   112328705
+               Format          =   82509825
                CurrentDate     =   37460
             End
             Begin Threed.SSCommand CmdEntMultiplas 
@@ -3075,7 +3075,7 @@ Begin VB.Form FrmNotasFiscais
             _ExtentY        =   556
             _Version        =   393216
             DateIsNull      =   -1  'True
-            Format          =   112328705
+            Format          =   82509825
             CurrentDate     =   37460
          End
          Begin VB.Label LblVlDesc 
@@ -5614,8 +5614,8 @@ Sub PreencheCampos(XForm As String)
     If Status = "0" Or XDistribuido = "N" Then 'É previsto ou não foi realizada distribuição e sim apropriação
         SubQOpenRecordset ResDist, "SELECT Distribuicao.*,PlanoContas.plco_cd_codreduzido, PlanoContas.plco_tx_desccontabil,CentroResultados.cere_cd_estruturado ,CentroResultados.cere_tx_descricao FROM ((Distribuicao LEFT JOIN PlanoContas ON Distribuicao.plco_cd_conta = PlanoContas.plco_cd_conta) LEFT JOIN CentroResultados ON Distribuicao.cere_cd_pcr = CentroResultados.cere_cd_pcr) where nofi_cd_notafiscal =" & Chave, "Estatico"
         If Not (ResDist.BOF And ResDist.EOF) Then
-            If (Len(Trim(ResDist!cere_cd_estruturado)) = Len(MskPcr.Mask)) Then
-                MskPcr.Text = ResDist!cere_cd_estruturado
+            If (Len(Trim(ResDist!cere_cd_Estruturado)) = Len(MskPcr.Mask)) Then
+                MskPcr.Text = ResDist!cere_cd_Estruturado
             Else
                 MskPcr.Mask = ""
                 MskPcr.Text = ""
@@ -5624,6 +5624,7 @@ Sub PreencheCampos(XForm As String)
                 MskPcr.Mask = pPCRmascara
             End If
            Mskconta.Text = ResDist!plco_cd_CodReduzido
+         
            CboPcr.BoundText = MskPcr.Text 'Inserido em 09/06/08 - Patrícia
            Verifica_DataEmissao 'Inserido em 31/07/08 - Larissa
            CboPlanoContas.BoundText = Mskconta.Text
@@ -6456,35 +6457,40 @@ Private Sub cboPlanoContasCredito_Change()
             cboPlanoContasCredito.SetFocus
             Exit Sub
         End If
-        XLT_VALORDIFFNOTA = CreditoDebitoCC()
+        
+    '******* Comentado para resolver problema de limpar o CR na tela *****
+    '*** 02-12-2021 | Dino                                           *****
+    '*** Solicitação de Marco Antônio, Cooddenador financeiro        *****
+    '*********************************************************************
+    '     XLT_VALORDIFFNOTA = CreditoDebitoCC()
         
         'inserido em 07/07/10 - Patrícia
-        If CboPcr.Text <> "" Then
-            SubQOpenRecordset XLO_CHECAR, "SELECT plco_cd_Conta FROM CR_CC where plco_cd_Conta = " & DatContaContabilCredito.Recordset.Fields("plco_cd_Conta") & " and cere_cd_pcr= " & DatPcr.Recordset.Fields("cere_cd_pcr"), Estatico
-            If Not (XLO_CHECAR.EOF) Then
-                subConectarControleDadosNV DatPcr, "SELECT * FROM ConsGENCRcombo WHERE empr_cd_empresa = " & PCodEmpresa & " AND cere_cd_Pcr IN (SELECT cere_cd_Pcr FROM CR_CC WHERE plco_cd_Conta = " & DatContaContabilCredito.Recordset.Fields("plco_cd_Conta") & ")" & " ORDER BY cere_cd_estruturado", Estatico
+    '    If CboPcr.Text <> "" Then
+    '       SubQOpenRecordset XLO_CHECAR, "SELECT plco_cd_Conta FROM CR_CC where plco_cd_Conta = " & DatContaContabilCredito.Recordset.Fields("plco_cd_Conta") & " and cere_cd_pcr= " & DatPcr.Recordset.Fields("cere_cd_pcr"), Estatico
+    '        If Not (XLO_CHECAR.EOF) Then
+    '            subConectarControleDadosNV DatPcr, "SELECT * FROM ConsGENCRcombo WHERE empr_cd_empresa = " & PCodEmpresa & " AND cere_cd_Pcr IN (SELECT cere_cd_Pcr FROM CR_CC WHERE plco_cd_Conta = " & DatContaContabilCredito.Recordset.Fields("plco_cd_Conta") & ")" & " ORDER BY cere_cd_estruturado", Estatico
 
-                If (CboPcr.BoundText <> "") Then
-                        'DatPcr.Recordset.Find ("cere_tx_descricao = '" & CboPcr.BoundText & "'")
-                        'Cássio 19/02/2013
-                        DatPcr.Recordset.Find ("DESCCOMBO = '" & CboPcr.BoundText & "'")
-                        If (DatPcr.Recordset.EOF) Then
-                            CboPcr.Text = ""
-                        End If
-                End If
-            End If
-            XLO_CHECAR.Close
-            Set XLO_CHECAR = Nothing
-        Else
-            SubQOpenRecordset XLO_CHECAR, "SELECT plco_cd_Conta FROM CR_CC where plco_cd_Conta = " & DatContaContabilCredito.Recordset.Fields("plco_cd_Conta"), Estatico
-            If Not (XLO_CHECAR.EOF) Then
-                subConectarControleDadosNV DatPcr, "SELECT * FROM ConsGENCRcombo WHERE empr_cd_empresa = " & PCodEmpresa & " AND cere_cd_Pcr IN (SELECT cere_cd_Pcr FROM CR_CC WHERE plco_cd_Conta = " & DatContaContabilCredito.Recordset.Fields("plco_cd_Conta") & ")" & " ORDER BY cere_cd_estruturado", Estatico
-            End If
-            XLO_CHECAR.Close
-            Set XLO_CHECAR = Nothing
+    '            If (CboPcr.BoundText <> "") Then
+    '                    'DatPcr.Recordset.Find ("cere_tx_descricao = '" & CboPcr.BoundText & "'")
+    '                    'Cássio 19/02/2013
+    '                    DatPcr.Recordset.Find ("DESCCOMBO = '" & CboPcr.BoundText & "'")
+    '                    If (DatPcr.Recordset.EOF) Then
+    '                        CboPcr.Text = ""
+    '                    End If
+    '            End If
+    '        End If
+    '        XLO_CHECAR.Close
+    '        Set XLO_CHECAR = Nothing
+    '    Else
+    '        SubQOpenRecordset XLO_CHECAR, "SELECT plco_cd_Conta FROM CR_CC where plco_cd_Conta = " & DatConta.Recordset.Fields("plco_cd_Conta"), Estatico
+    '        If Not (XLO_CHECAR.EOF) Then
+    '            subConectarControleDadosNV DatPcr, "SELECT * FROM ConsGENCRcombo WHERE empr_cd_empresa = " & PCodEmpresa & " AND cere_cd_Pcr IN (SELECT cere_cd_Pcr FROM CR_CC WHERE plco_cd_Conta = " & DatConta.Recordset.Fields("plco_cd_Conta") & ")" & " ORDER BY cere_cd_estruturado", Estatico
+    '        End If
+    '        XLO_CHECAR.Close
+    '        Set XLO_CHECAR = Nothing
 
-        End If
-        MskcontaCredito.Text = cboPlanoContasCredito.BoundText
+    '    End If
+    '    MskcontaCredito.Text = cboPlanoContasCredito.BoundText
     End If
 End Sub
 
@@ -11070,6 +11076,13 @@ Private Sub Command4_Click()
     PainelCriterios.Enabled = False
     CboCriterios.Text = ""
 End Sub
+
+
+
+
+
+
+
 
 Private Sub DtpEmissao_Click()
     Verifica_DataEmissao
