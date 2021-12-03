@@ -191,10 +191,18 @@ HelpContextID="0"
 CompatibleMode="0"
 MajorVer=7
 MinorVer=0
+<<<<<<< HEAD
 RevisionVer=71
+=======
+<<<<<<< HEAD
+RevisionVer=69
+=======
+RevisionVer=70
+>>>>>>> remotes/origin/JS01_APAE_RELEASE_ORCADO_REALIZADO
+>>>>>>> 89e66bd18fd8ea638af5bb93cc52914c3d21d025
 AutoIncrementVer=0
 ServerSupportFiles=0
-VersionComments="Ajuste erro de historico"
+VersionComments="ajuste contas a pagar"
 VersionCompanyName="Qualidados Engenharia e Informática"
 VersionProductName="QualiFin"
 CompilationType=0

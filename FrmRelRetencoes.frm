@@ -151,7 +151,15 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
+<<<<<<< HEAD
          Format          =   110034947
+=======
+<<<<<<< HEAD
+         Format          =   112394243
+=======
+         Format          =   122290179
+>>>>>>> remotes/origin/JS01_APAE_RELEASE_ORCADO_REALIZADO
+>>>>>>> 89e66bd18fd8ea638af5bb93cc52914c3d21d025
          CurrentDate     =   37687.732337963
       End
       Begin MSComCtl2.DTPicker dtpFimEmissao 
@@ -166,7 +174,15 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
+<<<<<<< HEAD
          Format          =   110034947
+=======
+<<<<<<< HEAD
+         Format          =   112394243
+=======
+         Format          =   122290179
+>>>>>>> remotes/origin/JS01_APAE_RELEASE_ORCADO_REALIZADO
+>>>>>>> 89e66bd18fd8ea638af5bb93cc52914c3d21d025
          CurrentDate     =   37687.7326273148
       End
       Begin VB.Label Label5 
@@ -216,7 +232,15 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
+<<<<<<< HEAD
          Format          =   110034947
+=======
+<<<<<<< HEAD
+         Format          =   112394243
+=======
+         Format          =   122290179
+>>>>>>> remotes/origin/JS01_APAE_RELEASE_ORCADO_REALIZADO
+>>>>>>> 89e66bd18fd8ea638af5bb93cc52914c3d21d025
          CurrentDate     =   37687.7326273148
       End
       Begin MSComCtl2.DTPicker dtpFimPagamento 
@@ -231,7 +255,15 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
+<<<<<<< HEAD
          Format          =   110034947
+=======
+<<<<<<< HEAD
+         Format          =   112394243
+=======
+         Format          =   122290179
+>>>>>>> remotes/origin/JS01_APAE_RELEASE_ORCADO_REALIZADO
+>>>>>>> 89e66bd18fd8ea638af5bb93cc52914c3d21d025
          CurrentDate     =   37687.7326273148
       End
       Begin VB.Label Label3 
@@ -331,7 +363,15 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "MM/yyyy"
          DateIsNull      =   -1  'True
+<<<<<<< HEAD
          Format          =   110034947
+=======
+<<<<<<< HEAD
+         Format          =   112394243
+=======
+         Format          =   122290179
+>>>>>>> remotes/origin/JS01_APAE_RELEASE_ORCADO_REALIZADO
+>>>>>>> 89e66bd18fd8ea638af5bb93cc52914c3d21d025
          CurrentDate     =   37460
       End
       Begin VB.Label LblMesRecolhimento 
@@ -372,7 +412,15 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
+<<<<<<< HEAD
          Format          =   110034947
+=======
+<<<<<<< HEAD
+         Format          =   112394243
+=======
+         Format          =   122290179
+>>>>>>> remotes/origin/JS01_APAE_RELEASE_ORCADO_REALIZADO
+>>>>>>> 89e66bd18fd8ea638af5bb93cc52914c3d21d025
          CurrentDate     =   37687.732337963
       End
       Begin MSComCtl2.DTPicker dtpFim 
@@ -387,7 +435,15 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
+<<<<<<< HEAD
          Format          =   110034947
+=======
+<<<<<<< HEAD
+         Format          =   112394243
+=======
+         Format          =   122290179
+>>>>>>> remotes/origin/JS01_APAE_RELEASE_ORCADO_REALIZADO
+>>>>>>> 89e66bd18fd8ea638af5bb93cc52914c3d21d025
          CurrentDate     =   37687.7326273148
       End
       Begin VB.Label LblInicio 
@@ -1031,19 +1087,19 @@ Private Sub CmdImprimir_Click()
     
     'Base Retenções
     XLT_Retencoes = "("
-    If chkIRRF.Value = Checked Then
+    If ChkIrrf.Value = Checked Then
         XLT_Retencoes = XLT_Retencoes & PreencheBaseFiltro(XLT_Retencoes, "2")
     End If
-    If chkINSS.Value = Checked Then
+    If ChkInss.Value = Checked Then
         XLT_Retencoes = XLT_Retencoes & PreencheBaseFiltro(XLT_Retencoes, "3")
     End If
-    If chkPis.Value = Checked Then
+    If ChkPIS.Value = Checked Then
         XLT_Retencoes = XLT_Retencoes & PreencheBaseFiltro(XLT_Retencoes, "4")
     End If
-    If chkCofins.Value = Checked Then
+    If ChkCofins.Value = Checked Then
         XLT_Retencoes = XLT_Retencoes & PreencheBaseFiltro(XLT_Retencoes, "5")
     End If
-    If chkCsll.Value = Checked Then
+    If ChkCSLL.Value = Checked Then
         XLT_Retencoes = XLT_Retencoes & PreencheBaseFiltro(XLT_Retencoes, "6")
     End If
     XLT_Retencoes = XLT_Retencoes & ")"
@@ -1066,7 +1122,13 @@ Private Sub CmdImprimir_Click()
     
     XLT_SQL = "SELECT isnull(empr_tx_codigoCNO,'') as empr_tx_codigoCNO FROM empresas WHERE empr_cd_empresa = " & CStr(PCodEmpresa)
     SubQOpenRecordset XLO_REGISTRO, XLT_SQL, Estatico
-    PCEmpresaCNO = XLO_REGISTRO!empr_tx_codigoCNO
+<<<<<<< HEAD
+    If XLO_REGISTRO!empr_tx_codigoCNO <> "" Then
+=======
+    If (Not (IsNull(XLO_REGISTRO!empr_tx_codigoCNO))) Then
+>>>>>>> remotes/origin/JS01_APAE_RELEASE_ORCADO_REALIZADO
+        PCEmpresaCNO = XLO_REGISTRO!empr_tx_codigoCNO
+    End If
     
     
   '----------Alteração: 02/09/2016 - Filipe Roger----------
@@ -1176,7 +1238,11 @@ Private Sub CmdImprimir_Click()
     .GetItemByName("FiltroStatus").Text = Chr(34) + XLT_FILTROSTATUS + Chr(34)
     .GetItemByName("FiltroIdentificador").Text = Chr(34) + FiltroIdentificador + Chr(34)
     .GetItemByName("CodEmpresa").Text = Chr(34) + CStr(PCodEmpresa) + Chr(34)
-    .GetItemByName("FiltroCNO").Text = Chr(34) + "CNO: " + CStr(PCEmpresaCNO) + Chr(34)
+    'Alteração: 23/09/2021 - Felipe Andrade - Incluído filtro por empresa, visto que somente Costa Andrade utiliza FiltroCNO no relatório (até o momento)
+    If UCase(PCliente) = "COSTA ANDRADE" Then
+        .GetItemByName("FiltroCNO").Text = Chr(34) + "CNO: " + CStr(PCEmpresaCNO) + Chr(34)
+    End If
+    '--------------------------------------------------------
     '----------Alteração: 02/09/2016 - Filipe Roger----------
     .GetItemByName("FiltroEmpresa").Text = Chr(34) & "Empresas: " & XLT_FILTROEMPRESA & Chr(34)
     '--------------------------------------------------------

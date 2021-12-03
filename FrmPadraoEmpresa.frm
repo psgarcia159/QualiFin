@@ -551,6 +551,7 @@ Begin VB.Form FrmPadraoEmpresa
       _ExtentY        =   12303
       _Version        =   393216
       Tabs            =   7
+      Tab             =   2
       TabsPerRow      =   7
       TabHeight       =   741
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
@@ -564,11 +565,9 @@ Begin VB.Form FrmPadraoEmpresa
       EndProperty
       TabCaption(0)   =   "&Dados Gerais"
       TabPicture(0)   =   "FrmPadraoEmpresa.frx":0442
-      Tab(0).ControlEnabled=   -1  'True
-      Tab(0).Control(0)=   "FramePadrao(0)"
-      Tab(0).Control(0).Enabled=   0   'False
-      Tab(0).Control(1)=   "frRet"
-      Tab(0).Control(1).Enabled=   0   'False
+      Tab(0).ControlEnabled=   0   'False
+      Tab(0).Control(0)=   "frRet"
+      Tab(0).Control(1)=   "FramePadrao(0)"
       Tab(0).ControlCount=   2
       TabCaption(1)   =   "&Endereço"
       TabPicture(1)   =   "FrmPadraoEmpresa.frx":045E
@@ -577,22 +576,37 @@ Begin VB.Form FrmPadraoEmpresa
       Tab(1).ControlCount=   1
       TabCaption(2)   =   "&Padrões"
       TabPicture(2)   =   "FrmPadraoEmpresa.frx":047A
-      Tab(2).ControlEnabled=   0   'False
-      Tab(2).Control(0)=   "Frame4"
-      Tab(2).Control(1)=   "Frame3"
-      Tab(2).Control(2)=   "FraNotasEstoque"
-      Tab(2).Control(3)=   "FraVinculaCRCC"
-      Tab(2).Control(4)=   "FraFiltra"
-      Tab(2).Control(5)=   "FraOrdemComboDesc"
-      Tab(2).Control(6)=   "FraModeloRecibo"
+      Tab(2).ControlEnabled=   -1  'True
+      Tab(2).Control(0)=   "FraCategoriaNvPlContas"
+      Tab(2).Control(0).Enabled=   0   'False
+      Tab(2).Control(1)=   "FraMascara"
+      Tab(2).Control(1).Enabled=   0   'False
+      Tab(2).Control(2)=   "FraExpContabilidade"
+      Tab(2).Control(2).Enabled=   0   'False
+      Tab(2).Control(3)=   "FraImportacao"
+      Tab(2).Control(3).Enabled=   0   'False
+      Tab(2).Control(4)=   "FraCapiQualifin"
+      Tab(2).Control(4).Enabled=   0   'False
+      Tab(2).Control(5)=   "FraQualifats"
+      Tab(2).Control(5).Enabled=   0   'False
+      Tab(2).Control(6)=   "FraPP"
+      Tab(2).Control(6).Enabled=   0   'False
       Tab(2).Control(7)=   "FraRelatorioQualiCapi"
-      Tab(2).Control(8)=   "FraPP"
-      Tab(2).Control(9)=   "FraQualifats"
-      Tab(2).Control(10)=   "FraCapiQualifin"
-      Tab(2).Control(11)=   "FraImportacao"
-      Tab(2).Control(12)=   "FraExpContabilidade"
-      Tab(2).Control(13)=   "FraMascara"
-      Tab(2).Control(14)=   "FraCategoriaNvPlContas"
+      Tab(2).Control(7).Enabled=   0   'False
+      Tab(2).Control(8)=   "FraModeloRecibo"
+      Tab(2).Control(8).Enabled=   0   'False
+      Tab(2).Control(9)=   "FraOrdemComboDesc"
+      Tab(2).Control(9).Enabled=   0   'False
+      Tab(2).Control(10)=   "FraFiltra"
+      Tab(2).Control(10).Enabled=   0   'False
+      Tab(2).Control(11)=   "FraVinculaCRCC"
+      Tab(2).Control(11).Enabled=   0   'False
+      Tab(2).Control(12)=   "FraNotasEstoque"
+      Tab(2).Control(12).Enabled=   0   'False
+      Tab(2).Control(13)=   "Frame3"
+      Tab(2).Control(13).Enabled=   0   'False
+      Tab(2).Control(14)=   "Frame4"
+      Tab(2).Control(14).Enabled=   0   'False
       Tab(2).ControlCount=   15
       TabCaption(3)   =   "&Logomarca"
       TabPicture(3)   =   "FrmPadraoEmpresa.frx":0496
@@ -646,7 +660,7 @@ Begin VB.Form FrmPadraoEmpresa
             Strikethrough   =   0   'False
          EndProperty
          Height          =   630
-         Left            =   -70200
+         Left            =   4800
          TabIndex        =   168
          Top             =   6720
          Width           =   3375
@@ -671,7 +685,7 @@ Begin VB.Form FrmPadraoEmpresa
             Strikethrough   =   0   'False
          EndProperty
          Height          =   630
-         Left            =   -70200
+         Left            =   4800
          TabIndex        =   165
          Top             =   5970
          Width           =   3375
@@ -698,7 +712,7 @@ Begin VB.Form FrmPadraoEmpresa
             Strikethrough   =   0   'False
          EndProperty
          Height          =   1095
-         Left            =   120
+         Left            =   -74880
          TabIndex        =   160
          Top             =   5400
          Width           =   8055
@@ -895,7 +909,7 @@ Begin VB.Form FrmPadraoEmpresa
             Strikethrough   =   0   'False
          EndProperty
          Height          =   630
-         Left            =   -74880
+         Left            =   120
          TabIndex        =   90
          Top             =   6720
          Width           =   4515
@@ -921,7 +935,7 @@ Begin VB.Form FrmPadraoEmpresa
             Strikethrough   =   0   'False
          EndProperty
          Height          =   630
-         Left            =   -70200
+         Left            =   4800
          TabIndex        =   143
          Top             =   5220
          Visible         =   0   'False
@@ -955,7 +969,7 @@ Begin VB.Form FrmPadraoEmpresa
             Strikethrough   =   0   'False
          EndProperty
          Height          =   675
-         Left            =   -74880
+         Left            =   120
          TabIndex        =   99
          Top             =   3460
          Width           =   4515
@@ -996,7 +1010,7 @@ Begin VB.Form FrmPadraoEmpresa
             Strikethrough   =   0   'False
          EndProperty
          Height          =   705
-         Left            =   -70200
+         Left            =   4800
          TabIndex        =   96
          Top             =   3060
          Width           =   3370
@@ -1653,7 +1667,7 @@ Begin VB.Form FrmPadraoEmpresa
             Strikethrough   =   0   'False
          EndProperty
          Height          =   630
-         Left            =   -74880
+         Left            =   120
          TabIndex        =   91
          Top             =   5970
          Visible         =   0   'False
@@ -1687,7 +1701,7 @@ Begin VB.Form FrmPadraoEmpresa
             Strikethrough   =   0   'False
          EndProperty
          Height          =   615
-         Left            =   -74880
+         Left            =   120
          TabIndex        =   88
          Top             =   5205
          Visible         =   0   'False
@@ -1801,7 +1815,7 @@ Begin VB.Form FrmPadraoEmpresa
             Strikethrough   =   0   'False
          EndProperty
          Height          =   615
-         Left            =   -70200
+         Left            =   4800
          TabIndex        =   84
          Top             =   2340
          Visible         =   0   'False
@@ -1854,7 +1868,7 @@ Begin VB.Form FrmPadraoEmpresa
             Strikethrough   =   0   'False
          EndProperty
          Height          =   975
-         Left            =   -70200
+         Left            =   4800
          TabIndex        =   82
          Top             =   4020
          Width           =   3370
@@ -1922,7 +1936,7 @@ Begin VB.Form FrmPadraoEmpresa
             Strikethrough   =   0   'False
          EndProperty
          Height          =   570
-         Left            =   -74880
+         Left            =   120
          TabIndex        =   79
          Top             =   4380
          Visible         =   0   'False
@@ -1949,7 +1963,7 @@ Begin VB.Form FrmPadraoEmpresa
             Strikethrough   =   0   'False
          EndProperty
          Height          =   1635
-         Left            =   -70200
+         Left            =   4800
          TabIndex        =   72
          Top             =   540
          Width           =   3370
@@ -2018,7 +2032,7 @@ Begin VB.Form FrmPadraoEmpresa
             Strikethrough   =   0   'False
          EndProperty
          Height          =   1695
-         Left            =   -74880
+         Left            =   120
          TabIndex        =   71
          Top             =   1650
          Width           =   4515
@@ -2085,7 +2099,7 @@ Begin VB.Form FrmPadraoEmpresa
             Strikethrough   =   0   'False
          EndProperty
          Height          =   1035
-         Left            =   -74880
+         Left            =   120
          TabIndex        =   68
          Top             =   540
          Width           =   4515
@@ -2136,7 +2150,7 @@ Begin VB.Form FrmPadraoEmpresa
          EndProperty
          Height          =   4575
          Index           =   0
-         Left            =   120
+         Left            =   -74880
          TabIndex        =   50
          Top             =   720
          Width           =   8055
@@ -2870,7 +2884,7 @@ Begin VB.Form FrmPadraoEmpresa
       End
       Begin VB.Frame FraCategoriaNvPlContas 
          Height          =   1275
-         Left            =   -70200
+         Left            =   4800
          TabIndex        =   74
          Top             =   3360
          Visible         =   0   'False

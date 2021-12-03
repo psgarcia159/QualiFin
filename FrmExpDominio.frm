@@ -90,7 +90,7 @@ Begin VB.Form FrmExpDominio
          _ExtentY        =   556
          _Version        =   393216
          CustomFormat    =   "dd/MM/yyyy"
-         Format          =   105447425
+         Format          =   82051073
          CurrentDate     =   43101
       End
       Begin MSComCtl2.DTPicker dtpFim 
@@ -103,7 +103,7 @@ Begin VB.Form FrmExpDominio
          _ExtentY        =   556
          _Version        =   393216
          CustomFormat    =   "dd/MM/yyyy"
-         Format          =   105447425
+         Format          =   82051073
          CurrentDate     =   43101
       End
       Begin VB.Label Label2 
@@ -441,6 +441,18 @@ Dim XLT_TEXTO As String
     REGISTRO6100 = XLT_TEXTO
 End Function
 
+Public Function REGISTRO6110(XLO_LANCAMENTO As ADODB.Recordset) As String
+
+Dim XLT_TEXTO As String
+    
+    '**********IDENTIFICADOR - LANÇAMENTOS CONTÁBEIS**********
+    XLT_TEXTO = "6110" & "|" & _
+        IIf(FunNulo(XLO_LANCAMENTO!CR_DEBITO) = "", "", (XLO_LANCAMENTO!CR_DEBITO)) & "|" & _
+        IIf(FunNulo(XLO_LANCAMENTO!CR_CREDITO) = "", "", (XLO_LANCAMENTO!CR_CREDITO)) & "|" & _
+        IIf(FunNulo(XLO_LANCAMENTO!VALOR_LANCAMENTO) = "", "", (XLO_LANCAMENTO!VALOR_LANCAMENTO)) & "|"
+        
+    REGISTRO6110 = XLT_TEXTO
+End Function
 
 Private Sub CmdExportar_Click()
 On Error GoTo TrataErro
@@ -517,10 +529,10 @@ On Error GoTo TrataErro
         ElseIf optLancamento.Value = True Then
            'LANÇAMENTOS
 '            XLT_SQL = "SELECT * FROM ConsFINExpFinDominioLancamento " & _
-'                    " WHERE DAT_LANCAMENTO >= " & FunNuloData(dtpInicio.Value, NomeSgbd) & "" & _
-'                    " AND DAT_LANCAMENTO <= " & FunNuloData(dtpFim.Value, NomeSgbd) & "" & _
-'                    " AND COD_EMPRESA = " & PCodEmpresa & "" & _
-'                    " ORDER BY DAT_LANCAMENTO"
+'                    "  WHERE DAT_LANCAMENTO >= " & FunNuloData(dtpInicio.Value, NomeSgbd) & "" & _
+'                    "  AND DAT_LANCAMENTO <= " & FunNuloData(dtpFim.Value, NomeSgbd) & "" & _
+'                    "  AND COD_EMPRESA = " & PCodEmpresa & "" & _
+'                    "  ORDER BY DAT_LANCAMENTO"
         
             XLT_SQL = "pr_sel_FINExpFinDominioLancamento " & Format(FunNuloData(dtpInicio.Value, NomeSgbd), "MM/dd/yyyy") & ", " & Format(FunNuloData(dtpFim.Value, NomeSgbd), "MM/dd/yyy") & ", " & PCodEmpresa & ""
         End If
@@ -641,6 +653,18 @@ On Error GoTo TrataErro
                 While Not XLO_EXPORTACAO.EOF
                     '**********LANÇAMENTOS CONTÁBEIS**********
                     Print #1, REGISTRO6100(XLO_EXPORTACAO)
+                                        
+                    '**********REATEIO POR CENTRO DE RESULTADO*******************
+                    '*** 02-12-2021 | Dino Porto                              ***
+                    '*** Incluído para adicionar o rateio por centro de custo ***
+                    '*** Chamado: 28429                                       ***
+                    '************************************************************
+                    If FunNulo(XLO_EXPORTACAO!CONTA_DEBITO) <> "" And (Mid$(FunNulo(XLO_EXPORTACAO!CONTA_DEBITO), 1, 1) <> "1" And Mid$(FunNulo(XLO_EXPORTACAO!CONTA_DEBITO), 1, 1) <> "2") Then
+                                                
+                           Print #1, REGISTRO6110(XLO_EXPORTACAO)
+                                                                          
+                     End If
+                                        
                     XLO_EXPORTACAO.MoveNext
                 Wend
                 
