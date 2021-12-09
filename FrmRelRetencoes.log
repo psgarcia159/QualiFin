@@ -1,6 +1,14 @@
-Line 375: Class Threed.SSCommand of control CmdImprimir was not a loaded control class.
-Line 397: Class Threed.SSCommand of control CmdCancelar was not a loaded control class.
-Line 546: Class Threed.SSCommand of control CmdLimparRetencao was not a loaded control class.
-Line 559: Class Threed.SSCommand of control CmdLimparForn was not a loaded control class.
-Line 572: Class MSMask.MaskEdBox of control MskNumdocumento was not a loaded control class.
-Line 656: Class Threed.SSCommand of control CmdLimparIdentif was not a loaded control class.
+Line 154: Syntax error: property <<<<<<< in dtpInicioEmissao was missing an '='.
+Line 158: Syntax error: property >>>>>>> in dtpInicioEmissao was missing an '='.
+Line 173: Syntax error: property <<<<<<< in dtpFimEmissao was missing an '='.
+Line 177: Syntax error: property >>>>>>> in dtpFimEmissao was missing an '='.
+Line 227: Syntax error: property <<<<<<< in dtpInicioPagamento was missing an '='.
+Line 231: Syntax error: property >>>>>>> in dtpInicioPagamento was missing an '='.
+Line 246: Syntax error: property <<<<<<< in dtpFimPagamento was missing an '='.
+Line 250: Syntax error: property >>>>>>> in dtpFimPagamento was missing an '='.
+Line 350: Syntax error: property <<<<<<< in dtpMesAno was missing an '='.
+Line 354: Syntax error: property >>>>>>> in dtpMesAno was missing an '='.
+Line 395: Syntax error: property <<<<<<< in dtpInicio was missing an '='.
+Line 399: Syntax error: property >>>>>>> in dtpInicio was missing an '='.
+Line 414: Syntax error: property <<<<<<< in dtpFim was missing an '='.
+Line 418: Syntax error: property >>>>>>> in dtpFim was missing an '='.

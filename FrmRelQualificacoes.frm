@@ -391,7 +391,7 @@ Or ChkQualificado.Value = 1 And ChkNQualificado.Value = 1 And ChkRQualificado.Va
              
   'Carrega os relatórios
   FrmVisRelatorios.Caption = "Qualificações dos Fornecedores"
-  Set XGR_RELATORIO = XGR_APLICACAO.OpenReport(App.Path + "\Relatorios\RelQualificacoes.rpt")
+  Set XGR_RELATORIO = XGR_APLICACAO.OpenReport(App.path + "\Relatorios\RelQualificacoes.rpt")
 
   'Passa o recordset para o relatório
   XGR_RELATORIO.Database.SetDataSource XGO_RSRELATORIO, 3, 1

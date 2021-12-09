@@ -84,7 +84,7 @@ Begin VB.Form FrmExpContabilidade
          _Version        =   393216
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yyyy"
-         Format          =   21102593
+         Format          =   81854465
          CurrentDate     =   40092
       End
       Begin MSComCtl2.DTPicker dtpFim 
@@ -98,7 +98,7 @@ Begin VB.Form FrmExpContabilidade
          _Version        =   393216
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yyyy"
-         Format          =   21102593
+         Format          =   81854465
          CurrentDate     =   40092
       End
       Begin VB.Label Label2 
@@ -252,7 +252,7 @@ Dim XBanco As String
 Dim XAgencia As String, XConta As String
 
 
-Private Sub cmdCancelar_Click()
+Private Sub CmdCancelar_Click()
     Unload Me
 End Sub
 
@@ -265,7 +265,7 @@ Private Sub CmdExportar_Click()
     Dim XLT_TEXTO_CC As String
     Dim XCCDebito As String
     Dim XNumArq As String, XData As String, XCCCredito As String
-    Dim XLocalArq As String, xdebito As String, xValor As String
+    Dim XLocalArq As String, xdebito As String, Xvalor As String
     Dim xcredito As String, xcc As String, xdescricao As String
     Dim XLT_NUMDOC As String
     Dim XLI_VALOR As Integer
@@ -388,25 +388,25 @@ Private Sub CmdExportar_Click()
             Else
                 xdescricao = Mid(XLO_EXPORTA!lanc_tx_historico, 1, 186)
             End If
-            xValor = (XLO_EXPORTA!lanc_vl_valor * 100 \ 1) / 100
+            Xvalor = (XLO_EXPORTA!lanc_vl_valor * 100 \ 1) / 100
             'Xvalor = FunTrataFloat(XLO_EXPORTA!lanc_vl_valor)
-            xValor = FunTrataFloat(xValor)
-            If Mid(Right(xValor, 3), 1, 1) <> "." Then 'Não tem duas casas decimais
-                If Mid(Right(xValor, 2), 1, 1) = "." Then
+            Xvalor = FunTrataFloat(Xvalor)
+            If Mid(Right(Xvalor, 3), 1, 1) <> "." Then 'Não tem duas casas decimais
+                If Mid(Right(Xvalor, 2), 1, 1) = "." Then
                     'tem 1 casa decimal
-                    xValor = xValor + "0"
+                    Xvalor = Xvalor + "0"
                 Else
                     'não tem nenhuma casa decimal
-                    xValor = xValor + ".00"
+                    Xvalor = Xvalor + ".00"
                 End If
             End If
-            xValor = Space(18 - Len(Trim(xValor))) + Trim(xValor)
+            Xvalor = Space(18 - Len(Trim(Xvalor))) + Trim(Xvalor)
             If XCCCredito <> "" Then
-                XLT_TEXTO = XData + Space(8) + xdebito + xcredito + Space(32) + xValor + Space(8) + xdescricao + Space(3) + XCCCredito
+                XLT_TEXTO = XData + Space(8) + xdebito + xcredito + Space(32) + Xvalor + Space(8) + xdescricao + Space(3) + XCCCredito
             ElseIf XCCDebito <> "" Then
-                XLT_TEXTO = XData + Space(8) + xdebito + xcredito + Space(32) + xValor + Space(8) + xdescricao + Space(3) + XCCDebito
+                XLT_TEXTO = XData + Space(8) + xdebito + xcredito + Space(32) + Xvalor + Space(8) + xdescricao + Space(3) + XCCDebito
             Else
-                XLT_TEXTO = XData + Space(8) + xdebito + xcredito + Space(32) + xValor + Space(8) + xdescricao + Space(3) + Space(10)
+                XLT_TEXTO = XData + Space(8) + xdebito + xcredito + Space(32) + Xvalor + Space(8) + xdescricao + Space(3) + Space(10)
             End If
             Print #1, XLT_TEXTO
             
@@ -440,18 +440,18 @@ Private Sub CmdExportar_Click()
             Else
                 xdescricao = Mid(XLO_EXPORTA!lanc_tx_historico, 1, 186)
             End If
-            xValor = XLO_EXPORTA!lanc_vl_valor * 100 \ 1
-            If Len(xValor) > 2 Then
-                xValor = Format(Left(xValor, Len(xValor) - 2), "000000000000000") + "." + Right(xValor, 2)
+            Xvalor = XLO_EXPORTA!lanc_vl_valor * 100 \ 1
+            If Len(Xvalor) > 2 Then
+                Xvalor = Format(Left(Xvalor, Len(Xvalor) - 2), "000000000000000") + "." + Right(Xvalor, 2)
             Else
-                xValor = "000000000000000" + "." + Format(xValor, "00")
+                Xvalor = "000000000000000" + "." + Format(Xvalor, "00")
             End If
             
             If Trim(XCCCredito) <> "" Then
-                XLT_TEXTO = XData + Space(8) + xdebito + xcredito + Space(20) + xValor + _
+                XLT_TEXTO = XData + Space(8) + xdebito + xcredito + Space(20) + Xvalor + _
                             Space(8) + xdescricao + TxtFilial.Text + XCCCredito + XData + Space(14) + "0.00"
             Else
-                XLT_TEXTO = XData + Space(8) + xdebito + xcredito + Space(20) + xValor + _
+                XLT_TEXTO = XData + Space(8) + xdebito + xcredito + Space(20) + Xvalor + _
                             Space(8) + xdescricao + TxtFilial.Text + XCCDebito + XData + Space(14) + "0.00"
             End If
             
@@ -481,22 +481,22 @@ Private Sub CmdExportar_Click()
                 XCCCredito = Chr(34) + Chr(34)
             End If
                 
-            xValor = (XLO_EXPORTA!lanc_vl_valor * 100 \ 1) / 100
-            xValor = FunTrataFloat(xValor)
-            If Mid(Right(xValor, 3), 1, 1) <> "." Then 'Não tem duas casas decimais
-                If Mid(Right(xValor, 2), 1, 1) = "." Then
+            Xvalor = (XLO_EXPORTA!lanc_vl_valor * 100 \ 1) / 100
+            Xvalor = FunTrataFloat(Xvalor)
+            If Mid(Right(Xvalor, 3), 1, 1) <> "." Then 'Não tem duas casas decimais
+                If Mid(Right(Xvalor, 2), 1, 1) = "." Then
                     'tem 1 casa decimal
-                    xValor = xValor + "0"
+                    Xvalor = Xvalor + "0"
                 'Else
                 '    'não tem nenhuma casa decimal
                 '    Xvalor = Xvalor + ".00"
                 End If
             End If
-            xValor = Trim(xValor)
+            Xvalor = Trim(Xvalor)
             XData = Format(XLO_EXPORTA!lanc_dt_Data, "DD/MM/YYYY")
             xdescricao = Trim(XLO_EXPORTA!lanc_tx_historico)
             
-            XLT_TEXTO = Chr(34) + Chr(34) + "," + xdebito + "," + xcredito + "," + Chr(34) + XData + Chr(34) + "," + Chr(34) + xValor + Chr(34) + "," + XCCDebito + "," + XCCCredito + "," + Chr(34) + Chr(34) + "," + Chr(34) + xdescricao + Chr(34) + "," + Chr(34) + Chr(34)
+            XLT_TEXTO = Chr(34) + Chr(34) + "," + xdebito + "," + xcredito + "," + Chr(34) + XData + Chr(34) + "," + Chr(34) + Xvalor + Chr(34) + "," + XCCDebito + "," + XCCCredito + "," + Chr(34) + Chr(34) + "," + Chr(34) + xdescricao + Chr(34) + "," + Chr(34) + Chr(34)
             Print #1, XLT_TEXTO
             
 '        'ALTERDATA (ANTIGO)
@@ -566,11 +566,11 @@ Private Sub CmdExportar_Click()
                 xdescricao = XLO_EXPORTA!expc_tx_historico
             End If
             If Not IsNull(XLO_EXPORTA!lanc_vl_valor) Then
-                xValor = FunTrataFloat(XLO_EXPORTA!lanc_vl_valor)
+                Xvalor = FunTrataFloat(XLO_EXPORTA!lanc_vl_valor)
             Else
-                xValor = FunTrataFloat(XLO_EXPORTA!expc_vl_valordebito)
+                Xvalor = FunTrataFloat(XLO_EXPORTA!expc_vl_valordebito)
             End If
-            XLT_TEXTO = XData + "," + xdebito + "," + xcredito + "," + xValor + "," + "0" + "," + Chr(34) + xdescricao + Chr(34)
+            XLT_TEXTO = XData + "," + xdebito + "," + xcredito + "," + Xvalor + "," + "0" + "," + Chr(34) + xdescricao + Chr(34)
             Print #1, XLT_TEXTO
         ElseIf (OptXTDC.Value = True) Then  'XTDC
             XData = Format(XLO_EXPORTA!lanc_dt_Data, "DDMMYY")
@@ -585,11 +585,11 @@ Private Sub CmdExportar_Click()
                 xcredito = "0"
             End If
             xdescricao = XLO_EXPORTA!lanc_tx_historico
-            xValor = Trim(FunTrataFloat(XLO_EXPORTA!lanc_vl_valor))
-            XLT_TEXTO = XData + "," + xdebito + "," + xcredito + "," + xValor + "," + "0" + "," + Chr(34) + xdescricao + Chr(34)
+            Xvalor = Trim(FunTrataFloat(XLO_EXPORTA!lanc_vl_valor))
+            XLT_TEXTO = XData + "," + xdebito + "," + xcredito + "," + Xvalor + "," + "0" + "," + Chr(34) + xdescricao + Chr(34)
             Print #1, XLT_TEXTO
         ElseIf (OptDominio.Value = True) Then  'Dominio
-            Print #1, XLO_EXPORTA!texto
+            Print #1, XLO_EXPORTA!Texto
         End If
         
         'If Not IsNull(XLO_EXPORTA!dupl_cd_Duplicata) Then
@@ -614,7 +614,7 @@ Private Sub CmdExportar_Click()
     If MsgBox("Exportação realizada com sucesso!" _
             + Chr(13) + "Deseja imprimir o Diário?", vbYesNo + vbQuestion, "ATENÇÃO") = vbYes Then
         'IMPRESSAO DO DIÁRIO
-        Dim XLT_FILTROPERIODO As String
+        Dim XLT_FiltroPeriodo As String
 
         Me.MousePointer = vbHourglass
           
@@ -626,20 +626,20 @@ Private Sub CmdExportar_Click()
            XGT_SELECAO = XGT_SELECAO & XGT_CONJUNCAO & _
               "lanc_dt_data >= " & FunNuloData(dtpInicio.Value, NomeSgbd) & _
               " AND lanc_dt_data <= " & FunNuloData(dtpFim.Value, NomeSgbd)
-            XLT_FILTROPERIODO = "De " & dtpInicio.Value & " até " & dtpFim.Value
+            XLT_FiltroPeriodo = "De " & dtpInicio.Value & " até " & dtpFim.Value
             XGT_CONJUNCAO = " AND "
         ElseIf (Not IsNull(dtpInicio.Value)) And (IsNull(dtpFim.Value)) Then
             XGT_SELECAO = XGT_SELECAO & XGT_CONJUNCAO & _
               "lanc_dt_data >= " & FunNuloData(dtpInicio.Value, NomeSgbd)
-            XLT_FILTROPERIODO = "A partir de " & dtpInicio.Value
+            XLT_FiltroPeriodo = "A partir de " & dtpInicio.Value
             XGT_CONJUNCAO = " AND "
         ElseIf (IsNull(dtpInicio.Value)) And (Not IsNull(dtpFim.Value)) Then
             XGT_SELECAO = XGT_SELECAO & XGT_CONJUNCAO & _
               " lanc_dt_data <= " & FunNuloData(dtpFim.Value, NomeSgbd)
-            XLT_FILTROPERIODO = "Até " & dtpFim.Value
+            XLT_FiltroPeriodo = "Até " & dtpFim.Value
             XGT_CONJUNCAO = " AND "
         Else
-            XLT_FILTROPERIODO = "Geral"
+            XLT_FiltroPeriodo = "Geral"
         End If
                  
         'SELEÇÃO DA EMPRESA
@@ -657,7 +657,7 @@ Private Sub CmdExportar_Click()
         End If
           
         'Carrega o relatório
-        Set XGR_RELATORIO = XGR_APLICACAO.OpenReport(App.Path + "\Relatorios\RelDiarioGeral.rpt")
+        Set XGR_RELATORIO = XGR_APLICACAO.OpenReport(App.path + "\Relatorios\RelDiarioGeral.rpt")
           
         'Passa o recordset para o relatório
         XGR_RELATORIO.Database.SetDataSource XGO_RSRELATORIO, 3, 1
@@ -666,7 +666,7 @@ Private Sub CmdExportar_Click()
         'Ativa os Relatórios
         With XGR_RELATORIO.FormulaFields
             .GetItemByName("CodEmpresa").Text = PCodEmpresa
-            .GetItemByName("FiltroPeriodo").Text = Chr(34) & XLT_FILTROPERIODO & Chr(34)
+            .GetItemByName("FiltroPeriodo").Text = Chr(34) & XLT_FiltroPeriodo & Chr(34)
         End With
         With FrmVisRelatorios
             .SubAlterarDataSource_Subrelatorios XGR_RELATORIO, XGO_RSCABECALHO, "Empresas"

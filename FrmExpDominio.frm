@@ -90,7 +90,7 @@ Begin VB.Form FrmExpDominio
          _ExtentY        =   556
          _Version        =   393216
          CustomFormat    =   "dd/MM/yyyy"
-         Format          =   82051073
+         Format          =   81788929
          CurrentDate     =   43101
       End
       Begin MSComCtl2.DTPicker dtpFim 
@@ -103,7 +103,7 @@ Begin VB.Form FrmExpDominio
          _ExtentY        =   556
          _Version        =   393216
          CustomFormat    =   "dd/MM/yyyy"
-         Format          =   82051073
+         Format          =   81788929
          CurrentDate     =   43101
       End
       Begin VB.Label Label2 

@@ -769,15 +769,15 @@ Function FunPadraoCaminho() As String
     Dim RecPadroes As ADODB.Recordset
 
     Conexao.Provider = "Microsoft.Jet.OLEDB.4.0"
-    Conexao.Open App.Path & "\Padroes.mdb", "admin", ""
+    Conexao.Open App.path & "\Padroes.mdb", "admin", ""
     
     SubQOpenRecordset RecPadroes, "Select * from Padroes", Dinamico
     
     RecPadroes.MoveFirst
     If RecPadroes!raizbanco = "" Or IsNull(RecPadroes!raizbanco) Then
           
-            RecPadroes!raizbanco = App.Path & "\QualiAdmfin.mdb"
-            RecPadroes!Logomarca = App.Path & "\Logo.bmp"
+            RecPadroes!raizbanco = App.path & "\QualiAdmfin.mdb"
+            RecPadroes!Logomarca = App.path & "\Logo.bmp"
         RecPadroes.Update
         RecPadroes.MoveFirst
     End If
@@ -881,7 +881,7 @@ Function FunNuloData2(Texto As Variant, Banco As String) As String
 End Function
 
 'verificação de plano de contas
-Function FunVerificaContaAnt(valor As String) As String
+Function FunVerificaContaAnt(VALOR As String) As String
 
     Dim Cont As Integer
     Dim Tam As Integer
@@ -889,8 +889,8 @@ Function FunVerificaContaAnt(valor As String) As String
     Dim achei As Boolean
     
     Cont = 1
-    Tam = Len(valor)
-    resultado = valor
+    Tam = Len(VALOR)
+    resultado = VALOR
     achei = False
        
     'Verificar se o código só possui um nivel
@@ -907,8 +907,8 @@ Function FunVerificaContaAnt(valor As String) As String
     End If
     
     Cont = 1
-    Tam = Len(valor)
-    resultado = valor
+    Tam = Len(VALOR)
+    resultado = VALOR
     achei = False
     
     'Verificar se o código cadastro é o 1º nível
@@ -925,12 +925,12 @@ Function FunVerificaContaAnt(valor As String) As String
     Wend
        
     Cont = 1
-    Tam = Len(valor)
-    resultado = valor
+    Tam = Len(VALOR)
+    resultado = VALOR
     achei = False
 
     'Verificar se o último caracter é um valor ou um espaço
-    If (Right(valor, Tam)) = "" Then
+    If (Right(VALOR, Tam)) = "" Then
         While Tam > Cont
             If Mid(resultado, Tam, 1) = "." Then
                 If Not achei Then
@@ -1305,13 +1305,13 @@ End Sub
 Sub SubImagemFundo(XLL_RESOLUCAO As Long)
    
     If XLL_RESOLUCAO < 10000 Then   '640x480
-        MdiPrincipal.Picture = LoadPicture(App.Path & "\ImagemFundo640.jpg", vbLPLarge, vbLPColor)
+        MdiPrincipal.Picture = LoadPicture(App.path & "\ImagemFundo640.jpg", vbLPLarge, vbLPColor)
     ElseIf XLL_RESOLUCAO > 10000 And XLL_RESOLUCAO < 13000 Then  '800x600
-        MdiPrincipal.Picture = LoadPicture(App.Path & "\ImagemFundo800.jpg", vbLPLarge, vbLPColor)
+        MdiPrincipal.Picture = LoadPicture(App.path & "\ImagemFundo800.jpg", vbLPLarge, vbLPColor)
     ElseIf XLL_RESOLUCAO > 13000 And XLL_RESOLUCAO < 16000 Then  '1024 x 728
-        MdiPrincipal.Picture = LoadPicture(App.Path & "\ImagemFundo1024.jpg", vbLPLarge, vbLPColor)
+        MdiPrincipal.Picture = LoadPicture(App.path & "\ImagemFundo1024.jpg", vbLPLarge, vbLPColor)
     Else        '1024x728 ou superior
-        MdiPrincipal.Picture = LoadPicture(App.Path & "\ImagemFundo1280.jpg", vbLPLarge, vbLPColor)
+        MdiPrincipal.Picture = LoadPicture(App.path & "\ImagemFundo1280.jpg", vbLPLarge, vbLPColor)
     End If
     
 End Sub

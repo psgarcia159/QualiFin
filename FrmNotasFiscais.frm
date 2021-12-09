@@ -138,46 +138,46 @@ Begin VB.Form FrmNotasFiscais
       TabCaption(1)   =   "Composição de Duplicata"
       TabPicture(1)   =   "FrmNotasFiscais.frx":001C
       Tab(1).ControlEnabled=   0   'False
-      Tab(1).Control(0)=   "Label14"
-      Tab(1).Control(1)=   "LblValorTotal"
-      Tab(1).Control(2)=   "CmdDuplMultiplas"
-      Tab(1).Control(3)=   "PnlDados1_1"
-      Tab(1).Control(4)=   "PnlDados1"
-      Tab(1).Control(5)=   "TDBGrid2"
-      Tab(1).Control(6)=   "CmdExcluiduplicata"
-      Tab(1).Control(7)=   "CmdAlteraduplicata"
-      Tab(1).Control(8)=   "CmdInsereduplicata"
-      Tab(1).Control(9)=   "PnlCompDuplicata"
+      Tab(1).Control(0)=   "PnlCompDuplicata"
+      Tab(1).Control(1)=   "CmdInsereduplicata"
+      Tab(1).Control(2)=   "CmdAlteraduplicata"
+      Tab(1).Control(3)=   "CmdExcluiduplicata"
+      Tab(1).Control(4)=   "TDBGrid2"
+      Tab(1).Control(5)=   "PnlDados1"
+      Tab(1).Control(6)=   "PnlDados1_1"
+      Tab(1).Control(7)=   "CmdDuplMultiplas"
+      Tab(1).Control(8)=   "LblValorTotal"
+      Tab(1).Control(9)=   "Label14"
       Tab(1).ControlCount=   10
       TabCaption(2)   =   "Descontos"
       TabPicture(2)   =   "FrmNotasFiscais.frx":0038
       Tab(2).ControlEnabled=   0   'False
-      Tab(2).Control(0)=   "CmdExcluirTodos"
-      Tab(2).Control(1)=   "CmdAlteraDesconto"
-      Tab(2).Control(2)=   "CmdExcluiDesconto"
-      Tab(2).Control(3)=   "CmdInsereDesconto"
-      Tab(2).Control(4)=   "pandescontos"
-      Tab(2).Control(5)=   "TDBGrid1"
-      Tab(2).Control(6)=   "PnlDados2"
-      Tab(2).Control(7)=   "PnlDados2_2"
+      Tab(2).Control(0)=   "PnlDados2_2"
+      Tab(2).Control(1)=   "PnlDados2"
+      Tab(2).Control(2)=   "TDBGrid1"
+      Tab(2).Control(3)=   "pandescontos"
+      Tab(2).Control(4)=   "CmdInsereDesconto"
+      Tab(2).Control(5)=   "CmdExcluiDesconto"
+      Tab(2).Control(6)=   "CmdAlteraDesconto"
+      Tab(2).Control(7)=   "CmdExcluirTodos"
       Tab(2).ControlCount=   8
       TabCaption(3)   =   "Distribuição"
       TabPicture(3)   =   "FrmNotasFiscais.frx":0054
       Tab(3).ControlEnabled=   0   'False
-      Tab(3).Control(0)=   "LblValorNota"
-      Tab(3).Control(1)=   "Label13"
-      Tab(3).Control(2)=   "LblValorTotalDistrib"
-      Tab(3).Control(3)=   "Label11"
-      Tab(3).Control(4)=   "PnlDados3_3"
-      Tab(3).Control(5)=   "PnlDados3"
-      Tab(3).Control(6)=   "CmdInsereDistribuicao"
-      Tab(3).Control(7)=   "CmdRemoverDistribuicao"
-      Tab(3).Control(8)=   "CmdAlteraDistribuicao"
-      Tab(3).Control(9)=   "CmdCriterio"
-      Tab(3).Control(10)=   "TDBGrid3"
-      Tab(3).Control(11)=   "PainelCriterios"
-      Tab(3).Control(12)=   "PanDistribuicao"
-      Tab(3).Control(13)=   "CmdImportarPlanilha"
+      Tab(3).Control(0)=   "CmdImportarPlanilha"
+      Tab(3).Control(1)=   "PanDistribuicao"
+      Tab(3).Control(2)=   "PainelCriterios"
+      Tab(3).Control(3)=   "TDBGrid3"
+      Tab(3).Control(4)=   "CmdCriterio"
+      Tab(3).Control(5)=   "CmdAlteraDistribuicao"
+      Tab(3).Control(6)=   "CmdRemoverDistribuicao"
+      Tab(3).Control(7)=   "CmdInsereDistribuicao"
+      Tab(3).Control(8)=   "PnlDados3"
+      Tab(3).Control(9)=   "PnlDados3_3"
+      Tab(3).Control(10)=   "Label11"
+      Tab(3).Control(11)=   "LblValorTotalDistrib"
+      Tab(3).Control(12)=   "Label13"
+      Tab(3).Control(13)=   "LblValorNota"
       Tab(3).ControlCount=   14
       Begin VB.CommandButton CmdExcluirTodos 
          Caption         =   "Excluir Todos"
@@ -1574,7 +1574,7 @@ Begin VB.Form FrmNotasFiscais
                _ExtentY        =   556
                _Version        =   393216
                DateIsNull      =   -1  'True
-               Format          =   82509825
+               Format          =   102629377
                CurrentDate     =   37460
             End
             Begin MSComCtl2.DTPicker DtpPagamento 
@@ -1587,7 +1587,7 @@ Begin VB.Form FrmNotasFiscais
                _ExtentY        =   556
                _Version        =   393216
                CheckBox        =   -1  'True
-               Format          =   82509825
+               Format          =   102629377
                CurrentDate     =   37603
             End
             Begin VB.Label LblVencimento2 
@@ -1915,7 +1915,7 @@ Begin VB.Form FrmNotasFiscais
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   82509825
+            Format          =   102629377
             CurrentDate     =   37460
          End
          Begin MSDataListLib.DataCombo CboFornecedor 
@@ -1982,7 +1982,7 @@ Begin VB.Form FrmNotasFiscais
             _ExtentX        =   2249
             _ExtentY        =   556
             _Version        =   393216
-            Format          =   82509825
+            Format          =   102629377
             CurrentDate     =   37460
          End
          Begin VB.Label LblPrazo 
@@ -2367,9 +2367,9 @@ Begin VB.Form FrmNotasFiscais
          TabCaption(1)   =   "Pagamento"
          TabPicture(1)   =   "FrmNotasFiscais.frx":1833
          Tab(1).ControlEnabled=   0   'False
-         Tab(1).Control(0)=   "LblBcForn"
+         Tab(1).Control(0)=   "PanPagto1"
          Tab(1).Control(1)=   "CboBancoForn1"
-         Tab(1).Control(2)=   "PanPagto1"
+         Tab(1).Control(2)=   "LblBcForn"
          Tab(1).ControlCount=   3
          Begin VB.CheckBox chkSigiloso 
             Caption         =   "Não exibir este lançamento na listagem"
@@ -2468,7 +2468,7 @@ Begin VB.Form FrmNotasFiscais
                _Version        =   393216
                CheckBox        =   -1  'True
                DateIsNull      =   -1  'True
-               Format          =   82509825
+               Format          =   102629377
                CurrentDate     =   37460
             End
             Begin MSComCtl2.DTPicker DtpPagtoParcelaUnica 
@@ -2482,7 +2482,7 @@ Begin VB.Form FrmNotasFiscais
                _Version        =   393216
                CheckBox        =   -1  'True
                DateIsNull      =   -1  'True
-               Format          =   82509825
+               Format          =   102629377
                CurrentDate     =   37460
             End
             Begin Threed.SSCommand CmdEntMultiplas 
@@ -3075,7 +3075,7 @@ Begin VB.Form FrmNotasFiscais
             _ExtentY        =   556
             _Version        =   393216
             DateIsNull      =   -1  'True
-            Format          =   82509825
+            Format          =   102629377
             CurrentDate     =   37460
          End
          Begin VB.Label LblVlDesc 
@@ -5614,8 +5614,8 @@ Sub PreencheCampos(XForm As String)
     If Status = "0" Or XDistribuido = "N" Then 'É previsto ou não foi realizada distribuição e sim apropriação
         SubQOpenRecordset ResDist, "SELECT Distribuicao.*,PlanoContas.plco_cd_codreduzido, PlanoContas.plco_tx_desccontabil,CentroResultados.cere_cd_estruturado ,CentroResultados.cere_tx_descricao FROM ((Distribuicao LEFT JOIN PlanoContas ON Distribuicao.plco_cd_conta = PlanoContas.plco_cd_conta) LEFT JOIN CentroResultados ON Distribuicao.cere_cd_pcr = CentroResultados.cere_cd_pcr) where nofi_cd_notafiscal =" & Chave, "Estatico"
         If Not (ResDist.BOF And ResDist.EOF) Then
-            If (Len(Trim(ResDist!cere_cd_Estruturado)) = Len(MskPcr.Mask)) Then
-                MskPcr.Text = ResDist!cere_cd_Estruturado
+            If (Len(Trim(ResDist!cere_cd_estruturado)) = Len(MskPcr.Mask)) Then
+                MskPcr.Text = ResDist!cere_cd_estruturado
             Else
                 MskPcr.Mask = ""
                 MskPcr.Text = ""
@@ -11145,7 +11145,12 @@ Private Sub Form_Load()
     End If
     
     'Comum às orelhas de dados gerais e distribuição
-    subConectarControleDadosNV DatPcr, "SELECT * FROM ConsGENCRcombo WHERE empr_cd_empresa = " & PCodEmpresa & " AND cere_tx_status = 'A' ORDER BY cere_cd_estruturado", Estatico
+    If XInserir = "A" Then
+        subConectarControleDadosNV DatPcr, "SELECT * FROM ConsGENCRcomboAtivoInativo WHERE empr_cd_empresa = " & PCodEmpresa & " ORDER BY cere_cd_estruturado", Estatico
+    Else
+        subConectarControleDadosNV DatPcr, "SELECT * FROM ConsGENCRcombo WHERE empr_cd_empresa = " & PCodEmpresa & " AND cere_tx_status = 'A' ORDER BY cere_cd_estruturado", Estatico
+    End If
+    
     
     'Cássio Medeiros 25/09/2013
     If XInserir = "A" Then

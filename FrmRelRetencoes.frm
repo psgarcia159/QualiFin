@@ -151,11 +151,7 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
-<<<<<<< HEAD
-         Format          =   112394243
-=======
-         Format          =   122290179
->>>>>>> remotes/origin/JS01_APAE_RELEASE_ORCADO_REALIZADO
+         Format          =   36372483
          CurrentDate     =   37687.732337963
       End
       Begin MSComCtl2.DTPicker dtpFimEmissao 
@@ -170,11 +166,7 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
-<<<<<<< HEAD
-         Format          =   112394243
-=======
-         Format          =   122290179
->>>>>>> remotes/origin/JS01_APAE_RELEASE_ORCADO_REALIZADO
+         Format          =   36372483
          CurrentDate     =   37687.7326273148
       End
       Begin VB.Label Label5 
@@ -224,11 +216,7 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
-<<<<<<< HEAD
-         Format          =   112394243
-=======
-         Format          =   122290179
->>>>>>> remotes/origin/JS01_APAE_RELEASE_ORCADO_REALIZADO
+         Format          =   36372483
          CurrentDate     =   37687.7326273148
       End
       Begin MSComCtl2.DTPicker dtpFimPagamento 
@@ -243,11 +231,7 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
-<<<<<<< HEAD
-         Format          =   112394243
-=======
-         Format          =   122290179
->>>>>>> remotes/origin/JS01_APAE_RELEASE_ORCADO_REALIZADO
+         Format          =   36372483
          CurrentDate     =   37687.7326273148
       End
       Begin VB.Label Label3 
@@ -347,11 +331,7 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "MM/yyyy"
          DateIsNull      =   -1  'True
-<<<<<<< HEAD
-         Format          =   112394243
-=======
-         Format          =   122290179
->>>>>>> remotes/origin/JS01_APAE_RELEASE_ORCADO_REALIZADO
+         Format          =   36372483
          CurrentDate     =   37460
       End
       Begin VB.Label LblMesRecolhimento 
@@ -392,11 +372,7 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
-<<<<<<< HEAD
-         Format          =   112394243
-=======
-         Format          =   122290179
->>>>>>> remotes/origin/JS01_APAE_RELEASE_ORCADO_REALIZADO
+         Format          =   36372483
          CurrentDate     =   37687.732337963
       End
       Begin MSComCtl2.DTPicker dtpFim 
@@ -411,11 +387,7 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
-<<<<<<< HEAD
-         Format          =   112394243
-=======
-         Format          =   122290179
->>>>>>> remotes/origin/JS01_APAE_RELEASE_ORCADO_REALIZADO
+         Format          =   36372483
          CurrentDate     =   37687.7326273148
       End
       Begin VB.Label LblInicio 
@@ -988,7 +960,7 @@ Private Sub CmdImprimir_Click()
     End If
     
   'Status
-  If fraStatus.Enabled Then
+  If FraStatus.Enabled Then
     If (chkRecolhido.Value = 1) And (chkRecolher.Value <> 1) Then
       XGT_SELECAO = XGT_SELECAO & XGT_CONJUNCAO & "deen_dt_Recolhimento IS NOT NULL"
       XGT_CONJUNCAO = " AND "
@@ -1059,19 +1031,19 @@ Private Sub CmdImprimir_Click()
     
     'Base Retenções
     XLT_Retencoes = "("
-    If ChkIrrf.Value = Checked Then
+    If chkIRRF.Value = Checked Then
         XLT_Retencoes = XLT_Retencoes & PreencheBaseFiltro(XLT_Retencoes, "2")
     End If
-    If ChkInss.Value = Checked Then
+    If chkINSS.Value = Checked Then
         XLT_Retencoes = XLT_Retencoes & PreencheBaseFiltro(XLT_Retencoes, "3")
     End If
-    If ChkPIS.Value = Checked Then
+    If chkPis.Value = Checked Then
         XLT_Retencoes = XLT_Retencoes & PreencheBaseFiltro(XLT_Retencoes, "4")
     End If
-    If ChkCofins.Value = Checked Then
+    If chkCofins.Value = Checked Then
         XLT_Retencoes = XLT_Retencoes & PreencheBaseFiltro(XLT_Retencoes, "5")
     End If
-    If ChkCSLL.Value = Checked Then
+    If chkCsll.Value = Checked Then
         XLT_Retencoes = XLT_Retencoes & PreencheBaseFiltro(XLT_Retencoes, "6")
     End If
     XLT_Retencoes = XLT_Retencoes & ")"
@@ -1306,7 +1278,7 @@ Private Sub OptEntrada_Click()
   LblDarf.Enabled = False
   MskNumdocumento.Enabled = False
   MskNumdocumento.Text = ""
-  fraStatus.Enabled = False
+  FraStatus.Enabled = False
   'CboRetencao.Enabled = False
   CboIdentificador.Text = ""
 End Sub
@@ -1326,7 +1298,7 @@ Private Sub OptSaida_Click()
     CboFornecedor.Text = ""
     CboRetencao.Enabled = True
     LblDarf.Enabled = True
-    fraStatus.Enabled = True
+    FraStatus.Enabled = True
     MskNumdocumento.Enabled = True
     CboIdentificador.Text = ""
     
