@@ -1,3 +1,8 @@
-Line 383: Class TrueDBGrid70.TDBGrid of control TDBGrid3 was not a loaded control class.
-Line 2400: Class TrueDBGrid70.TDBGrid of control TDBGrid1 was not a loaded control class.
-Line 2629: Class TrueDBGrid70.TDBGrid of control TDBGrid2 was not a loaded control class.
+Line 1590: Syntax error: property >>>>>>> in DtpPagamento was missing an '='.
+Line 1926: Syntax error: property >>>>>>> in DtpEmissao was missing an '='.
+Line 1994: Syntax error: property >>>>>>> in DtpEntrada was missing an '='.
+Line 3105: Syntax error: property >>>>>>> in DtpVencDesconto was missing an '='.
+Line 1590: Syntax error: property >>>>>>> in DtpPagamento was missing an '='.
+Line 1926: Syntax error: property >>>>>>> in DtpEmissao was missing an '='.
+Line 1994: Syntax error: property >>>>>>> in DtpEntrada was missing an '='.
+Line 3105: Syntax error: property >>>>>>> in DtpVencDesconto was missing an '='.
