@@ -1722,7 +1722,7 @@ Sub SubContabilizarParcela(XLL_CODDUPLICATA As Long, XLD_PAGTOREC As Date, XLB_C
                     XLF_VALORDESC = XLF_VALORDESC + XLO_PARCESPECIAL!Acrescimo
                     XLD_PAGTOREC = XLO_PARCESPECIAL!dupl_dt_pagrec
                     '**** DINO
-                    'XLF_VALOR = ResParcela!distvalor
+                    XLF_VALOR = XLO_PARCESPECIAL!distvalor
                     'Xlf_ValorDupl = XLF_VALORDESC + ResParcela!distvalor
                     'If XLO_PARCESPECIAL!ContaRecDesp = XLO_PARCESPECIAL!PlcoContaCC Then
                     If Mid(XLO_PARCESPECIAL!nofi_nr_documento, 1, 1) <> "R" Then
