@@ -1,7 +1,7 @@
 TelaCotacoes = 17, 144, 667, 714, C, 198, 198, 956, 768, C
 TelaHabilitacao = 108, 44, 1484, 707, C, 102, 131, 860, 701, C
 TelaMoedas = 22, 29, 794, 493, C, 22, 22, 780, 592, C
-TelaOrdem = 0, 0, 0, 0, C, 44, 44, 802, 614, C
+TelaOrdem = 25, 25, 879, 486, C, 44, 44, 802, 614, C
 AcessoDados = -48, 22, 1336, 757, C
 TratamentoErros = 176, 192, 790, 736, C
 TratamentoSql = -327, 217, 1049, 740, C
