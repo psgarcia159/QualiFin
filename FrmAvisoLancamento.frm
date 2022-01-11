@@ -420,7 +420,7 @@ Begin VB.Form FrmTransfCusto
                _ExtentY        =   556
                _Version        =   393216
                DateIsNull      =   -1  'True
-               Format          =   84934657
+               Format          =   153944065
                CurrentDate     =   37460
             End
             Begin VB.Label Label1 
@@ -719,8 +719,8 @@ Function funChecarCampos() As Boolean
         Exit Function
     End If
     
-    If FunObrigatorioMSK(MskConta, "A Conta Contábil (Origem) é obrigatória!") Then
-        MskConta.SetFocus
+    If FunObrigatorioMSK(Mskconta, "A Conta Contábil (Origem) é obrigatória!") Then
+        Mskconta.SetFocus
         Exit Function
     End If
     
@@ -791,9 +791,9 @@ End Sub
 
 Private Sub CboPcr_Change()
     If CboPcr.Text <> "" Then
-        DatPCR.Recordset.bookmark = CboPcr.SelectedItem
+        DatPcr.Recordset.Bookmark = CboPcr.SelectedItem
         
-        If DatPCR.Recordset.Fields("cere_tx_tipo") <> "A" Then
+        If DatPcr.Recordset.Fields("cere_tx_tipo") <> "A" Then
             MsgBox "Este item do Centro de Custo não é analítico, logo não pode ser atribuído a uma Nota.", vbCritical + vbOKOnly, "ATENÇÃO"
             CboPcr.BoundText = MskPcr.Text
             CboPcr.SetFocus
@@ -801,13 +801,13 @@ Private Sub CboPcr_Change()
         End If
         
         MskPcr.Text = CboPcr.BoundText
-        XPcrOrigem = DatPCR.Recordset.Fields("cere_cd_pcr")
+        XPcrOrigem = DatPcr.Recordset.Fields("cere_cd_pcr")
         
         'Inserido em 31/07/08 - Larissa
         If pVinculaCrCc = True Then
             If (DtpDtTransf) >= CDate(Data_VinculoCRCC) Then
-                subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCVinculadaCombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_Tipo = 'A' and cere_cd_Pcr = " & DatPCR.Recordset.Fields("cere_cd_Pcr") & " ORDER BY plco_tx_desccontabil", Estatico
-                MskConta.Text = ""
+                subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCVinculadaCombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_Tipo = 'A' and cere_cd_Pcr = " & DatPcr.Recordset.Fields("cere_cd_Pcr") & " ORDER BY plco_tx_desccontabil", Estatico
+                Mskconta.Text = ""
                 CboPlanoContas.Text = ""
             Else
                 subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_Tipo = 'A' ORDER BY plco_tx_desccontabil", Estatico
@@ -821,9 +821,9 @@ End Sub
 
 Private Sub CboPcr3_Change()
     If CboPcr3.Text <> "" Then
-        DatPCR.Recordset.bookmark = CboPcr3.SelectedItem
+        DatPcr.Recordset.Bookmark = CboPcr3.SelectedItem
         
-        If DatPCR.Recordset.Fields("cere_tx_tipo") <> "A" Then
+        If DatPcr.Recordset.Fields("cere_tx_tipo") <> "A" Then
             MsgBox "Este item do Centro de Custo não é analítico, logo não pode ser atribuído a uma Nota.", vbCritical + vbOKOnly, "ATENÇÃO"
             CboPcr3.BoundText = MskPcr3.Text
             CboPcr3.SetFocus
@@ -831,12 +831,12 @@ Private Sub CboPcr3_Change()
         End If
         
         MskPcr3.Text = CboPcr3.BoundText
-        XPcrDestino = DatPCR.Recordset.Fields("cere_cd_pcr")
+        XPcrDestino = DatPcr.Recordset.Fields("cere_cd_pcr")
         
         'Inserido em 31/07/08 - Larissa verifica_DataTransferencia
         If pVinculaCrCc = True Then
             If (DtpDtTransf) >= CDate(Data_VinculoCRCC) Then
-                subConectarControleDadosNV DatConta3, "SELECT * FROM ConsGENPCVinculadaCombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_Tipo = 'A' and cere_cd_Pcr = " & DatPCR.Recordset.Fields("cere_cd_Pcr") & " ORDER BY plco_tx_desccontabil", Estatico
+                subConectarControleDadosNV DatConta3, "SELECT * FROM ConsGENPCVinculadaCombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_Tipo = 'A' and cere_cd_Pcr = " & DatPcr.Recordset.Fields("cere_cd_Pcr") & " ORDER BY plco_tx_desccontabil", Estatico
                 MskConta3.Text = ""
                 CboPlanoContas3.Text = ""
             Else
@@ -849,22 +849,22 @@ Private Sub CboPcr3_Change()
     End If
 End Sub
 
-Private Sub CboPlanoContas_Change()
+Private Sub cboPlanoContas_Change()
     If CboPlanoContas.Text <> "" Then
-        DatConta.Recordset.bookmark = CboPlanoContas.SelectedItem
+        DatConta.Recordset.Bookmark = CboPlanoContas.SelectedItem
         If DatConta.Recordset.Fields("plco_tx_tipo") <> "A" Then
             MsgBox "Este item do Plano de Contas não é analítico, logo não pode ser atribuído a uma Nota.", vbCritical + vbOKOnly, "ATENÇÃO"
-            CboPlanoContas.BoundText = MskConta.Text  '? Não deveria permitir gravar uma conta que não é analítica
+            CboPlanoContas.BoundText = Mskconta.Text  '? Não deveria permitir gravar uma conta que não é analítica
             CboPlanoContas.SetFocus
             Exit Sub
         End If
-        MskConta.Text = CboPlanoContas.BoundText
+        Mskconta.Text = CboPlanoContas.BoundText
     End If
 End Sub
 
 Private Sub CboPlanoContas3_Change()
     If CboPlanoContas3.Text <> "" Then
-        DatConta3.Recordset.bookmark = CboPlanoContas3.SelectedItem
+        DatConta3.Recordset.Bookmark = CboPlanoContas3.SelectedItem
         If DatConta3.Recordset.Fields("plco_tx_tipo") <> "A" Then
             MsgBox "Este item do Plano de Contas não é analítico, logo não pode ser atribuído a uma Nota.", vbCritical + vbOKOnly, "ATENÇÃO"
             CboPlanoContas3.BoundText = MskConta3.Text
@@ -880,7 +880,7 @@ Private Sub CmdDesistir_Click()
     Unload Me
 End Sub
 
-Private Sub CmdGravar_Click()
+Private Sub cmdGravar_Click()
 
     On Error GoTo TrataErro
 
@@ -910,11 +910,11 @@ Private Sub CmdGravar_Click()
     Dim XLI_DATA As Date
     Dim XFB_PROVISIONA As Boolean   'Indica se a NF deve ou não ser provisionada
     Dim XNumDupl As Integer
-    Dim Vetor2 As New XArray
+    Dim Vetor2 As New XArrayDB
     Dim RESDUPL As Object
     Dim XLL_CODDUPL As Long
 
-    If cmdGravar.Caption = "&Gravar" Then
+    If CmdGravar.Caption = "&Gravar" Then
         If (CboPcr.BoundText = CboPcr3.BoundText) And (CboPlanoContas.BoundText = CboPlanoContas3.BoundText) Then
             MsgBox "Não é possível transferir para o mesmos Centro Custo e a mesma Conta Contábil!", vbCritical, "ATENÇÃO"
             Exit Sub
@@ -930,7 +930,7 @@ Private Sub CmdGravar_Click()
 
         'Obter o código do tipo de documento p/ transf.
         SubQOpenRecordset ResDoc, "SELECT tido_cd_tipodoc FROM TipoDocumentos WHERE tido_tx_sigla='TRCC'", "Estatico"
-        XTipoDoc = ResDoc!tido_cd_tipodoc
+        XTipoDoc = ResDoc!tido_cd_TipoDoc
         ResDoc.Close
         
         XControle = FunPegaGuardaUltimo("C") 'Gera um nº de controle que será o mesmo para todos os registros desta gravação
@@ -950,7 +950,7 @@ Private Sub CmdGravar_Click()
 
             ResFormulario!nofi_tx_serie = "U"
             ResFormulario!nofi_tx_status = "R"
-            ResFormulario!tido_cd_tipodoc = XTipoDoc
+            ResFormulario!tido_cd_TipoDoc = XTipoDoc
             ResFormulario!nofi_dt_entrada = Format$(DtpDtTransf.Value, "DD/MM/YY")
             ResFormulario!nofi_dt_emissao = Format$(DtpDtTransf.Value, "DD/MM/YY")
             ResFormulario!nofi_tx_historico = FunNulo(CboHistorico.Text)
@@ -971,24 +971,24 @@ Private Sub CmdGravar_Click()
 
             If Cont = 1 Then
                XMovimentacao = "D"
-               DatConta.Recordset.bookmark = CboPlanoContas.SelectedItem
+               DatConta.Recordset.Bookmark = CboPlanoContas.SelectedItem
                XConta = DatConta.Recordset.Fields("plco_cd_conta")
                XContaDebito = DatConta.Recordset.Fields("plco_cd_conta")
-               DatPCR.Recordset.bookmark = CboPcr.SelectedItem
-               XPcr = DatPCR.Recordset.Fields("cere_cd_pcr")
-               XPcrDebito = DatPCR.Recordset.Fields("cere_cd_pcr")
+               DatPcr.Recordset.Bookmark = CboPcr.SelectedItem
+               XPcr = DatPcr.Recordset.Fields("cere_cd_pcr")
+               XPcrDebito = DatPcr.Recordset.Fields("cere_cd_pcr")
                XLT_NUMAVISO = xNumFat
-               XLT_CCUSTOORIGEM = DatPCR.Recordset.Fields("cere_cd_estruturado") + " - " + DatPCR.Recordset.Fields("cere_tx_Descricao")
+               XLT_CCUSTOORIGEM = DatPcr.Recordset.Fields("cere_cd_estruturado") + " - " + DatPcr.Recordset.Fields("cere_tx_Descricao")
                XLT_CONTABILORIGEM = DatConta.Recordset.Fields("plco_cd_codReduzido") + " - " + DatConta.Recordset.Fields("plco_tx_DescContabil")
             Else
                XMovimentacao = "C"
-               DatConta3.Recordset.bookmark = CboPlanoContas3.SelectedItem
+               DatConta3.Recordset.Bookmark = CboPlanoContas3.SelectedItem
                XConta = DatConta3.Recordset.Fields("plco_cd_conta")
                XContaCredito = DatConta3.Recordset.Fields("plco_cd_conta")
-               DatPCR.Recordset.bookmark = CboPcr3.SelectedItem
-               XPcr = DatPCR.Recordset.Fields("cere_cd_pcr")
-               XPcrCredito = DatPCR.Recordset.Fields("cere_cd_pcr")
-               XLT_CCUSTODESTINO = DatPCR.Recordset.Fields("cere_cd_estruturado") + " - " + DatPCR.Recordset.Fields("cere_tx_Descricao")
+               DatPcr.Recordset.Bookmark = CboPcr3.SelectedItem
+               XPcr = DatPcr.Recordset.Fields("cere_cd_pcr")
+               XPcrCredito = DatPcr.Recordset.Fields("cere_cd_pcr")
+               XLT_CCUSTODESTINO = DatPcr.Recordset.Fields("cere_cd_estruturado") + " - " + DatPcr.Recordset.Fields("cere_tx_Descricao")
                XLT_CONTABILDESTINO = DatConta3.Recordset.Fields("plco_cd_codReduzido") + " - " + DatConta3.Recordset.Fields("plco_tx_DescContabil")
             End If
 
@@ -1031,7 +1031,7 @@ Private Sub CmdGravar_Click()
         
         '***********CONTABILIDADE************
         SubQOpenRecordset ResFormulario, "SELECT dupl_cd_duplicata FROM Duplicatas WHERE dupl_nr_fatura = " & xNumFat & "", Estatico
-        XLL_CODDUPL = ResFormulario!dupl_cd_duplicata
+        XLL_CODDUPL = ResFormulario!dupl_cd_Duplicata
         ResFormulario.Close
         '************************************
         
@@ -1065,7 +1065,7 @@ Private Sub CmdGravar_Click()
         If XLO_CHECK.EOF Then
            XLI_LOTE = (FunDefinirUltimoLote(DtpDtTransf.Value))
         Else
-           XLI_LOTE = XLO_CHECK!lanc_nr_lote
+           XLI_LOTE = XLO_CHECK!lanc_nr_Lote
         End If
         XLO_CHECK.Close
 
@@ -1106,7 +1106,7 @@ Private Sub CmdGravar_Click()
 
         
         subImprimeAL XLT_NUMAVISO, CStr(DtpDtTransf.Value), XLT_CCUSTOORIGEM, XLT_CCUSTODESTINO, XLT_CONTABILORIGEM, XLT_CONTABILDESTINO, CboHistorico.Text, TxtVlTransf.Text
-        cmdGravar.Caption = "&Novo"
+        CmdGravar.Caption = "&Novo"
     Else
         DtpDtTransf.Value = Format$(Now, "DD/MM/YY")
         TxtVlTransf.Text = ""
@@ -1115,8 +1115,8 @@ Private Sub CmdGravar_Click()
         MskPcr.Text = ""
         MskPcr.Mask = pPCRmascara
         CboPcr.Text = ""
-        MskConta.Mask = ""
-        MskConta.Text = ""
+        Mskconta.Mask = ""
+        Mskconta.Text = ""
         CboPlanoContas.Text = ""
         MskPcr3.Mask = ""
         MskPcr3.Text = ""
@@ -1126,7 +1126,7 @@ Private Sub CmdGravar_Click()
         MskConta3.Text = ""
         CboPlanoContas3.Text = ""
         DtpDtTransf.SetFocus
-        cmdGravar.Caption = "&Gravar"
+        CmdGravar.Caption = "&Gravar"
     End If
 Exit Sub
 ResumoDoErro:
@@ -1157,12 +1157,12 @@ Private Sub DtpDtTransf_LostFocus()
     If pVinculaCrCc = True Then
         If (DtpDtTransf) >= CDate(Data_VinculoCRCC) Then
             If CboPcr.Text <> "" Then
-                subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCVinculadaCombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_Tipo = 'A' and cere_cd_Pcr = " & DatPCR.Recordset.Fields("cere_cd_Pcr") & " ORDER BY plco_tx_desccontabil", Estatico
-                MskConta.Text = ""
+                subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCVinculadaCombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_Tipo = 'A' and cere_cd_Pcr = " & DatPcr.Recordset.Fields("cere_cd_Pcr") & " ORDER BY plco_tx_desccontabil", Estatico
+                Mskconta.Text = ""
                 CboPlanoContas.Text = ""
             End If
             If CboPcr3.Text <> "" Then
-                subConectarControleDadosNV DatConta3, "SELECT * FROM ConsGENPCVinculadaCombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_Tipo = 'A' and cere_cd_Pcr = " & DatPCR.Recordset.Fields("cere_cd_Pcr") & " ORDER BY plco_tx_desccontabil", Estatico
+                subConectarControleDadosNV DatConta3, "SELECT * FROM ConsGENPCVinculadaCombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_Tipo = 'A' and cere_cd_Pcr = " & DatPcr.Recordset.Fields("cere_cd_Pcr") & " ORDER BY plco_tx_desccontabil", Estatico
                 MskConta3.Text = ""
                 CboPlanoContas3.Text = ""
             End If
@@ -1187,7 +1187,7 @@ Private Sub Form_Load()
     
     subManutencaoJanelasAtivas "I", "FrmTransfCusto"
     subConectarControleDadosNV DatHistorico, "SELECT * FROM Historicos ORDER BY hist_tx_descricao", Estatico
-    subConectarControleDadosNV DatPCR, "SELECT * FROM ConsGENCRcombo WHERE empr_cd_empresa = " & PCodEmpresa & " ORDER BY cere_cd_estruturado", Estatico
+    subConectarControleDadosNV DatPcr, "SELECT * FROM ConsGENCRcombo WHERE empr_cd_empresa = " & PCodEmpresa & " ORDER BY cere_cd_estruturado", Estatico
     subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_Tipo = 'A' ORDER BY plco_tx_desccontabil", Estatico
     subConectarControleDadosNV DatConta3, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_Tipo = 'A' ORDER BY plco_tx_desccontabil", Estatico
         
@@ -1228,11 +1228,11 @@ Sub subPreencheCampos()
             'Dados de Distribuicao
             MskPcr.Text = ResTransf!cere_cd_estruturado
             CboPcr.BoundText = ResTransf!cere_cd_estruturado
-            MskConta.Text = ResTransf!plco_cd_CodReduzido
+            Mskconta.Text = ResTransf!plco_cd_CodReduzido
             CboPlanoContas.BoundText = ResTransf!plco_cd_CodReduzido
             
             XLL_FATURA = ResTransf!dupl_nr_fatura
-            XLT_CCUSTOORIGEM = DatPCR.Recordset.Fields("cere_cd_estruturado") + " - " + DatPCR.Recordset.Fields("cere_tx_Descricao")
+            XLT_CCUSTOORIGEM = DatPcr.Recordset.Fields("cere_cd_estruturado") + " - " + DatPcr.Recordset.Fields("cere_tx_Descricao")
             XLT_CONTABILORIGEM = DatConta.Recordset.Fields("plco_cd_codReduzido") + " - " + DatConta.Recordset.Fields("plco_tx_DescContabil")
         Else
             'Dados de Distribuicao
@@ -1240,7 +1240,7 @@ Sub subPreencheCampos()
             CboPcr3.BoundText = ResTransf!cere_cd_estruturado
             MskConta3.Text = ResTransf!plco_cd_CodReduzido
             CboPlanoContas3.BoundText = ResTransf!plco_cd_CodReduzido
-            XLT_CCUSTODESTINO = DatPCR.Recordset.Fields("cere_cd_estruturado") + " - " + DatPCR.Recordset.Fields("cere_tx_Descricao")
+            XLT_CCUSTODESTINO = DatPcr.Recordset.Fields("cere_cd_estruturado") + " - " + DatPcr.Recordset.Fields("cere_tx_Descricao")
             XLT_CONTABILDESTINO = DatConta.Recordset.Fields("plco_cd_codReduzido") + " - " + DatConta.Recordset.Fields("plco_tx_DescContabil")
         End If
         ResTransf.MoveNext
@@ -1249,7 +1249,7 @@ Sub subPreencheCampos()
     ResTransf.Close
     CmdImpAL.Visible = True
     FraGeral.Enabled = False
-    cmdGravar.Enabled = False
+    CmdGravar.Enabled = False
     
     'Desabilita os combos de contas contábeis p/ fazer verificação do vínculo CC x CR - Larissa 31/07/08
     If pVinculaCrCc = True Then
@@ -1263,18 +1263,18 @@ Private Sub Form_Unload(Cancel As Integer)
 End Sub
 
 Private Sub MskConta_GotFocus()
-    Call subSelecionaMSK(MskConta)
+    Call subSelecionaMSK(Mskconta)
 End Sub
 
-Private Sub MskConta_LostFocus()
-    If MskConta.Text <> "" Then
+Private Sub mskConta_LostFocus()
+    If Mskconta.Text <> "" Then
         If Mid(XGT_MSKCODREDUZIDO, 1, 1) = "0" Then
-            MskConta.Text = Format(MskConta.Text, XGT_MSKCODREDUZIDO)
+            Mskconta.Text = Format(Mskconta.Text, XGT_MSKCODREDUZIDO)
         End If
-        CboPlanoContas.BoundText = MskConta.Text
+        CboPlanoContas.BoundText = Mskconta.Text
         If CboPlanoContas.Text = "" Then
             MsgBox "Não existe item do Plano de Contas com este código reduzido.", vbCritical + vbOKOnly, "ATENÇÃO"
-            MskConta.SetFocus
+            Mskconta.SetFocus
         End If
     End If
 End Sub

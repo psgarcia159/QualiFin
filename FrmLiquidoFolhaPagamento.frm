@@ -107,7 +107,7 @@ Begin VB.Form FrmLiquidoFolhaPagamento
          _ExtentY        =   556
          _Version        =   393216
          CustomFormat    =   "MM/yyyy"
-         Format          =   146669571
+         Format          =   153419779
          CurrentDate     =   37460
       End
       Begin VB.Label Label1 
@@ -352,7 +352,7 @@ Begin VB.Form FrmLiquidoFolhaPagamento
             _ExtentY        =   556
             _Version        =   393216
             DateIsNull      =   -1  'True
-            Format          =   146669569
+            Format          =   134348801
             CurrentDate     =   37460
          End
          Begin MSMask.MaskEdBox MskContaContabilCustoSocio 
@@ -428,7 +428,7 @@ Begin VB.Form FrmLiquidoFolhaPagamento
             _ExtentY        =   556
             _Version        =   393216
             DateIsNull      =   -1  'True
-            Format          =   146669569
+            Format          =   153616385
             CurrentDate     =   37460
          End
          Begin MSMask.MaskEdBox MskContaContabilDespesaSocio 
@@ -892,7 +892,7 @@ Begin VB.Form FrmLiquidoFolhaPagamento
             _ExtentY        =   556
             _Version        =   393216
             DateIsNull      =   -1  'True
-            Format          =   146669569
+            Format          =   134807553
             CurrentDate     =   37460
          End
          Begin MSMask.MaskEdBox MskContaContabilCusto 
@@ -968,7 +968,7 @@ Begin VB.Form FrmLiquidoFolhaPagamento
             _ExtentY        =   556
             _Version        =   393216
             DateIsNull      =   -1  'True
-            Format          =   146669569
+            Format          =   134807553
             CurrentDate     =   37460
          End
          Begin MSMask.MaskEdBox MskContaContabilDespesa 
@@ -1252,7 +1252,7 @@ Begin VB.Form FrmLiquidoFolhaPagamento
             _ExtentY        =   556
             _Version        =   393216
             CustomFormat    =   "MM/yyyy"
-            Format          =   146669571
+            Format          =   154075139
             CurrentDate     =   37460
          End
          Begin VB.Label lblData 
@@ -2192,8 +2192,8 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
-Dim XLO_ARRAYFUN As New XArray
-Dim XLO_ARRAYSOCIO As New XArray
+Dim XLO_ARRAYFUN As New XArrayDB
+Dim XLO_ARRAYSOCIO As New XArrayDB
 
 Const GRID_CODESTRUTURADO = 0
 Const GRID_CR = 1
@@ -2275,9 +2275,9 @@ Private Function LerBancoDados() As Double
 End Function
 
 Private Sub CboContaCorrente_Click(Area As Integer)
-    If cboContaCorrente.Text <> "" Then
-        adoContaCorrente.Recordset.Bookmark = cboContaCorrente.SelectedItem
-        txtContaCorrente.Text = cboContaCorrente.BoundText
+    If CboContaCorrente.Text <> "" Then
+        adoContaCorrente.Recordset.Bookmark = CboContaCorrente.SelectedItem
+        txtContaCorrente.Text = CboContaCorrente.BoundText
     End If
 End Sub
 
@@ -2454,7 +2454,7 @@ Private Sub cmdGravar_Click()
                 XLO_RS!dupl_tx_tipopagrec = "4"
             End If
     
-            XLO_RS!coco_cd_codigo = cboContaCorrente.BoundText
+            XLO_RS!coco_cd_codigo = CboContaCorrente.BoundText
             XLO_RS!bafo_cd_codigo = Null
             XLO_RS!dupl_tx_debcred = "D"
             XLO_RS!dupl_nr_fatura = XLI_FATURA
@@ -2579,7 +2579,7 @@ Private Sub cmdGravar_Click()
 
         'Armazena a conta corrente selecionada pelo usuário na tabela Empresas
         SubQOpenRecordset XLO_RS, "SELECT coco_cd_codigo_Fun, coco_cd_codigo_Socio FROM Empresas WHERE empr_cd_Empresa = " & CStr(PCodEmpresa) & "", Dinamico
-        XLO_RS!coco_cd_codigo_Fun = cboContaCorrente.BoundText
+        XLO_RS!coco_cd_codigo_Fun = CboContaCorrente.BoundText
         XLO_RS!coco_cd_codigo_Socio = CboContaCorrenteSocio.BoundText
         XLO_RS.Update
         
@@ -2621,8 +2621,8 @@ Private Sub CmdLimparCContabilDespesa_Click()
 End Sub
 
 Private Sub CmdLimparContaCorrente_Click()
-    cboContaCorrente.BoundText = 0
-    cboContaCorrente.Text = ""
+    CboContaCorrente.BoundText = 0
+    CboContaCorrente.Text = ""
     txtContaCorrente.Text = ""
 End Sub
 
@@ -2645,7 +2645,7 @@ Private Sub CmdLimparCContabilDespesaSocio_Click()
 End Sub
 
 Private Sub CmdLimparHistorico_Click()
-    txtHistorico.Text = ""
+    TxtHistorico.Text = ""
 End Sub
 
 Private Sub CmdLimparHistoricoSocio_Click()
@@ -2693,7 +2693,7 @@ Private Sub Form_Load()
     txtTipoDocSocio_LostFocus
     
     'Historico
-    txtHistorico.Text = "PG FOLHA MÊS " & Format$(dtpCompetencia.Value, "MM/YYYY")
+    TxtHistorico.Text = "PG FOLHA MÊS " & Format$(dtpCompetencia.Value, "MM/YYYY")
     
     'HistoricoSocio
     txtHistoricoSocio.Text = "PG PRO-LABORE MÊS " & Format$(dtpCompetencia.Value, "MM/YYYY")
@@ -2881,9 +2881,9 @@ End Sub
 
 Private Sub txtContaCorrente_LostFocus()
     If txtContaCorrente.Text <> "" Then
-        cboContaCorrente.BoundText = txtContaCorrente.Text
-        adoContaCorrente.Recordset.Bookmark = cboContaCorrente.SelectedItem
-        If cboContaCorrente.Text = "" Then
+        CboContaCorrente.BoundText = txtContaCorrente.Text
+        adoContaCorrente.Recordset.Bookmark = CboContaCorrente.SelectedItem
+        If CboContaCorrente.Text = "" Then
             MsgBox "Não existe banco cadastrado com este código.", vbCritical + vbOKOnly, "ATENÇÃO"
             txtContaCorrente.SetFocus
         End If

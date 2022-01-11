@@ -1,9 +1,9 @@
 VERSION 5.00
 Object = "{BDC217C8-ED16-11CD-956C-0000C04E4C0A}#1.1#0"; "TABCTL32.OCX"
 Object = "{0D623638-DBA2-11D1-B5DF-0060976089D0}#7.0#0"; "tdbg7.ocx"
-Object = "{0BA686C6-F7D3-101A-993E-0000C0EF6F5E}#1.0#0"; "threed32.ocx"
+Object = "{0BA686C6-F7D3-101A-993E-0000C0EF6F5E}#1.0#0"; "THREED32.OCX"
 Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "MSADODC.OCX"
-Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "msdatlst.ocx"
+Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "MSDATLST.OCX"
 Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "MSCOMCT2.OCX"
 Begin VB.Form FrmFatura 
    Caption         =   "Composição de Fatura"
@@ -37,29 +37,29 @@ Begin VB.Form FrmFatura
       TabCaption(1)   =   "Composição de Duplicata"
       TabPicture(1)   =   "FrmFatura.frx":001C
       Tab(1).ControlEnabled=   0   'False
-      Tab(1).Control(0)=   "PnlCompDuplicata"
+      Tab(1).Control(0)=   "LblTotalDupl"
       Tab(1).Control(0).Enabled=   0   'False
-      Tab(1).Control(1)=   "CmdInsereduplicata"
+      Tab(1).Control(1)=   "LblValorTotal"
       Tab(1).Control(1).Enabled=   0   'False
-      Tab(1).Control(2)=   "CmdAlteraduplicata"
+      Tab(1).Control(2)=   "TDBGrid2"
       Tab(1).Control(2).Enabled=   0   'False
       Tab(1).Control(3)=   "CmdExcluiduplicata"
       Tab(1).Control(3).Enabled=   0   'False
-      Tab(1).Control(4)=   "TDBGrid2"
+      Tab(1).Control(4)=   "CmdAlteraduplicata"
       Tab(1).Control(4).Enabled=   0   'False
-      Tab(1).Control(5)=   "LblValorTotal"
+      Tab(1).Control(5)=   "CmdInsereduplicata"
       Tab(1).Control(5).Enabled=   0   'False
-      Tab(1).Control(6)=   "LblTotalDupl"
+      Tab(1).Control(6)=   "PnlCompDuplicata"
       Tab(1).Control(6).Enabled=   0   'False
       Tab(1).ControlCount=   7
       TabCaption(2)   =   "Descontos"
       TabPicture(2)   =   "FrmFatura.frx":0038
       Tab(2).ControlEnabled=   0   'False
-      Tab(2).Control(0)=   "CmdAlteraDesconto"
-      Tab(2).Control(1)=   "CmdInsereDesconto"
+      Tab(2).Control(0)=   "TDBGrid3"
+      Tab(2).Control(1)=   "pandescontos"
       Tab(2).Control(2)=   "CmdExcluiDesconto"
-      Tab(2).Control(3)=   "pandescontos"
-      Tab(2).Control(4)=   "TDBGrid3"
+      Tab(2).Control(3)=   "CmdInsereDesconto"
+      Tab(2).Control(4)=   "CmdAlteraDesconto"
       Tab(2).ControlCount=   5
       Begin Threed.SSPanel PnlCompDuplicata 
          Height          =   2775
@@ -473,7 +473,7 @@ Begin VB.Form FrmFatura
                _ExtentY        =   556
                _Version        =   393216
                DateIsNull      =   -1  'True
-               Format          =   20316161
+               Format          =   153812993
                CurrentDate     =   37460
             End
             Begin MSComCtl2.DTPicker DtpPagamento 
@@ -487,7 +487,7 @@ Begin VB.Form FrmFatura
                _Version        =   393216
                CheckBox        =   -1  'True
                DateIsNull      =   -1  'True
-               Format          =   20316161
+               Format          =   153812993
                CurrentDate     =   37460
             End
             Begin VB.Label LblPagamento 
@@ -1245,7 +1245,7 @@ Begin VB.Form FrmFatura
             _ExtentY        =   556
             _Version        =   393216
             DateIsNull      =   -1  'True
-            Format          =   20316161
+            Format          =   153157633
             CurrentDate     =   37460
          End
          Begin VB.Label LblVlDesconto 
@@ -1985,9 +1985,9 @@ Dim StatusNF As String  'Guarda o status das NFs
 Dim XVlDuplicata As Double
 
 'Variáveis para viabilizar utilização dos grids unbound
-Dim Vetor1 As New XArray
-Dim Vetor2 As New XArray
-Dim Vetor3 As New XArray
+Dim Vetor1 As New XArrayDB
+Dim Vetor2 As New XArrayDB
+Dim Vetor3 As New XArrayDB
 Dim EntrouDesc As Boolean 'Controla a entrada na orelha de desconto
 Dim EntrouDupl As Boolean 'Controla a entrada na orelha de duplicata
 Dim XDuplicata As String 'Armazena o tipo de operação (A:alteração, I: inserção)do grid que será executada
@@ -2035,7 +2035,7 @@ Function FunVerificaTipoDocumento() As Boolean
     FunVerificaTipoDocumento = True
     
 End Function
-Sub subCarregaVetorGrid(Sql As String, VetorCampos As Variant, Vetor As XArray, Grid As TDBGrid)   'Carrega o vetores
+Sub subCarregaVetorGrid(Sql As String, VetorCampos As Variant, Vetor As XArrayDB, Grid As TDBGrid)   'Carrega o vetores
     Dim ResAvaliacao As Object
     Dim Cont As Integer
     Dim x As Integer
@@ -2197,7 +2197,7 @@ Sub subHabilitaBotoes()
         CmdExcluiduplicata.Enabled = True
     End If
 End Sub
-Sub subInsereRegistroVetorDupl(VetorCampos As Variant, Vetor As XArray, Grid As TDBGrid)  'Carrega o vetores
+Sub subInsereRegistroVetorDupl(VetorCampos As Variant, Vetor As XArrayDB, Grid As TDBGrid)  'Carrega o vetores
     Dim Cont As Integer
     Dim x As Integer
     
@@ -2744,7 +2744,7 @@ RotuloErro:
     Resume Next
 End Sub
 
-Private Sub CmdGravar_Click()
+Private Sub cmdGravar_Click()
     Dim Sql As String
     Dim VetorFat As Double
     Dim Cont As Integer

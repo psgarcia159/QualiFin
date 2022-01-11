@@ -392,7 +392,7 @@ FrmPrestacaoContas.MousePointer = vbHourglass
             CboPcr.SetFocus
             Exit Sub
         Else
-            cmdImprimir.Enabled = True
+            CmdImprimir.Enabled = True
             
             FrmPrestacaoContas.MousePointer = vbHourglass
             MskPcr.PromptInclude = False
@@ -441,24 +441,24 @@ FrmPrestacaoContas.MousePointer = vbHourglass
            
             SubQOpenRecordset XLO_VERIFICA, Sql, Estatico
             'Se possue conta Atrelada
-            If Not (XLO_VERIFICA.EOF) Then
-                     subCarregaVetor Sql, Array("plco_cd_Conta", "plco_cd_Estruturado", "plco_cd_CodReduzido", "plco_tx_DescContabil", _
-                     "plco_bl_Selecionado"), Vetor1, tdbGrid1
-                     
-            Else
-            'Se não existe conta atrelada
-            End If
+            'If Not (XLO_VERIFICA.EOF) Then
+            '         subCarregaVetor Sql, Array("plco_cd_Conta", "plco_cd_Estruturado", "plco_cd_CodReduzido", "plco_tx_DescContabil", _
+            '         "plco_bl_Selecionado"), Vetor1, TDBGrid1
+            '
+            'Else
+            ''Se não existe conta atrelada
+            'End If
              
-            tdbGrid1.SetFocus
-            tdbGrid1.Refresh
+            TDBGrid1.SetFocus
+            TDBGrid1.Refresh
              
-            If Vetor1(0, 0) = Empty Then
-               cmdImprimir = False
-               cmdGravar.Enabled = False
-               cmdSair.Enabled = True
-            Else
-                tdbGrid1.MoveFirst
-            End If
+            'If Vetor1(0, 0) = Empty Then
+            '   CmdImprimir = False
+            '   cmdGravar.Enabled = False
+            '   CmdSair.Enabled = True
+            'Else
+            '    TDBGrid1.MoveFirst
+            'End If
            
         End If
     End If
@@ -475,29 +475,29 @@ On Error GoTo TrataErro:
 Dim XFT_SQL As String
 Dim XLI_CONT As Integer
 
-cmdImprimir.Enabled = True
-tdbGrid1.MoveFirst
+CmdImprimir.Enabled = True
+TDBGrid1.MoveFirst
 
-If Not (tdbGrid1.EOF) Then
+If Not (TDBGrid1.EOF) Then
     XFT_SQL = "DELETE FROM CR_CC WHERE cere_cd_Pcr = '" & Trim(MskPcr.Text) & "'"
     Conexao.Execute (XFT_SQL)
     
-    tdbGrid1.MoveFirst
-    For XLI_CONT = 0 To Vetor1.UpperBound(1)
-        If tdbGrid1.Columns("Selecionar").Value <> "0" Then
-           
-           XFT_SQL = "INSERT INTO CR_CC (cere_cd_Pcr,plco_cd_Conta,empr_cd_Empresa) VALUES (" & _
-           "'" & Trim(MskPcr.Text) & "' , '" & Vetor1(tdbGrid1.Bookmark) & "', " & PCodEmpresa & ")"
-           
-           Conexao.Execute (XFT_SQL)
-        End If
-        tdbGrid1.MoveNext
-    Next
+    TDBGrid1.MoveFirst
+    'For XLI_CONT = 0 To Vetor1.UpperBound(1)
+    '    If tdbGrid1.Columns("Selecionar").Value <> "0" Then
+    '
+    '       XFT_SQL = "INSERT INTO CR_CC (cere_cd_Pcr,plco_cd_Conta,empr_cd_Empresa) VALUES (" & _
+    '       "'" & Trim(MskPcr.Text) & "' , '" & Vetor1(tdbGrid1.Bookmark) & "', " & PCodEmpresa & ")"
+    '
+    '       Conexao.Execute (XFT_SQL)
+    '    End If
+    '    tdbGrid1.MoveNext
+    'Next
 
-    subLimpaVetor Vetor1, tdbGrid1
+    'subLimpaVetor Vetor1, TDBGrid1
 End If
 
-cmdImprimir.Enabled = False
+CmdImprimir.Enabled = False
 Me.MousePointer = vbDefault
 PopulaGrid
 Exit Sub
@@ -507,11 +507,11 @@ TrataErro:
 
 End Sub
 
-Private Sub cmdImprimir_Click()
+Private Sub CmdImprimir_Click()
 ImprimeRelatorio ("SELECT * FROM ConsFinRelCr_CC WHERE cere_cd_Pcr = '" & Trim(MskPcr.Text) & "' AND empr_cd_empresa = " & PCodEmpresa & " ORDER BY plco_cd_Estruturado")
 End Sub
 
-Private Sub cmdSair_Click()
+Private Sub CmdSair_Click()
 Unload Me
 End Sub
 
@@ -549,7 +549,7 @@ PopulaGrid
 End Sub
 Private Sub subHabilitaBotoes()
     cmdGravar.Enabled = True
-    cmdSair.Enabled = True
+    CmdSair.Enabled = True
 End Sub
 
 Private Sub ImprimeRelatorio(Comando As String)

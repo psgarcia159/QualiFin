@@ -1244,7 +1244,7 @@ Begin VB.Form FrmImportaRubi
       _ExtentY        =   556
       _Version        =   393216
       CustomFormat    =   "MM/yyyy"
-      Format          =   85393411
+      Format          =   153419779
       CurrentDate     =   37460
    End
    Begin MSAdodcLib.Adodc adoFolhaRubi 
@@ -1579,7 +1579,7 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 Option Explicit
 
-Dim XFV_FOLHARUBI As New XArray
+Dim XFV_FOLHARUBI As New XArrayDB
 
 Const GRID_CR = 0
 Const GRID_VALORRETIDOINSS = 1
@@ -1677,7 +1677,7 @@ Private Sub InsereProvisaoINSSRetidoFuncionarios(HistoricoProvisao As String, Co
         SubQOpenRecordset XLO_RS, "SELECT coco_cd_codigo, plco_cd_Conta FROM ContasCorrente WHERE empr_cd_empresa = " & CStr(PCodEmpresa) & " AND coco_cd_codigo IN (" & ContaCorrenteOrigem & ", " & ContaCorrenteDestino & ")", Estatico
         While Not XLO_RS.EOF
             If XLO_RS!coco_cd_codigo = ContaCorrenteOrigem Then
-                XLI_CONTACONTABILORIGEM = XLO_RS!plco_cd_Conta
+                XLI_CONTACONTABILORIGEM = XLO_RS!plco_cd_conta
 '            ElseIf XLO_RS!coco_cd_codigo = ContaCorrenteDestino Then
 '                XLI_CONTACONTABILDESTINO = IIf(PEmpresa = "QUALIDADOS CONSULTORIA E SISTEMAS LTDA", 340, 919)
             End If
@@ -1932,7 +1932,7 @@ Private Sub InsereProvisaoIRRFRetidoFuncionarios(HistoricoProvisao As String, Co
         SubQOpenRecordset XLO_RS, "SELECT coco_cd_codigo, plco_cd_Conta FROM ContasCorrente WHERE empr_cd_empresa = " & CStr(PCodEmpresa) & " AND coco_cd_codigo IN (" & ContaCorrenteOrigem & ", " & ContaCorrenteDestino & ")", Estatico
         While Not XLO_RS.EOF
             If XLO_RS!coco_cd_codigo = ContaCorrenteOrigem Then
-                XLI_CONTACONTABILORIGEM = XLO_RS!plco_cd_Conta
+                XLI_CONTACONTABILORIGEM = XLO_RS!plco_cd_conta
 '            ElseIf XLO_RS!coco_cd_codigo = ContaCorrenteDestino Then
 '                XLI_CONTACONTABILDESTINO = IIf(PEmpresa = "QUALIDADOS CONSULTORIA E SISTEMAS LTDA", 340, 919)
             End If
@@ -2907,7 +2907,7 @@ Private Function validaCampos() As Boolean
 
 End Function
 
-Private Sub CmdGravar_Click()
+Private Sub cmdGravar_Click()
     Dim XLI_TIPODOCPAGAR As Integer
     Dim XLI_TIPODOCRECEBER As Integer
     Dim XLI_NUMEROPROVISAO As Integer
@@ -3046,25 +3046,25 @@ Private Sub CmdGravar_Click()
     'MEDICAS ORIGEM CUSTO
     SubQOpenRecordset XLO_RS, "select plco_cd_conta from planocontas where empr_cd_empresa = " & CStr(PCodEmpresa) & "  and plco_cd_codreduzido = '" & CStr(cboCCMedicasOrigemCusto.BoundText) & "'", Estatico
     If Not XLO_RS.EOF Then
-        XLI_CONTACONTABILORIGEM_CUSTO = XLO_RS!plco_cd_Conta
+        XLI_CONTACONTABILORIGEM_CUSTO = XLO_RS!plco_cd_conta
     End If
     XLO_RS.Close
     'MEDICAS DESTINO CUSTO
     SubQOpenRecordset XLO_RS, "select plco_cd_conta from planocontas where empr_cd_empresa = " & CStr(PCodEmpresa) & "  and plco_cd_codreduzido = '" & CStr(cboCCMedicasDestinoCusto.BoundText) & "'", Estatico
     If Not XLO_RS.EOF Then
-        XLI_CONTACONTABILDESTINO_CUSTO = XLO_RS!plco_cd_Conta
+        XLI_CONTACONTABILDESTINO_CUSTO = XLO_RS!plco_cd_conta
     End If
     XLO_RS.Close
     'MEDICAS ORIGEM DESPESA
     SubQOpenRecordset XLO_RS, "select plco_cd_conta from planocontas where empr_cd_empresa = " & CStr(PCodEmpresa) & "  and plco_cd_codreduzido = '" & CStr(cboCCMedicasOrigemDespesa.BoundText) & "'", Estatico
     If Not XLO_RS.EOF Then
-        XLI_CONTACONTABILORIGEM_DESPESA = XLO_RS!plco_cd_Conta
+        XLI_CONTACONTABILORIGEM_DESPESA = XLO_RS!plco_cd_conta
     End If
     XLO_RS.Close
     'MEDICAS DESTINO DESPESA
     SubQOpenRecordset XLO_RS, "select plco_cd_conta from planocontas where empr_cd_empresa = " & CStr(PCodEmpresa) & "  and plco_cd_codreduzido = '" & CStr(cboCCMedicasDestinoDespesa.BoundText) & "'", Estatico
     If Not XLO_RS.EOF Then
-        XLI_CONTACONTABILDESTINO_DESPESA = XLO_RS!plco_cd_Conta
+        XLI_CONTACONTABILDESTINO_DESPESA = XLO_RS!plco_cd_conta
     End If
     XLO_RS.Close
     ' GRAVA A PROVISÃO MEDICAS
@@ -3084,25 +3084,25 @@ Private Sub CmdGravar_Click()
     ' ODONTO ORIGEM CUSTO
     SubQOpenRecordset XLO_RS, "select plco_cd_conta from planocontas where empr_cd_empresa = " & CStr(PCodEmpresa) & "  and plco_cd_codreduzido = '" & CStr(cboCCOdontoOrigemCusto.BoundText) & "'", Estatico
     If Not XLO_RS.EOF Then
-        XLI_CONTACONTABILORIGEM_CUSTO = XLO_RS!plco_cd_Conta
+        XLI_CONTACONTABILORIGEM_CUSTO = XLO_RS!plco_cd_conta
     End If
     XLO_RS.Close
     ' ODONTO DESTINO CUSTO
     SubQOpenRecordset XLO_RS, "select plco_cd_conta from planocontas where empr_cd_empresa = " & CStr(PCodEmpresa) & "  and plco_cd_codreduzido = '" & CStr(cboCCOdontoDestinoCusto.BoundText) & "'", Estatico
     If Not XLO_RS.EOF Then
-        XLI_CONTACONTABILDESTINO_CUSTO = XLO_RS!plco_cd_Conta
+        XLI_CONTACONTABILDESTINO_CUSTO = XLO_RS!plco_cd_conta
     End If
     XLO_RS.Close
     ' ODONTO ORIGEM DESPESA
     SubQOpenRecordset XLO_RS, "select plco_cd_conta from planocontas where empr_cd_empresa = " & CStr(PCodEmpresa) & "  and plco_cd_codreduzido = '" & CStr(cboCCOdontoOrigemDespesa.BoundText) & "'", Estatico
     If Not XLO_RS.EOF Then
-        XLI_CONTACONTABILORIGEM_DESPESA = XLO_RS!plco_cd_Conta
+        XLI_CONTACONTABILORIGEM_DESPESA = XLO_RS!plco_cd_conta
     End If
     XLO_RS.Close
     ' ODONTO DESTINO DESPESA
     SubQOpenRecordset XLO_RS, "select plco_cd_conta from planocontas where empr_cd_empresa = " & CStr(PCodEmpresa) & "  and plco_cd_codreduzido = '" & CStr(cboCCOdontoDestinoDespesa.BoundText) & "'", Estatico
     If Not XLO_RS.EOF Then
-        XLI_CONTACONTABILDESTINO_DESPESA = XLO_RS!plco_cd_Conta
+        XLI_CONTACONTABILDESTINO_DESPESA = XLO_RS!plco_cd_conta
     End If
     XLO_RS.Close
     ' GRAVA A PROVISÃO ODONTO
@@ -3122,7 +3122,7 @@ Private Sub CmdGravar_Click()
 
     lblNumeroProvisao.Caption = CStr(Format(XLI_NUMEROPROVISAO, "0"))
 
-    cmdGravar.Enabled = False
+    CmdGravar.Enabled = False
     cmdImportarDados.Enabled = False
     
     Me.MousePointer = vbDefault

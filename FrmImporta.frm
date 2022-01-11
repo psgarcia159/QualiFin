@@ -459,24 +459,24 @@ Dim BancoSADE As Object
 Dim xCodigo1 As Long           'Código para relacionar documentos
 Dim xCodigo2 As Long           'Código para relacionar documentos
 
-Dim Campos As New XArray
-Dim Campos2 As New XArray
-Dim CamposForn As New XArray
-Dim CamposCliente As New XArray
-Dim CamposBanco As New XArray
-Dim CamposDesc As New XArray
-Dim CamposImp As New XArray
-Dim CamposDescAcresc As New XArray
-Dim CamposTipoDoc As New XArray
-Dim CamposDistrib As New XArray
-Dim CamposDupl As New XArray
-Dim CamposNF As New XArray
-Dim CamposNFE As New XArray
+Dim campos As New XArrayDB
+Dim Campos2 As New XArrayDB
+Dim CamposForn As New XArrayDB
+Dim CamposCliente As New XArrayDB
+Dim CamposBanco As New XArrayDB
+Dim CamposDesc As New XArrayDB
+Dim CamposImp As New XArrayDB
+Dim CamposDescAcresc As New XArrayDB
+Dim CamposTipoDoc As New XArrayDB
+Dim CamposDistrib As New XArrayDB
+Dim CamposDupl As New XArrayDB
+Dim CamposNF As New XArrayDB
+Dim CamposNFE As New XArrayDB
 
 Dim XCodEmpresa As Integer
 Dim XLT_EMPRESAS As String 'Concatena o código das empresas que já foram importadas
 
-Sub subGravaVetorQualifin(Tabela As String, CamposTabela As String, Tipos As Variant, QtdCampos As Byte, Colunas As Variant, Complemento As String, Vetor As XArray)
+Sub subGravaVetorQualifin(Tabela As String, CamposTabela As String, Tipos As Variant, QtdCampos As Byte, Colunas As Variant, Complemento As String, Vetor As XArrayDB)
     Dim Valores As String
     Dim x As Integer, y As Integer
     'Tabela - nome da tabela onde serão inseridos os registros do grid
@@ -667,7 +667,7 @@ Private Sub CmdConfirmar_Click()
     Dim NumReg As Long
        
     ConexaoMfin.Provider = "Microsoft.Jet.OLEDB.4.0"
-    ConexaoMfin.Open App.Path & "\mfinCandrade.mdb", "admin", ""
+    ConexaoMfin.Open App.path & "\mfinCandrade.mdb", "admin", ""
          
     'Se tem QualiCapi não precisa importar moedas. Elas serão importaadas na importação deste.
       If OptNao.Value Then
@@ -688,7 +688,7 @@ Private Sub CmdConfirmar_Click()
               ResPadrao!moed_tx_simbolo = ResFonte!simbolo
               ResPadrao!moed_tx_indexacao = ResFonte!Tipo
               
-              ResPadrao!CodVelho = CStr(ResFonte!Codigo)
+              ResPadrao!CodVelho = CStr(ResFonte!codigo)
                        
               ResPadrao.Update
               ResFonte.MoveNext
@@ -730,7 +730,7 @@ Private Sub CmdConfirmar_Click()
           NumReg = NumReg + 1
           LblNReg.Caption = NumReg
           Sql = "INSERT INTO Historicos(hist_tx_descricao)" & _
-                  " VALUES ('" & ResPadrao!Descricao & "')"
+                  " VALUES ('" & ResPadrao!descricao & "')"
           Conexao.Execute Sql
           ResPadrao.MoveNext
       Wend
@@ -757,7 +757,7 @@ Private Sub CmdConfirmar_Click()
           LblNReg.Caption = NumReg
           'Grava o Tipo Documento no Qualifin
           Sigla = ""
-          Select Case ResFonte!Codigo
+          Select Case ResFonte!codigo
               Case "01"
                   Sigla = "NF" 'Nota Fiscal
               Case "02"
@@ -800,10 +800,10 @@ Private Sub CmdConfirmar_Click()
               ResPadrao.AddNew
           
               'ResPadrao!tido_tx_sigla = CamposTipoDoc(x, 1)
-              If ResFonte!Codigo = "13" Then 'NFDE
-                ResPadrao!tido_tx_descricao = ResFonte!Descricao + "C. Andrade"
+              If ResFonte!codigo = "13" Then 'NFDE
+                ResPadrao!tido_tx_descricao = ResFonte!descricao + "C. Andrade"
               Else
-                ResPadrao!tido_tx_descricao = ResFonte!Descricao
+                ResPadrao!tido_tx_descricao = ResFonte!descricao
               End If
               If ResFonte!DUPLICATA = "X" Then
                 ResPadrao!tido_tx_duplicata = "1"
@@ -812,13 +812,13 @@ Private Sub CmdConfirmar_Click()
               ResPadrao!tido_tx_Bancario = "1"
               ResPadrao!tido_tx_custo = "1"
               ResPadrao!tido_tx_Financeiro = "1"
-              ResPadrao!CodVelho = CStr(ResFonte!Codigo)
+              ResPadrao!CodVelho = CStr(ResFonte!codigo)
                           
               ResPadrao.Update
           Else
                 'Rever se for NFDoacao -> está atualizando o cod velho da NF com o cod velho de NFD
               SubQOpenRecordset ResPadrao, "SELECT * FROM TipoDocumentos WHERE tido_tx_sigla='" & Sigla & "'", Dinamico
-              ResPadrao!CodVelho = CStr(ResFonte!Codigo)
+              ResPadrao!CodVelho = CStr(ResFonte!codigo)
               ResPadrao.Update
           End If
           
@@ -835,7 +835,7 @@ Private Sub CmdConfirmar_Click()
   
 End Sub
 
-Sub subInsereRegistroCampos(VetorCampos As Variant, Vetor As XArray, Tamanho As Integer)  'Carrega o vetores
+Sub subInsereRegistroCampos(VetorCampos As Variant, Vetor As XArrayDB, Tamanho As Integer)  'Carrega o vetores
     Dim Cont As Integer
     Dim x As Integer
     
@@ -949,7 +949,7 @@ Private Sub CmdContinua_Click()
                 "plco_tx_tipo,plco_cd_ultnivel,plco_tx_recdesp,plco_tx_desccontabil," & _
                 "empr_cd_empresa,plco_nr_TamNivel,natu_cd_Natureza,plco_cd_EstrutSM, plco_tx_TaxaAdm)" & _
                 " VALUES ('" & XCodNovo & "','" & ResPadrao!cod_Reduz & "','" & MskPlanoC.Text & "'," & _
-                "'" & ResPadrao!Tipo & "','" & ResPadrao!grau & "','" & Xnatureza & "','" & FunTrataString(ResPadrao!Descricao) & "'," & _
+                "'" & ResPadrao!Tipo & "','" & ResPadrao!grau & "','" & Xnatureza & "','" & FunTrataString(ResPadrao!descricao) & "'," & _
                 "" & XCodEmpresa & "," & XLI_TAMNIVEL & "," & XLT_NATUREZACONT & ",'" & ResPadrao!cod_estrut & "', '" & FunNulo(XLT_TAXAADM) & "')"
         Conexao.Execute Sql
 
@@ -993,7 +993,7 @@ Private Sub CmdContinua_Click()
         Sql = "INSERT INTO CentroResultados(cere_cd_pcr,cere_cd_estruturado,cere_tx_descricao," & _
                 "cere_tx_responsavel,cere_tx_endereco,cere_cd_ultnivel,cere_tx_tipo,cere_cd_ControleImp," & _
                 "empr_cd_empresa,cere_bl_AlmoxCentral,cere_bl_ContrAlmoxarifado,cere_nr_TamNivel,cere_cd_EstrutSM)" & _
-                " VALUES (" & CStr(XCodNovo) & ",'" & MskPcr.Text & "','" & FunTrataString(FunNulo(ResPadrao!Descricao)) & "'," & _
+                " VALUES (" & CStr(XCodNovo) & ",'" & MskPcr.Text & "','" & FunTrataString(FunNulo(ResPadrao!descricao)) & "'," & _
                 "'" & FunNulo(ResPadrao!responsav) & "','" & FunNulo(ResPadrao!endereco) & "'," & XLI_NIVELPCR & ",'A','" & ResPadrao!cod_pcr & "'," & _
                 "" & XCodEmpresa & ",'N','N'," & XLI_TAMNIVEL & ",'" & ResPadrao!cod_pcr & "')"
         Conexao.Execute Sql
@@ -1028,7 +1028,7 @@ Private Sub CmdContinua_Click()
             XLO_QUALIFIN!banc_vl_colvalor = 13
             XLO_QUALIFIN!banc_vl_linext = 1.7
             XLO_QUALIFIN!banc_vl_colext = 2.5
-            XLO_QUALIFIN!banc_vl_linnom = 2.9
+            XLO_QUALIFIN!banc_vl_LinNom = 2.9
             XLO_QUALIFIN!banc_vl_colnom = 0.5
             XLO_QUALIFIN!banc_vl_lindata = 3.5
             XLO_QUALIFIN!banc_vl_coldata = 7.8
@@ -1039,7 +1039,7 @@ Private Sub CmdContinua_Click()
 
         'Cria um vetor com os dados das Contas Corretes
         'subInsereRegistroCampos Array(ResPadrao!codbanc, ResPadrao!Banco, ResPadrao!lval, ResPadrao!colval, ResPadrao!lext, ResPadrao!colext, ResPadrao!lnomi, ResPadrao!colnomi, ResPadrao!ldata, ResPadrao!coldata, ResPadrao!numage, ResPadrao!agencia, ResPadrao!conta_ban, ResPadrao!conta), Campos, 13
-        subInsereRegistroCampos Array(ResPadrao!CodBan, ResPadrao!numage, ResPadrao!agencia, ResPadrao!conta_ban, ResPadrao!conta, ResPadrao!NUMBAN, ResPadrao!Banco), CamposBanco, 6
+        subInsereRegistroCampos Array(ResPadrao!CodBan, ResPadrao!numage, ResPadrao!Agencia, ResPadrao!conta_ban, ResPadrao!Conta, ResPadrao!NUMBAN, ResPadrao!Banco), CamposBanco, 6
 
         ResPadrao.MoveNext
     Wend
@@ -1070,7 +1070,7 @@ Private Sub CmdContinua_Click()
         ResPadrao.AddNew
 
         ResPadrao!banc_cd_codigo = CamposBanco(x, 0)
-        ResPadrao!coco_tx_Descricao = CamposBanco(x, 6)
+        ResPadrao!coco_tx_descricao = CamposBanco(x, 6)
         ResPadrao!coco_cd_agencia = CamposBanco(x, 1)
         ResPadrao!coco_nm_agencia = CamposBanco(x, 2)
         ResPadrao!coco_tx_conta = CamposBanco(x, 3)
@@ -1095,7 +1095,7 @@ Private Sub CmdContinua_Click()
         subQOpenRecordset2 ResPadrao, "SELECT * FROM CheqCanc where numban = '" & CamposBanco(x, 5) & "'", Estatico
         While Not ResPadrao.EOF
             Sql = "INSERT INTO ChequesCancelados(coco_cd_codigo,chca_tx_numcheque,chca_dt_emissao,chca_vl_valor)" & _
-                  " VALUES (" & CamposBanco(x, 7) & ",'" & ResPadrao!num_cheque & "'," & FunNuloData(ResPadrao!Dt_Emissao, NomeSgbd) & "," & FunTrataFloat(ResPadrao!Valor) & ")"
+                  " VALUES (" & CamposBanco(x, 7) & ",'" & ResPadrao!num_cheque & "'," & FunNuloData(ResPadrao!Dt_Emissao, NomeSgbd) & "," & FunTrataFloat(ResPadrao!VALOR) & ")"
             Conexao.Execute Sql
 
             ResPadrao.MoveNext
@@ -1132,7 +1132,7 @@ Private Sub CmdContinua_Click()
     While Not ResPadrao.EOF
         NumReg = NumReg + 1
         LblNReg.Caption = NumReg
-        subInsereRegistroCampos Array(ResPadrao!Codigo, ResPadrao!Descricao, ResPadrao!Tipo, ResPadrao!conta_imp, ResPadrao!Cod_ativ), CamposDesc, 4
+        subInsereRegistroCampos Array(ResPadrao!codigo, ResPadrao!descricao, ResPadrao!Tipo, ResPadrao!conta_imp, ResPadrao!Cod_ativ), CamposDesc, 4
 
         ResPadrao.MoveNext
     Wend
@@ -1161,7 +1161,7 @@ Private Sub CmdContinua_Click()
 '        XLT_SQL = "SELECT (SELECT desc_cd_desconto FROM DescontosImpostos WHERE " & _
 '                "desc_tx_descricao = '" & ResFonte!Descricao & "' AND desc_tx_classe = 'D') as CODIGO "
         XLT_SQL = "SELECT desc_cd_desconto,CodVelho FROM DescontosImpostos WHERE " & _
-                "desc_tx_descricao = '" & ResFonte!Descricao & "' AND desc_tx_classe = 'D'"
+                "desc_tx_descricao = '" & ResFonte!descricao & "' AND desc_tx_classe = 'D'"
 
         SubQOpenRecordset ResPadrao, XLT_SQL, Dinamico
 '        If IsNull(ResPadrao!Codigo) Then
@@ -1170,7 +1170,7 @@ Private Sub CmdContinua_Click()
             SubQOpenRecordset ResPadrao, "SELECT * FROM DescontosImpostos WHERE desc_cd_desconto= -1", Dinamico
             ResPadrao.AddNew
 
-            ResPadrao!desc_tx_descricao = ResFonte!Descricao
+            ResPadrao!desc_tx_descricao = ResFonte!descricao
             ResPadrao!desc_tx_tipo = ResFonte!Tipo
             ResPadrao!desc_tx_classe = "D"
             ResPadrao!desc_nr_atividade = ResFonte!Cod_ativ
@@ -1180,13 +1180,13 @@ Private Sub CmdContinua_Click()
             ElseIf ResFonte!Tipo = "IRRF" Then
                 ResPadrao!desc_tx_tipobase = "2"
             End If
-            ResPadrao!CodVelho = ResFonte!Codigo
+            ResPadrao!CodVelho = ResFonte!codigo
 
             ResPadrao.Update
             'subSetaVal CamposDesc, x, 5, ResPadrao!desc_cd_desconto
         Else
             'ResPadrao.Edit
-            ResPadrao!CodVelho = ResFonte!Codigo
+            ResPadrao!CodVelho = ResFonte!codigo
             'subSetaVal CamposDesc, x, 5, ResPadrao!Codigo
             ResPadrao.Update
         End If
@@ -1229,7 +1229,7 @@ Private Sub CmdContinua_Click()
         LblNReg.Caption = NumReg
         'Pega a conta contabil do Desconto
         ContaRecDesp = ""
-        SubQOpenRecordset ResPadrao, "SELECT plco_cd_conta FROM PlanoContas WHERE plco_cd_codreduzido='" & ResFonte!conta & "'  and empr_cd_empresa= " & XCodEmpresa & "", Estatico
+        SubQOpenRecordset ResPadrao, "SELECT plco_cd_conta FROM PlanoContas WHERE plco_cd_codreduzido='" & ResFonte!Conta & "'  and empr_cd_empresa= " & XCodEmpresa & "", Estatico
         If Not ResPadrao.EOF Then
             ContaRecDesp = FunNulo(ResPadrao!plco_cd_conta)
         End If
@@ -1242,7 +1242,7 @@ Private Sub CmdContinua_Click()
 '        XLT_SQL = "SELECT (SELECT desc_cd_desconto FROM DescontosImpostos WHERE " & _
 '                "desc_tx_descricao = '" & CamposImp(x, 1) & "' AND desc_tx_classe = 'I') as CODIGO "
         XLT_SQL = "SELECT * FROM DescontosImpostos WHERE " & _
-                "desc_tx_descricao = '" & ResFonte!Descricao & "' AND desc_tx_classe = 'I'"
+                "desc_tx_descricao = '" & ResFonte!descricao & "' AND desc_tx_classe = 'I'"
 
         SubQOpenRecordset ResPadrao, XLT_SQL, Dinamico
         If ResPadrao.EOF Then
@@ -1251,20 +1251,20 @@ Private Sub CmdContinua_Click()
             ResPadrao.AddNew
 
 '        subInsereRegistroCampos Array(ResPadrao!Codigo, ResPadrao!Descricao, ResPadrao!Taxa, ResPadrao!CONTA, ResPadrao!Dia, ResPadrao!Fonte), CamposImp, 5
-            ResPadrao!desc_tx_descricao = ResFonte!Descricao
+            ResPadrao!desc_tx_descricao = ResFonte!descricao
             ResPadrao!desc_vl_taxa = ResFonte!Taxa
             ResPadrao!desc_tx_classe = "I"
             ResPadrao!desc_tx_DiaRecolhimento = ResFonte!Dia
             If ResFonte!Fonte = "X" Then
                 ResPadrao!desc_tx_fonte = "S"
             End If
-            ResPadrao!CodVelho = ResFonte!Codigo
+            ResPadrao!CodVelho = ResFonte!codigo
 
             ResPadrao.Update
             'subSetaVal CamposDesc, x, 5, ResPadrao!desc_cd_desconto
         Else
             'ResPadrao.Edit
-            ResPadrao!CodVelho = ResFonte!Codigo
+            ResPadrao!CodVelho = ResFonte!codigo
             'subSetaVal CamposDesc, x, 5, ResPadrao!Codigo
             ResPadrao.Update
         End If
@@ -1303,7 +1303,7 @@ Private Sub CmdContinua_Click()
         LblNReg.Caption = NumReg
         'Pega a conta contabil do Desconto
         ContaRecDesp = ""
-        SubQOpenRecordset ResPadrao, "SELECT plco_cd_conta FROM PlanoContas WHERE plco_cd_codreduzido='" & ResFonte!conta & "'  and empr_cd_empresa= " & XCodEmpresa & "", Estatico
+        SubQOpenRecordset ResPadrao, "SELECT plco_cd_conta FROM PlanoContas WHERE plco_cd_codreduzido='" & ResFonte!Conta & "'  and empr_cd_empresa= " & XCodEmpresa & "", Estatico
         If Not ResPadrao.EOF Then
             ContaRecDesp = FunNulo(ResPadrao!plco_cd_conta)
         End If
@@ -1316,7 +1316,7 @@ Private Sub CmdContinua_Click()
 '        XLT_SQL = "SELECT (SELECT deac_cd_descacresc FROM DescontosAcrescimos WHERE " & _
 '                "deac_tx_descricao = '" & CamposDescAcresc(x, 1) & "' AND deac_tx_tipo = '" & CamposDescAcresc(x, 4) & "') as CODIGO "
         XLT_SQL = "SELECT * FROM DescontosAcrescimos WHERE " & _
-                "deac_tx_descricao = '" & ResFonte!Descricao & "' AND deac_tx_tipo = '" & ResFonte!Tipo & "'"
+                "deac_tx_descricao = '" & ResFonte!descricao & "' AND deac_tx_tipo = '" & ResFonte!Tipo & "'"
 
         SubQOpenRecordset ResPadrao, XLT_SQL, Estatico
         If ResPadrao.EOF Then
@@ -1326,7 +1326,7 @@ Private Sub CmdContinua_Click()
             ResPadrao.AddNew
 
 '        subInsereRegistroCampos Array(ResPadrao!Codigo, ResPadrao!Descricao, ResPadrao!Taxa, ResPadrao!CONTA, ResPadrao!Tipo), CamposDescAcresc, 4
-            ResPadrao!deac_tx_descricao = ResFonte!Descricao
+            ResPadrao!deac_tx_descricao = ResFonte!descricao
             If ResFonte!Taxa <> "" And Not IsNull(ResFonte!Taxa) Then
                 ResPadrao!deac_vl_taxa = FunTrataFloat(ResFonte!Taxa)
             Else
@@ -1334,13 +1334,13 @@ Private Sub CmdContinua_Click()
             End If
             ResPadrao!deac_tx_tipo = ResFonte!Tipo
 
-            ResPadrao!CodVelho = ResFonte!Codigo
+            ResPadrao!CodVelho = ResFonte!codigo
 
             ResPadrao.Update
             'subSetaVal CamposDesc, x, 5, ResPadrao!desc_cd_desconto
         Else
             'ResPadrao.Edit
-            ResPadrao!CodVelho = ResFonte!Codigo
+            ResPadrao!CodVelho = ResFonte!codigo
             'subSetaVal CamposDesc, x, 5, ResPadrao!Codigo
             ResPadrao.Update
         End If
@@ -1426,7 +1426,7 @@ Private Sub CmdContinua_Click()
         ResPadrao.Close
 
         'Pega CR do Fornecedor
-        SubQOpenRecordset ResPadrao, "SELECT cere_cd_pcr FROM CentroResultados WHERE cere_cd_controleImp='" & ResFonte!cr & "'  and empr_cd_empresa= " & XCodEmpresa & "", Estatico
+        SubQOpenRecordset ResPadrao, "SELECT cere_cd_pcr FROM CentroResultados WHERE cere_cd_controleImp='" & ResFonte!Cr & "'  and empr_cd_empresa= " & XCodEmpresa & "", Estatico
         If Not ResPadrao.EOF Then
             Pcr = FunNulo(ResPadrao!cere_cd_Pcr)
         End If
@@ -1491,11 +1491,11 @@ Private Sub CmdContinua_Click()
                 ResPadrao!focl_tx_TipoPag = "0"
             End If
             ResPadrao!focl_tx_tipo = XLT_TIPOPESSOA
-            ResPadrao!focl_tx_cgccpf = XLT_CGCCPF
+            ResPadrao!focl_tx_CgcCpf = XLT_CGCCPF
             ResPadrao!focl_tx_Celular = ResFonte!Celular
             ResPadrao!focl_vl_Icms = ResFonte!icm
 
-            ResPadrao!CodVelho1 = ResFonte!Codigo
+            ResPadrao!CodVelho1 = ResFonte!codigo
 
             ResPadrao.Update
             Dim XCodForn As String
@@ -1587,7 +1587,7 @@ Private Sub CmdContinua_Click()
             End If
             'Gravar os dados em Banco Fornecedor
             Sql = "INSERT INTO BancoFornecedor(focl_cd_forncli,banc_cd_codigo,bafo_cd_agencia,bafo_nm_agencia,bafo_nr_conta,bafo_tx_padrao,bafo_nr_Dac)" & _
-                  " VALUES (" & XCodForn & "," & XCodBan & ",'" & FunNulo(ResFonte!numage) & "','" & ResFonte!agencia & "','" & ResFonte!conta_ban & "','S', '" & ResFonte!Dac & "')"
+                  " VALUES (" & XCodForn & "," & XCodBan & ",'" & FunNulo(ResFonte!numage) & "','" & ResFonte!Agencia & "','" & ResFonte!conta_ban & "','S', '" & ResFonte!Dac & "')"
             Conexao.Execute Sql
 
             ResPadrao.Close
@@ -1617,9 +1617,9 @@ Private Sub CmdContinua_Click()
         LblNReg.Caption = NumReg
         'Pega a conta contabil do Cliente
         If OptNao.Value = True Then 'Não possui o CAPI
-            ContaRecDesp = ResFonte!conta
+            ContaRecDesp = ResFonte!Conta
             ContaCusto = ResFonte!conta_cus
-            Pcr = ResFonte!cr
+            Pcr = ResFonte!Cr
             CGCCPF = ResFonte!CGC
             xRazao = ResFonte!Razao
             xFantasia = Mid(ResFonte!Fantasia, 1, 20)
@@ -1630,7 +1630,7 @@ Private Sub CmdContinua_Click()
             xFone = ResFonte!fone
             xFax = ResFonte!Fax
             xIestadual = ResFonte!inscricao
-            xCodigo = ResFonte!Codigo
+            xCodigo = ResFonte!codigo
         Else
             ContaRecDesp = ""
             ContaCusto = ""
@@ -1710,7 +1710,7 @@ Private Sub CmdContinua_Click()
             ResPadrao!focl_tx_fone1 = xFax
             ResPadrao!focl_tx_iestadual = xIestadual
             ResPadrao!focl_tx_tipo = XLT_TIPOPESSOA
-            ResPadrao!focl_tx_cgccpf = XLT_CGCCPF
+            ResPadrao!focl_tx_CgcCpf = XLT_CGCCPF
 
             ResPadrao!CodVelho2 = xCodigo
 
@@ -1827,7 +1827,7 @@ Private Sub CmdContinua_Click()
                 ResPadrao!focl_tx_ContatoFin = ""
                 ResPadrao!focl_tx_TipoPag = "0"
                 ResPadrao!focl_tx_tipo = "J"
-                ResPadrao!focl_tx_cgccpf = ""
+                ResPadrao!focl_tx_CgcCpf = ""
                 ResPadrao!focl_tx_Celular = ""
                 'ResPadrao!focl_vl_Icms = ""
     
@@ -1862,7 +1862,7 @@ Private Sub CmdContinua_Click()
         If FunNulo(ResFonte!Fatura) <> "" Then
             subQOpenRecordset2 ResPadrao, "SELECT count(*) as TOTAL FROM Distribu where fatura = '" & ResFonte!Fatura & "' and D_C = 'C'", Estatico
 
-            If ResPadrao!Total > 1 Then
+            If ResPadrao!total > 1 Then
                 Distribuir = "S"
             Else
                 Distribuir = "N"
@@ -1935,10 +1935,10 @@ Private Sub CmdContinua_Click()
         End If
         ResPadrao!focl_cd_forncli = funNull(XCodForn)
         ResPadrao!nofi_nr_documento = Trim(Mid(ResFonte!NUM_DOC, 1, 14))
-        ResPadrao!nofi_tx_serie = ResFonte!serie
+        ResPadrao!nofi_tx_serie = ResFonte!SERIE
         ResPadrao!nofi_dt_entrada = ResFonte!DT_ENTRADA
         If ResFonte!Dt_Emissao <> "" Then ResPadrao!nofi_dt_emissao = ResFonte!Dt_Emissao
-        ResPadrao!nofi_tx_historico = ResFonte!historico
+        ResPadrao!nofi_tx_historico = ResFonte!Historico
         ResPadrao!nofi_vl_valor = ResFonte!VAL_DOC
         If ResFonte!CONTABIL = "#" Then ResPadrao!nofi_tx_contabil = "S"
         If ResFonte!ESTORNO = "#" Then ResPadrao!nofi_tx_estorno = "S"
@@ -1964,21 +1964,21 @@ Private Sub CmdContinua_Click()
         Dim xPCR_RD As String
         If ResPadrao.EOF Then 'Implementado
             'Se não foi contabilizado jogar na conta e no cr de auxílio
-            If (ResFonte!cr = "" Or IsNull(ResFonte!cr)) And ResFonte!conta <> "" Then
-                xContaRD = ResFonte!conta
+            If (ResFonte!Cr = "" Or IsNull(ResFonte!Cr)) And ResFonte!Conta <> "" Then
+                xContaRD = ResFonte!Conta
                 xPCR_RD = "999999"
 '                subInsereRegistroCampos Array(CamposNF(x, 0), CamposNF(x, 4), "999999", CamposNF(x, 14), CamposNF(x, 9)), CamposDistrib, 4
-            ElseIf (ResFonte!conta = "" Or IsNull(ResFonte!conta)) And ResFonte!cr <> "" Then
+            ElseIf (ResFonte!Conta = "" Or IsNull(ResFonte!Conta)) And ResFonte!Cr <> "" Then
                 xContaRD = "999996"
-                xPCR_RD = ResFonte!cr
+                xPCR_RD = ResFonte!Cr
 '                subInsereRegistroCampos Array(CamposNF(x, 0), CamposNF(x, 4), CamposNF(x, 13), "999996", CamposNF(x, 9)), CamposDistrib, 4
-            ElseIf (ResFonte!conta = "" Or IsNull(ResFonte!conta)) And (ResFonte!cr = "" Or IsNull(ResFonte!cr)) Then
+            ElseIf (ResFonte!Conta = "" Or IsNull(ResFonte!Conta)) And (ResFonte!Cr = "" Or IsNull(ResFonte!Cr)) Then
                 xContaRD = "999996"
                 xPCR_RD = "999999"
 '                subInsereRegistroCampos Array(CamposNF(x, 0), CamposNF(x, 4), "999999", "999996", CamposNF(x, 9)), CamposDistrib, 4
             Else
-                xContaRD = ResFonte!conta
-                xPCR_RD = ResFonte!cr
+                xContaRD = ResFonte!Conta
+                xPCR_RD = ResFonte!Cr
 '                subInsereRegistroCampos Array(CamposNF(x, 0), CamposNF(x, 4), CamposNF(x, 13), CamposNF(x, 14), CamposNF(x, 9)), CamposDistrib, 4
             End If
             'Pegando código da tabela de Plano de Contas
@@ -2001,8 +2001,8 @@ Private Sub CmdContinua_Click()
             Conexao.Execute Sql
         Else
             While Not ResPadrao.EOF
-                xContaRD = ResPadrao!conta
-                xPCR_RD = ResPadrao!cr
+                xContaRD = ResPadrao!Conta
+                xPCR_RD = ResPadrao!Cr
                 'Pegando código da tabela de Plano de Contas
                 SubQOpenRecordset ResChecar, "SELECT plco_cd_conta FROM PlanoContas WHERE plco_cd_codreduzido='" & xContaRD & "'  and empr_cd_empresa= " & XCodEmpresa & "", Estatico
                 If ResChecar.EOF Then
@@ -2019,7 +2019,7 @@ Private Sub CmdContinua_Click()
                 ResChecar.Close
 
                 Sql = "INSERT INTO Distribuicao(cere_cd_pcr,plco_cd_conta,dist_vl_valor,nofi_cd_notafiscal)" & _
-                        " VALUES ('" & xPCR_RD & "','" & xContaRD & "'," & FunTrataFloat(ResPadrao!Valor) & "," & CStr(XLL_CODNOTA) & ")"
+                        " VALUES ('" & xPCR_RD & "','" & xContaRD & "'," & FunTrataFloat(ResPadrao!VALOR) & "," & CStr(XLL_CODNOTA) & ")"
                 Conexao.Execute Sql
 
                 ResPadrao.MoveNext
@@ -2033,12 +2033,12 @@ Private Sub CmdContinua_Click()
         subQOpenRecordset2 ResPadrao, "SELECT * FROM DescFat where fatura = '" & ResFonte!Fatura & "' and D_C = 'C'", Estatico
 
         While Not ResPadrao.EOF
-            SubQOpenRecordset ResChecar, "SELECT * FROM DescontosImpostos WHERE CodVelho='" & CStr(ResPadrao!Codigo) & "'", Estatico
+            SubQOpenRecordset ResChecar, "SELECT * FROM DescontosImpostos WHERE CodVelho='" & CStr(ResPadrao!codigo) & "'", Estatico
             XDesc = CStr(ResChecar!desc_cd_desconto)
             ResChecar.Close
 
             Sql = "INSERT INTO DescontosNF(desc_cd desconto,deen_dt prevrecolhimento,deen_dt_recolhimento,deen_nr_darfdam,deen_vl_valor,deen_nr_fatura)" & _
-                    " VALUES (" & XDesc & "," & FunNuloData(ResPadrao!dt_prevrec, NomeSgbd) & "," & FunNuloData(ResPadrao!dt_recolhe, NomeSgbd) & ",'" & ResPadrao!darf_dam & "'," & FunTrataFloat(ResPadrao!Valor) & "," & CStr(xNumFat) & ")"
+                    " VALUES (" & XDesc & "," & FunNuloData(ResPadrao!dt_prevrec, NomeSgbd) & "," & FunNuloData(ResPadrao!dt_recolhe, NomeSgbd) & ",'" & ResPadrao!darf_dam & "'," & FunTrataFloat(ResPadrao!VALOR) & "," & CStr(xNumFat) & ")"
             Conexao.Execute Sql
             ResPadrao.MoveNext
         Wend
@@ -2087,9 +2087,9 @@ Private Sub CmdContinua_Click()
                             XLO_QUALIFIN!dupl_tx_status = "R"
                             XLO_QUALIFIN!dupl_dt_pagrec = ResPadrao!dt_pagto
                             If ResPadrao!doc_pag <> "" And ResPadrao!doc_pag <> "C/C" Then
-                                XLO_QUALIFIN!dupl_tx_DocPagRec = ResPadrao!doc_pag
+                                XLO_QUALIFIN!dupl_tx_docpagrec = ResPadrao!doc_pag
                             Else
-                                XLO_QUALIFIN!dupl_tx_DocPagRec = Format(CStr(FunPegaGuardaUltimo("PR")), "A00000")
+                                XLO_QUALIFIN!dupl_tx_docpagrec = Format(CStr(FunPegaGuardaUltimo("PR")), "A00000")
                             End If
                         End If
                         XLO_QUALIFIN!dupl_dt_vencimento = ResPadrao!dt_vencto
@@ -2099,7 +2099,7 @@ Private Sub CmdContinua_Click()
                         If ResPadrao!ESTORNO = "#" Or ResPadrao!ESTORNO = "X" Then 'Estorno
                             XLO_QUALIFIN!dupl_tx_Estorno = "S"
                         End If
-                        XLO_QUALIFIN!dupl_vl_valor = ResPadrao!Valor
+                        XLO_QUALIFIN!dupl_vl_valor = ResPadrao!VALOR
                         If XCCorrente <> "" Then
                             XLO_QUALIFIN!coco_cd_codigo = XCCorrente
                         End If
@@ -2107,7 +2107,7 @@ Private Sub CmdContinua_Click()
                             'Não deve existir contacorrente (Prestação de conta e trasnf. de custo)
                             XLO_QUALIFIN!coco_cd_codigo = Null
                         End If
-                        XLO_QUALIFIN!dupl_tx_TipoPagRec = ResPadrao!tipo_pag
+                        XLO_QUALIFIN!dupl_tx_tipopagrec = ResPadrao!tipo_pag
                         If ResPadrao!CONTABIL = "#" Then XLO_QUALIFIN!dupl_tx_exportacontabilidade = "S"
                         If XConcilia = "1" Then
                             XLO_QUALIFIN!dupl_dt_concilia = ResPadrao!dt_pagto
@@ -2139,12 +2139,12 @@ Private Sub CmdContinua_Click()
                         XLI_DESCACRESC = CStr(ResChecar!deac_cd_descacresc)
                         ResChecar.Close
                           
-                        If ResPadrao!Valor < 0 Then
+                        If ResPadrao!VALOR < 0 Then
                             Sql = "INSERT INTO DuplDescAcresc(dupl_cd_Duplicata,deac_cd_DescAcresc,dude_vl_DescAcresc)" & _
-                                    " VALUES (" & XLL_CODDUPL & "," & XLI_DESCACRESC & "," & FunTrataFloat(ResPadrao!Valor * -1) & ")"
+                                    " VALUES (" & XLL_CODDUPL & "," & XLI_DESCACRESC & "," & FunTrataFloat(ResPadrao!VALOR * -1) & ")"
                         Else
                             Sql = "INSERT INTO DuplDescAcresc(dupl_cd_Duplicata,deac_cd_DescAcresc,dude_vl_DescAcresc)" & _
-                                    " VALUES (" & XLL_CODDUPL & "," & XLI_DESCACRESC & "," & FunTrataFloat(ResPadrao!Valor) & ")"
+                                    " VALUES (" & XLL_CODDUPL & "," & XLI_DESCACRESC & "," & FunTrataFloat(ResPadrao!VALOR) & ")"
                         End If
                         
                         Conexao.Execute Sql
@@ -2220,7 +2220,7 @@ Private Sub CmdContinua_Click()
                 ResPadrao!focl_tx_ContatoFin = ""
                 ResPadrao!focl_tx_TipoPag = "0"
                 ResPadrao!focl_tx_tipo = "J"
-                ResPadrao!focl_tx_cgccpf = ""
+                ResPadrao!focl_tx_CgcCpf = ""
                 ResPadrao!focl_tx_Celular = ""
                 'ResPadrao!focl_vl_Icms = ""
             
@@ -2251,7 +2251,7 @@ Private Sub CmdContinua_Click()
         If FunNulo(ResFonte!Fatura) <> "" Then
             subQOpenRecordset2 ResPadrao, "SELECT count(*) as TOTAL FROM Distribu where fatura = '" & ResFonte!Fatura & "' and D_C = 'D'", Estatico
     
-            If ResPadrao!Total > 1 Then
+            If ResPadrao!total > 1 Then
                 Distribuir = "S"
             Else
                 Distribuir = "N"
@@ -2324,10 +2324,10 @@ Private Sub CmdContinua_Click()
         End If
         ResPadrao!focl_cd_forncli = funNull(XCodForn)
         ResPadrao!nofi_nr_documento = Trim(Mid(ResFonte!NUM_DOC, 1, 14))
-        ResPadrao!nofi_tx_serie = ResFonte!serie
+        ResPadrao!nofi_tx_serie = ResFonte!SERIE
         ResPadrao!nofi_dt_entrada = ResFonte!DT_ENTRADA
         If ResFonte!Dt_Emissao <> "" Then ResPadrao!nofi_dt_emissao = ResFonte!Dt_Emissao
-        ResPadrao!nofi_tx_historico = ResFonte!historico
+        ResPadrao!nofi_tx_historico = ResFonte!Historico
         If ResFonte!CONTABIL = "#" Then ResPadrao!nofi_tx_contabil = "S"
         If ResFonte!ESTORNO = "#" Then ResPadrao!nofi_tx_estorno = "S"
         ResPadrao!nofi_tx_controle = Trim(Mid(ResFonte!recibo, 1, 14))
@@ -2357,21 +2357,21 @@ Private Sub CmdContinua_Click()
 
         If ResPadrao.EOF Then 'Implementado
             'Se não foi contabilizado jogar na conta e no cr de auxílio
-            If (ResFonte!cr = "" Or IsNull(ResFonte!cr)) And ResFonte!conta <> "" Then
-                xContaRD = ResFonte!conta
+            If (ResFonte!Cr = "" Or IsNull(ResFonte!Cr)) And ResFonte!Conta <> "" Then
+                xContaRD = ResFonte!Conta
                 xPCR_RD = "999999"
 '                subInsereRegistroCampos Array(CamposNF(x, 0), CamposNF(x, 4), "999999", CamposNF(x, 14), CamposNF(x, 9)), CamposDistrib, 4
-            ElseIf (ResFonte!conta = "" Or IsNull(ResFonte!conta)) And ResFonte!cr <> "" Then
+            ElseIf (ResFonte!Conta = "" Or IsNull(ResFonte!Conta)) And ResFonte!Cr <> "" Then
                 xContaRD = "999996"
-                xPCR_RD = ResFonte!cr
+                xPCR_RD = ResFonte!Cr
 '                subInsereRegistroCampos Array(CamposNF(x, 0), CamposNF(x, 4), CamposNF(x, 13), "999996", CamposNF(x, 9)), CamposDistrib, 4
-            ElseIf (ResFonte!conta = "" Or IsNull(ResFonte!conta)) And (ResFonte!cr = "" Or IsNull(ResFonte!cr)) Then
+            ElseIf (ResFonte!Conta = "" Or IsNull(ResFonte!Conta)) And (ResFonte!Cr = "" Or IsNull(ResFonte!Cr)) Then
                 xContaRD = "999996"
                 xPCR_RD = "999999"
 '                subInsereRegistroCampos Array(CamposNF(x, 0), CamposNF(x, 4), "999999", "999996", CamposNF(x, 9)), CamposDistrib, 4
             Else
-                xContaRD = ResFonte!conta
-                xPCR_RD = ResFonte!cr
+                xContaRD = ResFonte!Conta
+                xPCR_RD = ResFonte!Cr
 '                subInsereRegistroCampos Array(CamposNF(x, 0), CamposNF(x, 4), CamposNF(x, 13), CamposNF(x, 14), CamposNF(x, 9)), CamposDistrib, 4
             End If
             'Pegando código da tabela de Plano de Contas
@@ -2394,8 +2394,8 @@ Private Sub CmdContinua_Click()
             Conexao.Execute Sql
         Else
             While Not ResPadrao.EOF
-                xContaRD = FunNulo(ResPadrao!conta)
-                xPCR_RD = FunNulo(ResPadrao!cr)
+                xContaRD = FunNulo(ResPadrao!Conta)
+                xPCR_RD = FunNulo(ResPadrao!Cr)
                 'Pegando código da tabela de Plano de Contas
                 SubQOpenRecordset ResChecar, "SELECT plco_cd_conta FROM PlanoContas WHERE plco_cd_codreduzido='" & xContaRD & "'  and empr_cd_empresa= " & XCodEmpresa & "", Estatico
                 If ResChecar.EOF Then
@@ -2412,7 +2412,7 @@ Private Sub CmdContinua_Click()
                 ResChecar.Close
                 
                 Sql = "INSERT INTO Distribuicao(cere_cd_pcr,plco_cd_conta,dist_vl_valor,nofi_cd_notafiscal)" & _
-                        " VALUES ('" & xPCR_RD & "','" & xContaRD & "'," & FunTrataFloat(ResPadrao!Valor) & "," & CStr(XLL_CODNOTA) & ")"
+                        " VALUES ('" & xPCR_RD & "','" & xContaRD & "'," & FunTrataFloat(ResPadrao!VALOR) & "," & CStr(XLL_CODNOTA) & ")"
                 Conexao.Execute Sql
                 
                 ResPadrao.MoveNext
@@ -2426,12 +2426,12 @@ Private Sub CmdContinua_Click()
         subQOpenRecordset2 ResPadrao, "SELECT * FROM DescFat where fatura = '" & ResFonte!Fatura & "' and D_C = 'D'", Estatico
 
         While Not ResPadrao.EOF
-            SubQOpenRecordset ResChecar, "SELECT * FROM DescontosImpostos WHERE CodVelho='" & CStr(ResPadrao!Codigo) & "'", Estatico
+            SubQOpenRecordset ResChecar, "SELECT * FROM DescontosImpostos WHERE CodVelho='" & CStr(ResPadrao!codigo) & "'", Estatico
             XDesc = CStr(ResChecar!desc_cd_desconto)
             ResChecar.Close
             
             Sql = "INSERT INTO DescontosNF(desc_cd_desconto,deen_dt_prevrecolhimento,deen_dt_recolhimento,deen_nr_darfdam,deen_vl_valor,deen_nr_fatura)" & _
-                    " VALUES (" & XDesc & "," & FunNuloData(ResPadrao!dt_prevrec, NomeSgbd) & "," & FunNuloData(ResPadrao!dt_recolhe, NomeSgbd) & ",'" & ResPadrao!darf_dam & "'," & FunTrataFloat(ResPadrao!Valor) & "," & CStr(xNumFat) & ")"
+                    " VALUES (" & XDesc & "," & FunNuloData(ResPadrao!dt_prevrec, NomeSgbd) & "," & FunNuloData(ResPadrao!dt_recolhe, NomeSgbd) & ",'" & ResPadrao!darf_dam & "'," & FunTrataFloat(ResPadrao!VALOR) & "," & CStr(xNumFat) & ")"
             Conexao.Execute Sql
             ResPadrao.MoveNext
         Wend
@@ -2484,9 +2484,9 @@ Private Sub CmdContinua_Click()
                             XLO_QUALIFIN!dupl_tx_status = "R"
                             XLO_QUALIFIN!dupl_dt_pagrec = ResPadrao!dt_pagto
                             If ResPadrao!doc_pag <> "" And ResPadrao!doc_pag <> "D/C" Then
-                                XLO_QUALIFIN!dupl_tx_DocPagRec = ResPadrao!doc_pag
+                                XLO_QUALIFIN!dupl_tx_docpagrec = ResPadrao!doc_pag
                             Else
-                                XLO_QUALIFIN!dupl_tx_DocPagRec = Format(CStr(FunPegaGuardaUltimo("PR")), "A00000")
+                                XLO_QUALIFIN!dupl_tx_docpagrec = Format(CStr(FunPegaGuardaUltimo("PR")), "A00000")
                             End If
                         End If
                         XLO_QUALIFIN!dupl_dt_vencimento = ResPadrao!dt_vencto
@@ -2494,17 +2494,17 @@ Private Sub CmdContinua_Click()
                             XLO_QUALIFIN!dupl_dt_ProcPagamento = ResPadrao!dt_PP
                         End If
                         If ResPadrao!ESTORNO = "#" Or ResPadrao!ESTORNO = "X" Then 'Estorno
-                            XLO_QUALIFIN!dupl_vl_valor = ResPadrao!Valor
+                            XLO_QUALIFIN!dupl_vl_valor = ResPadrao!VALOR
                             XLO_QUALIFIN!dupl_tx_Estorno = "S"
                         Else
                             If ResPadrao!Tipo_Doc = "25" Then 'Aviso de lançamento (DOS) Transf. Custo (Windows)
-                                If ResPadrao!Valor < 0 Then
-                                    XLO_QUALIFIN!dupl_vl_valor = (ResPadrao!Valor * -1)
+                                If ResPadrao!VALOR < 0 Then
+                                    XLO_QUALIFIN!dupl_vl_valor = (ResPadrao!VALOR * -1)
                                 Else
                                     XLO_QUALIFIN!dupl_tx_debcred = "C"
                                 End If
                             Else
-                                XLO_QUALIFIN!dupl_vl_valor = (ResPadrao!Valor * -1) 'Nos dados do DOS a duplicata a pagar era negativo
+                                XLO_QUALIFIN!dupl_vl_valor = (ResPadrao!VALOR * -1) 'Nos dados do DOS a duplicata a pagar era negativo
                             End If
                         End If
                         
@@ -2515,7 +2515,7 @@ Private Sub CmdContinua_Click()
                             'Não deve existir contacorrente (Prestação de conta e trasnf. de custo)
                             XLO_QUALIFIN!coco_cd_codigo = Null
                         End If
-                        XLO_QUALIFIN!dupl_tx_TipoPagRec = ResPadrao!tipo_pag
+                        XLO_QUALIFIN!dupl_tx_tipopagrec = ResPadrao!tipo_pag
                         If ResPadrao!CONTABIL = "#" Then XLO_QUALIFIN!dupl_tx_exportacontabilidade = "S"
                         If XConcilia = "1" Then
                             XLO_QUALIFIN!dupl_dt_concilia = ResPadrao!dt_pagto
@@ -2548,12 +2548,12 @@ Private Sub CmdContinua_Click()
                         XLT_DESCACRESC = ResChecar!deac_tx_tipo
                         ResChecar.Close
                         
-                        If ResPadrao!Valor < 0 Then
+                        If ResPadrao!VALOR < 0 Then
                             Sql = "INSERT INTO DuplDescAcresc(dupl_cd_Duplicata,deac_cd_DescAcresc,dude_vl_DescAcresc)" & _
-                                    " VALUES (" & XLL_CODDUPL & "," & XLI_DESCACRESC & "," & FunTrataFloat(ResPadrao!Valor * -1) & ")"
+                                    " VALUES (" & XLL_CODDUPL & "," & XLI_DESCACRESC & "," & FunTrataFloat(ResPadrao!VALOR * -1) & ")"
                         Else
                             Sql = "INSERT INTO DuplDescAcresc(dupl_cd_Duplicata,deac_cd_DescAcresc,dude_vl_DescAcresc)" & _
-                                    " VALUES (" & XLL_CODDUPL & "," & XLI_DESCACRESC & "," & FunTrataFloat(ResPadrao!Valor) & ")"
+                                    " VALUES (" & XLL_CODDUPL & "," & XLI_DESCACRESC & "," & FunTrataFloat(ResPadrao!VALOR) & ")"
                         End If
                         Conexao.Execute Sql
                     End If
@@ -2625,7 +2625,7 @@ Private Sub CmdContinua_Click()
                 XLO_QUALIFIN!focl_tx_ContatoFin = ""
                 XLO_QUALIFIN!focl_tx_TipoPag = "0"
                 XLO_QUALIFIN!focl_tx_tipo = "J"
-                XLO_QUALIFIN!focl_tx_cgccpf = ""
+                XLO_QUALIFIN!focl_tx_CgcCpf = ""
                 XLO_QUALIFIN!focl_tx_Celular = ""
                 XLO_QUALIFIN!focl_vl_Icms = ""
             
@@ -2659,7 +2659,7 @@ Private Sub CmdContinua_Click()
             XLO_QUALIFIN!nofi_dt_entrada = ResPadrao!DT_ENTRADA
             XLO_QUALIFIN!nofi_dt_emissao = ResPadrao!DT_ENTRADA
             XLO_QUALIFIN!nofi_tx_historico = "PARCELA IMPORTADA DO MFIN SEM NOTA FISCAL"
-            XLO_QUALIFIN!nofi_vl_valor = ResPadrao!Valor
+            XLO_QUALIFIN!nofi_vl_valor = ResPadrao!VALOR
             If ResPadrao!CONTABIL = "#" Then XLO_QUALIFIN!nofi_tx_contabil = "S"
             If ResPadrao!ESTORNO = "#" Then XLO_QUALIFIN!nofi_tx_estorno = "S"
             If REPADRAO!D_C = "C" Then
@@ -2679,14 +2679,14 @@ Private Sub CmdContinua_Click()
             
             '////////////////DISTRIBUICAO//////////////
             
-            SubQOpenRecordset ResPadrao, "SELECT plco_cd_conta FROM PlanoContas WHERE plco_cd_codreduzido='" & ResPadrao!conta & "'  and empr_cd_empresa= " & XCodEmpresa & "", Estatico
+            SubQOpenRecordset ResPadrao, "SELECT plco_cd_conta FROM PlanoContas WHERE plco_cd_codreduzido='" & ResPadrao!Conta & "'  and empr_cd_empresa= " & XCodEmpresa & "", Estatico
             If Not ResPadrao.EOF Then
                 SubQOpenRecordset ResPadrao, "SELECT plco_cd_conta FROM PlanoContas WHERE plco_cd_codreduzido='999996'  and empr_cd_empresa= " & XCodEmpresa & "", Estatico
             End If
             ContaRecDesp = ResPadrao!plco_cd_conta
             ResPadrao.Close
                 
-            SubQOpenRecordset ResPadrao, "SELECT cere_cd_pcr FROM CentroResultados WHERE cere_cd_controleImp='" & ResPadrao!cr & "'  and empr_cd_empresa= " & XCodEmpresa & "", Estatico
+            SubQOpenRecordset ResPadrao, "SELECT cere_cd_pcr FROM CentroResultados WHERE cere_cd_controleImp='" & ResPadrao!Cr & "'  and empr_cd_empresa= " & XCodEmpresa & "", Estatico
             If ResPadrao.EOF Then
                 SubQOpenRecordset ResPadrao, "SELECT cere_cd_pcr FROM CentroResultados WHERE cere_cd_controleImp='999999'  and empr_cd_empresa= " & XCodEmpresa & "", Estatico
             End If
@@ -2694,7 +2694,7 @@ Private Sub CmdContinua_Click()
             ResPadrao.Close
             
             Sql = "INSERT INTO Distribuicao(cere_cd_pcr,plco_cd_conta,dist_vl_valor,nofi_cd_notafiscal)" & _
-                    " VALUES ('" & Pcr & "','" & ContaRecDesp & "'," & FunTrataFloat(Valor) & "," & XLL_CODNOTA & ")"
+                    " VALUES ('" & Pcr & "','" & ContaRecDesp & "'," & FunTrataFloat(VALOR) & "," & XLL_CODNOTA & ")"
             Conexao.Execute Sql
             '////////////////////////////////////////////
         End If
@@ -2747,10 +2747,10 @@ Private Sub CmdContinua_Click()
                 XLO_QUALIFIN!dupl_dt_ProcPagamento = ResPadrao!dt_PP
             End If
             If ResPadrao!ESTORNO = "#" Or ResPadrao!ESTORNO = "X" Then 'Estorno
-                XLO_QUALIFIN!dupl_vl_valor = ResPadrao!Valor
+                XLO_QUALIFIN!dupl_vl_valor = ResPadrao!VALOR
                 XLO_QUALIFIN!dupl_tx_Estorno = "S"
             Else
-                XLO_QUALIFIN!dupl_vl_valor = ResPadrao!Valor * -1
+                XLO_QUALIFIN!dupl_vl_valor = ResPadrao!VALOR * -1
             End If
             If XCCorrente <> "" Then
                 XLO_QUALIFIN!coco_cd_codigo = XCCorrente
@@ -2759,14 +2759,14 @@ Private Sub CmdContinua_Click()
                 'Não deve existir contacorrente (Prestação de conta e trasnf. de custo)
                 XLO_QUALIFIN!coco_cd_codigo = Null
             End If
-            XLO_QUALIFIN!dupl_tx_TipoPagRec = ResPadrao!tipo_pag
+            XLO_QUALIFIN!dupl_tx_tipopagrec = ResPadrao!tipo_pag
             If ResPadrao!dt_pagto <> "" Then
                 XLO_QUALIFIN!dupl_dt_pagrec = ResPadrao!dt_pagto
             End If
             If ResPadrao!doc_pag <> "" And ResPadrao!doc_pag <> "C/C" And ResPadrao!doc_pag <> "D/C" Then
-                XLO_QUALIFIN!dupl_tx_DocPagRec = ResPadrao!doc_pag
+                XLO_QUALIFIN!dupl_tx_docpagrec = ResPadrao!doc_pag
             Else
-                XLO_QUALIFIN!dupl_tx_DocPagRec = Format(CStr(FunPegaGuardaUltimo("PR")), "A00000")
+                XLO_QUALIFIN!dupl_tx_docpagrec = Format(CStr(FunPegaGuardaUltimo("PR")), "A00000")
             End If
             If ResPadrao!CONTABIL = "#" Then
                 XLO_QUALIFIN!dupl_tx_exportacontabilidade = "S"
@@ -2801,12 +2801,12 @@ Private Sub CmdContinua_Click()
             XLT_DESCACRESC = ResChecar!deac_tx_tipo
             ResChecar.Close
             
-            If ResPadrao!Valor < 0 Then
+            If ResPadrao!VALOR < 0 Then
                 Sql = "INSERT INTO DuplDescAcresc(dupl_cd_Duplicata,deac_cd_DescAcresc,dude_vl_DescAcresc)" & _
-                        " VALUES (" & XLL_CODDUPL & "," & XLI_DESCACRESC & "," & FunTrataFloat(ResPadrao!Valor * -1) & ")"
+                        " VALUES (" & XLL_CODDUPL & "," & XLI_DESCACRESC & "," & FunTrataFloat(ResPadrao!VALOR * -1) & ")"
             Else
                 Sql = "INSERT INTO DuplDescAcresc(dupl_cd_Duplicata,deac_cd_DescAcresc,dude_vl_DescAcresc)" & _
-                        " VALUES (" & XLL_CODDUPL & "," & XLI_DESCACRESC & "," & FunTrataFloat(ResPadrao!Valor) & ")"
+                        " VALUES (" & XLL_CODDUPL & "," & XLI_DESCACRESC & "," & FunTrataFloat(ResPadrao!VALOR) & ")"
             End If
             Conexao.Execute Sql
         End If
@@ -3067,7 +3067,7 @@ Private Sub Command4_Click()
     End If
         'Gravar os dados em Banco Fornecedor
     Sql = "INSERT INTO BancoFornecedor(focl_cd_forncli,banc_cd_codigo,bafo_cd_agencia,bafo_nm_agencia,bafo_nr_conta,bafo_tx_padrao,bafo_nr_Dac)" & _
-        " VALUES (" & XCodForn & "," & ResFonte!NUMBAN & ",'" & FunNulo(ResFonte!numage) & "','" & ResFonte!agencia & "','" & ResFonte!conta_ban & "','S', '" & ResFonte!Dac & "')"
+        " VALUES (" & XCodForn & "," & ResFonte!NUMBAN & ",'" & FunNulo(ResFonte!numage) & "','" & ResFonte!Agencia & "','" & ResFonte!conta_ban & "','S', '" & ResFonte!Dac & "')"
         Conexao.Execute Sql
 
     ResPadrao.Close
@@ -3097,7 +3097,7 @@ Private Sub Command5_Click()
 
     SubQOpenRecordset XLO_DOS, XLT_SQL, Estatico
     While Not XLO_DOS.EOF
-        SubQOpenRecordset XLO_CONTA, "SELECT plco_cd_conta FROM planocontas WHERE empr_cd_empresa = 19 and plco_cd_codreduzido = '" & XLO_DOS!conta & "'", Estatico
+        SubQOpenRecordset XLO_CONTA, "SELECT plco_cd_conta FROM planocontas WHERE empr_cd_empresa = 19 and plco_cd_codreduzido = '" & XLO_DOS!Conta & "'", Estatico
     
         XLT_SQL = "SELECT nofi_cd_notafiscal FROM NotasFiscais WHERE empr_cd_empresa = " & XLI_EMPRESA & "" & _
                     " AND nofi_tx_tipomov = 'S' AND nofi_nr_documento = '" & XLO_DOS!NUM_DOC & "'" & _
@@ -3107,10 +3107,10 @@ Private Sub Command5_Click()
         XLT_SQLFIM = XLT_SQLFIM + XLT_OR + "nofi_cd_notafiscal = " + CStr(XLO_NOTA!nofi_cd_notafiscal)
         XLT_OR = " OR "
         
-        XLT_CONTA = XLO_DOS!conta
+        XLT_CONTA = XLO_DOS!Conta
         XLO_DOS.MoveNext
         If Not XLO_DOS.EOF Then
-            If XLO_DOS!conta <> XLT_CONTA Then
+            If XLO_DOS!Conta <> XLT_CONTA Then
                 XLT_SQL = "UPDATE Distribuicao SET plco_cd_conta = " + XLO_CONTA!plco_cd_conta + _
                             " WHERE " + XLT_SQLFIM
                 XLT_SQLFIM = ""
@@ -3135,7 +3135,7 @@ Private Sub Command5_Click()
 
     SubQOpenRecordset XLO_DOS, XLT_SQL, Estatico
     While Not XLO_DOS.EOF
-        SubQOpenRecordset XLO_CONTA, "SELECT plco_cd_conta FROM planocontas WHERE empr_cd_empresa = 19 and plco_cd_codreduzido = '" & XLO_DOS!conta & "'", Estatico
+        SubQOpenRecordset XLO_CONTA, "SELECT plco_cd_conta FROM planocontas WHERE empr_cd_empresa = 19 and plco_cd_codreduzido = '" & XLO_DOS!Conta & "'", Estatico
 
         XLT_SQL = "SELECT nofi_cd_notafiscal FROM NotasFiscais WHERE empr_cd_empresa = " & XLI_EMPRESA & "" & _
                     " AND nofi_tx_tipomov = 'E' AND nofi_nr_documento = '" & XLO_DOS!NUM_DOC & "'" & _
@@ -3145,10 +3145,10 @@ Private Sub Command5_Click()
         XLT_SQLFIM = XLT_SQLFIM + XLT_OR + "nofi_cd_notafiscal = " + CStr(XLO_NOTA!nofi_cd_notafiscal)
         XLT_OR = " OR "
         
-        XLT_CONTA = XLO_DOS!conta
+        XLT_CONTA = XLO_DOS!Conta
         XLO_DOS.MoveNext
         If Not XLO_DOS.EOF Then
-            If XLO_DOS!conta <> XLT_CONTA Then
+            If XLO_DOS!Conta <> XLT_CONTA Then
                 XLT_SQL = "UPDATE Distribuicao SET plco_cd_conta = " + XLO_CONTA!plco_cd_conta + _
                             " WHERE " + XLT_SQLFIM
                 XLT_SQLFIM = ""
@@ -3170,7 +3170,7 @@ Private Sub Command6_Click()
     Dim XLT_SQL As String
     Dim XLO_NOTA As New ADODB.Recordset
     Dim XLO_FORN As New ADODB.Recordset
-    Dim XLO_VETOR As New XArray
+    Dim XLO_VETOR As New XArrayDB
     
     Dim i As Integer
     Dim intCount, intCountNulls As Integer
@@ -3238,19 +3238,19 @@ Private Sub Command6_Click()
                       
              If XLO_NOTA("focl_tx_Tipo").Value = "F" Then
                'Se o CPF do registro corrente for valido, guarda o codigo
-               If FunConfereCPF(Mid(XLO_NOTA!focl_tx_cgccpf, 1, 3) + Mid(XLO_NOTA!focl_tx_cgccpf, 5, 3) + Mid(XLO_NOTA!focl_tx_cgccpf, 9, 3) + Mid(XLO_NOTA!focl_tx_cgccpf, 13, 2)) = True Then
+               If FunConfereCPF(Mid(XLO_NOTA!focl_tx_CgcCpf, 1, 3) + Mid(XLO_NOTA!focl_tx_CgcCpf, 5, 3) + Mid(XLO_NOTA!focl_tx_CgcCpf, 9, 3) + Mid(XLO_NOTA!focl_tx_CgcCpf, 13, 2)) = True Then
                  intCodigo = XLO_NOTA!focl_cd_forncli
                End If
              ElseIf XLO_NOTA("focl_tx_Tipo").Value = "J" Or XLO_NOTA("focl_tx_Tipo").Value = "3" Or XLO_NOTA("focl_tx_Tipo").Value = "4" Then
                'Se o CNPJ do registro corrente for valido, guarda o codigo
-               If FunConfereCGC(Mid(XLO_NOTA!focl_tx_cgccpf, 1, 2) + Mid(XLO_NOTA!focl_tx_cgccpf, 4, 3) + Mid(XLO_NOTA!focl_tx_cgccpf, 8, 3) + Mid(XLO_NOTA!focl_tx_cgccpf, 12, 4) + Mid(XLO_NOTA!focl_tx_cgccpf, 17, 2)) = True Then
+               If FunConfereCGC(Mid(XLO_NOTA!focl_tx_CgcCpf, 1, 2) + Mid(XLO_NOTA!focl_tx_CgcCpf, 4, 3) + Mid(XLO_NOTA!focl_tx_CgcCpf, 8, 3) + Mid(XLO_NOTA!focl_tx_CgcCpf, 12, 4) + Mid(XLO_NOTA!focl_tx_CgcCpf, 17, 2)) = True Then
                  intCodigo = XLO_NOTA!focl_cd_forncli
                End If
              End If
             
-            If ((FunConfereCGC(Mid(XLO_NOTA!focl_tx_cgccpf, 1, 2) + Mid(XLO_NOTA!focl_tx_cgccpf, 4, 3) + Mid(XLO_NOTA!focl_tx_cgccpf, 8, 3) + Mid(XLO_NOTA!focl_tx_cgccpf, 12, 4) + Mid(XLO_NOTA!focl_tx_cgccpf, 17, 2)) = False) And _
+            If ((FunConfereCGC(Mid(XLO_NOTA!focl_tx_CgcCpf, 1, 2) + Mid(XLO_NOTA!focl_tx_CgcCpf, 4, 3) + Mid(XLO_NOTA!focl_tx_CgcCpf, 8, 3) + Mid(XLO_NOTA!focl_tx_CgcCpf, 12, 4) + Mid(XLO_NOTA!focl_tx_CgcCpf, 17, 2)) = False) And _
                 (XLO_NOTA("focl_tx_Tipo").Value = "J" Or XLO_NOTA("focl_tx_Tipo").Value = "3" Or XLO_NOTA("focl_tx_Tipo").Value = "4")) Or _
-               ((FunConfereCPF(Mid(XLO_NOTA!focl_tx_cgccpf, 1, 3) + Mid(XLO_NOTA!focl_tx_cgccpf, 5, 3) + Mid(XLO_NOTA!focl_tx_cgccpf, 9, 3) + Mid(XLO_NOTA!focl_tx_cgccpf, 13, 2)) = False) And _
+               ((FunConfereCPF(Mid(XLO_NOTA!focl_tx_CgcCpf, 1, 3) + Mid(XLO_NOTA!focl_tx_CgcCpf, 5, 3) + Mid(XLO_NOTA!focl_tx_CgcCpf, 9, 3) + Mid(XLO_NOTA!focl_tx_CgcCpf, 13, 2)) = False) And _
                (XLO_NOTA("focl_tx_Tipo").Value = "F")) Then
                intCountNulls = 0
                If IsNull(XLO_NOTA!focl_tx_endereco) Then
@@ -3346,12 +3346,12 @@ Private Sub Command6_Click()
             If intCodigo = 0 Then
                 If XLO_NOTA("focl_tx_Tipo").Value = "F" Then
                   'Se o CPF do registro corrente for valido, guarda o codigo
-                  If FunConfereCPF(Mid(XLO_NOTA!focl_tx_cgccpf, 1, 3) + Mid(XLO_NOTA!focl_tx_cgccpf, 5, 3) + Mid(XLO_NOTA!focl_tx_cgccpf, 9, 3) + Mid(XLO_NOTA!focl_tx_cgccpf, 13, 2)) = True Then
+                  If FunConfereCPF(Mid(XLO_NOTA!focl_tx_CgcCpf, 1, 3) + Mid(XLO_NOTA!focl_tx_CgcCpf, 5, 3) + Mid(XLO_NOTA!focl_tx_CgcCpf, 9, 3) + Mid(XLO_NOTA!focl_tx_CgcCpf, 13, 2)) = True Then
                       intCodigo = XLO_NOTA!focl_cd_forncli
                   End If
                 ElseIf XLO_NOTA("focl_tx_Tipo").Value = "J" Or XLO_NOTA("focl_tx_Tipo").Value = "3" Or XLO_NOTA("focl_tx_Tipo").Value = "4" Then
                   'Se o CNPJ do registro corrente for valido, guarda o codigo
-                  If FunConfereCGC(Mid(XLO_NOTA!focl_tx_cgccpf, 1, 2) + Mid(XLO_NOTA!focl_tx_cgccpf, 4, 3) + Mid(XLO_NOTA!focl_tx_cgccpf, 8, 3) + Mid(XLO_NOTA!focl_tx_cgccpf, 12, 4) + Mid(XLO_NOTA!focl_tx_cgccpf, 17, 2)) = True Then
+                  If FunConfereCGC(Mid(XLO_NOTA!focl_tx_CgcCpf, 1, 2) + Mid(XLO_NOTA!focl_tx_CgcCpf, 4, 3) + Mid(XLO_NOTA!focl_tx_CgcCpf, 8, 3) + Mid(XLO_NOTA!focl_tx_CgcCpf, 12, 4) + Mid(XLO_NOTA!focl_tx_CgcCpf, 17, 2)) = True Then
                     intCodigo = XLO_NOTA!focl_cd_forncli
                   End If
                 End If
@@ -3359,9 +3359,9 @@ Private Sub Command6_Click()
               XLO_VETOR(intCount, 0) = XLO_NOTA("focl_cd_FornCli").Value
             End If
             
-            If ((FunConfereCGC(Mid(XLO_NOTA!focl_tx_cgccpf, 1, 2) + Mid(XLO_NOTA!focl_tx_cgccpf, 4, 3) + Mid(XLO_NOTA!focl_tx_cgccpf, 8, 3) + Mid(XLO_NOTA!focl_tx_cgccpf, 12, 4) + Mid(XLO_NOTA!focl_tx_cgccpf, 17, 2)) = False) And _
+            If ((FunConfereCGC(Mid(XLO_NOTA!focl_tx_CgcCpf, 1, 2) + Mid(XLO_NOTA!focl_tx_CgcCpf, 4, 3) + Mid(XLO_NOTA!focl_tx_CgcCpf, 8, 3) + Mid(XLO_NOTA!focl_tx_CgcCpf, 12, 4) + Mid(XLO_NOTA!focl_tx_CgcCpf, 17, 2)) = False) And _
                 (XLO_NOTA("focl_tx_Tipo").Value = "J" Or XLO_NOTA("focl_tx_Tipo").Value = "3" Or XLO_NOTA("focl_tx_Tipo").Value = "4")) Or _
-               ((FunConfereCPF(Mid(XLO_NOTA!focl_tx_cgccpf, 1, 3) + Mid(XLO_NOTA!focl_tx_cgccpf, 5, 3) + Mid(XLO_NOTA!focl_tx_cgccpf, 9, 3) + Mid(XLO_NOTA!focl_tx_cgccpf, 13, 2)) = False) And _
+               ((FunConfereCPF(Mid(XLO_NOTA!focl_tx_CgcCpf, 1, 3) + Mid(XLO_NOTA!focl_tx_CgcCpf, 5, 3) + Mid(XLO_NOTA!focl_tx_CgcCpf, 9, 3) + Mid(XLO_NOTA!focl_tx_CgcCpf, 13, 2)) = False) And _
                (XLO_NOTA("focl_tx_Tipo").Value = "F")) Then
                
                'Se o 1o tiver CNPJ / CPF

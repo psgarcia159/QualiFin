@@ -104,7 +104,7 @@ Begin VB.Form TelaRecolhimentos
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   110821377
+            Format          =   134348801
             CurrentDate     =   37455
          End
          Begin MSComCtl2.DTPicker dtpFim 
@@ -118,7 +118,7 @@ Begin VB.Form TelaRecolhimentos
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   110821377
+            Format          =   134348801
             CurrentDate     =   37455
          End
          Begin VB.Label Lblinicio 
@@ -761,7 +761,7 @@ Begin VB.Form TelaRecolhimentos
          _ExtentY        =   556
          _Version        =   393216
          DateIsNull      =   -1  'True
-         Format          =   110821377
+         Format          =   153157633
          CurrentDate     =   37455
       End
       Begin MSDataListLib.DataCombo CboIdentificador 
@@ -1336,7 +1336,7 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 Option Explicit
 
-Dim Vetor1 As New XArray
+Dim Vetor1 As New XArrayDB
 Dim ResForm As Object
 Dim TipoCh As String 'Indica o tipo de impressão do cheque
                      'U:somente um cheque será impresso
@@ -1610,9 +1610,9 @@ End Sub
 
 
 Private Sub CboCCorrente_Change()
-    If cboCCorrente.Text <> "" Then
-        DatContaCorrente.Recordset.Bookmark = cboCCorrente.SelectedItem
-        TxtCCorrente.Text = cboCCorrente.BoundText
+    If CboCCorrente.Text <> "" Then
+        DatContaCorrente.Recordset.Bookmark = CboCCorrente.SelectedItem
+        TxtCCorrente.Text = CboCCorrente.BoundText
     End If
 End Sub
 
@@ -1662,7 +1662,7 @@ Private Sub CmdConfirmar_Click()
     On Error GoTo TrataErro
     
  '   If funChecarDARF Then Exit Sub
-    If FunObrigatorioCBO(cboCCorrente, "O preenchimento do campo Conta Corrente é obrigatório.") Then Exit Sub
+    If FunObrigatorioCBO(CboCCorrente, "O preenchimento do campo Conta Corrente é obrigatório.") Then Exit Sub
     If FunObrigatorioCBOX(CboTipoPagto, "O preenchimento do campo Tipo de Pagamento é obrigatório.") Then Exit Sub
     
     If Vetor1(0, 0) <> Empty Then
@@ -1779,7 +1779,7 @@ Private Sub CmdConfirmar_Click()
         
         'Grava Duplicata
         Sql = "INSERT INTO Duplicatas(dupl_nr_duplicata,dupl_dt_vencimento,dupl_vl_valor,dupl_tx_status,dupl_tx_tipopagrec,coco_cd_codigo,dupl_tx_debcred,dupl_nr_fatura)" & _
-              " VALUES ('U'," & FunNuloData(DtpRecolhimento.Value, NomeSgbd) & "," & FunTrataFloat(CStr(Xvalor)) & ",'C','" & CStr(CboTipoPagto.ItemData(CboTipoPagto.ListIndex)) & "'," & cboCCorrente.BoundText & ",'D'," & xNumFat & ")"
+              " VALUES ('U'," & FunNuloData(DtpRecolhimento.Value, NomeSgbd) & "," & FunTrataFloat(CStr(Xvalor)) & ",'C','" & CStr(CboTipoPagto.ItemData(CboTipoPagto.ListIndex)) & "'," & CboCCorrente.BoundText & ",'D'," & xNumFat & ")"
         Conexao.Execute Sql
         
         
@@ -2075,7 +2075,7 @@ Private Sub CmdRecolhimento_Click()
     PanRecolhimento.Left = (TDBGrid1.Width - PanRecolhimento.Width) / 2
     DtpRecolhimento.Value = Format(Now, "dd/mm/yy")
     DtpRecolhimento.SetFocus
-    cboCCorrente.BoundText = XCCorrente
+    CboCCorrente.BoundText = XCCorrente
     CboTipoPagto.ListIndex = 0
 '    MskPcr.Mask = ""
  '   MskPcr.Text = ""
@@ -2187,7 +2187,7 @@ Private Sub TDBGrid1_FetchRowStyle(ByVal Split As Integer, Bookmark As Variant, 
 End Sub
 
 
-Private Sub TDBGrid1_MouseUp(Button As Integer, Shift As Integer, X As Single, Y As Single)
+Private Sub TDBGrid1_MouseUp(Button As Integer, Shift As Integer, x As Single, y As Single)
     If Button = 2 Then   'Verifica se o botão da direita foi pressionado
         MsgBox "Esta tela não pode ser filtrada."
 '        Set Formulario = TelaCheques
@@ -2309,8 +2309,8 @@ End Sub
 
 Private Sub TxtCCorrente_LostFocus()
     If TxtCCorrente.Text <> "" Then
-        cboCCorrente.BoundText = TxtCCorrente.Text
-        If cboCCorrente.Text = "" Then
+        CboCCorrente.BoundText = TxtCCorrente.Text
+        If CboCCorrente.Text = "" Then
             MsgBox "Não existe Conta Corrente com este código.", vbCritical + vbOKOnly, "ATENÇÃO"
             TxtCCorrente.SetFocus
         End If

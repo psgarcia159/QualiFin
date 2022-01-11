@@ -1,10 +1,10 @@
 VERSION 5.00
-Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "comdlg32.ocx"
-Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "msmask32.ocx"
+Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "COMDLG32.OCX"
+Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "MSMASK32.OCX"
 Object = "{0D623638-DBA2-11D1-B5DF-0060976089D0}#7.0#0"; "tdbg7.ocx"
 Object = "{0BA686C6-F7D3-101A-993E-0000C0EF6F5E}#1.0#0"; "THREED32.OCX"
-Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "msadodc.ocx"
-Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "msdatlst.ocx"
+Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "MSADODC.OCX"
+Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "MSDATLST.OCX"
 Object = "{DEF7CADD-83C0-11D0-A0F1-00A024703500}#7.0#0"; "todg7.ocx"
 Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "MSCOMCT2.OCX"
 Begin VB.Form TelaNotasFiscais 
@@ -69,7 +69,7 @@ Begin VB.Form TelaNotasFiscais
          _ExtentY        =   556
          _Version        =   393216
          DateIsNull      =   -1  'True
-         Format          =   81788929
+         Format          =   154271745
          CurrentDate     =   37460
       End
       Begin VB.CommandButton cmdConfirmarCancelamento 
@@ -341,7 +341,7 @@ Begin VB.Form TelaNotasFiscais
          _ExtentY        =   556
          _Version        =   393216
          DateIsNull      =   -1  'True
-         Format          =   81788929
+         Format          =   98697217
          CurrentDate     =   37460
       End
       Begin MSAdodcLib.Adodc DatTipoDoc 
@@ -2206,7 +2206,7 @@ Attribute VB_Exposed = False
 Option Explicit
 
 'Variáveis para viabilizar utilização dos grids unbound
-Dim Vetor3 As New XArray
+Dim Vetor3 As New XArrayDB
 Dim XPcr As String  'Armazena o pcr digitado na distribuicao
 Dim xcc As String   'Armazena a conta contábil digitada na distribuicao
 Dim XDistribuicao As String 'Armazena o tipo de operação (A:alteração, I: inserção)do grid que será executada
@@ -2331,7 +2331,7 @@ Function FunVerificacoes() As Boolean
     
 End Function
 
-Function ExisteDistribuicao(Numchaves As Byte, coluna As Variant, VALOR As Variant, Vetor As XArray, Grid As TDBGrid) As Boolean
+Function ExisteDistribuicao(Numchaves As Byte, coluna As Variant, VALOR As Variant, Vetor As XArrayDB, Grid As TDBGrid) As Boolean
     Dim Cont As Integer, Achou As Boolean
     Dim x As Integer, y As Integer
     
@@ -2932,7 +2932,7 @@ Private Sub subHabilitaBotoes()
     If TDBGrid1.Columns("Tipo Doc.") = "NOTA PROMISSÓRIA" Then
         CmdExcluir.Enabled = False
         CmdEstorno.Enabled = False
-        cmdCancela.Enabled = False
+        CmdCancela.Enabled = False
         CmdAlteraDistribuicao.Enabled = False
         CmdDevGlosa.Enabled = False
         CmdPPSequencia.Enabled = False
@@ -3095,7 +3095,7 @@ End Sub
 Private Sub CboHistorico_Change()
     If CboHistorico.Text <> "" And Not IsNull(CboHistorico.SelectedItem) Then
         DatHistorico.Recordset.Bookmark = CboHistorico.SelectedItem
-        txtHistorico.Text = CboHistorico.BoundText
+        TxtHistorico.Text = CboHistorico.BoundText
     End If
 End Sub
 
@@ -4116,7 +4116,7 @@ Private Sub CmdEstorno_Click()
 
             TxtCodTipoDoc.Text = Adodc1.Recordset.Fields("tido_cd_tipodoc")
             CboTipoDoc.BoundText = Adodc1.Recordset.Fields("tido_cd_tipodoc")
-            txtHistorico.Text = ""
+            TxtHistorico.Text = ""
             CboHistorico.Text = Adodc1.Recordset.Fields("nofi_tx_historico")
             
             subConectarControleDadosNV DatTipoDoc, "SELECT * FROM Tipodocumentos WHERE ((tido_tx_sigla IS NULL) or tido_tx_sigla='RA' or tido_tx_sigla='NF' or tido_tx_sigla='NFCF' or tido_tx_sigla='NFF' or tido_tx_sigla='NFS'  or tido_tx_sigla='NFFS') ORDER BY tido_tx_descricao", Estatico
@@ -4126,7 +4126,7 @@ Private Sub CmdEstorno_Click()
                 subConectarControleDadosNV DatHistorico, "SELECT * FROM Historicos WHERE hist_tx_Tipo = 'D' ORDER BY hist_tx_descricao", Estatico
             End If
                         
-            txtHistorico.Enabled = False
+            TxtHistorico.Enabled = False
             CboHistorico.Enabled = False
             Mskconta.Enabled = False
             CboPlanoContas.Enabled = False
@@ -4146,7 +4146,7 @@ Private Sub CmdEstorno_Click()
         'PREPARA INSERÇÃO DO ESTORNO FINANCEIRO
         XLT_ESTORNO = "I" 'Inserir
         
-        txtHistorico.Enabled = True
+        TxtHistorico.Enabled = True
         CboHistorico.Enabled = True
         Mskconta.Enabled = True
         CboPlanoContas.Enabled = True
@@ -4155,7 +4155,7 @@ Private Sub CmdEstorno_Click()
             
         TxtCodTipoDoc.Text = ""
         CboTipoDoc.Text = ""
-        txtHistorico.Text = ""
+        TxtHistorico.Text = ""
         CboHistorico.Text = "ESTORNO DOC: " & Adodc1.Recordset.Fields("NOFI_NR_DOCUMENTO") & " - " & Adodc1.Recordset.Fields("FOCL_TX_FANTASIA")
         Mskconta.Text = ""
         CboPlanoContas.Text = ""
@@ -4231,7 +4231,7 @@ Private Sub CmdEstornoANTIGO_Click()
         'PREPARA INSERÇÃO DO ESTORNO FINANCEIRO
         TxtCodTipoDoc.Text = ""
         CboTipoDoc.Text = ""
-        txtHistorico.Text = ""
+        TxtHistorico.Text = ""
         CboHistorico.Text = "ESTORNO DOC: " & Adodc1.Recordset.Fields("NOFI_NR_DOCUMENTO") & " - " & Adodc1.Recordset.Fields("FOCL_TX_FANTASIA")
         Mskconta.Text = ""
         CboPlanoContas.Text = ""
@@ -5495,7 +5495,7 @@ Private Sub TDBGrid1_RowColChange(LastRow As Variant, ByVal LastCol As Integer)
         If Adodc1.Recordset.Fields("tido_tx_Descricao") = "NOTA PROMISSÓRIA" Then
             CmdExcluir.Enabled = False
             CmdEstorno.Enabled = False
-            cmdCancela.Enabled = False
+            CmdCancela.Enabled = False
             CmdAlteraDistribuicao.Enabled = False
             CmdDevGlosa.Enabled = False
             CmdPPSequencia.Enabled = False
@@ -5503,7 +5503,7 @@ Private Sub TDBGrid1_RowColChange(LastRow As Variant, ByVal LastCol As Integer)
         Else
             CmdExcluir.Enabled = True
             CmdEstorno.Enabled = True
-            cmdCancela.Enabled = True
+            CmdCancela.Enabled = True
             CmdAlteraDistribuicao.Enabled = True
             CmdDevGlosa.Enabled = True
             CmdPPSequencia.Enabled = True
@@ -5713,15 +5713,15 @@ Private Sub TxtCodTipoDoc_LostFocus()
 End Sub
 
 Private Sub TxtHistorico_GotFocus()
-    Call subSelecionaTXT(txtHistorico)
+    Call subSelecionaTXT(TxtHistorico)
 End Sub
 
 Private Sub TxtHistorico_LostFocus()
-    If txtHistorico.Text <> "" Then
-        CboHistorico.BoundText = txtHistorico.Text
+    If TxtHistorico.Text <> "" Then
+        CboHistorico.BoundText = TxtHistorico.Text
         If CboHistorico.Text = "" Then
             MsgBox "Não existe Histórico com este código.", vbCritical + vbOKOnly, "ATENÇÃO"
-            txtHistorico.SetFocus
+            TxtHistorico.SetFocus
         End If
     End If
 End Sub

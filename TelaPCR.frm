@@ -35,7 +35,7 @@ Begin VB.Form TelaPCR
       BackColor       =   14737632
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "MS Sans Serif"
-         Size            =   9.76
+         Size            =   9.75
          Charset         =   0
          Weight          =   700
          Underline       =   0   'False
@@ -805,7 +805,7 @@ Begin VB.Form TelaPCR
          _Version        =   393216
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
-         Format          =   104202241
+         Format          =   135725057
          CurrentDate     =   40827
       End
       Begin MSAdodcLib.Adodc DatGestor 
@@ -2323,8 +2323,8 @@ Dim FRM_XInserir As String        'Flag para identificar se entrou na rotina par
 Dim FRM_XOrigem As String         'Identifica a origem (que formulario) chamou o formulário ativo
 Dim FRM_SQLAtivo As String        'Atualizar o SQL Ativo após modificações de filtro e ordem
 
-Dim XFV_CONTASCONTABEISDISPONIVEIS As XArray
-Dim XFV_CONTASCONTABEISVINCULADAS As XArray
+Dim XFV_CONTASCONTABEISDISPONIVEIS As XArrayDB
+Dim XFV_CONTASCONTABEISVINCULADAS As XArrayDB
 Dim FRM_OrigemEvento As String  'Identifica se a origem é do cmdInativar
 
 
@@ -2529,7 +2529,7 @@ Private Sub CmdConfimarCopia_Click()
     
     XLB_TRANSATIVA = False
     
-    XLT_CODESTRUTADOPC = MskPCR.Text
+    XLT_CODESTRUTADOPC = MskPcr.Text
     XLT_LISTAEMPRESAS = ""
     Conexao.BeginTrans
     XLB_TRANSATIVA = True
@@ -2653,13 +2653,13 @@ Private Sub CmdAlterar_Click()
     PanTipo.Caption = " Alteração de Centro de Custo"
     PanTipo.Visible = True
     LblExemplo.Caption = "(Ex.: " & pPCRmascara & ")"
-    MskPCR.Mask = ""
-    MskPCR.Text = ""
-    MskPCR.Mask = pPCRmascara
-    MskPCR.PromptInclude = False
-    MskPCR.Text = Adodc1.Recordset.Fields("cere_cd_estruturado")
-    MskPCR.Enabled = False
-    MskPCR.PromptInclude = True
+    MskPcr.Mask = ""
+    MskPcr.Text = ""
+    MskPcr.Mask = pPCRmascara
+    MskPcr.PromptInclude = False
+    MskPcr.Text = Adodc1.Recordset.Fields("cere_cd_estruturado")
+    MskPcr.Enabled = False
+    MskPcr.PromptInclude = True
     TxtDescricao.Text = Adodc1.Recordset.Fields("cere_tx_descricao")
     TxtResponsavel.Text = FunNulo(Adodc1.Recordset.Fields("cere_tx_responsavel"))
     TxtEndereco.Text = FunNulo(Adodc1.Recordset.Fields("cere_tx_endereco"))
@@ -2732,9 +2732,9 @@ Private Sub CmdAlterar_Click()
   
     
     If Adodc1.Recordset.Fields("cere_tx_tipo") = "A" Then
-        OptAnalitico.Value = True
+        optAnalitico.Value = True
     Else
-        OptSintetico.Value = True
+        optSintetico.Value = True
     End If
         
     If Adodc1.Recordset.Fields("cere_tx_classe") = "Rateio" Then
@@ -2762,12 +2762,12 @@ Private Sub CmdAlterar_Click()
                 " OR cere_cd_PcrDebitar='" & Adodc1.Recordset.Fields("cere_cd_pcr") & "'", Estatico
     If Not XLO_NOTA.EOF Then
         FraTipo.Enabled = False
-        OptAnalitico.Enabled = False
-        OptSintetico.Enabled = False
+        optAnalitico.Enabled = False
+        optSintetico.Enabled = False
     Else
         FraTipo.Enabled = True
-        OptAnalitico.Enabled = True
-        OptSintetico.Enabled = True
+        optAnalitico.Enabled = True
+        optSintetico.Enabled = True
     End If
     XLO_NOTA.Close
     
@@ -2879,8 +2879,8 @@ Private Sub CmdConfirmar_Click()
     
       
     'Validação da Máscara
-    If Me.OptAnalitico.Value = True Then
-        If Len(Trim(Me.MskPCR)) <> Len(pPCRmascara) Then
+    If Me.optAnalitico.Value = True Then
+        If Len(Trim(Me.MskPcr)) <> Len(pPCRmascara) Then
             MsgBox "Esta máscara não é analítica! Favor verificar!", vbCritical + vbOKOnly, "ATENÇÃO"
             Me.MousePointer = vbDefault
             Exit Sub
@@ -2888,7 +2888,7 @@ Private Sub CmdConfirmar_Click()
     End If
     
     VLT_MSKPADRAO() = Split(pPCRmascara, ".")
-    VLT_MSKDIGITADA() = Split(Me.MskPCR, ".")
+    VLT_MSKDIGITADA() = Split(Me.MskPcr, ".")
     
     For x = LBound(VLT_MSKPADRAO) To UBound(VLT_MSKPADRAO)
         If Trim(VLT_MSKDIGITADA(x)) <> "" Then
@@ -2901,14 +2901,14 @@ Private Sub CmdConfirmar_Click()
     Next
     
     'Verifica se uma conta anterior já foi cadastrada
-    XLT_NIVELSUPER = FunVerificaContaAnt(MskPCR.Text)
+    XLT_NIVELSUPER = FunVerificaContaAnt(MskPcr.Text)
     If XLT_NIVELSUPER <> "" Then
         XGT_SQL = "SELECT * FROM CentroResultados WHERE cere_cd_estruturado = '" & _
         XLT_NIVELSUPER & "'"
         SubQOpenRecordset XLO_EXISTE, XGT_SQL, Estatico
         If XLO_EXISTE.EOF Then
            MsgBox "O cadastro de uma conta de um nível acima é obrigatório.", vbCritical + vbOKOnly, "ATENÇÃO"
-           MskPCR.SetFocus
+           MskPcr.SetFocus
            XLO_EXISTE.Close
            Exit Sub
         End If
@@ -2929,24 +2929,24 @@ Private Sub CmdConfirmar_Click()
     
     
     'Função para verificar preenchimento dos campos obrigatórios
-    MskPCR.PromptInclude = False
-    XLT_CODESTRUTSM = MskPCR.Text
-    If MskPCR.Text = "" Or TxtDescricao.Text = "" Then
+    MskPcr.PromptInclude = False
+    XLT_CODESTRUTSM = MskPcr.Text
+    If MskPcr.Text = "" Or TxtDescricao.Text = "" Then
         MsgBox "O preenchimento dos campos Centro de Custo e  Descrição são obrigatórios.", _
         vbCritical + vbOKOnly, "ATENÇÃO"
-         MskPCR.PromptInclude = True
+         MskPcr.PromptInclude = True
         Me.MousePointer = vbDefault
         Exit Sub
     End If
-    MskPCR.PromptInclude = True
+    MskPcr.PromptInclude = True
     
     If PanTipo.Tag = "I" Then
         XGT_SQL = "SELECT * FROM CentroResultados WHERE cere_cd_estruturado = '" & _
-        MskPCR.Text & "' and empr_cd_empresa=" & PCodEmpresa
+        MskPcr.Text & "' and empr_cd_empresa=" & PCodEmpresa
         SubQOpenRecordset XLO_EXISTE, XGT_SQL, Dinamico
         If Not XLO_EXISTE.EOF Then
             MsgBox "Este Centro de Custo já foi cadastrado. Tente outro.", vbCritical + vbOKOnly, "ATENÇÃO"
-            MskPCR.SetFocus
+            MskPcr.SetFocus
             XLO_EXISTE.Close
             Me.MousePointer = vbDefault
             Exit Sub
@@ -2954,7 +2954,7 @@ Private Sub CmdConfirmar_Click()
         XLO_EXISTE.Close
     End If
         
-   If OptAnalitico Then
+   If optAnalitico Then
         XLT_TIPO = "A"
    Else
         XLT_TIPO = "S"
@@ -2990,8 +2990,8 @@ Private Sub CmdConfirmar_Click()
         Exit Sub
    End If
 
-    XLI_ULTNIVEL = FunDefineUltimoNivel(MskPCR.Text)
-    XLI_TAMNIVEL = FunTamanhoNivel(MskPCR.Text, XLI_ULTNIVEL)
+    XLI_ULTNIVEL = FunDefineUltimoNivel(MskPcr.Text)
+    XLI_TAMNIVEL = FunTamanhoNivel(MskPcr.Text, XLI_ULTNIVEL)
     'ALMOXARIFADO
     If XGT_NomeAplic = "QUALIEST" Or _
        XGT_NomeAplic = "ADMGENERICO" Or _
@@ -3060,7 +3060,7 @@ Private Sub CmdConfirmar_Click()
         XGT_SQL = XGT_SQL & _
                   "VALUES (" & _
                       Str(XLL_ULTPCR) & ",'" & _
-                      MskPCR.Text & "','" & _
+                      MskPcr.Text & "','" & _
                       XLT_CODESTRUTSM & "','" & _
                       FunNulo(TxtDescricao.Text) & "','" & _
                       FunNulo(TxtResponsavel.Text) & "','" & _
@@ -3695,13 +3695,13 @@ Private Sub CmdInserir_Click()
     PanTipo.Caption = " Inserção de Centro de Custo"
     PanTipo.Visible = True
     LblExemplo.Caption = "(Ex.: " & pPCRmascara & ")"
-    MskPCR.Enabled = True
-    MskPCR.PromptInclude = False
-    MskPCR.Text = ""
-      MskPCR.PromptInclude = True
+    MskPcr.Enabled = True
+    MskPcr.PromptInclude = False
+    MskPcr.Text = ""
+      MskPcr.PromptInclude = True
     'MskPcr.Mask = ""
     'MskPcr.Text = ""
-    MskPCR.Mask = pPCRmascara
+    MskPcr.Mask = pPCRmascara
     TxtDescricao.Text = ""
     TxtResponsavel.Text = ""
     TxtEndereco.Text = ""
@@ -3752,7 +3752,7 @@ Private Sub CmdInserir_Click()
     OptNaoRateio.Value = False
     OptRecEscritural.Value = False
     TDBGrid1.Enabled = False
-    MskPCR.SetFocus
+    MskPcr.SetFocus
     TelaPCR.MousePointer = vbDefault
 End Sub
 Private Sub CmdInserir_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
@@ -3853,7 +3853,7 @@ End Sub
 
 
 Private Sub optAnalitico_Click()
-    If OptAnalitico.Value = True Then
+    If optAnalitico.Value = True Then
         FraAlmoxafidadoCentral.Enabled = True
         FraControlaEstoque.Enabled = True
      End If
@@ -3861,7 +3861,7 @@ Private Sub optAnalitico_Click()
 End Sub
 
 Private Sub optSintetico_Click()
-    If OptSintetico.Value = True Then
+    If optSintetico.Value = True Then
         OptNaoAlmoxarifado.Value = True
         FraAlmoxafidadoCentral.Enabled = False
       End If

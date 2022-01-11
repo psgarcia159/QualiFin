@@ -79,15 +79,15 @@ Begin VB.Form frmTransferenciaComCusto
       TabCaption(1)   =   "Distribuição"
       TabPicture(1)   =   "frmTransferenciaComCusto.frx":001C
       Tab(1).ControlEnabled=   0   'False
-      Tab(1).Control(0)=   "Label13"
-      Tab(1).Control(1)=   "LblValorNota"
-      Tab(1).Control(2)=   "Label9"
-      Tab(1).Control(3)=   "LblValorTotalDistrib"
+      Tab(1).Control(0)=   "pnlDistribuicao"
+      Tab(1).Control(1)=   "cmdExcluirContaCorrenteDestino"
+      Tab(1).Control(2)=   "cmdAlterarContaCorrenteDestino"
+      Tab(1).Control(3)=   "cmdInserirContaCorrenteDestino"
       Tab(1).Control(4)=   "tdbDistribuicao"
-      Tab(1).Control(5)=   "cmdInserirContaCorrenteDestino"
-      Tab(1).Control(6)=   "cmdAlterarContaCorrenteDestino"
-      Tab(1).Control(7)=   "cmdExcluirContaCorrenteDestino"
-      Tab(1).Control(8)=   "pnlDistribuicao"
+      Tab(1).Control(5)=   "LblValorTotalDistrib"
+      Tab(1).Control(6)=   "Label9"
+      Tab(1).Control(7)=   "LblValorNota"
+      Tab(1).Control(8)=   "Label13"
       Tab(1).ControlCount=   9
       Begin Threed.SSFrame FraBcDestino 
          Height          =   1035
@@ -466,7 +466,7 @@ Begin VB.Form frmTransferenciaComCusto
          _ExtentY        =   556
          _Version        =   393216
          DateIsNull      =   -1  'True
-         Format          =   125632513
+         Format          =   153878529
          CurrentDate     =   37460
       End
       Begin Threed.SSFrame FraBcOrigem 
@@ -1257,7 +1257,7 @@ Dim XPcrDestino As String 'Armazena o código do Pcr do banco destino
 
 Dim XFL_FATURA As Long 'Armazena nº da fatura correspondente à despesa
 Dim XFT_INSERIR As String
-Dim arrDistribuicao As New XArray
+Dim arrDistribuicao As New XArrayDB
 
 'Variáveis utilizadas na gravação do formulário
 Dim Sql As String
@@ -1271,7 +1271,7 @@ Dim EntrouDist As Boolean
 Dim XLT_CodigoCentroCustoDestinoANT As String
 Dim XLT_CentroCustoDestinoANT As String
 Dim XLT_ValorDistribuicaoANT As String
-Dim Vetor3 As New XArray 'Armazena os dados da distribuição (CRS e valores distribuídos)
+Dim Vetor3 As New XArrayDB 'Armazena os dados da distribuição (CRS e valores distribuídos)
 Dim PrimeiraAlteracao As Boolean 'Será = True quando o botão Alterar da tela de Notas Fiscais (ou Duplicatas) for pressionado e for a primeira alteração nos registros da tabela de Distribuição(tdbDistribuicao).
 Dim PrimeiraInsercao As Boolean 'Será = True quando o botão Alterar da tela de Notas Fiscais (ou Duplicatas) for pressionado e for a primeira alteração nos registros da tabela de Distribuição(tdbDistribuicao).
 Dim ValorSomaVetor As Double 'somatório das distribuições armazenadas no grid
@@ -1313,15 +1313,15 @@ Sub subPreencheCampos()
                 CboStatus.ListIndex = Status
                 TxtVlTransf.Text = Format$(ResTransf!dupl_vl_valor, "standard")
                 
-                If Not IsNull(ResTransf!dupl_tx_TipoPagRec) Then
+                If Not IsNull(ResTransf!dupl_tx_tipopagrec) Then
                    For x = 0 To CboTipoPag.ListCount - 1
-                       If CboTipoPag.ItemData(x) = CInt(ResTransf!dupl_tx_TipoPagRec) Then
+                       If CboTipoPag.ItemData(x) = CInt(ResTransf!dupl_tx_tipopagrec) Then
                            CboTipoPag.ListIndex = x
                        End If
                    Next
                 End If
                 
-                TxtDocPagto.Text = FunNulo(ResTransf!dupl_tx_DocPagRec)
+                TxtDocPagto.Text = FunNulo(ResTransf!dupl_tx_docpagrec)
                 CboCCorrenteOrigem.BoundText = ResTransf!coco_cd_codigo
                 
                 
@@ -1466,7 +1466,7 @@ Sub subGravaTransf()
        If (XMovimentacao = "S") Then
             
             If Not (IsNull(CboPlanoContasOrigem.SelectedItem)) Then
-                DatConta.Recordset.bookmark = CboPlanoContasOrigem.SelectedItem
+                DatConta.Recordset.Bookmark = CboPlanoContasOrigem.SelectedItem
             End If
             
             tdbDistribuicao.MoveFirst
@@ -1479,7 +1479,7 @@ Sub subGravaTransf()
         Else
             
             If Not (IsNull(CboPlanoContasDestino.SelectedItem)) Then
-                DatConta.Recordset.bookmark = CboPlanoContasDestino.SelectedItem
+                DatConta.Recordset.Bookmark = CboPlanoContasDestino.SelectedItem
             End If
             
             tdbDistribuicao.MoveFirst
@@ -1591,7 +1591,7 @@ End Sub
 
 Private Sub CboPlanoContasDestino_Click(Area As Integer)
     If CboPlanoContasDestino.Text <> "" Then
-        DatConta.Recordset.bookmark = CboPlanoContasOrigem.SelectedItem
+        DatConta.Recordset.Bookmark = CboPlanoContasOrigem.SelectedItem
         If DatConta.Recordset.Fields("plco_tx_tipo") <> "A" Then
             MsgBox "Este item do Plano de Contas não é analítico, logo não pode ser atribuído a uma Transferência.", vbCritical + vbOKOnly, "ATENÇÃO"
             CboPlanoContasDestino.BoundText = MskContaDestino.Text  '? Não deveria permitir gravar uma conta que não é analítica
@@ -1605,7 +1605,7 @@ End Sub
 
 Private Sub CboPlanoContasOrigem_Change()
     If CboPlanoContasOrigem.Text <> "" Then
-        DatConta.Recordset.bookmark = CboPlanoContasOrigem.SelectedItem
+        DatConta.Recordset.Bookmark = CboPlanoContasOrigem.SelectedItem
         If DatConta.Recordset.Fields("plco_tx_tipo") <> "A" Then
             MsgBox "Este item do Plano de Contas não é analítico, logo não pode ser atribuído a uma Tranferência.", vbCritical + vbOKOnly, "ATENÇÃO"
             CboPlanoContasOrigem.BoundText = MskContaOrigem.Text  '? Não deveria permitir gravar uma conta que não é analítica
@@ -1673,7 +1673,7 @@ End Sub
 
 Private Sub cmdConfirmarContaCorrenteDestino_Click()
     Dim XLF_VALORNOTA As Double, XLF_VALORDISTRIB As Double
-    Dim xValor
+    Dim Xvalor
     Dim Mensagem As String
     Dim ResEstoque As Object
        
@@ -1698,7 +1698,7 @@ Private Sub cmdConfirmarContaCorrenteDestino_Click()
     Else
         If (XPcr = txtCodigoCentroCustoDestino.Text) Then
             If XDistribuicao = "I" Then
-                subInsereRegistroVetor Array(DatPCR.Recordset.Fields("cere_cd_pcr"), cboCentroCustoDestino.BoundText, txtValorDistribuicao.Text), arrDistribuicao, tdbDistribuicao
+                subInsereRegistroVetor Array(DatPcr.Recordset.Fields("cere_cd_pcr"), cboCentroCustoDestino.BoundText, txtValorDistribuicao.Text), arrDistribuicao, tdbDistribuicao
                 tdbDistribuicao.MoveFirst
             ElseIf XDistribuicao = "A" Then
 ''''''                    If CDbl(txtValorDistribuicao.Text) > XLF_VALORNOTA Then
@@ -1712,7 +1712,7 @@ Private Sub cmdConfirmarContaCorrenteDestino_Click()
 ''''''                    End If
                     
                     
-                        tdbDistribuicao.Columns(0).Text = DatPCR.Recordset.Fields("cere_cd_pcr")
+                        tdbDistribuicao.Columns(0).Text = DatPcr.Recordset.Fields("cere_cd_pcr")
                         tdbDistribuicao.Columns(1).Text = cboCentroCustoDestino.BoundText
                         tdbDistribuicao.Columns(2).Text = txtValorDistribuicao.Text
 
@@ -1722,14 +1722,14 @@ Private Sub cmdConfirmarContaCorrenteDestino_Click()
             If XDistribuicao <> "A" And PrimeiraInsercao = True Then
                 
                     If XDistribuicao = "I" Then
-                       subInsereRegistroVetor Array(DatPCR.Recordset.Fields("cere_cd_pcr"), cboCentroCustoDestino.BoundText, txtValorDistribuicao.Text), arrDistribuicao, tdbDistribuicao
+                       subInsereRegistroVetor Array(DatPcr.Recordset.Fields("cere_cd_pcr"), cboCentroCustoDestino.BoundText, txtValorDistribuicao.Text), arrDistribuicao, tdbDistribuicao
                     ElseIf XDistribuicao = "A" Then
-                        tdbDistribuicao.Columns(0).Text = DatPCR.Recordset.Fields("cere_cd_pcr")
+                        tdbDistribuicao.Columns(0).Text = DatPcr.Recordset.Fields("cere_cd_pcr")
                         tdbDistribuicao.Columns(1).Text = txtCodigoCentroCustoDestino.Text
                         tdbDistribuicao.Columns(2).Text = txtValorDistribuicao.Text
                     End If
             Else
-                    If ExisteDistribuicao(1, Array(0, 2), Array(DatPCR.Recordset.Fields("cere_cd_pcr"), DatConta.Recordset.Fields("plco_cd_conta")), arrDistribuicao, tdbDistribuicao) Then
+                    If ExisteDistribuicao(1, Array(0, 2), Array(DatPcr.Recordset.Fields("cere_cd_pcr"), DatConta.Recordset.Fields("plco_cd_conta")), arrDistribuicao, tdbDistribuicao) Then
                        MsgBox "Distribuição já Cadastrada", vbCritical, "ATENÇÃO"
                        If XDistribuicao = "I" Then
                           txtValorDistribuicao.SetFocus
@@ -1740,9 +1740,9 @@ Private Sub cmdConfirmarContaCorrenteDestino_Click()
                        End If
                     Else
                         If XDistribuicao = "I" Then
-                           subInsereRegistroVetor Array(DatPCR.Recordset.Fields("cere_cd_pcr"), cboCentroCustoDestino.BoundText, txtValorDistribuicao.Text), arrDistribuicao, tdbDistribuicao
+                           subInsereRegistroVetor Array(DatPcr.Recordset.Fields("cere_cd_pcr"), cboCentroCustoDestino.BoundText, txtValorDistribuicao.Text), arrDistribuicao, tdbDistribuicao
                         ElseIf XDistribuicao = "A" Then
-                            tdbDistribuicao.Columns(0).Text = DatPCR.Recordset.Fields("cere_cd_pcr")
+                            tdbDistribuicao.Columns(0).Text = DatPcr.Recordset.Fields("cere_cd_pcr")
                             tdbDistribuicao.Columns(1).Text = txtCodigoCentroCustoDestino.Text
                             tdbDistribuicao.Columns(2).Text = txtValorDistribuicao.Text
                             
@@ -1781,7 +1781,7 @@ Private Sub cmdConfirmarContaCorrenteDestino_Click()
     
     LblValorTotalDistrib.Caption = Format(ValorTotalDistribuicao, "##,##0.00")
 
-    subConectarControleDadosNV DatPCR, "SELECT * FROM ConsGENCRcombo WHERE empr_cd_empresa = " & PCodEmpresa & " ORDER BY cere_cd_estruturado", Estatico
+    subConectarControleDadosNV DatPcr, "SELECT * FROM ConsGENCRcombo WHERE empr_cd_empresa = " & PCodEmpresa & " ORDER BY cere_cd_estruturado", Estatico
 
     If EntSaida = "E" Then
         subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' and (plco_tx_recdesp= 'R' or plco_tx_recdesp= 'G') ORDER BY plco_tx_desccontabil", Estatico
@@ -1903,8 +1903,8 @@ End Sub
 
 Private Sub cboCentroCustoDestino_Change()
     If cboCentroCustoDestino.Text <> "" Then
-        DatPCR.Recordset.bookmark = cboCentroCustoDestino.SelectedItem
-        If DatPCR.Recordset.Fields("cere_tx_tipo") <> "A" Then
+        DatPcr.Recordset.Bookmark = cboCentroCustoDestino.SelectedItem
+        If DatPcr.Recordset.Fields("cere_tx_tipo") <> "A" Then
             MsgBox "Este item do Centro de Custo não é analítico, logo não pode ser atribuído a uma Transferência.", vbCritical + vbOKOnly, "ATENÇÃO"
             cboCentroCustoDestino.BoundText = txtCodigoCentroCustoDestino.Text
             cboCentroCustoDestino.SetFocus
@@ -2053,7 +2053,7 @@ Private Sub Form_Load()
     subManutencaoJanelasAtivas "I", "frmTransferenciaComCusto"
     
     subConectarControleDadosNV DatHistorico, "SELECT * FROM Historicos ORDER BY hist_tx_descricao", Estatico
-    subConectarControleDadosNV DatPCR, "SELECT * FROM ConsGENCRcombo WHERE empr_cd_empresa = " & PCodEmpresa & " ORDER BY cere_cd_estruturado", Estatico
+    subConectarControleDadosNV DatPcr, "SELECT * FROM ConsGENCRcombo WHERE empr_cd_empresa = " & PCodEmpresa & " ORDER BY cere_cd_estruturado", Estatico
     'Alteração filtro CC por CGC Raiz - Samuel 27/09/18
     If Mid(PEmpresa, 1, 10) = "QUALIDADOS" Or Mid(PEmpresa, 1, 8) = "QUALINFO" Then
         subConectarControleDadosNV DatContaCorrente, "SELECT * FROM ConsGENCCcombo WHERE coco_tx_CGCRaiz = '" & Mid(XGT_CGC, 1, 10) & "' ORDER BY coco_tx_Descricao", Estatico
@@ -2260,7 +2260,7 @@ Private Sub TxtVlTransf_LostFocus()
 
     ValorTotalDistribuicao = CDbl(LblValorTotalDistrib.Caption)
 End Sub
-Function ExisteDistribuicao(Numchaves As Byte, coluna As Variant, valor As Variant, Vetor As XArray, Grid As TDBGrid) As Boolean
+Function ExisteDistribuicao(Numchaves As Byte, coluna As Variant, VALOR As Variant, Vetor As XArrayDB, Grid As TDBGrid) As Boolean
     Dim Cont As Integer, Achou As Boolean
     Dim x As Integer, y As Integer
     
@@ -2269,7 +2269,7 @@ Function ExisteDistribuicao(Numchaves As Byte, coluna As Variant, valor As Varia
     ExisteDistribuicao = False
     
     While x <= Vetor.UpperBound(1)
-        If Vetor(x, coluna(0)) = CStr(valor(0)) Then
+        If Vetor(x, coluna(0)) = CStr(VALOR(0)) Then
             If Numchaves = 1 Then
                 ExisteDistribuicao = True
                 x = Vetor.UpperBound(1)
@@ -2278,7 +2278,7 @@ Function ExisteDistribuicao(Numchaves As Byte, coluna As Variant, valor As Varia
                 y = 1
                 While Achou And y <= Numchaves - 1
                     'If coluna(Y) <> Valor(Y) Then
-                    If Vetor(x, coluna(y)) <> CStr(valor(y)) Then
+                    If Vetor(x, coluna(y)) <> CStr(VALOR(y)) Then
                         Achou = False
                     End If
                     y = y + 1

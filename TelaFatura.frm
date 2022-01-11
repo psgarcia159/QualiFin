@@ -481,7 +481,7 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 
 'Variáveis para viabilizar utilização dos grids unbound
-Dim Vetor1 As New XArray
+Dim Vetor1 As New XArrayDB
 Dim xNumRecibo As String
 
 '*****************************************************************************************

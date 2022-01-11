@@ -127,7 +127,7 @@ Global XLT_CONTADOACAO              As String   'Armazena a conta de Doação de R
 Global XGV_MATERIAIS                As Variant  'Armazena código do material
 
 'globais
-Global VGV_Chave As New XArray      'Vetor de chave para o caso de ter mais de uma chave
+Global VGV_Chave As New XArrayDB      'Vetor de chave para o caso de ter mais de uma chave
 Global Chave As Variant             'armazena chave
 Global xChave As Variant            'Armazena o valor do bookmark
 Global Sql As String                'Armazena a string Sql da query
@@ -174,8 +174,8 @@ Global XGO_QUERYREL     As Object 'QUERY DO RELATORIO
 Global XGO_QUERYCAB     As Object 'QUERY DO CABECALHO
 Global XGT_SELECAO      As String
 Global XGT_CONJUNCAO    As String
-Global XGO_RSRELATORIO  As New adodb.Recordset
-Global XGO_RSCABECALHO  As New adodb.Recordset
+Global XGO_RSRELATORIO  As New ADODB.Recordset
+Global XGO_RSCABECALHO  As New ADODB.Recordset
 
 Global XControle As String 'Colocada como global para poder limpar a tabela ProcPagto_Temp no Un load do Form que é global
 Global XGT_TIPOEXPFOLHA As String 'Indica se a exportação será por CR ou Geral
