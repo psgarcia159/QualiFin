@@ -222,6 +222,7 @@ Dim OrdemAux() As Integer
 Dim ConTelaOrdemAux As Integer
 Dim CurLin As Integer
 Dim Form_ativ As String
+' Dim x As New XArray - Alterado em 27/11/2021 p/Paulo Garcia - a versão TrueDbGrid 7.0 utiliza XArrayDB
 Dim x As New XArrayDB
 Private Sub Arruma_Ordem()
     
@@ -381,7 +382,7 @@ Private Sub Botao_Lim_Click()
 
 End Sub
 Private Sub Form_Load()
-    Dim MaxRows As Integer
+    Dim MaxRows As Long     ' Integer
     Dim a As Long
     
     ' Allocate space for rows and columns
@@ -392,6 +393,12 @@ Private Sub Form_Load()
             MaxRows = MaxRows - 1
         End If
     Next
+    
+    ' alterado em 27/11/2021 para evitar possível estouro de campo
+    If MaxRows < 1 Then
+        MaxRows = 1
+    End If
+        
     x.ReDim 0, MaxRows - 1, 0, 2
 
     ConTelaOrdemAux = ConTelaOrdem
@@ -420,7 +427,7 @@ Private Sub Form_Load()
         End If
     Next
 
-    ' Bind True DBGrid Control to this XArrayDB instance
+    ' Bind True DBGrid Control to this XArray instance
     Set TDBGrid1.Array = x
     'TDBGrid1.Refresh
     'TDBGrid1.EditActive = True
