@@ -29,7 +29,6 @@ Global XVlDupl As Double 'Armazena o valor do da duplicata utilizado na TelaDupl
 
 'Variável que guarda a classe E:Entrada ou S:Saída
 Global EntSaida As String
-
 'Variável que guarda o tipode Recolhimento 1:ISS ou 2:IRRF
 Global TipoRecolhi As String
 
@@ -1722,6 +1721,8 @@ Sub SubContabilizarParcela(XLL_CODDUPLICATA As Long, XLD_PAGTOREC As Date, XLB_C
                     XLF_VALORDESC = XLO_PARCESPECIAL!Desconto
                     XLF_VALORDESC = XLF_VALORDESC + XLO_PARCESPECIAL!Acrescimo
                     XLD_PAGTOREC = XLO_PARCESPECIAL!dupl_dt_pagrec
+                    '**** DINO
+                    XLF_VALOR = XLO_PARCESPECIAL!distvalor
                     'Xlf_ValorDupl = XLF_VALORDESC + ResParcela!distvalor
                     'If XLO_PARCESPECIAL!ContaRecDesp = XLO_PARCESPECIAL!PlcoContaCC Then
                     If Mid(XLO_PARCESPECIAL!nofi_nr_documento, 1, 1) <> "R" Then
@@ -1746,14 +1747,16 @@ Sub SubContabilizarParcela(XLL_CODDUPLICATA As Long, XLD_PAGTOREC As Date, XLB_C
                             'XTotDebito = XTotDebito + XValorDupl
                             XLT_PCRDEBITO = XLO_PARCESPECIAL!cere_cd_Pcr
                             XLT_CONTADEBITO = XLO_PARCESPECIAL!ContaRecDesp
-                            XLT_PCRCREDITO = ""
-                            XLT_CONTACREDITO = ""
+                            '**** DINO
+                            'XLT_PCRCREDITO = ""
+                            'XLT_CONTACREDITO = ""
                         Else
                             'XTotCredito = XTotCredito + CDbl(XValorDdupl)
                             XLT_PCRCREDITO = XLO_PARCESPECIAL!cere_cd_Pcr
                             XLT_CONTACREDITO = XLO_PARCESPECIAL!ContaRecDesp
-                            XLT_PCRDEBITO = ""
-                            XLT_CONTADEBITO = ""
+                            '**** DINO
+                            'XLT_PCRDEBITO = ""
+                            'XLT_CONTADEBITO = ""
                         End If
                     End If
                     
