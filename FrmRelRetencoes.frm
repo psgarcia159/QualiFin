@@ -1,8 +1,8 @@
 VERSION 5.00
-Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "msmask32.ocx"
+Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "MSMASK32.OCX"
 Object = "{0BA686C6-F7D3-101A-993E-0000C0EF6F5E}#1.0#0"; "THREED32.OCX"
-Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "msadodc.ocx"
-Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "msdatlst.ocx"
+Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "MSADODC.OCX"
+Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "MSDATLST.OCX"
 Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "MSCOMCT2.OCX"
 Begin VB.Form FrmRelRetencoes 
    BorderStyle     =   3  'Fixed Dialog
@@ -151,8 +151,7 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
-         Format          =   36372483
->>>>>>> 89e66bd18fd8ea638af5bb93cc52914c3d21d025
+         Format          =   105709571
          CurrentDate     =   37687.732337963
       End
       Begin MSComCtl2.DTPicker dtpFimEmissao 
@@ -167,8 +166,7 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
-         Format          =   36372483
->>>>>>> 89e66bd18fd8ea638af5bb93cc52914c3d21d025
+         Format          =   105709571
          CurrentDate     =   37687.7326273148
       End
       Begin VB.Label Label5 
@@ -218,8 +216,7 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
-         Format          =   36372483
->>>>>>> 89e66bd18fd8ea638af5bb93cc52914c3d21d025
+         Format          =   105709571
          CurrentDate     =   37687.7326273148
       End
       Begin MSComCtl2.DTPicker dtpFimPagamento 
@@ -234,8 +231,7 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
-         Format          =   36372483
->>>>>>> 89e66bd18fd8ea638af5bb93cc52914c3d21d025
+         Format          =   105709571
          CurrentDate     =   37687.7326273148
       End
       Begin VB.Label Label3 
@@ -335,8 +331,7 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "MM/yyyy"
          DateIsNull      =   -1  'True
-         Format          =   36372483
->>>>>>> 89e66bd18fd8ea638af5bb93cc52914c3d21d025
+         Format          =   105709571
          CurrentDate     =   37460
       End
       Begin VB.Label LblMesRecolhimento 
@@ -377,8 +372,7 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
-         Format          =   36372483
->>>>>>> 89e66bd18fd8ea638af5bb93cc52914c3d21d025
+         Format          =   105709571
          CurrentDate     =   37687.732337963
       End
       Begin MSComCtl2.DTPicker dtpFim 
@@ -393,8 +387,7 @@ Begin VB.Form FrmRelRetencoes
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
-         Format          =   36372483
->>>>>>> 89e66bd18fd8ea638af5bb93cc52914c3d21d025
+         Format          =   105709571
          CurrentDate     =   37687.7326273148
       End
       Begin VB.Label LblInicio 
@@ -1073,13 +1066,15 @@ Private Sub CmdImprimir_Click()
     
     XLT_SQL = "SELECT isnull(empr_tx_codigoCNO,'') as empr_tx_codigoCNO FROM empresas WHERE empr_cd_empresa = " & CStr(PCodEmpresa)
     SubQOpenRecordset XLO_REGISTRO, XLT_SQL, Estatico
-<<<<<<< HEAD
+
     If XLO_REGISTRO!empr_tx_codigoCNO <> "" Then
-=======
+
     If (Not (IsNull(XLO_REGISTRO!empr_tx_codigoCNO))) Then
->>>>>>> remotes/origin/JS01_APAE_RELEASE_ORCADO_REALIZADO
+
         PCEmpresaCNO = XLO_REGISTRO!empr_tx_codigoCNO
     End If
+    End If
+    
     
     
   '----------Alteração: 02/09/2016 - Filipe Roger----------
