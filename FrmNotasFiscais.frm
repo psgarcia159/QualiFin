@@ -1,11 +1,11 @@
 VERSION 5.00
-Object = "{BDC217C8-ED16-11CD-956C-0000C04E4C0A}#1.1#0"; "tabctl32.ocx"
-Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "comdlg32.ocx"
-Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "msmask32.ocx"
+Object = "{BDC217C8-ED16-11CD-956C-0000C04E4C0A}#1.1#0"; "TABCTL32.OCX"
+Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "COMDLG32.OCX"
+Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "MSMASK32.OCX"
 Object = "{0D623638-DBA2-11D1-B5DF-0060976089D0}#7.0#0"; "tdbg7.ocx"
 Object = "{0BA686C6-F7D3-101A-993E-0000C0EF6F5E}#1.0#0"; "THREED32.OCX"
-Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "msadodc.ocx"
-Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "msdatlst.ocx"
+Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "MSADODC.OCX"
+Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "MSDATLST.OCX"
 Object = "{DEF7CADD-83C0-11D0-A0F1-00A024703500}#7.0#0"; "todg7.ocx"
 Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "MSCOMCT2.OCX"
 Begin VB.Form FrmNotasFiscais 
@@ -1574,7 +1574,8 @@ Begin VB.Form FrmNotasFiscais
                _ExtentY        =   556
                _Version        =   393216
                DateIsNull      =   -1  'True
-              CurreDate     =   37460
+               Format          =   104005633
+               CurrentDate     =   36494
             End
             Begin MSComCtl2.DTPicker DtpPagamento 
                Height          =   315
@@ -1586,8 +1587,7 @@ Begin VB.Form FrmNotasFiscais
                _ExtentY        =   556
                _Version        =   393216
                CheckBox        =   -1  'True
-               Format          =   102629377
->>>>>>> 89e66bd18fd8ea638af5bb93cc52914c3d21d025
+               Format          =   104005633
                CurrentDate     =   37603
             End
             Begin VB.Label LblVencimento2 
@@ -1922,8 +1922,7 @@ Begin VB.Form FrmNotasFiscais
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   102629377
->>>>>>> 89e66bd18fd8ea638af5bb93cc52914c3d21d025
+            Format          =   104005633
             CurrentDate     =   37460
          End
          Begin MSDataListLib.DataCombo CboFornecedor 
@@ -1990,8 +1989,7 @@ Begin VB.Form FrmNotasFiscais
             _ExtentX        =   2249
             _ExtentY        =   556
             _Version        =   393216
-            Format          =   102629377
->>>>>>> 89e66bd18fd8ea638af5bb93cc52914c3d21d025
+            Format          =   104005633
             CurrentDate     =   37460
          End
          Begin VB.Label LblNumChamado 
@@ -2494,7 +2492,7 @@ Begin VB.Form FrmNotasFiscais
                _Version        =   393216
                CheckBox        =   -1  'True
                DateIsNull      =   -1  'True
-               Format          =   102629377
+               Format          =   104005633
                CurrentDate     =   37460
             End
             Begin MSComCtl2.DTPicker DtpPagtoParcelaUnica 
@@ -2508,7 +2506,7 @@ Begin VB.Form FrmNotasFiscais
                _Version        =   393216
                CheckBox        =   -1  'True
                DateIsNull      =   -1  'True
-               Format          =   102629377
+               Format          =   104005633
                CurrentDate     =   37460
             End
             Begin Threed.SSCommand CmdEntMultiplas 
@@ -3101,8 +3099,7 @@ Begin VB.Form FrmNotasFiscais
             _ExtentY        =   556
             _Version        =   393216
             DateIsNull      =   -1  'True
-            Format          =   102629377
->>>>>>> 89e66bd18fd8ea638af5bb93cc52914c3d21d025
+            Format          =   104005633
             CurrentDate     =   37460
          End
          Begin VB.Label LblVlDesc 
@@ -6354,32 +6351,36 @@ Private Sub cboPlanoContas_Change()
         End If
         XLT_VALORDIFFNOTA = CreditoDebitoCC()
         
+        '******* Comentado para resolver problema de limpar o CR na tela *****
+       '*** 02-12-2021 | Dino                                           *****
+       '*** Solicitação de Marco Antônio, Cooddenador financeiro        *****
+       '*********************************************************************
         'inserido em 07/07/10 - Patrícia
-        If CboPcr.Text <> "" Then
-            SubQOpenRecordset XLO_CHECAR, "SELECT plco_cd_Conta FROM CR_CC where plco_cd_Conta = " & DatConta.Recordset.Fields("plco_cd_Conta") & " and cere_cd_pcr= " & DatPcr.Recordset.Fields("cere_cd_pcr"), Estatico
-            If Not (XLO_CHECAR.EOF) Then
-                subConectarControleDadosNV DatPcr, "SELECT * FROM ConsGENCRcombo WHERE empr_cd_empresa = " & PCodEmpresa & " AND cere_cd_Pcr IN (SELECT cere_cd_Pcr FROM CR_CC WHERE plco_cd_Conta = " & DatConta.Recordset.Fields("plco_cd_Conta") & ")" & " ORDER BY cere_cd_estruturado", Estatico
-
-                If (CboPcr.BoundText <> "") Then
-                        'DatPcr.Recordset.Find ("cere_tx_descricao = '" & CboPcr.BoundText & "'")
-                        'Cássio 19/02/2013
-                        DatPcr.Recordset.Find ("DESCCOMBO = '" & CboPcr.BoundText & "'")
-                        If (DatPcr.Recordset.EOF) Then
-                            CboPcr.Text = ""
-                        End If
-                End If
-            End If
-            XLO_CHECAR.Close
-            Set XLO_CHECAR = Nothing
-        Else
-            SubQOpenRecordset XLO_CHECAR, "SELECT plco_cd_Conta FROM CR_CC where plco_cd_Conta = " & DatConta.Recordset.Fields("plco_cd_Conta"), Estatico
-            If Not (XLO_CHECAR.EOF) Then
-                subConectarControleDadosNV DatPcr, "SELECT * FROM ConsGENCRcombo WHERE empr_cd_empresa = " & PCodEmpresa & " AND cere_cd_Pcr IN (SELECT cere_cd_Pcr FROM CR_CC WHERE plco_cd_Conta = " & DatConta.Recordset.Fields("plco_cd_Conta") & ")" & " ORDER BY cere_cd_estruturado", Estatico
-            End If
-            XLO_CHECAR.Close
-            Set XLO_CHECAR = Nothing
-
-        End If
+'        If CboPcr.Text <> "" Then
+'            SubQOpenRecordset XLO_CHECAR, "SELECT plco_cd_Conta FROM CR_CC where plco_cd_Conta = " & DatConta.Recordset.Fields("plco_cd_Conta") & " and cere_cd_pcr= " & DatPcr.Recordset.Fields("cere_cd_pcr"), Estatico
+'            If Not (XLO_CHECAR.EOF) Then
+'                subConectarControleDadosNV DatPcr, "SELECT * FROM ConsGENCRcombo WHERE empr_cd_empresa = " & PCodEmpresa & " AND cere_cd_Pcr IN (SELECT cere_cd_Pcr FROM CR_CC WHERE plco_cd_Conta = " & DatConta.Recordset.Fields("plco_cd_Conta") & ")" & " ORDER BY cere_cd_estruturado", Estatico
+'
+'                If (CboPcr.BoundText <> "") Then
+'                        'DatPcr.Recordset.Find ("cere_tx_descricao = '" & CboPcr.BoundText & "'")
+'                        'Cássio 19/02/2013
+'                        DatPcr.Recordset.Find ("DESCCOMBO = '" & CboPcr.BoundText & "'")
+'                        If (DatPcr.Recordset.EOF) Then
+'                            CboPcr.Text = ""
+'                        End If
+'                End If
+'            End If
+'            XLO_CHECAR.Close
+'            Set XLO_CHECAR = Nothing
+'        Else
+'            SubQOpenRecordset XLO_CHECAR, "SELECT plco_cd_Conta FROM CR_CC where plco_cd_Conta = " & DatConta.Recordset.Fields("plco_cd_Conta"), Estatico
+'            If Not (XLO_CHECAR.EOF) Then
+'                subConectarControleDadosNV DatPcr, "SELECT * FROM ConsGENCRcombo WHERE empr_cd_empresa = " & PCodEmpresa & " AND cere_cd_Pcr IN (SELECT cere_cd_Pcr FROM CR_CC WHERE plco_cd_Conta = " & DatConta.Recordset.Fields("plco_cd_Conta") & ")" & " ORDER BY cere_cd_estruturado", Estatico
+'            End If
+'            XLO_CHECAR.Close
+'            Set XLO_CHECAR = Nothing
+'
+'        End If
         Mskconta.Text = CboPlanoContas.BoundText
     End If
 End Sub
