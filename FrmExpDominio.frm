@@ -90,7 +90,7 @@ Begin VB.Form FrmExpDominio
          _ExtentY        =   556
          _Version        =   393216
          CustomFormat    =   "dd/MM/yyyy"
-         Format          =   81788929
+         Format          =   98435073
          CurrentDate     =   43101
       End
       Begin MSComCtl2.DTPicker dtpFim 
@@ -103,7 +103,7 @@ Begin VB.Form FrmExpDominio
          _ExtentY        =   556
          _Version        =   393216
          CustomFormat    =   "dd/MM/yyyy"
-         Format          =   81788929
+         Format          =   98435073
          CurrentDate     =   43101
       End
       Begin VB.Label Label2 
@@ -215,6 +215,19 @@ Dim XLT_CONTA_CREDITO As String
         "" & "|"
     REGISTRO1300 = XLT_TEXTO
 End Function
+
+Public Function REGISTRO1310(XLO_RATEIO As ADODB.Recordset)
+
+Dim XLT_TEXTO As String
+Dim XLT_CONTA_CREDITO As String
+
+    XLT_TEXTO = "1310" & "|" & _
+        IIf(FunNulo(XLO_RATEIO!CR_DEBITO) = "", "", (XLO_RATEIO!CR_DEBITO)) & "|" & _
+        IIf(FunNulo(XLO_RATEIO!CR_CREDITO) = "", "", (XLO_RATEIO!CR_CREDITO)) & "|" & _
+        IIf(FunNulo(XLO_RATEIO!VALOR_RATEIO) = "", FunZeros(7), (XLO_RATEIO!VALOR_RATEIO)) & "|"
+    REGISTRO1310 = XLT_TEXTO
+End Function
+
 Public Function REGISTRORATEIO(XLO_RATEIO As ADODB.Recordset, COD_RATEIO As String)
 
 Dim XLT_TEXTO As String
@@ -625,21 +638,30 @@ On Error GoTo TrataErro
                         'ESSA INFORMAÇÃO DEVE SER ENVIADA CASO A NF SEJA DE SERVIÇO
                         If ((XLO_EXPORTACAO!NF) = "ENTRADA") Then
                             Print #1, REGISTRO1300(XLO_EXPORTACAO)
+                            
+                            '**********REATEIO DE VALORES********************************
+                            '*** 15-12-2021 | Michel Souza                            ***
+                            '*** Incluído para adicionar o rateio por centro de custo ***
+                            '************************************************************
+                            
+                            XLT_SQL = "SELECT * FROM ConsFINExpFinDominioRateio " & _
+                                      " WHERE COD_NF = " & XLO_EXPORTACAO!COD_NF & "" & _
+                                      " AND CONTA_DEBITO = " & XLO_EXPORTACAO!CONTA_DEBITO & "" & _
+                                      " ORDER BY NF"
+                                      
+                            SubQOpenRecordset XLO_RATEIO, XLT_SQL, Estatico
+                            
+                            While Not XLO_RATEIO.EOF
+                                Print #1, REGISTRO1310(XLO_RATEIO)
+                                XLO_RATEIO.MoveNext
+                                
+                            Wend
+                            XLO_RATEIO.Close
                         Else
                             Print #1, REGISTRO3300(XLO_EXPORTACAO)
                         End If
                         
-                        'SubQOpenRecordset XLO_RATEIO, "SELECT * FROM ConsFINExpFinDominioRateio WHERE COD_NF = " & XLO_EXPORTACAO!COD_NF, Estatico
-                        XLT_SQL = "pr_sel_FINExpFinDominioRateio " & XLO_EXPORTACAO!COD_NF & ""
-                        SubQOpenRecordset XLO_RATEIO, XLT_SQL, Dinamico
-                                                
-                        While Not XLO_RATEIO.EOF
-                            '**********RATEIO**********
-                            Print #1, REGISTRORATEIO(XLO_RATEIO, IIf((XLO_EXPORTACAO!NF) = "ENTRADA", "1310", "3310"))
-                            
-                            XLO_RATEIO.MoveNext
-                        Wend
-                        XLO_RATEIO.Close
+                        
                     End If
                       
                     XLO_EXPORTACAO.MoveNext
