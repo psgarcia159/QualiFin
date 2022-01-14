@@ -64,5 +64,6 @@ GO
 
 :r	$(path)\View-ConsGENPlanoContas.sql
 
+:r	$(path)\Data-PlanoContas-CorrecaoCampos.sql
 
 GO
