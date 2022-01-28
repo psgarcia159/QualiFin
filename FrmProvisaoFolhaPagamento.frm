@@ -1938,7 +1938,7 @@ Begin VB.Form FrmProvisaoFolhaPagamento
          _ExtentY        =   556
          _Version        =   393216
          CustomFormat    =   "MM/yyyy"
-         Format          =   83165187
+         Format          =   153681923
          CurrentDate     =   37460
       End
       Begin TrueOleDBGrid70.TDBGrid tdbgDistribuicao 
@@ -3349,8 +3349,8 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 Option Explicit
 
-Dim XFV_BASESALARIOS As New XArray
-Dim XFV_INSSFATURAMENTO As New XArray
+Dim XFV_BASESALARIOS As New XArrayDB
+Dim XFV_INSSFATURAMENTO As New XArrayDB
 
 Const GRID1_CR As Integer = 0
 Const GRID1_TOTALPROVENTOS As Integer = 1
@@ -3890,7 +3890,7 @@ Private Function LerBancoDados() As Double
     LerBancoDados = XLD_TOTALGERAL
 End Function
 
-Private Sub InsereContasReceberProvisao(Imposto As String, NumeroProvisao As Integer, Lote As Integer, ContaCorrente As Integer, ContaContabilDestino_CUSTO As Integer, ContaContabilDestino_DESPESA As Integer, ValorProvisao As Double, TipoDocumentoReceber As Integer, dados As XArray)
+Private Sub InsereContasReceberProvisao(Imposto As String, NumeroProvisao As Integer, Lote As Integer, ContaCorrente As Integer, ContaContabilDestino_CUSTO As Integer, ContaContabilDestino_DESPESA As Integer, ValorProvisao As Double, TipoDocumentoReceber As Integer, dados As XArrayDB)
         Dim XLI_I As Integer
         Dim XLI_FATURA As Long
         Dim XLI_IDNOTAFISCAL As Long
@@ -4001,13 +4001,13 @@ Private Sub InsereProvisao(HistoricoProvisao As String, ColunaProvisao As Intege
         
         While Not XLO_RS.EOF
             If XLO_RS!coco_cd_codigo = ContaCorrenteOrigem Then
-                XLI_CONTACONTABILORIGEM = XLO_RS!plco_cd_Conta
+                XLI_CONTACONTABILORIGEM = XLO_RS!plco_cd_conta
             ElseIf XLO_RS!coco_cd_codigo = ContaCorrenteDestino Then
                 If HistoricoProvisao = "INSS RETIDO FUNCIONÁRIOS" Then
                     XLI_CONTACONTABILDESTINO_CUSTO = DatContaCusto.Recordset("plco_cd_conta")
                 Else
                     XLI_CONTACONTABILDESTINO_CUSTO = XLO_RS!plco_cd_ContaCusto
-                    XLI_CONTACONTABILDESTINO_DESPESA = XLO_RS!plco_cd_Conta
+                    XLI_CONTACONTABILDESTINO_DESPESA = XLO_RS!plco_cd_conta
                 End If
             End If
             XLO_RS.MoveNext
@@ -4262,10 +4262,10 @@ Private Sub InsereProvisaoINSSFolha(HistoricoProvisao As String, ColunaProvisao 
         SubQOpenRecordset XLO_RS, "SELECT coco_cd_codigo, plco_cd_Conta, plco_cd_ContaCusto FROM ContasCorrente WHERE empr_cd_empresa = " & CStr(PCodEmpresa) & " AND coco_cd_codigo IN (" & ContaCorrenteOrigem & ", " & ContaCorrenteDestino & ")", Estatico
         While Not XLO_RS.EOF
             If XLO_RS!coco_cd_codigo = ContaCorrenteOrigem Then
-                XLI_CONTACONTABILORIGEM = XLO_RS!plco_cd_Conta
+                XLI_CONTACONTABILORIGEM = XLO_RS!plco_cd_conta
             ElseIf XLO_RS!coco_cd_codigo = ContaCorrenteDestino Then
                 XLI_CONTACONTABILDESTINO_CUSTO = XLO_RS!plco_cd_ContaCusto
-                XLI_CONTACONTABILDESTINO_DESPESA = XLO_RS!plco_cd_Conta
+                XLI_CONTACONTABILDESTINO_DESPESA = XLO_RS!plco_cd_conta
             End If
             XLO_RS.MoveNext
         Wend
@@ -4794,7 +4794,7 @@ Private Function validaCampos() As Boolean
     
 End Function
 
-Private Sub CmdGravar_Click()
+Private Sub cmdGravar_Click()
     Dim XLI_TIPODOCPAGAR As Integer
     Dim XLI_TIPODOCRECEBER As Integer
     Dim XLI_PROVISAO As Integer

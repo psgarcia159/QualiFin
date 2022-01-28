@@ -945,7 +945,7 @@ Begin VB.Form FrmPrestacaoContas
          _ExtentY        =   556
          _Version        =   393216
          DateIsNull      =   -1  'True
-         Format          =   147980289
+         Format          =   153812993
          CurrentDate     =   37460
       End
       Begin MSComCtl2.DTPicker DtpPagRestDev 
@@ -959,7 +959,7 @@ Begin VB.Form FrmPrestacaoContas
          _Version        =   393216
          CheckBox        =   -1  'True
          DateIsNull      =   -1  'True
-         Format          =   147980289
+         Format          =   153812993
          CurrentDate     =   37460
       End
       Begin VB.Label LblVencRestDev 
@@ -1731,7 +1731,7 @@ Begin VB.Form FrmPrestacaoContas
          _ExtentY        =   556
          _Version        =   393216
          DateIsNull      =   -1  'True
-         Format          =   147980289
+         Format          =   134283265
          CurrentDate     =   37460
       End
       Begin MSComCtl2.DTPicker DtpEmissao 
@@ -1744,7 +1744,7 @@ Begin VB.Form FrmPrestacaoContas
          _ExtentY        =   556
          _Version        =   393216
          DateIsNull      =   -1  'True
-         Format          =   147980289
+         Format          =   134283265
          CurrentDate     =   37460
       End
       Begin MSComCtl2.DTPicker DtpPagto 
@@ -1757,7 +1757,7 @@ Begin VB.Form FrmPrestacaoContas
          _ExtentY        =   556
          _Version        =   393216
          DateIsNull      =   -1  'True
-         Format          =   147980289
+         Format          =   134283265
          CurrentDate     =   37460
       End
       Begin MSAdodcLib.Adodc DatTipoDoc 
@@ -2149,7 +2149,7 @@ Begin VB.Form FrmPrestacaoContas
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   147980289
+            Format          =   154009601
             CurrentDate     =   37455
          End
          Begin MSComCtl2.DTPicker dtpFim 
@@ -2163,7 +2163,7 @@ Begin VB.Form FrmPrestacaoContas
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   147980289
+            Format          =   154009601
             CurrentDate     =   37455
          End
          Begin VB.Label Label3 
@@ -2865,11 +2865,11 @@ Dim RestDev As String
 Dim XControle As Long
 Dim XTotRestDev As Double
 
-Dim Vetor1 As New XArray
-Dim Vetor2 As New XArray 'Vetor com os dados da rest/devolucao
-Dim Vetor3 As New XArray 'Vetor com os dados de todas distribuições da prestação de contas
-Dim Vetor4 As New XArray 'Vetor com os dados de todas distribuições da restituição
-Dim VetorDistribuicaoItem As New XArray
+Dim Vetor1 As New XArrayDB
+Dim Vetor2 As New XArrayDB 'Vetor com os dados da rest/devolucao
+Dim Vetor3 As New XArrayDB 'Vetor com os dados de todas distribuições da prestação de contas
+Dim Vetor4 As New XArrayDB 'Vetor com os dados de todas distribuições da restituição
+Dim VetorDistribuicaoItem As New XArrayDB
 Dim entrou As Boolean 'Cadastrou uma Restituiçào ou uma Devolução
 Dim ValorTotalDistribuicao As Double 'Acumula o total de distribuições até compor o valor total da nota
 Dim XDistribuicao As String 'Armazena o tipo de operação (A:alteração, I: inserção)do grid que será executada
@@ -2881,7 +2881,7 @@ Dim XCLASSE_CENTROCUSTO As String * 1 ' Declaração em 05/06/08 - Patrícia
 Dim XCLASSE_CCONTABIL As String * 1 ' Declaração em 05/06/08 - PatríciA
 Dim XTipoLancamento As String 'Controle do tipo de lancamento (P) Prestação de contas (R) Restituicao/Devolução
 
-Sub subInsereRegistro(VetorCampos As Variant, Vetor As XArray, Qtd As Integer)
+Sub subInsereRegistro(VetorCampos As Variant, Vetor As XArrayDB, Qtd As Integer)
   Dim Cont As Integer
   Dim x As Integer
   
@@ -3012,7 +3012,7 @@ Private Sub botao_conf_Click()
   
   TDBGrid1.Enabled = True
   CmdRestDevolucao.Enabled = True
-  cmdGravar.Enabled = True
+  CmdGravar.Enabled = True
  
   
 ResumoDoErro:
@@ -3272,7 +3272,7 @@ Private Sub CmdAlteraDistribuicaoRest_Click()
     CboIdentificador.Text = TDBGrid3.Columns(9).Text
     
     DesabilitaBotoesDistribuicao
-    cmdGravar.Enabled = False
+    CmdGravar.Enabled = False
     
     If MskPcr.Enabled = True Then MskPcr.SetFocus
     
@@ -3420,7 +3420,7 @@ Private Sub CmdConfirmaDistribuicao_Click()
     Mskconta.Mask = ""
     Mskconta.Text = ""
     CboPlanoContas.Text = ""
-    cmdGravar.Enabled = True
+    CmdGravar.Enabled = True
     
 End Sub
 
@@ -4406,7 +4406,7 @@ Private Sub CmdSairDistribuicao_Click()
     XDistribuicao = ""
     TDBGrid2.Enabled = True
     HabilitaBotoesDistribuicao
-    cmdGravar.Enabled = True
+    CmdGravar.Enabled = True
     
     MskPcr.Mask = ""
     MskPcr.Text = ""
@@ -4835,7 +4835,7 @@ Function FunVerificaClassEmprObr(CentroCusto As String, CContabil As String, Emp
   FunVerificaClassEmprObr = Mensagen
 End Function
 
-Function ExisteDistribuicao(Numchaves As Byte, coluna As Variant, VALOR As Variant, Vetor As XArray, Grid As TDBGrid) As Boolean
+Function ExisteDistribuicao(Numchaves As Byte, coluna As Variant, VALOR As Variant, Vetor As XArrayDB, Grid As TDBGrid) As Boolean
     Dim Cont As Integer, Achou As Boolean
     Dim x As Integer, y As Integer
     
@@ -4901,7 +4901,7 @@ Private Sub CmdAlteraDistribuicao_Click()
     CboIdentificador.Text = TDBGrid2.Columns(9).Text
     
     DesabilitaBotoesDistribuicao
-    cmdGravar.Enabled = False
+    CmdGravar.Enabled = False
     
     If MskPcr.Enabled = True Then MskPcr.SetFocus
     
@@ -4966,9 +4966,9 @@ End Sub
 
 
 
-Function CarregarDistribuicaoPorItem(Vetor As XArray, VetorDestino As XArray, item As Integer)
+Function CarregarDistribuicaoPorItem(Vetor As XArrayDB, VetorDestino As XArrayDB, item As Integer)
     Dim row As Long, Col As Long
-    Dim VetorDistribuicao As New XArray
+    Dim VetorDistribuicao As New XArrayDB
     Dim Cont As Integer
     Dim x As Integer
     
@@ -4995,7 +4995,7 @@ Function CarregarDistribuicaoPorItem(Vetor As XArray, VetorDestino As XArray, it
 End Function
 
 
-Function IndiceVetorItemDistribuicao(Vetor As XArray, indiceGridDistribuicao, item As Integer) As Integer
+Function IndiceVetorItemDistribuicao(Vetor As XArrayDB, indiceGridDistribuicao, item As Integer) As Integer
     Dim row As Long
     Dim Col As Long
     Dim indiceRegistroPesquisa As Integer
@@ -5054,7 +5054,7 @@ Private Sub AtualizarGridDistribuicaoRes()
 End Sub
 
 'Calcula a soma dos valores de uma determinada coluna do vetor
-Function SomaDistribuicaoItem(Vetor As XArray, coluna As Byte, item As Integer) As String
+Function SomaDistribuicaoItem(Vetor As XArrayDB, coluna As Byte, item As Integer) As String
     Dim row As Long, Col As Long
     Dim Acumulador As Double
         

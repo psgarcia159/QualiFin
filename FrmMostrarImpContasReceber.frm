@@ -333,7 +333,7 @@ Const COLUNASGRID_CODCONTACORRENTE As Integer = 12
 Const COLUNASGRID_HISTORICO As Integer = 13
 Const COLUNASGRID_StatusImportacao As Integer = 13
 
-Dim VFT_DATASOURCE  As New XArray
+Dim VFT_DATASOURCE  As New XArrayDB
 
 
 Enum INDICE_CAMPOS
@@ -349,7 +349,7 @@ Enum INDICE_CAMPOS
     DESCRICAO_IDENTIFICADOR = 125
     DATA_VENCIMENTO = 175
     CODIGO_CONTACORRENTE = 183
-    historico = 193
+    Historico = 193
 End Enum
 
 
@@ -366,14 +366,14 @@ Enum TAMANHO_CAMPOS
     DESCRICAO_IDENTIFICADOR = 50
     DATA_VENCIMENTO = 8
     CODIGO_CONTACORRENTE = 10
-    historico = 100
+    Historico = 100
 End Enum
 
 
 Private XLB_CONFIRMA As Boolean
 Dim marca As BookmarkEnum
 
-Private Sub btnCancelar_Click()
+Private Sub BtnCancelar_Click()
   XLB_CONFIRMA = False
     Unload Me
 End Sub
@@ -513,8 +513,8 @@ Private Sub btnConfirmar_Click()
            
 Erro:
            
-            Dim xValor As String
-            xValor = removerZeroEsquerda(Mid(VFT_DATASOURCE(Cont, COLUNASGRID_VALOR), 2, Len(VFT_DATASOURCE(Cont, COLUNASGRID_VALOR)) - 3) + "," + Right(VFT_DATASOURCE(Cont, COLUNASGRID_VALOR), 2))
+            Dim Xvalor As String
+            Xvalor = removerZeroEsquerda(Mid(VFT_DATASOURCE(Cont, COLUNASGRID_VALOR), 2, Len(VFT_DATASOURCE(Cont, COLUNASGRID_VALOR)) - 3) + "," + Right(VFT_DATASOURCE(Cont, COLUNASGRID_VALOR), 2))
             'Inseri na tabela temporária os registros não importados
             Conexao.Execute (" INSERT INTO dbo.relatorioImportacao (      " & _
                             "              tipoDocumento,              " & _
@@ -533,7 +533,7 @@ Erro:
                             " VALUES ( " & VFT_DATASOURCE(Cont, COLUNASGRID_TIPODOCUMENTO) & "," & VFT_DATASOURCE(Cont, COLUNASGRID_CODIGOCLIENTE) & _
                             ",'" & VFT_DATASOURCE(Cont, COLUNASGRID_NUMDOCUMENTO) & "'," & VFT_DATASOURCE(Cont, COLUNASGRID_NUMBANCO) & _
                             ",'" & VFT_DATASOURCE(Cont, COLUNASGRID_DTCOMPETENCIA) & "','" & VFT_DATASOURCE(Cont, COLUNASGRID_DTEMISSAO) & _
-                            "'," & Conversion.Val(xValor) & ",'" & removerZeroEsquerda(VFT_DATASOURCE(Cont, COLUNASGRID_CODCENTROCUSTO)) & "'" & _
+                            "'," & Conversion.Val(Xvalor) & ",'" & removerZeroEsquerda(VFT_DATASOURCE(Cont, COLUNASGRID_CODCENTROCUSTO)) & "'" & _
                             ",'" & removerZeroEsquerda(VFT_DATASOURCE(Cont, COLUNASGRID_CODCONTACONTABIL)) & "','" & VFT_DATASOURCE(Cont, COLUNASGRID_DTVENCIMENTO) & _
                             "'," & VFT_DATASOURCE(Cont, COLUNASGRID_CODCONTACORRENTE) & ",'" & VFT_DATASOURCE(Cont, COLUNASGRID_HISTORICO) & "'" & _
                             ",'" & XLT_DetalheErro & "')")
@@ -552,7 +552,7 @@ Erro:
     Set XGO_RSCABECALHO = ConexaoRelatorio.Execute("SELECT * FROM Empresas WHERE empr_cd_Empresa = 1")
     
     'Carrega o relatório
-    Set XGR_RELATORIO = XGR_APLICACAO.OpenReport(App.Path + "\Relatorios\RelFinImportacaoContasReceber.rpt")
+    Set XGR_RELATORIO = XGR_APLICACAO.OpenReport(App.path + "\Relatorios\RelFinImportacaoContasReceber.rpt")
     
    
    XGR_RELATORIO.Database.SetDataSource XGO_RSCABECALHO
@@ -578,15 +578,15 @@ TrataErro:
 End Sub
 
 
-Function removerZeroEsquerda(valor As String) As String
+Function removerZeroEsquerda(VALOR As String) As String
     Dim Cont As Integer
     Dim novastring As String
     Dim encontrou As Boolean
      
     While Not encontrou
         Cont = Cont + 1
-        novastring = Mid(valor, Cont, Len(valor))
-        If Left(valor, Cont) <> 0 Then
+        novastring = Mid(VALOR, Cont, Len(VALOR))
+        If Left(VALOR, Cont) <> 0 Then
             encontrou = True
         End If
      Wend
@@ -683,7 +683,7 @@ Function AbreArquivo() As Boolean
         XLT_CODCONTACONTABIL = Mid(XLT_TEXTOLINHA, INDICE_CAMPOS.CODIDO_CONTACONTABIL, TAMANHO_CAMPOS.CODIDO_CONTACONTABIL)
         XLD_DTVENCIMENTO = Mid(XLT_TEXTOLINHA, 175, 2) + "/" + Mid(XLT_TEXTOLINHA, 177, 2) + "/" + Mid(XLT_TEXTOLINHA, 179, 4)
         XLT_CODCONTACORRENTE = 40
-        XLT_HISTORICO = Mid(XLT_TEXTOLINHA, INDICE_CAMPOS.historico, TAMANHO_CAMPOS.historico)
+        XLT_HISTORICO = Mid(XLT_TEXTOLINHA, INDICE_CAMPOS.Historico, TAMANHO_CAMPOS.Historico)
                 
         'ATRIBUE AO VETOR NA LINHA CORRESPONDENTE OS VALORES LIDOS
         VFT_DATASOURCE(XLI_NUMLINHA, COLUNASGRID_LINHA) = XLI_NUMLINHA + 1
@@ -717,12 +717,12 @@ Function AbreArquivo() As Boolean
     
 End Function
 
-Function VerificaString(texto As String) As Boolean
+Function VerificaString(Texto As String) As Boolean
     Dim Cont As Integer
       
-    For Cont = 1 To Len(texto)
+    For Cont = 1 To Len(Texto)
         
-        If (((Asc(Mid(texto, Cont, 1)) >= 32) And (Asc(Mid(texto, Cont, 1)) <= 126))) Or (((Asc(Mid(texto, Cont, 1)) >= 128) And (Asc(Mid(texto, Cont, 1)) <= 255))) Then
+        If (((Asc(Mid(Texto, Cont, 1)) >= 32) And (Asc(Mid(Texto, Cont, 1)) <= 126))) Or (((Asc(Mid(Texto, Cont, 1)) >= 128) And (Asc(Mid(Texto, Cont, 1)) <= 255))) Then
             VerificaString = True
             
         Else

@@ -113,7 +113,7 @@ Begin VB.Form TelaConcBancaria
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   95420417
+            Format          =   153616385
             CurrentDate     =   37455
          End
          Begin MSComCtl2.DTPicker DtpFim 
@@ -127,7 +127,7 @@ Begin VB.Form TelaConcBancaria
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   95420417
+            Format          =   153616385
             CurrentDate     =   37455
          End
          Begin VB.Label Lblinicio 
@@ -733,7 +733,7 @@ Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 
-Dim Vetor1 As New XArray
+Dim Vetor1 As New XArrayDB
 
 Dim CarregouGrid As Boolean 'Indica se o grid já foi carregado ou não
 Dim vazio As Boolean 'Verifica se o vetor está vazio
@@ -813,7 +813,7 @@ End Sub
 
 Private Sub CboCCorrente_Change()
     If CboCCorrente.Text <> "" Then
-        DatContaCorrente.Recordset.bookmark = CboCCorrente.SelectedItem
+        DatContaCorrente.Recordset.Bookmark = CboCCorrente.SelectedItem
         CmdPesquisar.Enabled = True
         TxtCCorrente.Text = CboCCorrente.BoundText
     End If
@@ -898,7 +898,7 @@ Private Sub Santander(Banco As String, Agencia As String, Conta As String)
 End Sub
 
 Private Sub BancoBrasil(Banco As String, Agencia As String, Conta As String)
-        Dim XLV_DADOS As New XArray
+        Dim XLV_DADOS As New XArrayDB
         
         Const ARQUIVO_Agencia As Integer = 0
         Const ARQUIVO_ContaCorrente As Integer = 1
@@ -975,7 +975,7 @@ End Sub
 
 
 Private Sub Bradesco(Banco As String, Agencia As String, Conta As String)
-        Dim XLV_DADOS As New XArray
+        Dim XLV_DADOS As New XArrayDB
         Dim XLT_BANCO As String
         Dim XLT_AGENCIA As String
         Dim XLT_CONTACORRENTE As String
@@ -1167,7 +1167,7 @@ Private Sub CmdAssumirDataPagamento_Click()
             
 End Sub
 
-Private Sub CmdGravar_Click()
+Private Sub cmdGravar_Click()
     Dim XData As String
     
     On Erro GoTo TrataErro
@@ -1246,7 +1246,7 @@ Private Sub CmdLimparTudo_Click()
     Wend
 End Sub
 
-Private Sub cmdPesquisar_Click()
+Private Sub CmdPesquisar_Click()
     Dim Sql As String
     
     If FunObrigatorioCBO(CboCCorrente, "Informe o Banco/Agência!") Then Exit Sub
@@ -1257,35 +1257,35 @@ Private Sub cmdPesquisar_Click()
     End If
     
     If OptAmbos.Value = True Then
-        If IsDate(DtpInicio.Value) And IsDate(DtpFim.Value) Then
-            Sql = "SELECT * FROM ConsFINConcBancariaUnion WHERE coco_cd_codigo = " & CboCCorrente.BoundText & " and dupl_dt_pagrec >= " & FunNuloData(DtpInicio.Value, NomeSgbd) & " and dupl_dt_pagrec <= " & FunNuloData(DtpFim.Value, NomeSgbd) & " ORDER BY dupl_dt_pagrec "
-        ElseIf IsDate(DtpInicio.Value) And Not IsDate(DtpFim.Value) Then
-            Sql = "SELECT * FROM ConsFINConcBancariaUnion WHERE coco_cd_codigo = " & CboCCorrente.BoundText & " and dupl_dt_pagrec >= " & FunNuloData(DtpInicio.Value, NomeSgbd) & " ORDER BY dupl_dt_pagrec "
-        ElseIf Not IsDate(DtpInicio.Value) And IsDate(DtpFim.Value) Then
-            Sql = "SELECT * FROM ConsFINConcBancariaUnion WHERE coco_cd_codigo = " & CboCCorrente.BoundText & " and dupl_dt_pagrec <= " & FunNuloData(DtpFim.Value, NomeSgbd) & " ORDER BY dupl_dt_pagrec "
-        ElseIf Not IsDate(DtpInicio.Value) And Not IsDate(DtpFim.Value) Then
+        If IsDate(dtpInicio.Value) And IsDate(dtpFim.Value) Then
+            Sql = "SELECT * FROM ConsFINConcBancariaUnion WHERE coco_cd_codigo = " & CboCCorrente.BoundText & " and dupl_dt_pagrec >= " & FunNuloData(dtpInicio.Value, NomeSgbd) & " and dupl_dt_pagrec <= " & FunNuloData(dtpFim.Value, NomeSgbd) & " ORDER BY dupl_dt_pagrec "
+        ElseIf IsDate(dtpInicio.Value) And Not IsDate(dtpFim.Value) Then
+            Sql = "SELECT * FROM ConsFINConcBancariaUnion WHERE coco_cd_codigo = " & CboCCorrente.BoundText & " and dupl_dt_pagrec >= " & FunNuloData(dtpInicio.Value, NomeSgbd) & " ORDER BY dupl_dt_pagrec "
+        ElseIf Not IsDate(dtpInicio.Value) And IsDate(dtpFim.Value) Then
+            Sql = "SELECT * FROM ConsFINConcBancariaUnion WHERE coco_cd_codigo = " & CboCCorrente.BoundText & " and dupl_dt_pagrec <= " & FunNuloData(dtpFim.Value, NomeSgbd) & " ORDER BY dupl_dt_pagrec "
+        ElseIf Not IsDate(dtpInicio.Value) And Not IsDate(dtpFim.Value) Then
             Sql = "SELECT * FROM ConsFINConcBancariaUnion WHERE coco_cd_codigo = " & CboCCorrente.BoundText & " and dupl_dt_pagrec <= " & FunNuloData(Now, NomeSgbd) & " ORDER BY dupl_dt_pagrec "
         End If
         
     ElseIf OptConciliado.Value = True Then
-        If IsDate(DtpInicio.Value) And IsDate(DtpFim.Value) Then
-            Sql = "SELECT * FROM ConsFINConcBancariaUnion WHERE coco_cd_codigo = " & CboCCorrente.BoundText & " and dupl_dt_pagrec >= " & FunNuloData(DtpInicio.Value, NomeSgbd) & " and dupl_dt_pagrec <= " & FunNuloData(DtpFim.Value, NomeSgbd) & " and dupl_dt_concilia is not null ORDER BY dupl_dt_concilia"
-        ElseIf IsDate(DtpInicio.Value) And Not IsDate(DtpFim.Value) Then
-            Sql = "SELECT * FROM ConsFINConcBancariaUnion WHERE coco_cd_codigo = " & CboCCorrente.BoundText & " and dupl_dt_pagrec >= " & FunNuloData(DtpInicio.Value, NomeSgbd) & " and dupl_dt_concilia is not null ORDER BY dupl_dt_concilia"
-        ElseIf Not IsDate(DtpInicio.Value) And IsDate(DtpFim.Value) Then
-            Sql = "SELECT * FROM ConsFINConcBancariaUnion WHERE coco_cd_codigo = " & CboCCorrente.BoundText & " and dupl_dt_pagrec <= " & FunNuloData(DtpFim.Value, NomeSgbd) & " and dupl_dt_concilia is not null  ORDER BY dupl_dt_concilia"
-        ElseIf Not IsDate(DtpInicio.Value) And Not IsDate(DtpFim.Value) Then
+        If IsDate(dtpInicio.Value) And IsDate(dtpFim.Value) Then
+            Sql = "SELECT * FROM ConsFINConcBancariaUnion WHERE coco_cd_codigo = " & CboCCorrente.BoundText & " and dupl_dt_pagrec >= " & FunNuloData(dtpInicio.Value, NomeSgbd) & " and dupl_dt_pagrec <= " & FunNuloData(dtpFim.Value, NomeSgbd) & " and dupl_dt_concilia is not null ORDER BY dupl_dt_concilia"
+        ElseIf IsDate(dtpInicio.Value) And Not IsDate(dtpFim.Value) Then
+            Sql = "SELECT * FROM ConsFINConcBancariaUnion WHERE coco_cd_codigo = " & CboCCorrente.BoundText & " and dupl_dt_pagrec >= " & FunNuloData(dtpInicio.Value, NomeSgbd) & " and dupl_dt_concilia is not null ORDER BY dupl_dt_concilia"
+        ElseIf Not IsDate(dtpInicio.Value) And IsDate(dtpFim.Value) Then
+            Sql = "SELECT * FROM ConsFINConcBancariaUnion WHERE coco_cd_codigo = " & CboCCorrente.BoundText & " and dupl_dt_pagrec <= " & FunNuloData(dtpFim.Value, NomeSgbd) & " and dupl_dt_concilia is not null  ORDER BY dupl_dt_concilia"
+        ElseIf Not IsDate(dtpInicio.Value) And Not IsDate(dtpFim.Value) Then
             Sql = "SELECT * FROM ConsFINConcBancariaUnion WHERE coco_cd_codigo = " & CboCCorrente.BoundText & " and dupl_dt_pagrec <= " & FunNuloData(Now, NomeSgbd) & " and dupl_dt_concilia is not null ORDER BY dupl_dt_concilia"
         End If
         
     ElseIf OptNaoConciliado.Value = True Then
-        If IsDate(DtpInicio.Value) And IsDate(DtpFim.Value) Then
-            Sql = "SELECT * FROM ConsFINConcBancariaUnion WHERE coco_cd_codigo = " & CboCCorrente.BoundText & " and dupl_dt_pagrec >= " & FunNuloData(DtpInicio.Value, NomeSgbd) & " and dupl_dt_pagrec <= " & FunNuloData(DtpFim.Value, NomeSgbd) & " and dupl_dt_concilia is null ORDER BY dupl_dt_pagrec, valor "
-        ElseIf IsDate(DtpInicio.Value) And Not IsDate(DtpFim.Value) Then
-            Sql = "SELECT * FROM ConsFINConcBancariaUnion WHERE coco_cd_codigo = " & CboCCorrente.BoundText & " and dupl_dt_pagrec >= " & FunNuloData(DtpInicio.Value, NomeSgbd) & " and dupl_dt_concilia is null ORDER BY dupl_dt_pagrec, valor "
-        ElseIf Not IsDate(DtpInicio.Value) And IsDate(DtpFim.Value) Then
-            Sql = "SELECT * FROM ConsFINConcBancariaUnion WHERE coco_cd_codigo = " & CboCCorrente.BoundText & " and dupl_dt_pagrec <= " & FunNuloData(DtpFim.Value, NomeSgbd) & " and dupl_dt_concilia is null ORDER BY dupl_dt_pagrec, valor "
-        ElseIf Not IsDate(DtpInicio.Value) And Not IsDate(DtpFim.Value) Then
+        If IsDate(dtpInicio.Value) And IsDate(dtpFim.Value) Then
+            Sql = "SELECT * FROM ConsFINConcBancariaUnion WHERE coco_cd_codigo = " & CboCCorrente.BoundText & " and dupl_dt_pagrec >= " & FunNuloData(dtpInicio.Value, NomeSgbd) & " and dupl_dt_pagrec <= " & FunNuloData(dtpFim.Value, NomeSgbd) & " and dupl_dt_concilia is null ORDER BY dupl_dt_pagrec, valor "
+        ElseIf IsDate(dtpInicio.Value) And Not IsDate(dtpFim.Value) Then
+            Sql = "SELECT * FROM ConsFINConcBancariaUnion WHERE coco_cd_codigo = " & CboCCorrente.BoundText & " and dupl_dt_pagrec >= " & FunNuloData(dtpInicio.Value, NomeSgbd) & " and dupl_dt_concilia is null ORDER BY dupl_dt_pagrec, valor "
+        ElseIf Not IsDate(dtpInicio.Value) And IsDate(dtpFim.Value) Then
+            Sql = "SELECT * FROM ConsFINConcBancariaUnion WHERE coco_cd_codigo = " & CboCCorrente.BoundText & " and dupl_dt_pagrec <= " & FunNuloData(dtpFim.Value, NomeSgbd) & " and dupl_dt_concilia is null ORDER BY dupl_dt_pagrec, valor "
+        ElseIf Not IsDate(dtpInicio.Value) And Not IsDate(dtpFim.Value) Then
             Sql = "SELECT * FROM ConsFINConcBancariaUnion WHERE coco_cd_codigo = " & CboCCorrente.BoundText & " and dupl_dt_pagrec <= " & FunNuloData(Now, NomeSgbd) & " and dupl_dt_concilia is null ORDER BY dupl_dt_pagrec, valor "
         End If
         
@@ -1376,8 +1376,8 @@ Private Sub OptNaoConciliado_Click()
     CmdPesquisar.Enabled = True
 End Sub
 
-Private Sub TDBGrid1_FetchCellStyle(ByVal Condition As Integer, ByVal Split As Integer, bookmark As Variant, ByVal Col As Integer, ByVal CellStyle As TrueDBGrid70.StyleDisp)
-    If TDBGrid1.Columns("Tipo").CellText(bookmark) = "A Pagar" Then
+Private Sub TDBGrid1_FetchCellStyle(ByVal Condition As Integer, ByVal Split As Integer, Bookmark As Variant, ByVal Col As Integer, ByVal CellStyle As TrueDBGrid70.StyleDisp)
+    If TDBGrid1.Columns("Tipo").CellText(Bookmark) = "A Pagar" Then
         RowStyle.ForeColor = &HFF&
     End If
 End Sub
@@ -1395,13 +1395,13 @@ Private Sub TDBGrid1_DblClick()
   End If
 End Sub
 
-Private Sub TDBGrid1_FetchRowStyle(ByVal Split As Integer, bookmark As Variant, ByVal RowStyle As TrueDBGrid70.StyleDisp)
-    If TDBGrid1.Columns("Tipo").CellText(bookmark) = "A Pagar" Then
+Private Sub TDBGrid1_FetchRowStyle(ByVal Split As Integer, Bookmark As Variant, ByVal RowStyle As TrueDBGrid70.StyleDisp)
+    If TDBGrid1.Columns("Tipo").CellText(Bookmark) = "A Pagar" Then
         RowStyle.ForeColor = &HFF&
     End If
 End Sub
 
-Private Sub TDBGrid1_MouseUp(Button As Integer, Shift As Integer, X As Single, y As Single)
+Private Sub TDBGrid1_MouseUp(Button As Integer, Shift As Integer, x As Single, y As Single)
     If Button = 2 Then   'Verifica se o botão da direita foi pressionado
         MsgBox "Esta tela não pode ser filtrada."
     End If
@@ -1419,7 +1419,7 @@ Private Sub Form_Activate()
 
         PrimeiraVez = False
     End If
-    DtpInicio.SetFocus
+    dtpInicio.SetFocus
 End Sub
 
 Private Sub Form_Load()

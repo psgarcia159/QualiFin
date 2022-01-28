@@ -1,6 +1,6 @@
 Attribute VB_Name = "ModGridComVetor"
 Option Explicit
-Sub subGravaManutencaoVetor(XLS_TABELA As String, VLV_CAMPOSTABELA As Variant, VLV_TIPOS As Variant, XLI_QTDCAMPOS As Byte, VLV_COLUNAS As Variant, XLT_COMPLEMENTO As String, VLV_VETOR As XArray, Grid As TDBGrid, XLV_CAMPOSITUACAO As Variant, VLV_CHAVES As Variant)
+Sub subGravaManutencaoVetor(XLS_TABELA As String, VLV_CAMPOSTABELA As Variant, VLV_TIPOS As Variant, XLI_QTDCAMPOS As Byte, VLV_COLUNAS As Variant, XLT_COMPLEMENTO As String, VLV_VETOR As XArrayDB, Grid As TDBGrid, XLV_CAMPOSITUACAO As Variant, VLV_CHAVES As Variant)
     Dim XLS_VALORES As String, XLS_ALTERACAO As String, XLS_COMPLEMENTOANT As String
     Dim XLI_X As Integer, XLI_Y As Integer, XLS_STATUS As String, XLS_CONDICAO As String
     Dim XLS_VALORCHAVE As String, XLS_SQL As String
@@ -104,14 +104,14 @@ End Sub
 
 
 'Verifica se o registro está cadastrado no vetor
-Function funExisteChave(Numchaves As Byte, coluna As Variant, valor As Variant, Vetor As XArray, Grid As TDBGrid) As Boolean
-    Dim cont As Integer, Achou As Boolean
+Function funExisteChave(Numchaves As Byte, coluna As Variant, VALOR As Variant, Vetor As XArrayDB, Grid As TDBGrid) As Boolean
+    Dim Cont As Integer, Achou As Boolean
     Dim x As Integer, y As Integer
     
     funExisteChave = False
     
     While x <= Vetor.UpperBound(1)
-        If Vetor(x, coluna(0)) = CStr(valor(0)) Then
+        If Vetor(x, coluna(0)) = CStr(VALOR(0)) Then
             If Numchaves = 1 Then
                 funExisteChave = True
                 x = Vetor.UpperBound(1)
@@ -119,7 +119,7 @@ Function funExisteChave(Numchaves As Byte, coluna As Variant, valor As Variant, 
                 Achou = True
                 y = 1
                 While Achou Or y <= Numchaves - 1
-                    If coluna(y) <> valor(y) Then
+                    If coluna(y) <> VALOR(y) Then
                         Achou = False
                     End If
                     y = y + 1
@@ -133,7 +133,7 @@ Function funExisteChave(Numchaves As Byte, coluna As Variant, valor As Variant, 
         x = x + 1
     Wend
 End Function
-Sub subGravaVetor(Tabela As String, CamposTabela As String, Tipos As Variant, QtdCampos As Byte, Colunas As Variant, Complemento As String, Vetor As XArray, Grid As TDBGrid)
+Sub subGravaVetor(Tabela As String, CamposTabela As String, Tipos As Variant, QtdCampos As Byte, Colunas As Variant, Complemento As String, Vetor As XArrayDB, Grid As TDBGrid)
     Dim Valores As String
     Dim x As Integer, y As Integer
     'Tabela - nome da tabela onde serão inseridos os registros do grid
@@ -189,19 +189,19 @@ Sub subGravaVetor(Tabela As String, CamposTabela As String, Tipos As Variant, Qt
     End If
 End Sub
 'Retorna a posição do elemento no vetor
-Function funRetornaPos(coluna As Variant, valor As Variant, Vetor As XArray) As Integer
+Function funRetornaPos(coluna As Variant, VALOR As Variant, Vetor As XArrayDB) As Integer
     Dim x As Integer
     funRetornaPos = False
     
     While x <= Vetor.UpperBound(1)
-        If Vetor(x, coluna(0)) = CStr(valor(0)) Then
+        If Vetor(x, coluna(0)) = CStr(VALOR(0)) Then
                 funRetornaPos = x
         End If
         x = x + 1
     Wend
 End Function
 'Essa função atualiza os valores do vetor nos seus respectivos campos, em uma tabela do banco de dados
-Sub subAtualizaTabela(Tabela As String, CamposTabela As Variant, Tipos As Variant, QtdCampos As Byte, Colunas As Variant, Complemento As String, Vetor As XArray, Grid As TDBGrid, NumRest As Integer, campos As Variant, Chaves As Variant, PosChave As Variant, NumCh As Byte, CamposAlt As Integer)
+Sub subAtualizaTabela(Tabela As String, CamposTabela As Variant, Tipos As Variant, QtdCampos As Byte, Colunas As Variant, Complemento As String, Vetor As XArrayDB, Grid As TDBGrid, NumRest As Integer, campos As Variant, Chaves As Variant, PosChave As Variant, NumCh As Byte, CamposAlt As Integer)
     Dim Valores As String
     Dim x As Integer, y As Integer, w As Integer, p As Integer
     Dim Restricao As String
@@ -283,8 +283,8 @@ Sub subAtualizaTabela(Tabela As String, CamposTabela As Variant, Tipos As Varian
     End If
 End Sub
 'Insere um regitro no vetor
-Sub subInsereRegistroVetor(VetorCampos As Variant, Vetor As XArray, Grid As TDBGrid)  'Carrega o vetores
-    Dim cont As Integer
+Sub subInsereRegistroVetor(VetorCampos As Variant, Vetor As XArrayDB, Grid As TDBGrid)  'Carrega o vetores
+    Dim Cont As Integer
     Dim x As Integer
     
     'VetorCampos - vetor simples com os valores a inserir na respectiva ordem do grid
@@ -294,16 +294,16 @@ Sub subInsereRegistroVetor(VetorCampos As Variant, Vetor As XArray, Grid As TDBG
     If Vetor.UpperBound(1) <> 0 Or Vetor(0, 0) <> Empty Then
         Vetor.Insert 1, Vetor.UpperBound(1) + 1
     End If
-    cont = Vetor.UpperBound(1)
+    Cont = Vetor.UpperBound(1)
     For x = 0 To Grid.Columns.Count - 1
-        subSetaVal Vetor, cont, x, FunNulo(VetorCampos(x))
+        subSetaVal Vetor, Cont, x, FunNulo(VetorCampos(x))
     Next
     With Grid
         .ReBind
     End With
 End Sub
 'Altera registros do vetor
-Sub subAlteraRegistroVetor(VetorCampos As Variant, Vetor As XArray, Grid As TDBGrid, cont As Integer)
+Sub subAlteraRegistroVetor(VetorCampos As Variant, Vetor As XArrayDB, Grid As TDBGrid, Cont As Integer)
     'Dim cont As Integer
     Dim x As Integer
     
@@ -315,23 +315,23 @@ Sub subAlteraRegistroVetor(VetorCampos As Variant, Vetor As XArray, Grid As TDBG
     
     'cont = Vetor.UpperBound(1)
     For x = 0 To Grid.Columns.Count - 1
-        subSetaVal Vetor, cont, x, FunNulo(VetorCampos(x))
+        subSetaVal Vetor, Cont, x, FunNulo(VetorCampos(x))
     Next
     With Grid
         .ReBind
     End With
 End Sub
 'Carrega o valor da variavel campo no vetor, na posicao determinada pela linha x e coluna y
-Sub subSetaVal(Vetor As XArray, x As Integer, y As Integer, Campo As String)
+Sub subSetaVal(Vetor As XArrayDB, x As Integer, y As Integer, Campo As String)
 
     If Not IsNull(Campo) Then
         Vetor(x, y) = Campo
     End If
 End Sub
-Sub subCarregaVetor(Sql As String, VetorCampos As Variant, Vetor As XArray, Grid As TDBGrid)   'Carrega o vetores
+Sub subCarregaVetor(Sql As String, VetorCampos As Variant, Vetor As XArrayDB, Grid As TDBGrid)   'Carrega o vetores
 'Carrega os valores no vetor
-  Dim ResAvaliacao As adodb.Recordset
-  Dim cont As Integer
+  Dim ResAvaliacao As ADODB.Recordset
+  Dim Cont As Integer
   Dim x As Integer
   
   'sql - string sql com a tabela ou consulta para carregar o vetor e o grid
@@ -349,10 +349,10 @@ Sub subCarregaVetor(Sql As String, VetorCampos As Variant, Vetor As XArray, Grid
           If Vetor.UpperBound(1) <> 0 Or Vetor(0, 0) <> Empty Then
               Vetor.Insert 1, Vetor.UpperBound(1) + 1
           End If
-          cont = Vetor.UpperBound(1)
+          Cont = Vetor.UpperBound(1)
           For x = 0 To Grid.Columns.Count - 1
               If VetorCampos(x) <> "" Then
-                  subSetaVal Vetor, cont, x, FunNulo(ResAvaliacao(VetorCampos(x)))
+                  subSetaVal Vetor, Cont, x, FunNulo(ResAvaliacao(VetorCampos(x)))
               End If
           Next
           ResAvaliacao.MoveNext
@@ -364,9 +364,9 @@ Sub subCarregaVetor(Sql As String, VetorCampos As Variant, Vetor As XArray, Grid
 End Sub
 
 
-Sub subCarregaVetorSemGrid(Sql As String, XVO_DESTINO As XArray)      'Carrega o vetores
-'    Dim XVO_DESTINO As New XArray
-    Dim XLO_RS As adodb.Recordset
+Sub subCarregaVetorSemGrid(Sql As String, XVO_DESTINO As XArrayDB)      'Carrega o vetores
+'    Dim XVO_DESTINO As New XArrayDB
+    Dim XLO_RS As ADODB.Recordset
     Dim j As Integer
   
     
@@ -401,7 +401,7 @@ End Sub
 
 
 'Calcula a soma dos valores de uma determinada coluna do vetor
-Function funSomaColuna(Vetor As XArray, coluna As Byte) As String
+Function funSomaColuna(Vetor As XArrayDB, coluna As Byte) As String
     Dim row As Long, Col As Long
     Dim Acumulador As Double
     
@@ -415,7 +415,7 @@ Function funSomaColuna(Vetor As XArray, coluna As Byte) As String
     funSomaColuna = Format$(Acumulador, "standard")
 End Function
 'Limpa os registros do vetor, caso ele não esteja vazio
-Sub subLimpaVetor(Vetor As XArray, Grid As TDBGrid)
+Sub subLimpaVetor(Vetor As XArrayDB, Grid As TDBGrid)
 
     While Vetor(0, 0) <> Empty
         Grid.MoveFirst
@@ -423,8 +423,8 @@ Sub subLimpaVetor(Vetor As XArray, Grid As TDBGrid)
     Wend
 End Sub
 'Remove os registros do vetor
-Sub subRemoveRegistroVetor(Vetor As XArray, Grid As TDBGrid)
-    Dim cont As Integer
+Sub subRemoveRegistroVetor(Vetor As XArrayDB, Grid As TDBGrid)
+    Dim Cont As Integer
     Dim x As Integer
     
     If Grid.ApproxCount = 1 Then

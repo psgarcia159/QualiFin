@@ -315,7 +315,7 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
-Dim VFT_DATASOURCE  As New XArray
+Dim VFT_DATASOURCE  As New XArrayDB
 Dim QTD_LINHAS      As Integer
 Dim Inconsistencia  As Boolean
 Dim ListaInconsistencias As String
@@ -323,7 +323,7 @@ Dim ListaInconsistencias As String
 Enum INDICE_CAMPOSARQUIVO
     TIPO_DOCUMENTO = 2
     CNPJ_CPF = 3
-    FORNECEDOR = 4
+    Fornecedor = 4
     NUMERO_DOCUMENTO = 5
     VALORDOCUMENTO = 6
     Historico = 7
@@ -362,7 +362,7 @@ Function AbreArquivo() As Boolean
     Dim XLT_CHKIMPORTAR                 As CheckBox
     
     
-    Dim cont                            As Integer
+    Dim Cont                            As Integer
     
     Dim XLO_EXCEL As New Excel.Application
     Dim XLO_WB As Excel.Workbook
@@ -442,7 +442,7 @@ Function AbreArquivo() As Boolean
                 VFT_DATASOURCE(XLI_NUMLINHA - 2, 1) = XLI_NUMLINHA - 1
                 VFT_DATASOURCE(XLI_NUMLINHA - 2, INDICE_CAMPOSARQUIVO.TIPO_DOCUMENTO) = XLT_TIPODOCUMENTO
                 VFT_DATASOURCE(XLI_NUMLINHA - 2, INDICE_CAMPOSARQUIVO.CNPJ_CPF) = XLT_CPF_CNPJ
-                VFT_DATASOURCE(XLI_NUMLINHA - 2, INDICE_CAMPOSARQUIVO.FORNECEDOR) = XLI_FORNECEDOR
+                VFT_DATASOURCE(XLI_NUMLINHA - 2, INDICE_CAMPOSARQUIVO.Fornecedor) = XLI_FORNECEDOR
                 VFT_DATASOURCE(XLI_NUMLINHA - 2, INDICE_CAMPOSARQUIVO.NUMERO_DOCUMENTO) = XLI_NUMDOCUMENTO
                 VFT_DATASOURCE(XLI_NUMLINHA - 2, INDICE_CAMPOSARQUIVO.VALORDOCUMENTO) = XLF_VALOR
                 VFT_DATASOURCE(XLI_NUMLINHA - 2, INDICE_CAMPOSARQUIVO.Historico) = XLT_HISTORICO
@@ -495,16 +495,16 @@ End Sub
 Private Sub btnConfirmar_Click()
 
     Dim XLI_NumFat                      As Double
-    Dim cont                            As Integer
-    Dim XLO_COMANDO                     As New adodb.Command
+    Dim Cont                            As Integer
+    Dim XLO_COMANDO                     As New ADODB.Command
     Dim XLT_DetalheErro                 As String
-    Dim XLO_TEMP                        As New adodb.Recordset
-    Dim XLO_GeraRelatorio               As New adodb.Recordset
+    Dim XLO_TEMP                        As New ADODB.Recordset
+    Dim XLO_GeraRelatorio               As New ADODB.Recordset
     Dim XLI_CodAtual                    As Integer
     Dim XLI_UltimoCodigoImportado       As Integer
     Dim QtqImportado                    As Integer
 
-    Dim XLO_RelCRNaoImportados          As New adodb.Recordset
+    Dim XLO_RelCRNaoImportados          As New ADODB.Recordset
     'Armazena o código do erro gerado pela procedure
     Dim XLT_codErro                     As String
     Dim XFB_PROVISIONA As Boolean   'Indica se a NF deve ou não ser provisionada
@@ -532,14 +532,14 @@ Private Sub btnConfirmar_Click()
     If RegistrosValidos = True Then
     
         'Percorre todo array contendo os dados a serem importados
-        For cont = 0 To VFT_DATASOURCE.UpperBound(1)
+        For Cont = 0 To VFT_DATASOURCE.UpperBound(1)
         
-        If VFT_DATASOURCE(cont, 0) <> 0 Then 'Se o checkbox estiver marcado para importar
+        If VFT_DATASOURCE(Cont, 0) <> 0 Then 'Se o checkbox estiver marcado para importar
                 
                 If XGT_TIPOEXPORTACAO = "PC" Then
-                    If Month(CDate(VFT_DATASOURCE(cont, INDICE_CAMPOSARQUIVO.DATA_VENCIMENTO))) = Month(CDate(VFT_DATASOURCE(cont, INDICE_CAMPOSARQUIVO.DATA_COMPETECIA))) Then
+                    If Month(CDate(VFT_DATASOURCE(Cont, INDICE_CAMPOSARQUIVO.DATA_VENCIMENTO))) = Month(CDate(VFT_DATASOURCE(Cont, INDICE_CAMPOSARQUIVO.DATA_COMPETECIA))) Then
                          If (XGI_QTDDIASPROVISAO > 0) Or (XGI_QTDDIASPROVISAO = 0) Then '13/04/10
-                             If ((CDate(VFT_DATASOURCE(cont, INDICE_CAMPOSARQUIVO.DATA_VENCIMENTO)) - CDate(VFT_DATASOURCE(cont, INDICE_CAMPOSARQUIVO.DATA_COMPETECIA))) >= XGI_QTDDIASPROVISAO) Then
+                             If ((CDate(VFT_DATASOURCE(Cont, INDICE_CAMPOSARQUIVO.DATA_VENCIMENTO)) - CDate(VFT_DATASOURCE(Cont, INDICE_CAMPOSARQUIVO.DATA_COMPETECIA))) >= XGI_QTDDIASPROVISAO) Then
                                  XFB_PROVISIONA = True
                              Else
                                  XFB_PROVISIONA = False
@@ -554,7 +554,7 @@ Private Sub btnConfirmar_Click()
               
                 '***************CONTABILIDADE*******************
                 If XFB_PROVISIONA Then
-                    If funMesFechado(CDate(VFT_DATASOURCE(cont, INDICE_CAMPOSARQUIVO.DATA_COMPETECIA))) <> "A" Then
+                    If funMesFechado(CDate(VFT_DATASOURCE(Cont, INDICE_CAMPOSARQUIVO.DATA_COMPETECIA))) <> "A" Then
                         XLT_DetalheErro = "Não é possível cadastrar a Nota nessa data, pois o mês contábil já foi fechado. "
                         FechaTela = False
                        'GoTo Erro
@@ -564,7 +564,7 @@ Private Sub btnConfirmar_Click()
                 
                  
                 'insere a conta a receber
-                If VFT_DATASOURCE(cont, INDICE_CAMPOSARQUIVO.DATA_COMPETECIA) = VFT_DATASOURCE(cont, INDICE_CAMPOSARQUIVO.DATA_EMISSAO) Then
+                If VFT_DATASOURCE(Cont, INDICE_CAMPOSARQUIVO.DATA_COMPETECIA) = VFT_DATASOURCE(Cont, INDICE_CAMPOSARQUIVO.DATA_EMISSAO) Then
                 
                     'O controle de transação é feito na procedure
                                
@@ -582,17 +582,17 @@ Private Sub btnConfirmar_Click()
                     End With
         
                     'Adiciona os parâmetros a procedure
-                    XLO_COMANDO.Parameters(1).Value = CInt(VFT_DATASOURCE(cont, INDICE_CAMPOSARQUIVO.TIPO_DOCUMENTO))
-                    XLO_COMANDO.Parameters(2).Value = VFT_DATASOURCE(cont, INDICE_CAMPOSARQUIVO.CNPJ_CPF)
-                    XLO_COMANDO.Parameters(3).Value = VFT_DATASOURCE(cont, INDICE_CAMPOSARQUIVO.NUMERO_DOCUMENTO)
-                    XLO_COMANDO.Parameters(4).Value = CDate(VFT_DATASOURCE(cont, INDICE_CAMPOSARQUIVO.DATA_COMPETECIA))
-                    XLO_COMANDO.Parameters(5).Value = CDate(VFT_DATASOURCE(cont, INDICE_CAMPOSARQUIVO.DATA_EMISSAO))
-                    XLO_COMANDO.Parameters(6).Value = CDec(VFT_DATASOURCE(cont, INDICE_CAMPOSARQUIVO.VALORDOCUMENTO))
-                    XLO_COMANDO.Parameters(7).Value = VFT_DATASOURCE(cont, INDICE_CAMPOSARQUIVO.CODIDO_CENTROCUSTO)
-                    XLO_COMANDO.Parameters(8).Value = VFT_DATASOURCE(cont, INDICE_CAMPOSARQUIVO.CODIDO_CONTACONTABIL)
-                    XLO_COMANDO.Parameters(9).Value = CDate(VFT_DATASOURCE(cont, INDICE_CAMPOSARQUIVO.DATA_VENCIMENTO))
-                    XLO_COMANDO.Parameters(10).Value = CInt(VFT_DATASOURCE(cont, INDICE_CAMPOSARQUIVO.CODIDO_CONTACORRENTE))
-                    XLO_COMANDO.Parameters(11).Value = FunNulo(FunTrataString(VFT_DATASOURCE(cont, INDICE_CAMPOSARQUIVO.Historico)))
+                    XLO_COMANDO.Parameters(1).Value = CInt(VFT_DATASOURCE(Cont, INDICE_CAMPOSARQUIVO.TIPO_DOCUMENTO))
+                    XLO_COMANDO.Parameters(2).Value = VFT_DATASOURCE(Cont, INDICE_CAMPOSARQUIVO.CNPJ_CPF)
+                    XLO_COMANDO.Parameters(3).Value = VFT_DATASOURCE(Cont, INDICE_CAMPOSARQUIVO.NUMERO_DOCUMENTO)
+                    XLO_COMANDO.Parameters(4).Value = CDate(VFT_DATASOURCE(Cont, INDICE_CAMPOSARQUIVO.DATA_COMPETECIA))
+                    XLO_COMANDO.Parameters(5).Value = CDate(VFT_DATASOURCE(Cont, INDICE_CAMPOSARQUIVO.DATA_EMISSAO))
+                    XLO_COMANDO.Parameters(6).Value = CDec(VFT_DATASOURCE(Cont, INDICE_CAMPOSARQUIVO.VALORDOCUMENTO))
+                    XLO_COMANDO.Parameters(7).Value = VFT_DATASOURCE(Cont, INDICE_CAMPOSARQUIVO.CODIDO_CENTROCUSTO)
+                    XLO_COMANDO.Parameters(8).Value = VFT_DATASOURCE(Cont, INDICE_CAMPOSARQUIVO.CODIDO_CONTACONTABIL)
+                    XLO_COMANDO.Parameters(9).Value = CDate(VFT_DATASOURCE(Cont, INDICE_CAMPOSARQUIVO.DATA_VENCIMENTO))
+                    XLO_COMANDO.Parameters(10).Value = CInt(VFT_DATASOURCE(Cont, INDICE_CAMPOSARQUIVO.CODIDO_CONTACORRENTE))
+                    XLO_COMANDO.Parameters(11).Value = FunNulo(FunTrataString(VFT_DATASOURCE(Cont, INDICE_CAMPOSARQUIVO.Historico)))
                     XLO_COMANDO.Parameters(12).Value = PCodEmpresa
                     XLO_COMANDO.Parameters(13).Value = XLI_NumFat
                      
@@ -620,7 +620,7 @@ Private Sub btnConfirmar_Click()
                         'GoTo Erro
                     Else
                         If XFB_PROVISIONA And XLI_NumFat <> 0 Then
-                                SubProvisao Conversion.CLng(XLI_NumFat), CDate(VFT_DATASOURCE(cont, INDICE_CAMPOSARQUIVO.DATA_COMPETECIA))
+                                SubProvisao Conversion.CLng(XLI_NumFat), CDate(VFT_DATASOURCE(Cont, INDICE_CAMPOSARQUIVO.DATA_COMPETECIA))
                         End If
                     End If
                     
@@ -628,12 +628,12 @@ Private Sub btnConfirmar_Click()
                        
                 Else
         
-                   If VFT_DATASOURCE(cont, INDICE_CAMPOSARQUIVO.DATA_COMPETECIA) <> VFT_DATASOURCE(cont, INDICE_CAMPOSARQUIVO.DATA_EMISSAO) Then
+                   If VFT_DATASOURCE(Cont, INDICE_CAMPOSARQUIVO.DATA_COMPETECIA) <> VFT_DATASOURCE(Cont, INDICE_CAMPOSARQUIVO.DATA_EMISSAO) Then
                         XLT_DetalheErro = XLT_DetalheErro + " Data da Competência e de Emissão são diferentes"
                    End If
                 End If
             End If
-        Next cont
+        Next Cont
      
     If FechaTela Then
         Unload Me
@@ -652,15 +652,15 @@ Exit Sub
 
 End Sub
 
-Function removerZeroEsquerda(valor As String) As String
-    Dim cont As Integer
+Function removerZeroEsquerda(VALOR As String) As String
+    Dim Cont As Integer
     Dim novastring As String
     Dim encontrou As Boolean
      
     While Not encontrou
-        cont = cont + 1
-        novastring = Mid(valor, cont, Len(valor))
-        If Left(valor, cont) <> 0 Then
+        Cont = Cont + 1
+        novastring = Mid(VALOR, Cont, Len(VALOR))
+        If Left(VALOR, Cont) <> 0 Then
             encontrou = True
         End If
      Wend
@@ -670,60 +670,60 @@ End Function
 
 Function ValidarRegistros()
     
-    Dim cont As Integer
+    Dim Cont As Integer
     Dim TipoDocumento As String
     Dim CodFornecedor As String
     Dim CentroCusto As String
     Dim ContaContabil As String
     Dim ContaCorrente As String
-    Dim XLO_REGISTRO As New adodb.Recordset
+    Dim XLO_REGISTRO As New ADODB.Recordset
     
     ListaInconsistencias = Empty
      
-     For cont = 0 To VFT_DATASOURCE.UpperBound(1)
+     For Cont = 0 To VFT_DATASOURCE.UpperBound(1)
      
-     VFT_DATASOURCE(cont, 0) = 1 'Marca o checkbox por padrão
+     VFT_DATASOURCE(Cont, 0) = 1 'Marca o checkbox por padrão
      
-     TipoDocumento = VFT_DATASOURCE(cont, INDICE_CAMPOSARQUIVO.TIPO_DOCUMENTO)
+     TipoDocumento = VFT_DATASOURCE(Cont, INDICE_CAMPOSARQUIVO.TIPO_DOCUMENTO)
      Set XLO_REGISTRO = Conexao.Execute("SELECT tido_cd_TipoDoc FROM TipoDocumentos WHERE tido_cd_TipoDoc = " + TipoDocumento)
      If XLO_REGISTRO.BOF = True And XLO_REGISTRO.EOF = True Then
-        VFT_DATASOURCE(cont, 0) = 0
+        VFT_DATASOURCE(Cont, 0) = 0
         Inconsistencia = True
-        ListaInconsistencias = ListaInconsistencias + "Linha " + CStr(cont + 1) + ": Tipo de Documento." & vbCrLf
+        ListaInconsistencias = ListaInconsistencias + "Linha " + CStr(Cont + 1) + ": Tipo de Documento." & vbCrLf
      End If
      
-     CodFornecedor = VFT_DATASOURCE(cont, INDICE_CAMPOSARQUIVO.CNPJ_CPF)
+     CodFornecedor = VFT_DATASOURCE(Cont, INDICE_CAMPOSARQUIVO.CNPJ_CPF)
      Set XLO_REGISTRO = Conexao.Execute("SELECT focl_cd_FornCli FROM FornClientes WHERE focl_tx_Classe = 'F' AND focl_tx_CgcCpf = '" + CodFornecedor + "'")
      If XLO_REGISTRO.BOF = True And XLO_REGISTRO.EOF = True Then
-        VFT_DATASOURCE(cont, 0) = 0
+        VFT_DATASOURCE(Cont, 0) = 0
         Inconsistencia = True
-        ListaInconsistencias = ListaInconsistencias + "Linha " + CStr(cont + 1) + ": Código do Fornecedor." & vbCrLf
+        ListaInconsistencias = ListaInconsistencias + "Linha " + CStr(Cont + 1) + ": Código do Fornecedor." & vbCrLf
      End If
      
-     CentroCusto = VFT_DATASOURCE(cont, INDICE_CAMPOSARQUIVO.CODIDO_CENTROCUSTO)
+     CentroCusto = VFT_DATASOURCE(Cont, INDICE_CAMPOSARQUIVO.CODIDO_CENTROCUSTO)
      Set XLO_REGISTRO = Conexao.Execute("SELECT cere_cd_Pcr FROM CentroResultados WHERE cere_cd_Estruturado = " + CentroCusto + " AND empr_cd_Empresa = " + CStr(PCodEmpresa))
      If XLO_REGISTRO.BOF = True And XLO_REGISTRO.EOF = True Then
-        VFT_DATASOURCE(cont, 0) = 0
+        VFT_DATASOURCE(Cont, 0) = 0
         Inconsistencia = True
-        ListaInconsistencias = ListaInconsistencias + "Linha " + CStr(cont + 1) + ": Centro de Custo." & vbCrLf
+        ListaInconsistencias = ListaInconsistencias + "Linha " + CStr(Cont + 1) + ": Centro de Custo." & vbCrLf
      End If
      
-     ContaContabil = VFT_DATASOURCE(cont, INDICE_CAMPOSARQUIVO.CODIDO_CONTACONTABIL)
+     ContaContabil = VFT_DATASOURCE(Cont, INDICE_CAMPOSARQUIVO.CODIDO_CONTACONTABIL)
      Set XLO_REGISTRO = Conexao.Execute("SELECT plco_cd_conta FROM PlanoContas WHERE plco_cd_Estruturado = '" + ContaContabil + "' AND empr_cd_Empresa = " + CStr(PCodEmpresa))
      If XLO_REGISTRO.BOF = True And XLO_REGISTRO.EOF = True Then
-        VFT_DATASOURCE(cont, 0) = 0
+        VFT_DATASOURCE(Cont, 0) = 0
         Inconsistencia = True
-        ListaInconsistencias = ListaInconsistencias + "Linha " + CStr(cont + 1) + ": Conta Contábil." & vbCrLf
+        ListaInconsistencias = ListaInconsistencias + "Linha " + CStr(Cont + 1) + ": Conta Contábil." & vbCrLf
      End If
      
-     ContaCorrente = VFT_DATASOURCE(cont, INDICE_CAMPOSARQUIVO.CODIDO_CONTACORRENTE)
+     ContaCorrente = VFT_DATASOURCE(Cont, INDICE_CAMPOSARQUIVO.CODIDO_CONTACORRENTE)
      Set XLO_REGISTRO = Conexao.Execute("SELECT coco_cd_codigo FROM ContasCorrente WHERE coco_cd_codigo = CONVERT(INT, " + ContaCorrente + ")")
      If XLO_REGISTRO.BOF = True And XLO_REGISTRO.EOF = True Then
-        VFT_DATASOURCE(cont, 0) = 0
+        VFT_DATASOURCE(Cont, 0) = 0
         Inconsistencia = True
-        ListaInconsistencias = ListaInconsistencias + "Linha " + CStr(cont + 1) + ": Conta Corrente." & vbCrLf
+        ListaInconsistencias = ListaInconsistencias + "Linha " + CStr(Cont + 1) + ": Conta Corrente." & vbCrLf
      End If
      
-     Next cont
+     Next Cont
      
 End Function

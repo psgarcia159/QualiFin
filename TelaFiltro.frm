@@ -177,7 +177,7 @@ Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 Option Explicit
-Dim x As New XArray
+Dim x As New XArrayDB
 Dim xGrid As Object
 
 Function funTrataCabecalho(XVariavel As String) As String
@@ -203,9 +203,9 @@ Private Sub Botao_Rem_Click()
         Filtrou = True
         'Procura o Campo da Tabela TDBGrid1 do FormularioAtual
         Col = Procura_Coluna(Filtros(1, TDBGrid1.row + 1))
-        xGrid.Columns.Item(Col).HeadFont.Italic = False
-        xGrid.Columns.Item(Col).HeadFont.Bold = False
-        xGrid.Columns.Item(Col).HeadFont.Bold = True
+        xGrid.Columns.item(Col).HeadFont.Italic = False
+        xGrid.Columns.item(Col).HeadFont.Bold = False
+        xGrid.Columns.item(Col).HeadFont.Bold = True
 
         Remove_Filtro (TDBGrid1.row + 1)
 '        TDBGrid1.ApproxCount = TDBGrid1.ApproxCount - 1
@@ -300,7 +300,7 @@ Private Sub Form_Load() 'Definição da tabela
             x(row, 1) = Val_Col(row, 1)
     Next row
 
-    ' Bind True DBGrid Control to this XArray instance
+    ' Bind True DBGrid Control to this XArrayDB instance
     Set TDBGrid1.Array = x
 
 
@@ -315,14 +315,14 @@ Private Function Procura_Coluna(ByVal txt As String) As Integer
     
     ' Procura pelo nome do Campo
     For i = 0 To xGrid.Columns.Count - 1
-        If CampoTratado = UCase$(xGrid.Columns.Item(i).DataField) Then
+        If CampoTratado = UCase$(xGrid.Columns.item(i).DataField) Then
             Procura_Coluna = i
             Exit Function
         End If
     Next
     'Procura pelo Cabeçalho na Tabela
     For i = 0 To xGrid.Columns.Count - 1
-        If CampoTratado = UCase$(xGrid.Columns.Item(i).Caption) Then
+        If CampoTratado = UCase$(xGrid.Columns.item(i).Caption) Then
             Procura_Coluna = i
             Exit Function
         End If
@@ -391,7 +391,7 @@ y = Col + 1
     Else
        coluna = Procura_Coluna(Filtros(1, x))
        If coluna >= 0 Then
-          Val_Col = xGrid.Columns.Item(coluna).Caption
+          Val_Col = xGrid.Columns.item(coluna).Caption
        Else
           Val_Col = Filtros(1, x)
        End If

@@ -580,7 +580,7 @@ Begin VB.Form TelaCheques
          _ExtentY        =   556
          _Version        =   393216
          DateIsNull      =   -1  'True
-         Format          =   86376449
+         Format          =   154075137
          CurrentDate     =   37460
       End
       Begin VB.Frame FraImpressora 
@@ -854,7 +854,7 @@ Begin VB.Form TelaCheques
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
-         Format          =   86376449
+         Format          =   154009601
          CurrentDate     =   37825.4625578704
       End
       Begin MSComCtl2.DTPicker DtpEmissao2 
@@ -868,7 +868,7 @@ Begin VB.Form TelaCheques
          _ExtentY        =   556
          _Version        =   393216
          DateIsNull      =   -1  'True
-         Format          =   86376449
+         Format          =   154009601
          CurrentDate     =   37460
       End
       Begin MSComCtl2.DTPicker DtpDataFim 
@@ -883,7 +883,7 @@ Begin VB.Form TelaCheques
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
-         Format          =   86376449
+         Format          =   154009601
          CurrentDate     =   37825.4635648148
       End
       Begin MSAdodcLib.Adodc DatFornecedor 
@@ -1959,7 +1959,7 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
-Dim Vetor1 As New XArray
+Dim Vetor1 As New XArrayDB
 Dim ResForm As Object
 Dim TipoCh As String 'Indica o tipo de impressão do cheque
                      'U:somente um cheque será impresso
@@ -2046,10 +2046,10 @@ Sub subAjustarTela()
     Formulario.SSFrame1.Width = Formulario.Width - 300
 End Sub
 
-Sub subCarregaVetorGrid(Sql As String, VetorCampos As Variant, Vetor As XArray, Grid As TDBGrid)   'Carrega o vetores
+Sub subCarregaVetorGrid(Sql As String, VetorCampos As Variant, Vetor As XArrayDB, Grid As TDBGrid)   'Carrega o vetores
     Dim ResAvaliacao As Object
     Dim Cont As Integer
-    Dim X As Integer
+    Dim x As Integer
     
     'Carrega os valores no vetor
     
@@ -2071,8 +2071,8 @@ Sub subCarregaVetorGrid(Sql As String, VetorCampos As Variant, Vetor As XArray, 
                 Vetor.Insert 1, Vetor.UpperBound(1) + 1
             End If
             Cont = Vetor.UpperBound(1)
-            For X = 0 To Grid.Columns.Count - 3
-                subSetaVal Vetor, Cont, X, FunNulo(ResAvaliacao(VetorCampos(X)))
+            For x = 0 To Grid.Columns.Count - 3
+                subSetaVal Vetor, Cont, x, FunNulo(ResAvaliacao(VetorCampos(x)))
             Next
             ResAvaliacao.MoveNext
         Loop
@@ -2766,7 +2766,7 @@ Sub subImpChSelOutrosBancos(NumCh As Double)
             'Valor do cheque por extenso
             RecebeCampo = funExtenso(XValPag)
 
-            Dim XFim As Single, final As Integer, X As Integer
+            Dim XFim As Single, final As Integer, x As Integer
             Dim linha1 As String
             Dim linha2 As String
 
@@ -3376,7 +3376,7 @@ Sub subImpChSelANTIGA(NumCh As Double)
             GuardaY = Printer.CurrentY
             RecebeCampo = funExtenso(XValPag)
 
-            Dim XFim As Single, final As Integer, X As Integer
+            Dim XFim As Single, final As Integer, x As Integer
             Dim linha1 As String
             Dim linha2 As String
 
@@ -3526,7 +3526,7 @@ Sub subImpBordero1(XNumBordero As String)
     Dim GuardaX As Single, GuardaYInicial As Single
     Dim QuebraY As Single
     Dim ImprimirLinha As Boolean
-    Dim xValor As Double
+    Dim Xvalor As Double
         
     TitRel = "Borderô Nº: " + XNumBordero
     
@@ -3548,7 +3548,7 @@ Sub subImpBordero1(XNumBordero As String)
     subImprimeTexto "Em: " & Format(DtpEmissao2.Value, "dd/mm/yy"), 2, GuardaY, 10, "Arial", False, False
     
     GuardaY = Printer.CurrentY + 0.1
-    DatConta.Recordset.bookmark = CboCCBordero.SelectedItem
+    DatConta.Recordset.Bookmark = CboCCBordero.SelectedItem
     subImprimeTexto DatConta.Recordset.Fields("banc_tx_descricao") + " - AG: " + DatConta.Recordset.Fields("coco_cd_agencia") + " - C/C: " + DatConta.Recordset.Fields("coco_tx_conta"), 2, GuardaY, 10, "Arial", False, False
     
     GuardaY = Printer.CurrentY + 0.6
@@ -3607,10 +3607,10 @@ Sub subImpBordero1(XNumBordero As String)
                 Printer.CurrentY = GuardaY
                 If TDBGrid1.Columns("Desconto/Acréscimo") <> "" Then
                     RecebeCampo = Format$((CDbl(TDBGrid1.Columns("valor")) + CDbl(TDBGrid1.Columns("Desconto/Acréscimo"))), "STANDARD")
-                    xValor = xValor + (CDbl(TDBGrid1.Columns("valor")) + CDbl(TDBGrid1.Columns("Desconto/Acréscimo")))
+                    Xvalor = Xvalor + (CDbl(TDBGrid1.Columns("valor")) + CDbl(TDBGrid1.Columns("Desconto/Acréscimo")))
                 Else
                     RecebeCampo = Format$(TDBGrid1.Columns("valor"), "STANDARD")
-                    xValor = xValor + CDbl(TDBGrid1.Columns("valor"))
+                    Xvalor = Xvalor + CDbl(TDBGrid1.Columns("valor"))
                 End If
                 
                 subQuebraTexto FunNulo(RecebeCampo), 17.2, 4, 8, "Arial", False, False
@@ -3629,7 +3629,7 @@ Sub subImpBordero1(XNumBordero As String)
         QuebraY = Printer.CurrentY
 
         Printer.CurrentY = GuardaY
-        RecebeCampo = Format$(xValor, "STANDARD")
+        RecebeCampo = Format$(Xvalor, "STANDARD")
         subQuebraTexto FunNulo(RecebeCampo), 17.2, 4, 8, "Arial", True, False
         
         If QuebraY < Printer.CurrentY Then
@@ -3792,7 +3792,7 @@ Sub subImpBordero2(XNumBordero As String)
     Dim GuardaX As Single, GuardaYInicial As Single
     Dim QuebraY As Single
     Dim ImprimirLinha As Boolean
-    Dim xValor As Double
+    Dim Xvalor As Double
         
     'XNumBordero = CStr(FunPegaGuardaUltimo("B"))
     TitRel = "Borderô Nº: " + XNumBordero
@@ -3911,10 +3911,10 @@ Sub subImpBordero2(XNumBordero As String)
                 Printer.CurrentY = GuardaY
                 If TDBGrid1.Columns("Desconto/Acréscimo") <> "" Then
                     RecebeCampo = Format$((CDbl(TDBGrid1.Columns("valor")) + CDbl(TDBGrid1.Columns("Desconto/Acréscimo"))), "STANDARD")
-                    xValor = xValor + (CDbl(TDBGrid1.Columns("valor")) + CDbl(TDBGrid1.Columns("Desconto/Acréscimo")))
+                    Xvalor = Xvalor + (CDbl(TDBGrid1.Columns("valor")) + CDbl(TDBGrid1.Columns("Desconto/Acréscimo")))
                 Else
                     RecebeCampo = Format$(TDBGrid1.Columns("valor"), "STANDARD")
-                    xValor = xValor + TDBGrid1.Columns("valor")
+                    Xvalor = Xvalor + TDBGrid1.Columns("valor")
                 End If
                 
                 subQuebraTexto FunNulo(RecebeCampo), 25.7, 4, 8, "Arial", False, False
@@ -3936,7 +3936,7 @@ Sub subImpBordero2(XNumBordero As String)
         QuebraY = Printer.CurrentY
 
         Printer.CurrentY = GuardaY
-        RecebeCampo = Format$(xValor, "STANDARD")
+        RecebeCampo = Format$(Xvalor, "STANDARD")
         subQuebraTexto FunNulo(RecebeCampo), 25.7, 4, 8, "Arial", True, False
 
         GuardaY = Printer.CurrentY + 1#
@@ -4061,28 +4061,28 @@ End Sub
 
 Private Sub cboBanco_Click(Area As Integer)
     If cboBanco.Text <> "" Then
-        DatBanco.Recordset.bookmark = cboBanco.SelectedItem
+        DatBanco.Recordset.Bookmark = cboBanco.SelectedItem
         txtBanco.Text = cboBanco.BoundText
     End If
 End Sub
 
 Private Sub CboCCorrente_Change()
     If CboCCorrente.Text <> "" Then
-        DatConta.Recordset.bookmark = CboCCorrente.SelectedItem
+        DatConta.Recordset.Bookmark = CboCCorrente.SelectedItem
         TxtCCorrente2.Text = CboCCorrente.BoundText
     End If
 End Sub
 
 Private Sub CboCCorrente2_Change()
     If CboCCorrente2.Text <> "" Then
-        DatConta.Recordset.bookmark = CboCCorrente2.SelectedItem
+        DatConta.Recordset.Bookmark = CboCCorrente2.SelectedItem
         TxtCCorrente.Text = CboCCorrente2.BoundText
     End If
 End Sub
 
 Private Sub CboNominal_Change()
     If CboNominal.Text <> "" And Not IsNull(CboNominal.SelectedItem) Then
-        Datnominal.Recordset.bookmark = CboNominal.SelectedItem
+        Datnominal.Recordset.Bookmark = CboNominal.SelectedItem
         TxtCodBanco.Text = CboNominal.BoundText
     End If
 End Sub
@@ -4586,7 +4586,7 @@ Private Sub CmdCopia_Click()
         XGT_CONJUNCAO = " OR "
         ChSimples = True
       ElseIf TDBGrid1.Columns("Consolidado") = "S" Then
-        Posicao = TDBGrid1.bookmark 'Posição do 1º cheque consolidado
+        Posicao = TDBGrid1.Bookmark 'Posição do 1º cheque consolidado
         NroCheque = Format(TDBGrid1.Columns("Nº Doc. Pagto."), "0000000")
         CodConta = CInt(TDBGrid1.Columns("CodContaCorrente"))
         While Not (TDBGrid1.EOF)
@@ -4601,7 +4601,7 @@ Private Sub CmdCopia_Click()
           "' and ConsFINCopiaConsolidado.coco_cd_codigo = " & CodConta & " and ConsFINCopiaConsolidado.dupl_tx_debcred='D')"
         ConjuncaoCons = " OR "
         ChCons = True
-        TDBGrid1.bookmark = Posicao
+        TDBGrid1.Bookmark = Posicao
       End If
     End If
     TDBGrid1.MoveNext
@@ -5264,7 +5264,7 @@ TrataErro:
     Exit Sub
 End Sub
 
-Private Sub cmdImprimir_Click()
+Private Sub CmdImprimir_Click()
     If TipoPagto <> "B3" Then
         Call subImprimeListagemGRIDUnBound(2, TDBGrid1.PrintInfo, "Listagem de Pagamentos a Realizar")
     Else
@@ -5399,7 +5399,7 @@ Private Sub CmdLimparForn_Click()
     CboFornecedor.BoundText = 0
     CboFornecedor.Text = ""
 End Sub
-Private Sub cmdPesquisar_Click()
+Private Sub CmdPesquisar_Click()
     Dim Sql As String
     Dim teste As Integer
     
@@ -5623,13 +5623,13 @@ Private Sub TDBGrid1_DblClick()
   End If
 End Sub
 
-Private Sub TDBGrid1_FetchRowStyle(ByVal Split As Integer, bookmark As Variant, ByVal RowStyle As TrueDBGrid70.StyleDisp)
-    If TDBGrid1.Columns("Nº Doc. Pagto.").CellText(bookmark) <> "" Then
+Private Sub TDBGrid1_FetchRowStyle(ByVal Split As Integer, Bookmark As Variant, ByVal RowStyle As TrueDBGrid70.StyleDisp)
+    If TDBGrid1.Columns("Nº Doc. Pagto.").CellText(Bookmark) <> "" Then
         RowStyle.ForeColor = &HFF&
     End If
 End Sub
 
-Private Sub TDBGrid1_MouseUp(Button As Integer, Shift As Integer, X As Single, y As Single)
+Private Sub TDBGrid1_MouseUp(Button As Integer, Shift As Integer, x As Single, y As Single)
     If Button = 2 Then   'Verifica se o botão da direita foi pressionado
         MsgBox "Esta tela não pode ser filtrada."
     End If

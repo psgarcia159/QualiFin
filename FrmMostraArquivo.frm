@@ -273,12 +273,12 @@ Public Property Get ConfirmaImportacao() As Boolean
     ConfirmaImportacao = XLB_CONFIRMA
 End Property
 
-Function VerificaString(texto As String) As Boolean
+Function VerificaString(Texto As String) As Boolean
     Dim Cont As Integer
       
-    For Cont = 1 To Len(texto)
+    For Cont = 1 To Len(Texto)
         
-        If (((Asc(Mid(texto, Cont, 1)) >= 32) And (Asc(Mid(texto, Cont, 1)) <= 126))) Or (((Asc(Mid(texto, Cont, 1)) >= 128) And (Asc(Mid(texto, Cont, 1)) <= 255))) Then
+        If (((Asc(Mid(Texto, Cont, 1)) >= 32) And (Asc(Mid(Texto, Cont, 1)) <= 126))) Or (((Asc(Mid(Texto, Cont, 1)) >= 128) And (Asc(Mid(Texto, Cont, 1)) <= 255))) Then
             VerificaString = True
             
         Else
@@ -305,7 +305,7 @@ Function AbreArquivo() As Boolean
     Dim XLT_STATUS                      As String
     Dim XLF_VALORLIQUIDO                As String
     Dim XLT_DEBCRED                     As String
-    Dim VLT_DATASOURCE                  As New XArray
+    Dim VLT_DATASOURCE                  As New XArrayDB
     Dim Cont                            As Integer
     Dim linha_col                       As String
     Dim linha                           As String

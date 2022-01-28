@@ -2,253 +2,26 @@ VERSION 5.00
 Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "COMDLG32.OCX"
 Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "MSMASK32.OCX"
 Object = "{0BA686C6-F7D3-101A-993E-0000C0EF6F5E}#1.0#0"; "THREED32.OCX"
-Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "MSADODC.OCX"
-Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "MSDATLST.OCX"
+Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "msadodc.ocx"
+Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "msdatlst.ocx"
 Object = "{DEF7CADD-83C0-11D0-A0F1-00A024703500}#7.0#0"; "todg7.ocx"
 Begin VB.Form TelaPlanoContas 
    Caption         =   "Plano de Contas"
-   ClientHeight    =   4950
+   ClientHeight    =   7680
    ClientLeft      =   1800
    ClientTop       =   2370
-   ClientWidth     =   11910
+   ClientWidth     =   15105
    Icon            =   "TelaPlanoContas.frx":0000
    LinkTopic       =   "Form1"
    MDIChild        =   -1  'True
-   ScaleHeight     =   4950
-   ScaleWidth      =   11910
+   ScaleHeight     =   7680
+   ScaleWidth      =   15105
    WindowState     =   2  'Maximized
-   Begin Threed.SSPanel PanCopiarContaContabil 
-      Height          =   4515
-      Left            =   3000
-      TabIndex        =   23
-      Top             =   0
-      Visible         =   0   'False
-      Width           =   8415
-      _Version        =   65536
-      _ExtentX        =   14843
-      _ExtentY        =   7964
-      _StockProps     =   15
-      Caption         =   "Cópia de Conta Contábil"
-      ForeColor       =   16711680
-      BackColor       =   14737632
-      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-         Name            =   "MS Sans Serif"
-         Size            =   9.75
-         Charset         =   0
-         Weight          =   700
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      BorderWidth     =   1
-      BevelInner      =   1
-      Alignment       =   0
-      Begin VB.Frame fraEmpresa 
-         BackColor       =   &H00E0E0E0&
-         BeginProperty Font 
-            Name            =   "MS Sans Serif"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         Height          =   2895
-         Left            =   800
-         TabIndex        =   29
-         Top             =   960
-         Width           =   7455
-         Begin VB.ListBox lsbEmpresas 
-            Height          =   2085
-            Left            =   120
-            Style           =   1  'Checkbox
-            TabIndex        =   31
-            Top             =   555
-            Width           =   7200
-         End
-         Begin VB.CheckBox ChkSelecionarEmpresas 
-            BackColor       =   &H00E0E0E0&
-            Caption         =   "Selecionar todas"
-            Height          =   255
-            Left            =   160
-            TabIndex        =   30
-            Top             =   240
-            Width           =   2415
-         End
-      End
-      Begin VB.CommandButton CmdConfimarCopia 
-         BackColor       =   &H00E0E0E0&
-         Caption         =   "&Confirmar"
-         BeginProperty Font 
-            Name            =   "MS Sans Serif"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         Height          =   375
-         Left            =   6240
-         TabIndex        =   25
-         Top             =   3975
-         Width           =   975
-      End
-      Begin VB.CommandButton CmdRetornarCopia 
-         BackColor       =   &H00E0E0E0&
-         Caption         =   "&Retornar"
-         BeginProperty Font 
-            Name            =   "MS Sans Serif"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         Height          =   375
-         Left            =   7305
-         TabIndex        =   24
-         Top             =   3975
-         Width           =   975
-      End
-      Begin MSMask.MaskEdBox MskContaCopia 
-         Height          =   315
-         Left            =   840
-         TabIndex        =   26
-         Top             =   570
-         Width           =   855
-         _ExtentX        =   1508
-         _ExtentY        =   556
-         _Version        =   393216
-         PromptInclude   =   0   'False
-         MaxLength       =   7
-         PromptChar      =   "_"
-      End
-      Begin MSDataListLib.DataCombo CboPlanoContasCopia 
-         Bindings        =   "TelaPlanoContas.frx":08CA
-         Height          =   330
-         Left            =   1725
-         TabIndex        =   27
-         Top             =   570
-         Width           =   6540
-         _ExtentX        =   11536
-         _ExtentY        =   582
-         _Version        =   393216
-         MatchEntry      =   -1  'True
-         Style           =   2
-         ListField       =   "desccombo2"
-         BoundColumn     =   "plco_cd_codreduzido"
-         Text            =   ""
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Courier New"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-      End
-      Begin MSAdodcLib.Adodc DatContaCopia 
-         Height          =   330
-         Left            =   2100
-         Top             =   4035
-         Visible         =   0   'False
-         Width           =   2055
-         _ExtentX        =   3625
-         _ExtentY        =   582
-         ConnectMode     =   0
-         CursorLocation  =   3
-         IsolationLevel  =   -1
-         ConnectionTimeout=   15
-         CommandTimeout  =   30
-         CursorType      =   3
-         LockType        =   3
-         CommandType     =   8
-         CursorOptions   =   0
-         CacheSize       =   50
-         MaxRecords      =   0
-         BOFAction       =   0
-         EOFAction       =   0
-         ConnectStringType=   1
-         Appearance      =   1
-         BackColor       =   -2147483643
-         ForeColor       =   -2147483640
-         Orientation     =   0
-         Enabled         =   -1
-         Connect         =   ""
-         OLEDBString     =   ""
-         OLEDBFile       =   ""
-         DataSourceName  =   ""
-         OtherAttributes =   ""
-         UserName        =   ""
-         Password        =   ""
-         RecordSource    =   ""
-         Caption         =   "DatContaCopia"
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "MS Sans Serif"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         _Version        =   393216
-      End
-      Begin VB.Label Label2 
-         Alignment       =   1  'Right Justify
-         BackColor       =   &H00E0E0E0&
-         Caption         =   "Para:"
-         BeginProperty Font 
-            Name            =   "MS Sans Serif"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         Height          =   255
-         Left            =   120
-         TabIndex        =   32
-         Top             =   1000
-         Width           =   540
-      End
-      Begin VB.Label Label1 
-         Alignment       =   1  'Right Justify
-         BackColor       =   &H00E0E0E0&
-         Caption         =   "Copiar:"
-         BeginProperty Font 
-            Name            =   "MS Sans Serif"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         Height          =   255
-         Left            =   120
-         TabIndex        =   28
-         Top             =   600
-         Width           =   660
-      End
-   End
-   Begin MSComDlg.CommonDialog CommonDialog1 
-      Left            =   8640
-      Top             =   3240
-      _ExtentX        =   847
-      _ExtentY        =   847
-      _Version        =   393216
-   End
    Begin Threed.SSPanel PanSubstituicao 
       Height          =   1845
-      Left            =   960
+      Left            =   240
       TabIndex        =   12
-      Top             =   1320
+      Top             =   4680
       Visible         =   0   'False
       Width           =   8310
       _Version        =   65536
@@ -320,7 +93,7 @@ Begin VB.Form TelaPlanoContas
          PromptChar      =   "_"
       End
       Begin MSDataListLib.DataCombo CboPlanoContas 
-         Bindings        =   "TelaPlanoContas.frx":08E6
+         Bindings        =   "TelaPlanoContas.frx":08CA
          Height          =   330
          Left            =   2085
          TabIndex        =   18
@@ -358,7 +131,7 @@ Begin VB.Form TelaPlanoContas
          PromptChar      =   "_"
       End
       Begin MSDataListLib.DataCombo CboPlanoContas1 
-         Bindings        =   "TelaPlanoContas.frx":08FD
+         Bindings        =   "TelaPlanoContas.frx":08E1
          Height          =   330
          Left            =   2085
          TabIndex        =   20
@@ -515,52 +288,225 @@ Begin VB.Form TelaPlanoContas
          Width           =   990
       End
    End
-   Begin MSAdodcLib.Adodc Adodc1 
-      Height          =   375
-      Left            =   420
-      Top             =   2220
+   Begin Threed.SSPanel PanCopiarContaContabil 
+      Height          =   4515
+      Left            =   4800
+      TabIndex        =   23
+      Top             =   2160
       Visible         =   0   'False
-      Width           =   1815
-      _ExtentX        =   3201
-      _ExtentY        =   661
-      ConnectMode     =   0
-      CursorLocation  =   3
-      IsolationLevel  =   -1
-      ConnectionTimeout=   15
-      CommandTimeout  =   30
-      CursorType      =   3
-      LockType        =   3
-      CommandType     =   8
-      CursorOptions   =   0
-      CacheSize       =   50
-      MaxRecords      =   0
-      BOFAction       =   0
-      EOFAction       =   0
-      ConnectStringType=   1
-      Appearance      =   1
-      BackColor       =   -2147483643
-      ForeColor       =   -2147483640
-      Orientation     =   0
-      Enabled         =   -1
-      Connect         =   ""
-      OLEDBString     =   ""
-      OLEDBFile       =   ""
-      DataSourceName  =   ""
-      OtherAttributes =   ""
-      UserName        =   ""
-      Password        =   ""
-      RecordSource    =   ""
-      Caption         =   "Adodc1"
+      Width           =   8415
+      _Version        =   65536
+      _ExtentX        =   14843
+      _ExtentY        =   7964
+      _StockProps     =   15
+      Caption         =   "Cópia de Conta Contábil"
+      ForeColor       =   16711680
+      BackColor       =   14737632
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "MS Sans Serif"
-         Size            =   8.25
+         Size            =   9.75
          Charset         =   0
-         Weight          =   400
+         Weight          =   700
          Underline       =   0   'False
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      _Version        =   393216
+      BorderWidth     =   1
+      BevelInner      =   1
+      Alignment       =   0
+      Begin VB.Frame fraEmpresa 
+         BackColor       =   &H00E0E0E0&
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   2895
+         Left            =   800
+         TabIndex        =   29
+         Top             =   960
+         Width           =   7455
+         Begin VB.ListBox lsbEmpresas 
+            Height          =   2085
+            Left            =   120
+            Style           =   1  'Checkbox
+            TabIndex        =   31
+            Top             =   555
+            Width           =   7200
+         End
+         Begin VB.CheckBox ChkSelecionarEmpresas 
+            BackColor       =   &H00E0E0E0&
+            Caption         =   "Selecionar todas"
+            Height          =   255
+            Left            =   160
+            TabIndex        =   30
+            Top             =   240
+            Width           =   2415
+         End
+      End
+      Begin VB.CommandButton CmdConfimarCopia 
+         BackColor       =   &H00E0E0E0&
+         Caption         =   "&Confirmar"
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   375
+         Left            =   6240
+         TabIndex        =   25
+         Top             =   3975
+         Width           =   975
+      End
+      Begin VB.CommandButton CmdRetornarCopia 
+         BackColor       =   &H00E0E0E0&
+         Caption         =   "&Retornar"
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   375
+         Left            =   7305
+         TabIndex        =   24
+         Top             =   3975
+         Width           =   975
+      End
+      Begin MSMask.MaskEdBox MskContaCopia 
+         Height          =   315
+         Left            =   840
+         TabIndex        =   26
+         Top             =   570
+         Width           =   855
+         _ExtentX        =   1508
+         _ExtentY        =   556
+         _Version        =   393216
+         PromptInclude   =   0   'False
+         MaxLength       =   7
+         PromptChar      =   "_"
+      End
+      Begin MSDataListLib.DataCombo CboPlanoContasCopia 
+         Bindings        =   "TelaPlanoContas.frx":08F9
+         Height          =   330
+         Left            =   1725
+         TabIndex        =   27
+         Top             =   570
+         Width           =   6540
+         _ExtentX        =   11536
+         _ExtentY        =   582
+         _Version        =   393216
+         MatchEntry      =   -1  'True
+         Style           =   2
+         ListField       =   "desccombo2"
+         BoundColumn     =   "plco_cd_codreduzido"
+         Text            =   ""
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Courier New"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+      End
+      Begin MSAdodcLib.Adodc DatContaCopia 
+         Height          =   330
+         Left            =   2100
+         Top             =   4035
+         Visible         =   0   'False
+         Width           =   2055
+         _ExtentX        =   3625
+         _ExtentY        =   582
+         ConnectMode     =   0
+         CursorLocation  =   3
+         IsolationLevel  =   -1
+         ConnectionTimeout=   15
+         CommandTimeout  =   30
+         CursorType      =   3
+         LockType        =   3
+         CommandType     =   8
+         CursorOptions   =   0
+         CacheSize       =   50
+         MaxRecords      =   0
+         BOFAction       =   0
+         EOFAction       =   0
+         ConnectStringType=   1
+         Appearance      =   1
+         BackColor       =   -2147483643
+         ForeColor       =   -2147483640
+         Orientation     =   0
+         Enabled         =   -1
+         Connect         =   ""
+         OLEDBString     =   ""
+         OLEDBFile       =   ""
+         DataSourceName  =   ""
+         OtherAttributes =   ""
+         UserName        =   ""
+         Password        =   ""
+         RecordSource    =   ""
+         Caption         =   "DatContaCopia"
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         _Version        =   393216
+      End
+      Begin VB.Label Label2 
+         Alignment       =   1  'Right Justify
+         BackColor       =   &H00E0E0E0&
+         Caption         =   "Para:"
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   255
+         Left            =   120
+         TabIndex        =   32
+         Top             =   1000
+         Width           =   540
+      End
+      Begin VB.Label Label1 
+         Alignment       =   1  'Right Justify
+         BackColor       =   &H00E0E0E0&
+         Caption         =   "Copiar:"
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   255
+         Left            =   120
+         TabIndex        =   28
+         Top             =   600
+         Width           =   660
+      End
    End
    Begin TrueOleDBGrid70.TDBGrid TDBGrid1 
       Bindings        =   "TelaPlanoContas.frx":0915
@@ -568,8 +514,8 @@ Begin VB.Form TelaPlanoContas
       Left            =   0
       TabIndex        =   10
       Top             =   120
-      Width           =   10200
-      _ExtentX        =   17992
+      Width           =   15000
+      _ExtentX        =   26458
       _ExtentY        =   6509
       _LayoutType     =   4
       _RowHeight      =   19
@@ -713,7 +659,12 @@ Begin VB.Form TelaPlanoContas
       Columns(19).Caption=   "Status"
       Columns(19).DataField=   "status"
       Columns(19)._PropDict=   "_MaxComboItems,516,2;_VlistStyle,514,3"
-      Columns.Count   =   20
+      Columns(20)._VlistStyle=   0
+      Columns(20)._MaxComboItems=   5
+      Columns(20).Caption=   "Gerencial X Oficial"
+      Columns(20).DataField=   "GerencialOficial"
+      Columns(20)._PropDict=   "_MaxComboItems,516,2;_VlistStyle,514,3"
+      Columns.Count   =   21
       Splits(0)._UserFlags=   0
       Splits(0).ExtendRightColumn=   -1  'True
       Splits(0).MarqueeStyle=   3
@@ -724,7 +675,7 @@ Begin VB.Form TelaPlanoContas
       Splits(0).DividerColor=   12632256
       Splits(0).SpringMode=   0   'False
       Splits(0)._PropDict=   "_ColumnProps,515,0;_UserFlags,518,3"
-      Splits(0)._ColumnProps(0)=   "Columns.Count=20"
+      Splits(0)._ColumnProps(0)=   "Columns.Count=21"
       Splits(0)._ColumnProps(1)=   "Column(0).Width=2223"
       Splits(0)._ColumnProps(2)=   "Column(0).DividerColor=0"
       Splits(0)._ColumnProps(3)=   "Column(0)._WidthInPix=2143"
@@ -872,6 +823,13 @@ Begin VB.Form TelaPlanoContas
       Splits(0)._ColumnProps(145)=   "Column(19)._ColStyle=529"
       Splits(0)._ColumnProps(146)=   "Column(19).WrapText=1"
       Splits(0)._ColumnProps(147)=   "Column(19).Order=20"
+      Splits(0)._ColumnProps(148)=   "Column(20).Width=2223"
+      Splits(0)._ColumnProps(149)=   "Column(20).DividerColor=0"
+      Splits(0)._ColumnProps(150)=   "Column(20)._WidthInPix=2143"
+      Splits(0)._ColumnProps(151)=   "Column(20)._EditAlways=0"
+      Splits(0)._ColumnProps(152)=   "Column(20)._ColStyle=529"
+      Splits(0)._ColumnProps(153)=   "Column(20).WrapText=1"
+      Splits(0)._ColumnProps(154)=   "Column(20).Order=21"
       Splits.Count    =   1
       PrintInfos(0)._StateFlags=   3
       PrintInfos(0).Name=   "piInternal 0"
@@ -1011,27 +969,85 @@ Begin VB.Form TelaPlanoContas
       _StyleDefs(115) =   "Splits(0).Columns(19).HeadingStyle:id=99,.parent=14"
       _StyleDefs(116) =   "Splits(0).Columns(19).FooterStyle:id=100,.parent=15"
       _StyleDefs(117) =   "Splits(0).Columns(19).EditorStyle:id=101,.parent=17"
-      _StyleDefs(118) =   "Named:id=33:Normal"
-      _StyleDefs(119) =   ":id=33,.parent=0"
-      _StyleDefs(120) =   "Named:id=34:Heading"
-      _StyleDefs(121) =   ":id=34,.parent=33,.alignment=2,.valignment=2,.bgcolor=&H8000000F&"
-      _StyleDefs(122) =   ":id=34,.fgcolor=&H80000012&,.wraptext=-1"
-      _StyleDefs(123) =   "Named:id=35:Footing"
-      _StyleDefs(124) =   ":id=35,.parent=33,.valignment=2,.bgcolor=&H8000000F&,.fgcolor=&H80000012&"
-      _StyleDefs(125) =   "Named:id=36:Selected"
-      _StyleDefs(126) =   ":id=36,.parent=33,.bgcolor=&H8000000D&,.fgcolor=&H8000000E&"
-      _StyleDefs(127) =   "Named:id=37:Caption"
-      _StyleDefs(128) =   ":id=37,.parent=34,.alignment=2"
-      _StyleDefs(129) =   "Named:id=38:HighlightRow"
-      _StyleDefs(130) =   ":id=38,.parent=33,.bgcolor=&H8000000D&,.fgcolor=&H8000000E&"
-      _StyleDefs(131) =   "Named:id=39:EvenRow"
-      _StyleDefs(132) =   ":id=39,.parent=33,.bgcolor=&HFFFF00&"
-      _StyleDefs(133) =   "Named:id=40:OddRow"
-      _StyleDefs(134) =   ":id=40,.parent=33"
-      _StyleDefs(135) =   "Named:id=41:RecordSelector"
-      _StyleDefs(136) =   ":id=41,.parent=34"
-      _StyleDefs(137) =   "Named:id=42:FilterBar"
-      _StyleDefs(138) =   ":id=42,.parent=33"
+      _StyleDefs(118) =   "Splits(0).Columns(20).Style:id=118,.parent=13,.alignment=2"
+      _StyleDefs(119) =   "Splits(0).Columns(20).HeadingStyle:id=115,.parent=14"
+      _StyleDefs(120) =   "Splits(0).Columns(20).FooterStyle:id=116,.parent=15"
+      _StyleDefs(121) =   "Splits(0).Columns(20).EditorStyle:id=117,.parent=17"
+      _StyleDefs(122) =   "Named:id=33:Normal"
+      _StyleDefs(123) =   ":id=33,.parent=0"
+      _StyleDefs(124) =   "Named:id=34:Heading"
+      _StyleDefs(125) =   ":id=34,.parent=33,.alignment=2,.valignment=2,.bgcolor=&H8000000F&"
+      _StyleDefs(126) =   ":id=34,.fgcolor=&H80000012&,.wraptext=-1"
+      _StyleDefs(127) =   "Named:id=35:Footing"
+      _StyleDefs(128) =   ":id=35,.parent=33,.valignment=2,.bgcolor=&H8000000F&,.fgcolor=&H80000012&"
+      _StyleDefs(129) =   "Named:id=36:Selected"
+      _StyleDefs(130) =   ":id=36,.parent=33,.bgcolor=&H8000000D&,.fgcolor=&H8000000E&"
+      _StyleDefs(131) =   "Named:id=37:Caption"
+      _StyleDefs(132) =   ":id=37,.parent=34,.alignment=2"
+      _StyleDefs(133) =   "Named:id=38:HighlightRow"
+      _StyleDefs(134) =   ":id=38,.parent=33,.bgcolor=&H8000000D&,.fgcolor=&H8000000E&"
+      _StyleDefs(135) =   "Named:id=39:EvenRow"
+      _StyleDefs(136) =   ":id=39,.parent=33,.bgcolor=&HFFFF00&"
+      _StyleDefs(137) =   "Named:id=40:OddRow"
+      _StyleDefs(138) =   ":id=40,.parent=33"
+      _StyleDefs(139) =   "Named:id=41:RecordSelector"
+      _StyleDefs(140) =   ":id=41,.parent=34"
+      _StyleDefs(141) =   "Named:id=42:FilterBar"
+      _StyleDefs(142) =   ":id=42,.parent=33"
+   End
+   Begin MSComDlg.CommonDialog CommonDialog1 
+      Left            =   8640
+      Top             =   3240
+      _ExtentX        =   847
+      _ExtentY        =   847
+      _Version        =   393216
+   End
+   Begin MSAdodcLib.Adodc Adodc1 
+      Height          =   375
+      Left            =   420
+      Top             =   2220
+      Visible         =   0   'False
+      Width           =   1815
+      _ExtentX        =   3201
+      _ExtentY        =   661
+      ConnectMode     =   0
+      CursorLocation  =   3
+      IsolationLevel  =   -1
+      ConnectionTimeout=   15
+      CommandTimeout  =   30
+      CursorType      =   3
+      LockType        =   3
+      CommandType     =   8
+      CursorOptions   =   0
+      CacheSize       =   50
+      MaxRecords      =   0
+      BOFAction       =   0
+      EOFAction       =   0
+      ConnectStringType=   1
+      Appearance      =   1
+      BackColor       =   -2147483643
+      ForeColor       =   -2147483640
+      Orientation     =   0
+      Enabled         =   -1
+      Connect         =   ""
+      OLEDBString     =   ""
+      OLEDBFile       =   ""
+      DataSourceName  =   ""
+      OtherAttributes =   ""
+      UserName        =   ""
+      Password        =   ""
+      RecordSource    =   ""
+      Caption         =   "Adodc1"
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         Name            =   "MS Sans Serif"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      _Version        =   393216
    End
    Begin MSDataListLib.DataCombo cboLocalizar 
       Bindings        =   "TelaPlanoContas.frx":092A
@@ -1425,7 +1441,7 @@ Private Sub Botao_Fil_Click()
     TDBGrid1.SetFocus
 End Sub
 
-Private Sub Botao_Fil_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
+Private Sub Botao_Fil_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
     MdiPrincipal.BarraStatus.Panels(1).Text = "Mostra os filtros ativos da tabela"
 End Sub
 
@@ -1444,7 +1460,7 @@ Private Sub cboLocalizar_KeyUp(KeyCode As Integer, Shift As Integer)
 
 End Sub
 
-Private Sub cboLocalizar_MouseUp(Button As Integer, Shift As Integer, x As Single, y As Single)
+Private Sub cboLocalizar_MouseUp(Button As Integer, Shift As Integer, X As Single, Y As Single)
   On Error Resume Next
   If cboLocalizar.BoundText <> "" Then
     Adodc1.Recordset.Bookmark = cboLocalizar.SelectedItem
@@ -1620,7 +1636,7 @@ Private Sub CmdImprimir_Click()
   HabilitaBotoes
 End Sub
 
-Private Sub CmdImprimir_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
+Private Sub CmdImprimir_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
     MdiPrincipal.BarraStatus.Panels(1).Text = "Imprime os dados da tabela"
 End Sub
 
@@ -1653,7 +1669,7 @@ Private Sub CmdSair_Click()
   Unload Me
 End Sub
 
-Private Sub CmdSair_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
+Private Sub CmdSair_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
   MdiPrincipal.BarraStatus.Panels(1).Text = "Retorna à tela principal"
 End Sub
 
@@ -1675,7 +1691,7 @@ Private Sub CmdOrdem_Click()
   TDBGrid1.SetFocus
 End Sub
 
-Private Sub CmdOrdem_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
+Private Sub CmdOrdem_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
   MdiPrincipal.BarraStatus.Panels(1).Text = "Ordena os registros atuais da tabela"
 End Sub
 
@@ -1778,7 +1794,7 @@ RotuloErro:
   Resume Next
 End Sub
 
-Private Sub CmdExcluir_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
+Private Sub CmdExcluir_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
   If CmdInserir.Caption = "&Gravar" Then
     MdiPrincipal.BarraStatus.Panels(1).Text = "Cancela as novas informações"
   Else
@@ -1799,7 +1815,7 @@ Private Sub CmdInserir_Click()
   End If
 End Sub
 
-Private Sub CmdInserir_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
+Private Sub CmdInserir_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
   If CmdInserir.Caption = "&Gravar" Then
     MdiPrincipal.BarraStatus.Panels(1).Text = "Grava na tabela as novas informações"
   Else
@@ -1887,12 +1903,12 @@ Private Sub TDBGrid1_FetchRowStyle(ByVal Split As Integer, Bookmark As Variant, 
   End If
 End Sub
 
-Private Sub TDBGrid1_MouseUp(Button As Integer, Shift As Integer, x As Single, y As Single)
+Private Sub TDBGrid1_MouseUp(Button As Integer, Shift As Integer, X As Single, Y As Single)
     cboLocalizar.Text = ""
     If Button = 2 And CmdInserir.Caption = "&Inserir" Then  'Verifica se o botão da direita foi pressionado
         Set Formulario = TelaPlanoContas
         TelaValoresGlobais "P"
-        FunExecutaFiltro Adodc1, Formulario, x
+        FunExecutaFiltro Adodc1, Formulario, X
         TelaValoresGlobais "G"
     End If
     

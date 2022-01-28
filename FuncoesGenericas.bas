@@ -138,7 +138,7 @@ Public Function funChecaCategoria(XLT_CODESTRUT As String, _
 End Function
 
 ' Realiza a chamada do formulário de Filtro, de acordo com o tipo de dados da coluna do grid.
-Function FunExecutaFiltroUnbound(VetorCampos As Variant, Vetor As XArray, Grid As TDBGrid, XForm As Form, Posicaox As Single, XLT_SQL As String)
+Function FunExecutaFiltroUnbound(VetorCampos As Variant, Vetor As XArrayDB, Grid As TDBGrid, XForm As Form, Posicaox As Single, XLT_SQL As String)
     Dim CurCol As Integer 'Receberá o numero da coluna clicada
     
     CurCol = XForm.TDBGrid1.ColContaining(Posicaox)   'A variável "curcol" contém o numero da coluna clicada

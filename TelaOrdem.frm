@@ -1,5 +1,5 @@
 VERSION 5.00
-Object = "{0D623638-DBA2-11D1-B5DF-0060976089D0}#7.0#0"; "TDBG7.OCX"
+Object = "{0D623638-DBA2-11D1-B5DF-0060976089D0}#7.0#0"; "tdbg7.ocx"
 Begin VB.Form TelaOrdem 
    BorderStyle     =   3  'Fixed Dialog
    Caption         =   "Classificação da Tabela"
@@ -108,25 +108,25 @@ Begin VB.Form TelaOrdem
       Splits(0)._ColumnProps(2)=   "Column(0).DividerColor=0"
       Splits(0)._ColumnProps(3)=   "Column(0)._WidthInPix=4180"
       Splits(0)._ColumnProps(4)=   "Column(0)._EditAlways=0"
-      Splits(0)._ColumnProps(5)=   "Column(0)._ColStyle=1048848"
+      Splits(0)._ColumnProps(5)=   "Column(0)._ColStyle=65808"
       Splits(0)._ColumnProps(6)=   "Column(0).Order=1"
       Splits(0)._ColumnProps(7)=   "Column(1).Width=2196"
       Splits(0)._ColumnProps(8)=   "Column(1).DividerColor=0"
       Splits(0)._ColumnProps(9)=   "Column(1)._WidthInPix=2090"
       Splits(0)._ColumnProps(10)=   "Column(1)._EditAlways=0"
-      Splits(0)._ColumnProps(11)=   "Column(1)._ColStyle=1049120"
+      Splits(0)._ColumnProps(11)=   "Column(1)._ColStyle=66080"
       Splits(0)._ColumnProps(12)=   "Column(1).Order=2"
       Splits(0)._ColumnProps(13)=   "Column(1)._MinWidth=90965184"
       Splits(0)._ColumnProps(14)=   "Column(2).Width=3307"
       Splits(0)._ColumnProps(15)=   "Column(2).DividerColor=0"
       Splits(0)._ColumnProps(16)=   "Column(2)._WidthInPix=3201"
       Splits(0)._ColumnProps(17)=   "Column(2)._EditAlways=0"
-      Splits(0)._ColumnProps(18)=   "Column(2)._ColStyle=1048848"
+      Splits(0)._ColumnProps(18)=   "Column(2)._ColStyle=65808"
       Splits(0)._ColumnProps(19)=   "Column(2).Visible=0"
       Splits(0)._ColumnProps(20)=   "Column(2).Order=3"
       Splits(0)._ColumnProps(21)=   "Column(2)._MinWidth=90964992"
       Splits.Count    =   1
-      PrintInfos(0)._StateFlags=   0
+      PrintInfos(0)._StateFlags=   3
       PrintInfos(0).Name=   "piInternal 0"
       PrintInfos(0).PageHeaderFont=   "Size=8.25,Charset=0,Weight=700,Underline=0,Italic=0,Strikethrough=0,Name=MS Sans Serif"
       PrintInfos(0).PageFooterFont=   "Size=8.25,Charset=0,Weight=700,Underline=0,Italic=0,Strikethrough=0,Name=MS Sans Serif"
@@ -222,7 +222,8 @@ Dim OrdemAux() As Integer
 Dim ConTelaOrdemAux As Integer
 Dim CurLin As Integer
 Dim Form_ativ As String
-Dim x As New XArray
+' Dim x As New XArray - Alterado em 27/11/2021 p/Paulo Garcia - a versão TrueDbGrid 7.0 utiliza XArrayDB
+Dim x As New XArrayDB
 Private Sub Arruma_Ordem()
     
     Dim row As Integer
@@ -267,18 +268,18 @@ Private Sub Cria_Ordem()
                 
                 Cont = Cont + 1
                 Ordens(Cont) = a + 1
-                If Formulario.TDBGrid1.Columns.Item(x(a, 2)).DataField = "CodDocumento" Then
+                If Formulario.TDBGrid1.Columns.item(x(a, 2)).DataField = "CodDocumento" Then
                     xcampo = "Documentos.CodDocumento"
-                ElseIf Formulario.TDBGrid1.Columns.Item(x(a, 2)).DataField = "CodGRD" Then
+                ElseIf Formulario.TDBGrid1.Columns.item(x(a, 2)).DataField = "CodGRD" Then
                     xcampo = "GRD.CodGRD"
-                ElseIf Formulario.TDBGrid1.Columns.Item(x(a, 2)).DataField = "CodArea" Then
+                ElseIf Formulario.TDBGrid1.Columns.item(x(a, 2)).DataField = "CodArea" Then
                     xcampo = "Documentos.CodArea"
                 Else
-                    xcampo = Formulario.TDBGrid1.Columns.Item(x(a, 2)).DataField
+                    xcampo = Formulario.TDBGrid1.Columns.item(x(a, 2)).DataField
                 End If
                 Ordem = Ordem + xcampo + ","
                 If b = 1 Then
-                    xLocalDescricao = Formulario.TDBGrid1.Columns.Item(x(a, 2)).Caption
+                    xLocalDescricao = Formulario.TDBGrid1.Columns.item(x(a, 2)).Caption
                     xLocalCampo = xcampo
                 End If
                 Exit For
@@ -295,14 +296,14 @@ Private Sub Cria_Ordem()
     End If
 
 End Sub
-Function Val_Col(row As Long, Col As Integer, Indice As Long) As Variant
+Function Val_Col(row As Long, Col As Integer, indice As Long) As Variant
     
     If Col = 0 Then
-        Val_Col = Formulario.TDBGrid1.Columns.Item(row).Caption
+        Val_Col = Formulario.TDBGrid1.Columns.item(row).Caption
     ElseIf Col = 1 Then
      
-        If OrdemAux(Indice) <> 0 Then
-            Val_Col = Format$(OrdemAux(Indice), "00")
+        If OrdemAux(indice) <> 0 Then
+            Val_Col = Format$(OrdemAux(indice), "00")
         End If
     Else
         Val_Col = row
@@ -381,17 +382,23 @@ Private Sub Botao_Lim_Click()
 
 End Sub
 Private Sub Form_Load()
-    Dim MaxRows As Integer
+    Dim MaxRows As Long     ' Integer
     Dim a As Long
     
     ' Allocate space for rows and columns
     
     MaxRows = Formulario.TDBGrid1.Columns.Count
     For a = 0 To Formulario.TDBGrid1.Columns.Count - 1
-        If Not Formulario.TDBGrid1.Columns.Item(a).Visible Then
+        If Not Formulario.TDBGrid1.Columns.item(a).Visible Then
             MaxRows = MaxRows - 1
         End If
     Next
+    
+    ' alterado em 27/11/2021 para evitar possível estouro de campo
+    If MaxRows < 1 Then
+        MaxRows = 1
+    End If
+        
     x.ReDim 0, MaxRows - 1, 0, 2
 
     ConTelaOrdemAux = ConTelaOrdem
@@ -412,7 +419,7 @@ Private Sub Form_Load()
     row = 0
     
     For a = 0 To Formulario.TDBGrid1.Columns.Count - 1
-        If Formulario.TDBGrid1.Columns.Item(a).Visible Then
+        If Formulario.TDBGrid1.Columns.item(a).Visible Then
             x(row, 0) = Val_Col(a, 0, row)
             x(row, 1) = Val_Col(a, 1, row)
             x(row, 2) = Val_Col(a, 2, row)

@@ -481,7 +481,7 @@ Attribute VB_Exposed = False
 Option Explicit
 
 Dim XInsereDescAcresc As String
-Dim Vetor1 As New XArray
+Dim Vetor1 As New XArrayDB
 Dim xcod As String
 Dim xcont As Integer
 
@@ -583,7 +583,7 @@ Private Sub CmdConfirmaDesconto_Click()
             XGM_MATRIZLOG(2, 1) = TxtValor.Text
             XGM_MATRIZLOG(3, 0) = "Tipo" 'Campo fatura da duplicata.
             XGM_MATRIZLOG(3, 1) = XTipo
-            Call subRegistraLog("TelaDuplicatas", "1", funCriaDescricaoLog(XGM_MATRIZLOG, CADASTRAR, IMPOSTO))
+            Call subRegistraLog("TelaDuplicatas", "1", funCriaDescricaoLog(XGM_MATRIZLOG, CADASTRAR, Imposto))
             '****************FIM***********************
         ElseIf PanDescAcresc.Tag = "A" Then
         
@@ -601,7 +601,7 @@ Private Sub CmdConfirmaDesconto_Click()
             XGM_MATRIZLOG(3, 0) = "Tipo" 'Campo fatura da duplicata.
             XGM_MATRIZLOG(3, 1) = TDBGrid1.Columns("tipo").Text
             XGM_MATRIZLOG(3, 2) = XTipo
-            Call subRegistraLog("TelaDuplicatas", "1", funCriaDescricaoLog(XGM_MATRIZLOG, ALTERAR, IMPOSTO))
+            Call subRegistraLog("TelaDuplicatas", "1", funCriaDescricaoLog(XGM_MATRIZLOG, ALTERAR, Imposto))
              '****************FIM***********************
             
             TDBGrid1.Columns("codigo").Text = CboDescAcresc.BoundText
@@ -634,7 +634,7 @@ Private Sub CmdConfirmaDesconto_Click()
                 XGM_MATRIZLOG(2, 1) = TxtValor.Text
                 XGM_MATRIZLOG(3, 0) = "Tipo" 'Campo fatura da duplicata.
                 XGM_MATRIZLOG(3, 1) = XTipo
-                Call subRegistraLog("TelaDuplicatas", "1", funCriaDescricaoLog(XGM_MATRIZLOG, CADASTRAR, IMPOSTO))
+                Call subRegistraLog("TelaDuplicatas", "1", funCriaDescricaoLog(XGM_MATRIZLOG, CADASTRAR, Imposto))
                 '****************FIM***********************
             ElseIf PanDescAcresc.Tag = "A" Then
                     
@@ -652,7 +652,7 @@ Private Sub CmdConfirmaDesconto_Click()
                 XGM_MATRIZLOG(3, 0) = "Tipo" 'Campo fatura da duplicata.
                 XGM_MATRIZLOG(3, 1) = TDBGrid1.Columns("tipo").Text
                 XGM_MATRIZLOG(3, 2) = XTipo
-                Call subRegistraLog("TelaDuplicatas", "1", funCriaDescricaoLog(XGM_MATRIZLOG, ALTERAR, IMPOSTO))
+                Call subRegistraLog("TelaDuplicatas", "1", funCriaDescricaoLog(XGM_MATRIZLOG, ALTERAR, Imposto))
                  '****************FIM***********************
                 
                 TDBGrid1.Columns("codigo").Text = CboDescAcresc.BoundText
@@ -704,7 +704,7 @@ RotuloErro:
     Resume Next
 End Sub
     
-Private Sub CmdGravar_Click()
+Private Sub cmdGravar_Click()
     On Error GoTo TrataErro
     
     If XInsereDescAcresc = "A" Then
