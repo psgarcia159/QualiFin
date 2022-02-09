@@ -333,7 +333,7 @@ Begin VB.Form FrmExpDIRF
             _ExtentY        =   556
             _Version        =   393216
             CustomFormat    =   "yyyy"
-            Format          =   82771971
+            Format          =   36896771
             CurrentDate     =   38393.4142476852
          End
          Begin VB.Label LblAno 
@@ -367,7 +367,7 @@ Begin VB.Form FrmExpDIRF
          _Version        =   393216
          Enabled         =   0   'False
          DateIsNull      =   -1  'True
-         Format          =   82771969
+         Format          =   36896769
          CurrentDate     =   37460
       End
       Begin VB.Label lblNaturezaDeclarante 
@@ -534,13 +534,14 @@ Private Sub CmdExportar_Click()
     '"Q84FV63" & "|" Layout 2018
     '"T17BS45" & "|" Layout 2019
     '"AT65HD8" & "|" Layout 2020
+    '"XJFSFHB" & "|" Layout 2022'
     XLT_TEXTO = _
         "Dirf" & "|" & _
         Trim(Year(dtpInicio) + 1) & "|" & _
         Trim(Year(dtpInicio.Value)) & "|" & _
         XLT_TIPODECLARACAO & "|" & _
         XLT_RECIBOORIGINAL & "|" & _
-        "AT65HD8" & "|"
+        "XJFSFHB" & "|"
     Print #1, funTiraAcentoDirf(XLT_TEXTO, True)
     '24.1 Registro de informação da declaração (identificador Dirf) - FIM
     
@@ -558,7 +559,7 @@ Private Sub CmdExportar_Click()
         Left(TxtEmail.Text, 50) & "|"
 
     Print #1, funTiraAcentoDirf(XLT_TEXTO, True)
-    '24.2 Registro do Responsável pelo preenchimento (identificador RESPO) - FIM
+    '24.2 Registro do Responsável pelo preenchimento (idenvitificador RESPO) - FIM
     
     
     '24.4 Registro de informação do declarante pessoa jurídica (identificador DECPJ) - INICIO
