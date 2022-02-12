@@ -134,7 +134,7 @@ Begin VB.Form TelaImpostos
       BackColor       =   14737632
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "MS Sans Serif"
-         Size            =   9.75
+         Size            =   9.74
          Charset         =   0
          Weight          =   700
          Underline       =   0   'False
@@ -1219,7 +1219,7 @@ Private Sub Botao_Fil_Click()
 
 End Sub
 
-Private Sub Botao_Fil_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
+Private Sub Botao_Fil_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
     MdiPrincipal.BarraStatus.Panels(1).Text = "Mostra os filtros ativos da tabela"
 End Sub
 
@@ -1237,7 +1237,7 @@ Private Sub cboLocalizar_KeyUp(KeyCode As Integer, Shift As Integer)
 End Sub
 
 
-Private Sub cboLocalizar_MouseUp(Button As Integer, Shift As Integer, x As Single, y As Single)
+Private Sub cboLocalizar_MouseUp(Button As Integer, Shift As Integer, X As Single, Y As Single)
     If cboLocalizar.BoundText <> "" Then
         Adodc1.Recordset.Bookmark = cboLocalizar.SelectedItem
     End If
@@ -1584,7 +1584,7 @@ Function funChecarCampos() As Boolean
 End Function
 
 
-Private Sub CmdImprimir_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
+Private Sub CmdImprimir_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
     MdiPrincipal.BarraStatus.Panels(1).Text = "Imprime os dados da tabela"
 End Sub
 Private Sub CmdSair_Click()
@@ -1594,7 +1594,7 @@ Private Sub CmdSair_Click()
     Unload Me
 End Sub
 
-Private Sub CmdSair_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
+Private Sub CmdSair_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
     MdiPrincipal.BarraStatus.Panels(1).Text = "Retorna à tela principal"
 End Sub
 Private Sub CmdOrdem_Click()
@@ -1614,7 +1614,7 @@ Private Sub CmdOrdem_Click()
     
 End Sub
 
-Private Sub CmdOrdem_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
+Private Sub CmdOrdem_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
     MdiPrincipal.BarraStatus.Panels(1).Text = "Ordena os registros atuais da tabela"
 End Sub
 
@@ -1728,7 +1728,7 @@ RotuloErro:
     Resume Next
 End Sub
 
-Private Sub CmdExcluir_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
+Private Sub CmdExcluir_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
     If CmdInserir.Caption = "&Gravar" Then
        MdiPrincipal.BarraStatus.Panels(1).Text = "Cancela as novas informações"
     Else
@@ -1753,7 +1753,7 @@ Private Sub CmdInserir_Click()
     TDBGrid1.Enabled = False
     TxtDescricao.SetFocus
 End Sub
-Private Sub CmdInserir_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
+Private Sub CmdInserir_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
     If CmdInserir.Caption = "&Gravar" Then
        MdiPrincipal.BarraStatus.Panels(1).Text = "Grava na tabela as novas informações"
     Else
@@ -1766,13 +1766,13 @@ Private Sub TDBGrid1_DblClick()
     End If
 End Sub
 
-Private Sub TDBGrid1_MouseUp(Button As Integer, Shift As Integer, x As Single, y As Single)
+Private Sub TDBGrid1_MouseUp(Button As Integer, Shift As Integer, X As Single, Y As Single)
     cboLocalizar.Text = ""
     If Button = 2 Then  'Verifica se o botão da direita foi pressionado
         Set Formulario = TelaImpostos
         filtra_especial = False
         subTelaValoresGlobais "P"
-        FunExecutaFiltro Adodc1, Formulario, x
+        FunExecutaFiltro Adodc1, Formulario, X
         subTelaValoresGlobais "G"
     End If
     
