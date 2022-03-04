@@ -1,5 +1,5 @@
 -- USE [admfin_qualidados_prod]
-GO
+-- GO
 
 SET ANSI_NULLS ON
 GO
@@ -12,7 +12,7 @@ GO
 -- CREATION DATE: 03/03/2020 
 -- DESCRIPTION 	: Exportação dos Lançamentos Contabéis para o Domínio  
 -- TEST   		: EXEC pr_sel_FINExpFinDominioRateio2 338089, '1234567'
--- OBS.			: Alterado em 23/02/2022 por Paulo Garcia <paulo@interativabr.com
+-- OBS.			: Alterado em 23/02/2022 por Paulo Garcia <paulo@interativabr.com>
 --				  Inclusão de parâmetro para seleção por contas contábeis além da NF, para rateio p/conta
 -- ======================================================================================================  
 CREATE OR ALTER PROCEDURE [dbo].[pr_sel_FINExpFinDominioRateio2]  

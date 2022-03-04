@@ -1,5 +1,5 @@
 -- USE [admfin_qualidados_prod]
-GO
+-- GO
 
 /****** Object:  View [dbo].[ConsFINExpFinDominioRateio]    Script Date: 12/01/2022 09:46:23 ******/
 SET ANSI_NULLS ON

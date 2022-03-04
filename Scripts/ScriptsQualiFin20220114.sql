@@ -21,7 +21,7 @@
 			  ordem desejada
 
 			- Se os scripts não contiverem "GO" ao seu final, adicionar "GO" após
-			  a linha co :r <script> (ver exemplo abaixo)
+			  a linha com :r <script> (ver exemplo abaixo)
 			  
 			- Nos scripts a serem executados, remover ou comentar a linha USE ...
 
