@@ -481,7 +481,7 @@ Attribute VB_Exposed = False
 Option Explicit
 
 Dim XInsereDescAcresc As String
-Dim Vetor1 As New XArrayDB
+Dim Vetor1 As New XArray
 Dim xcod As String
 Dim xcont As Integer
 

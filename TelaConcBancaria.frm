@@ -113,7 +113,7 @@ Begin VB.Form TelaConcBancaria
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   153616385
+            Format          =   89522177
             CurrentDate     =   37455
          End
          Begin MSComCtl2.DTPicker DtpFim 
@@ -127,7 +127,7 @@ Begin VB.Form TelaConcBancaria
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   153616385
+            Format          =   89522177
             CurrentDate     =   37455
          End
          Begin VB.Label Lblinicio 
@@ -733,7 +733,7 @@ Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 
-Dim Vetor1 As New XArrayDB
+Dim Vetor1 As New XArray
 
 Dim CarregouGrid As Boolean 'Indica se o grid já foi carregado ou não
 Dim vazio As Boolean 'Verifica se o vetor está vazio
@@ -808,13 +808,13 @@ Private Sub subHabilitaBotoes()
         SN = True
     End If
     'Objetivo: Habilita os Botões da Tela
-    CmdGravar.Enabled = SN
+    cmdGravar.Enabled = SN
 End Sub
 
 Private Sub CboCCorrente_Change()
     If CboCCorrente.Text <> "" Then
         DatContaCorrente.Recordset.Bookmark = CboCCorrente.SelectedItem
-        CmdPesquisar.Enabled = True
+        cmdPesquisar.Enabled = True
         TxtCCorrente.Text = CboCCorrente.BoundText
     End If
 End Sub
@@ -898,7 +898,7 @@ Private Sub Santander(Banco As String, Agencia As String, Conta As String)
 End Sub
 
 Private Sub BancoBrasil(Banco As String, Agencia As String, Conta As String)
-        Dim XLV_DADOS As New XArrayDB
+        Dim XLV_DADOS As New XArray
         
         Const ARQUIVO_Agencia As Integer = 0
         Const ARQUIVO_ContaCorrente As Integer = 1
@@ -975,7 +975,7 @@ End Sub
 
 
 Private Sub Bradesco(Banco As String, Agencia As String, Conta As String)
-        Dim XLV_DADOS As New XArrayDB
+        Dim XLV_DADOS As New XArray
         Dim XLT_BANCO As String
         Dim XLT_AGENCIA As String
         Dim XLT_CONTACORRENTE As String
@@ -1295,7 +1295,7 @@ Private Sub CmdPesquisar_Click()
         
     If Vetor1(0, 0) = Empty Then
        vazio = True
-       CmdGravar.Enabled = False
+       cmdGravar.Enabled = False
        CmdSair.Enabled = True
     Else
         vazio = False
@@ -1321,7 +1321,7 @@ Private Sub CmdPesquisar_Click()
     End If
     
     CarregouGrid = True
-    CmdPesquisar.Enabled = False
+    cmdPesquisar.Enabled = False
     
     Dim XLO_RS As ADODB.Recordset
      Dim XLT_BANCO As String
@@ -1357,23 +1357,23 @@ Private Sub CmdSair_Click()
 End Sub
 
 Private Sub DtpFim_Change()
-    CmdPesquisar.Enabled = True
+    cmdPesquisar.Enabled = True
 End Sub
 
 Private Sub dtpInicio_Change()
-    CmdPesquisar.Enabled = True
+    cmdPesquisar.Enabled = True
 End Sub
 
 Private Sub OptAmbos_Click()
-    CmdPesquisar.Enabled = True
+    cmdPesquisar.Enabled = True
 End Sub
 
 Private Sub OptConciliado_Click()
-    CmdPesquisar.Enabled = True
+    cmdPesquisar.Enabled = True
 End Sub
 
 Private Sub OptNaoConciliado_Click()
-    CmdPesquisar.Enabled = True
+    cmdPesquisar.Enabled = True
 End Sub
 
 Private Sub TDBGrid1_FetchCellStyle(ByVal Condition As Integer, ByVal Split As Integer, Bookmark As Variant, ByVal Col As Integer, ByVal CellStyle As TrueDBGrid70.StyleDisp)
@@ -1401,7 +1401,7 @@ Private Sub TDBGrid1_FetchRowStyle(ByVal Split As Integer, Bookmark As Variant, 
     End If
 End Sub
 
-Private Sub TDBGrid1_MouseUp(Button As Integer, Shift As Integer, x As Single, y As Single)
+Private Sub TDBGrid1_MouseUp(Button As Integer, Shift As Integer, X As Single, Y As Single)
     If Button = 2 Then   'Verifica se o botão da direita foi pressionado
         MsgBox "Esta tela não pode ser filtrada."
     End If
@@ -1434,7 +1434,7 @@ Private Sub Form_Load()
     Else
         subConectarControleDadosNV DatContaCorrente, "SELECT * FROM ConsGENCCcombo where empr_cd_empresa=" & PCodEmpresa & " AND coco_tx_status = 'A' ORDER BY coco_tx_Descricao", Estatico
     End If
-    CmdGravar.Enabled = False
+    cmdGravar.Enabled = False
     NovaConciliacao = False
     vazio = True
 End Sub

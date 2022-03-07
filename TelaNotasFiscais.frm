@@ -69,7 +69,7 @@ Begin VB.Form TelaNotasFiscais
          _ExtentY        =   556
          _Version        =   393216
          DateIsNull      =   -1  'True
-         Format          =   154271745
+         Format          =   88997889
          CurrentDate     =   37460
       End
       Begin VB.CommandButton cmdConfirmarCancelamento 
@@ -341,7 +341,7 @@ Begin VB.Form TelaNotasFiscais
          _ExtentY        =   556
          _Version        =   393216
          DateIsNull      =   -1  'True
-         Format          =   98697217
+         Format          =   88997889
          CurrentDate     =   37460
       End
       Begin MSAdodcLib.Adodc DatTipoDoc 
@@ -2206,7 +2206,7 @@ Attribute VB_Exposed = False
 Option Explicit
 
 'Variáveis para viabilizar utilização dos grids unbound
-Dim Vetor3 As New XArrayDB
+Dim Vetor3 As New XArray
 Dim XPcr As String  'Armazena o pcr digitado na distribuicao
 Dim xcc As String   'Armazena a conta contábil digitada na distribuicao
 Dim XDistribuicao As String 'Armazena o tipo de operação (A:alteração, I: inserção)do grid que será executada
@@ -2331,35 +2331,35 @@ Function FunVerificacoes() As Boolean
     
 End Function
 
-Function ExisteDistribuicao(Numchaves As Byte, coluna As Variant, VALOR As Variant, Vetor As XArrayDB, Grid As TDBGrid) As Boolean
+Function ExisteDistribuicao(Numchaves As Byte, coluna As Variant, VALOR As Variant, Vetor As XArray, Grid As TDBGrid) As Boolean
     Dim Cont As Integer, Achou As Boolean
-    Dim x As Integer, y As Integer
+    Dim X As Integer, Y As Integer
     
     'Verifica se o registro está cadastrado no vetor
     
     ExisteDistribuicao = False
     
-    While x <= Vetor.UpperBound(1)
-        If Vetor(x, coluna(0)) = CStr(VALOR(0)) Then
+    While X <= Vetor.UpperBound(1)
+        If Vetor(X, coluna(0)) = CStr(VALOR(0)) Then
             If Numchaves = 1 Then
                 ExisteDistribuicao = True
-                x = Vetor.UpperBound(1)
+                X = Vetor.UpperBound(1)
             Else
                 Achou = True
-                y = 1
-                While Achou And y <= Numchaves - 1
-                    If Vetor(x, coluna(y)) <> CStr(VALOR(y)) Then
+                Y = 1
+                While Achou And Y <= Numchaves - 1
+                    If Vetor(X, coluna(Y)) <> CStr(VALOR(Y)) Then
                         Achou = False
                     End If
-                    y = y + 1
+                    Y = Y + 1
                 Wend
                 If Achou Then
                     ExisteDistribuicao = True
-                    x = Vetor.UpperBound(1)
+                    X = Vetor.UpperBound(1)
                 End If
             End If
         End If
-        x = x + 1
+        X = X + 1
     Wend
 End Function
 
@@ -3095,7 +3095,7 @@ End Sub
 Private Sub CboHistorico_Change()
     If CboHistorico.Text <> "" And Not IsNull(CboHistorico.SelectedItem) Then
         DatHistorico.Recordset.Bookmark = CboHistorico.SelectedItem
-        TxtHistorico.Text = CboHistorico.BoundText
+        txtHistorico.Text = CboHistorico.BoundText
     End If
 End Sub
 
@@ -3126,7 +3126,7 @@ Private Sub cboLocalizar_KeyUp(KeyCode As Integer, Shift As Integer)
 '    End If
 End Sub
 
-Private Sub cboLocalizar_MouseUp(Button As Integer, Shift As Integer, x As Single, y As Single)
+Private Sub cboLocalizar_MouseUp(Button As Integer, Shift As Integer, X As Single, Y As Single)
 '    If cboLocalizar.BoundText <> "" Then
 '        Adodc1.Recordset.Bookmark = cboLocalizar.SelectedItem
 '    End If
@@ -4116,7 +4116,7 @@ Private Sub CmdEstorno_Click()
 
             TxtCodTipoDoc.Text = Adodc1.Recordset.Fields("tido_cd_tipodoc")
             CboTipoDoc.BoundText = Adodc1.Recordset.Fields("tido_cd_tipodoc")
-            TxtHistorico.Text = ""
+            txtHistorico.Text = ""
             CboHistorico.Text = Adodc1.Recordset.Fields("nofi_tx_historico")
             
             subConectarControleDadosNV DatTipoDoc, "SELECT * FROM Tipodocumentos WHERE ((tido_tx_sigla IS NULL) or tido_tx_sigla='RA' or tido_tx_sigla='NF' or tido_tx_sigla='NFCF' or tido_tx_sigla='NFF' or tido_tx_sigla='NFS'  or tido_tx_sigla='NFFS') ORDER BY tido_tx_descricao", Estatico
@@ -4126,7 +4126,7 @@ Private Sub CmdEstorno_Click()
                 subConectarControleDadosNV DatHistorico, "SELECT * FROM Historicos WHERE hist_tx_Tipo = 'D' ORDER BY hist_tx_descricao", Estatico
             End If
                         
-            TxtHistorico.Enabled = False
+            txtHistorico.Enabled = False
             CboHistorico.Enabled = False
             Mskconta.Enabled = False
             CboPlanoContas.Enabled = False
@@ -4146,7 +4146,7 @@ Private Sub CmdEstorno_Click()
         'PREPARA INSERÇÃO DO ESTORNO FINANCEIRO
         XLT_ESTORNO = "I" 'Inserir
         
-        TxtHistorico.Enabled = True
+        txtHistorico.Enabled = True
         CboHistorico.Enabled = True
         Mskconta.Enabled = True
         CboPlanoContas.Enabled = True
@@ -4155,7 +4155,7 @@ Private Sub CmdEstorno_Click()
             
         TxtCodTipoDoc.Text = ""
         CboTipoDoc.Text = ""
-        TxtHistorico.Text = ""
+        txtHistorico.Text = ""
         CboHistorico.Text = "ESTORNO DOC: " & Adodc1.Recordset.Fields("NOFI_NR_DOCUMENTO") & " - " & Adodc1.Recordset.Fields("FOCL_TX_FANTASIA")
         Mskconta.Text = ""
         CboPlanoContas.Text = ""
@@ -4231,7 +4231,7 @@ Private Sub CmdEstornoANTIGO_Click()
         'PREPARA INSERÇÃO DO ESTORNO FINANCEIRO
         TxtCodTipoDoc.Text = ""
         CboTipoDoc.Text = ""
-        TxtHistorico.Text = ""
+        txtHistorico.Text = ""
         CboHistorico.Text = "ESTORNO DOC: " & Adodc1.Recordset.Fields("NOFI_NR_DOCUMENTO") & " - " & Adodc1.Recordset.Fields("FOCL_TX_FANTASIA")
         Mskconta.Text = ""
         CboPlanoContas.Text = ""
@@ -4863,7 +4863,7 @@ Private Sub CmdProcPagto_Click()
   Dim NumFat As Long
   Dim ResProc As Object
   Dim XFatura As Long
-  Dim Qtd As Integer, x As Integer
+  Dim Qtd As Integer, X As Integer
   Dim XDtVenc As String, Xvalor As String
   Dim Xhistorico As String, Sql As String
   Dim XL0_RSSUBRELATORIO As ADODB.Recordset
@@ -4914,7 +4914,7 @@ Private Sub CmdProcPagto_Click()
   'Inserção dos Registros de Duplicatas
   Sql = "SELECT * FROM ConsFINProcPagto WHERE nofi_nr_fatura = " & NumFat & " order by dupl_nr_duplicata"
   SubQOpenRecordset ResProc, Sql, Estatico
-  x = 1
+  X = 1
   Qtd = ResProc.RecordCount
   Do While Not ResProc.EOF
     '    If Adodc1.Recordset.Fields("nofi_tx_tipofatura") <> "3" Then
@@ -4926,9 +4926,9 @@ Private Sub CmdProcPagto_Click()
     Xhistorico = ResProc!Historico
     Xvalor = ResProc!dupl_vl_valor
     Sql = "INSERT INTO ProcPagto_Temp (prte_cd_Controle, prte_tx_descricao,prte_vl_valor,nofi_nr_fatura,prte_nr_parcela, prte_nr_chamado) " _
-        & "Values('" & XControle & "','" & FunTrataString(Xhistorico) & "'," & FunTrataFloat(Xvalor) & "," & XFatura & "," & x & ",'" & FunTrataString(NumChamado) & "')"
+        & "Values('" & XControle & "','" & FunTrataString(Xhistorico) & "'," & FunTrataFloat(Xvalor) & "," & XFatura & "," & X & ",'" & FunTrataString(NumChamado) & "')"
     Conexao.Execute Sql
-    x = x + 1
+    X = X + 1
     XDtVenc = ResProc!dupl_dt_vencimento
     XLT_PARCELA = ResProc!dupl_nr_duplicata
     ResProc.MoveNext
@@ -5463,7 +5463,7 @@ Private Sub TDBGrid1_DblClick()
 CmdAlterar_Click
 End Sub
 
-Private Sub TDBGrid1_MouseUp(Button As Integer, Shift As Integer, x As Single, y As Single)
+Private Sub TDBGrid1_MouseUp(Button As Integer, Shift As Integer, X As Single, Y As Single)
     cboLocalizar.Text = ""
     Dim Cont As Integer
     Dim SomaTotal As Integer
@@ -5476,7 +5476,7 @@ Private Sub TDBGrid1_MouseUp(Button As Integer, Shift As Integer, x As Single, y
     If Button = 2 And CmdInserir.Caption = "&Inserir" Then  'Verifica se o botão da direita foi pressionado
         Set Formulario = TelaNotasFiscais
         subTelaValoresGlobais "P"
-        FunExecutaFiltro Adodc1, Formulario, x
+        FunExecutaFiltro Adodc1, Formulario, X
         subTelaValoresGlobais "G"
     End If
     
@@ -5713,15 +5713,15 @@ Private Sub TxtCodTipoDoc_LostFocus()
 End Sub
 
 Private Sub TxtHistorico_GotFocus()
-    Call subSelecionaTXT(TxtHistorico)
+    Call subSelecionaTXT(txtHistorico)
 End Sub
 
 Private Sub TxtHistorico_LostFocus()
-    If TxtHistorico.Text <> "" Then
-        CboHistorico.BoundText = TxtHistorico.Text
+    If txtHistorico.Text <> "" Then
+        CboHistorico.BoundText = txtHistorico.Text
         If CboHistorico.Text = "" Then
             MsgBox "Não existe Histórico com este código.", vbCritical + vbOKOnly, "ATENÇÃO"
-            TxtHistorico.SetFocus
+            txtHistorico.SetFocus
         End If
     End If
 End Sub

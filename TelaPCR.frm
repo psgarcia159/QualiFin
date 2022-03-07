@@ -805,7 +805,7 @@ Begin VB.Form TelaPCR
          _Version        =   393216
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
-         Format          =   135725057
+         Format          =   88670209
          CurrentDate     =   40827
       End
       Begin MSAdodcLib.Adodc DatGestor 
@@ -2323,8 +2323,8 @@ Dim FRM_XInserir As String        'Flag para identificar se entrou na rotina par
 Dim FRM_XOrigem As String         'Identifica a origem (que formulario) chamou o formulário ativo
 Dim FRM_SQLAtivo As String        'Atualizar o SQL Ativo após modificações de filtro e ordem
 
-Dim XFV_CONTASCONTABEISDISPONIVEIS As XArrayDB
-Dim XFV_CONTASCONTABEISVINCULADAS As XArrayDB
+Dim XFV_CONTASCONTABEISDISPONIVEIS As XArray
+Dim XFV_CONTASCONTABEISVINCULADAS As XArray
 Dim FRM_OrigemEvento As String  'Identifica se a origem é do cmdInativar
 
 
@@ -2457,7 +2457,7 @@ Private Sub Botao_Fil_Click()
     
     TDBGrid1.SetFocus
 End Sub
-Private Sub Botao_Fil_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
+Private Sub Botao_Fil_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
     MdiPrincipal.BarraStatus.Panels(1).Text = "Mostra os filtros ativos da tabela"
 End Sub
 
@@ -2473,7 +2473,7 @@ Private Sub cboLocalizar_KeyUp(KeyCode As Integer, Shift As Integer)
     End If
 
 End Sub
-Private Sub cboLocalizar_MouseUp(Button As Integer, Shift As Integer, x As Single, y As Single)
+Private Sub cboLocalizar_MouseUp(Button As Integer, Shift As Integer, X As Single, Y As Single)
     If cboLocalizar.BoundText <> "" Then
         Adodc1.Recordset.Bookmark = cboLocalizar.SelectedItem
     End If
@@ -2870,7 +2870,7 @@ Private Sub CmdConfirmar_Click()
     Dim XLT_STATUSCR        As String
     Dim VLT_MSKPADRAO()     As String
     Dim VLT_MSKDIGITADA()   As String
-    Dim x                   As Integer 'sjs
+    Dim X                   As Integer 'sjs
     Dim XLT_CLASS_EMPROBRA  As String * 1 'Declarada em 05/06/08 - Patrícia
     Dim XLO_CONTRATO As New ADODB.Recordset 'Verifica se existem contratos (criados no módulo QualiCapi) utilizando o centro de custo. Se existir, o centro de custo não poderá ser desativado. 18/02/09 - Patrícia.
   
@@ -2890,9 +2890,9 @@ Private Sub CmdConfirmar_Click()
     VLT_MSKPADRAO() = Split(pPCRmascara, ".")
     VLT_MSKDIGITADA() = Split(Me.MskPcr, ".")
     
-    For x = LBound(VLT_MSKPADRAO) To UBound(VLT_MSKPADRAO)
-        If Trim(VLT_MSKDIGITADA(x)) <> "" Then
-            If Len(VLT_MSKPADRAO(x)) <> Len(Trim(VLT_MSKDIGITADA(x))) Then
+    For X = LBound(VLT_MSKPADRAO) To UBound(VLT_MSKPADRAO)
+        If Trim(VLT_MSKDIGITADA(X)) <> "" Then
+            If Len(VLT_MSKPADRAO(X)) <> Len(Trim(VLT_MSKDIGITADA(X))) Then
                  MsgBox "Máscara Inválida!", vbCritical + vbOKOnly, "ATENÇÃO"
                  Me.MousePointer = vbDefault
                  Exit Sub
@@ -3504,7 +3504,7 @@ Private Sub CmdImprimir_Click()
 '    Printer.EndDoc
 '    TelaPCR.MousePointer = vbDefault
 End Sub
-Private Sub CmdImprimir_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
+Private Sub CmdImprimir_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
     MdiPrincipal.BarraStatus.Panels(1).Text = "Imprime os dados da tabela"
 End Sub
 
@@ -3569,7 +3569,7 @@ Private Sub CmdSair_Click()
     MdiPrincipal.MousePointer = vbDefault
     Unload Me
 End Sub
-Private Sub CmdSair_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
+Private Sub CmdSair_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
     MdiPrincipal.BarraStatus.Panels(1).Text = "Retorna à tela principal"
 End Sub
 Private Sub CmdOrdem_Click()
@@ -3593,7 +3593,7 @@ Private Sub CmdOrdem_Click()
     TDBGrid1.SetFocus
     
 End Sub
-Private Sub CmdOrdem_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
+Private Sub CmdOrdem_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
     MdiPrincipal.BarraStatus.Panels(1).Text = "Ordena os registros atuais da tabela"
 End Sub
 Private Sub CmdExcluir_Click()
@@ -3670,7 +3670,7 @@ RotuloErro:
    Houve_Erro = True
    Resume Next
 End Sub
-Private Sub CmdExcluir_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
+Private Sub CmdExcluir_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
     If CmdInserir.Caption = "&Gravar" Then
        MdiPrincipal.BarraStatus.Panels(1).Text = "Cancela as novas informações"
     Else
@@ -3755,7 +3755,7 @@ Private Sub CmdInserir_Click()
     MskPcr.SetFocus
     TelaPCR.MousePointer = vbDefault
 End Sub
-Private Sub CmdInserir_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
+Private Sub CmdInserir_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
     If CmdInserir.Caption = "&Gravar" Then
        MdiPrincipal.BarraStatus.Panels(1).Text = "Grava na tabela as novas informações"
     Else
@@ -3873,12 +3873,12 @@ Private Sub TDBGrid1_DblClick()
         CmdAlterar_Click
     End If
 End Sub
-Private Sub TDBGrid1_MouseUp(Button As Integer, Shift As Integer, x As Single, y As Single)
+Private Sub TDBGrid1_MouseUp(Button As Integer, Shift As Integer, X As Single, Y As Single)
     cboLocalizar.Text = ""
     If Button = 2 And CmdInserir.Caption = "&Inserir" Then  'Verifica se o botão da direita foi pressionado
         Set Formulario = TelaPCR
         TelaValoresGlobais "P"
-        FunExecutaFiltro Adodc1, Formulario, x
+        FunExecutaFiltro Adodc1, Formulario, X
         TelaValoresGlobais "G"
     End If
     

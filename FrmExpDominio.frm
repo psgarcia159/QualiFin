@@ -90,7 +90,7 @@ Begin VB.Form FrmExpDominio
          _ExtentY        =   556
          _Version        =   393216
          CustomFormat    =   "dd/MM/yyyy"
-         Format          =   84803585
+         Format          =   98697217
          CurrentDate     =   43101
       End
       Begin MSComCtl2.DTPicker dtpFim 
@@ -103,7 +103,7 @@ Begin VB.Form FrmExpDominio
          _ExtentY        =   556
          _Version        =   393216
          CustomFormat    =   "dd/MM/yyyy"
-         Format          =   84803585
+         Format          =   98697217
          CurrentDate     =   43101
       End
       Begin VB.Label Label2 
@@ -176,44 +176,63 @@ Attribute VB_Exposed = False
 Option Explicit
 Public Function REGISTRO3300(XLO_EXPORTACAO As ADODB.Recordset)
 
-Dim XLT_TEXTO As String
+    Dim XLT_TEXTO As String
 
-    '**********IDENTIFICADOR - RATEIO SERVIÇO**********
+    '
+    ' Alterar o tratamento do valor para usar o VAL_RATEIO ou, se este for nulo, o VAL_CONTABIL ou, se este for nulo, zeros
+    ' substituindo a seguinte linha:
+    ' IIf(FunNulo(XLO_EXPORTACAO!VAL_CONTABIL) = "", FunZeros(7), (XLO_EXPORTACAO!VAL_CONTABIL)) & "|" & _
+    ' por:
+    ' IIf(FunNulo(XLO_EXPORTACAO!VAL_RATEIO) = "", IIf(FunNulo(XLO_EXPORTACAO!VAL_CONTABIL) = "", FunZeros(7), XLO_EXPORTACAO!VAL_CONTABIL), XLO_EXPORTACAO!VAL_RATEIO) & "|" & _
+    ' -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+    '********** IDENTIFICADOR - RATEIO NF SERVIÇO **********
     XLT_TEXTO = "3300" & "|" & _
         IIf(FunNulo(XLO_EXPORTACAO!DAT_EMISSAO) = "", "", Format((XLO_EXPORTACAO!DAT_EMISSAO), "dd/MM/yyyy")) & "|" & _
         "13002" & "|" & _
         IIf(FunNulo(XLO_EXPORTACAO!CONTA_CREDITO) = "", "", (XLO_EXPORTACAO!CONTA_CREDITO)) & "|" & _
-        IIf(FunNulo(XLO_EXPORTACAO!VAL_CONTABIL) = "", FunZeros(7), (XLO_EXPORTACAO!VAL_CONTABIL)) & "|" & _
+        IIf(FunNulo(XLO_EXPORTACAO!VAL_RATEIO) = "", IIf(FunNulo(XLO_EXPORTACAO!VAL_CONTABIL) = "", FunZeros(7), XLO_EXPORTACAO!VAL_CONTABIL), XLO_EXPORTACAO!VAL_RATEIO) & "|" & _
         "" & "|" & _
         IIf(FunNulo(XLO_EXPORTACAO!Historico) = "", "", (XLO_EXPORTACAO!Historico)) & "|" & _
         "" & "|" & _
         "" & "|"
+        
     REGISTRO3300 = XLT_TEXTO
+    
 End Function
 
 Public Function REGISTRO1300(XLO_EXPORTACAO As ADODB.Recordset)
 
-Dim XLT_TEXTO As String
-Dim XLT_CONTA_CREDITO As String
+    Dim XLT_TEXTO As String
+    Dim XLT_CONTA_CREDITO As String
 
-    '**********IDENTIFICADOR - RATEIO SERVIÇO**********
-    
     If FunNulo(XLO_EXPORTACAO!CONTA_CREDITO_SAIDA) <> "" Then
         XLT_CONTA_CREDITO = XLO_EXPORTACAO!CONTA_CREDITO_SAIDA
     Else
         XLT_CONTA_CREDITO = "20004"
     End If
     
+    '
+    ' Alterar o tratamento do valor para usar o VAL_RATEIO ou, se este for nulo, o VAL_CONTABIL ou, se este for nulo, zeros
+    ' substituindo a seguinte linha:
+    ' IIf(FunNulo(XLO_EXPORTACAO!VAL_CONTABIL) = "", FunZeros(7), (XLO_EXPORTACAO!VAL_CONTABIL)) & "|" & _
+    ' por:
+    ' IIf(FunNulo(XLO_EXPORTACAO!VAL_RATEIO) = "", IIf(FunNulo(XLO_EXPORTACAO!VAL_CONTABIL) = "", FunZeros(7), XLO_EXPORTACAO!VAL_CONTABIL), XLO_EXPORTACAO!VAL_RATEIO) & "|" & _
+    ' -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+    '********** IDENTIFICADOR - RATEIO NF ENTRADA **********
     XLT_TEXTO = "1300" & "|" & _
         IIf(FunNulo(XLO_EXPORTACAO!DAT_EMISSAO) = "", "", Format((XLO_EXPORTACAO!DAT_EMISSAO), "dd/MM/yyyy")) & "|" & _
         IIf(FunNulo(XLO_EXPORTACAO!CONTA_DEBITO) = "", "", (XLO_EXPORTACAO!CONTA_DEBITO)) & "|" & _
         XLT_CONTA_CREDITO & "|" & _
-        IIf(FunNulo(XLO_EXPORTACAO!VAL_CONTABIL) = "", FunZeros(7), (XLO_EXPORTACAO!VAL_CONTABIL)) & "|" & _
+        IIf(FunNulo(XLO_EXPORTACAO!VAL_RATEIO) = "", IIf(FunNulo(XLO_EXPORTACAO!VAL_CONTABIL) = "", FunZeros(7), XLO_EXPORTACAO!VAL_CONTABIL), XLO_EXPORTACAO!VAL_RATEIO) & "|" & _
         "" & "|" & _
         IIf(FunNulo(XLO_EXPORTACAO!Historico) = "", "", (XLO_EXPORTACAO!Historico)) & "|" & _
         "" & "|" & _
         "" & "|"
+        
     REGISTRO1300 = XLT_TEXTO
+    
 End Function
 
 Public Function REGISTRO1310(XLO_RATEIO As ADODB.Recordset)
@@ -228,23 +247,26 @@ Dim XLT_CONTA_CREDITO As String
     REGISTRO1310 = XLT_TEXTO
 End Function
 
+
 Public Function REGISTRORATEIO(XLO_RATEIO As ADODB.Recordset, COD_RATEIO As String)
 
-Dim XLT_TEXTO As String
+    Dim XLT_TEXTO As String
 
-    '**********IDENTIFICADOR - NOTAS FISCAIS DE ENTRADA - RATEIO**********
+    '********** IDENTIFICADOR - NOTAS FISCAIS ENTRADA (1310) e SERVIÇO (3310) - DETALHE DO RATEIO **********
     XLT_TEXTO = IIf(FunNulo(COD_RATEIO) = "", "", (COD_RATEIO)) & "|" & _
         IIf(FunNulo(XLO_RATEIO!CR_DEBITO) = "", "", (XLO_RATEIO!CR_DEBITO)) & "|" & _
         IIf(FunNulo(XLO_RATEIO!CR_CREDITO) = "", "", (XLO_RATEIO!CR_CREDITO)) & "|" & _
         IIf(FunNulo(XLO_RATEIO!VALOR_RATEIO) = "", "", (XLO_RATEIO!VALOR_RATEIO)) & "|"
+        
     REGISTRORATEIO = XLT_TEXTO
+    
 End Function
 
 Public Function REGISTRO3000(XLO_EXPORTACAO As ADODB.Recordset, COD_EFDREINF As String, CLAS_EFDREINF As String) As String
 
-Dim XLT_TEXTO As String
+    Dim XLT_TEXTO As String
 
-    '**********IDENTIFICADOR - NOTAS FISCAIS DE SAIDA**********
+    '********** IDENTIFICADOR - NOTAS FISCAIS DE SERVIÇO **********
     XLT_TEXTO = "3000" & "|" & _
         IIf(FunNulo(XLO_EXPORTACAO!COD_ESPECIE) = "", "", (XLO_EXPORTACAO!COD_ESPECIE)) & "|" & _
         IIf(FunNulo(XLO_EXPORTACAO!CGC_FORNECEDOR) = "", "", (XLO_EXPORTACAO!CGC_FORNECEDOR)) & "|" & _
@@ -274,14 +296,16 @@ Dim XLT_TEXTO As String
         "" & "|" & _
         IIf(FunNulo(COD_EFDREINF) = "", "", (COD_EFDREINF)) & "|" & _
         IIf(FunNulo(CLAS_EFDREINF) = "", "", (CLAS_EFDREINF)) & "|"
+        
     REGISTRO3000 = XLT_TEXTO
+    
 End Function
 
 Public Function REGISTRO1020(XLO_IMPOSTO As ADODB.Recordset, VAL_CONTABIL As String) As String
 
-Dim XLT_TEXTO As String
+    Dim XLT_TEXTO As String
 
-    '**********IDENTIFICADOR - IMPOSTOS - NF ENTRADA**********
+    '********** IDENTIFICADOR - IMPOSTOS - NF ENTRADA **********
     XLT_TEXTO = "1020" & "|" & _
         IIf(FunNulo(XLO_IMPOSTO!COD_IMPOSTO) = "", "", (XLO_IMPOSTO!COD_IMPOSTO)) & "|" & _
         "" & "|" & _
@@ -296,14 +320,16 @@ Dim XLT_TEXTO As String
         IIf(FunNulo(XLO_IMPOSTO!COD_RECOLHIMENTO) = "", "", (XLO_IMPOSTO!COD_RECOLHIMENTO)) & "|" & _
         "" & "|" & _
         "" & "|"
+        
     REGISTRO1020 = XLT_TEXTO
+    
 End Function
 
 Public Function REGISTRO1000(XLO_EXPORTACAO As ADODB.Recordset, COD_EFDREINF As String, CLAS_EFDREINF As String) As String
 
-Dim XLT_TEXTO As String
+    Dim XLT_TEXTO As String
 
-    '**********IDENTIFICADOR - NOTAS FISCAIS DE ENTRADA**********
+    '********** IDENTIFICADOR - NOTAS FISCAIS DE ENTRADA **********
     XLT_TEXTO = "1000" & "|" & _
         IIf(FunNulo(XLO_EXPORTACAO!COD_ESPECIE) = "", "", (XLO_EXPORTACAO!COD_ESPECIE)) & "|" & _
         IIf(FunNulo(XLO_EXPORTACAO!CGC_FORNECEDOR) = "", "", (XLO_EXPORTACAO!CGC_FORNECEDOR)) & "|" & _
@@ -326,6 +352,7 @@ Dim XLT_TEXTO As String
         "" & "|" & _
         "" & "|" & _
         "" & "|"
+        
     XLT_TEXTO = XLT_TEXTO & _
         "" & "|" & _
         "E" & "|" & _
@@ -348,6 +375,7 @@ Dim XLT_TEXTO As String
         "" & "|" & _
         "" & "|" & _
         "" & "|"
+        
     XLT_TEXTO = XLT_TEXTO & _
         IIf(FunNulo(XLO_EXPORTACAO!INS_ESTADUAL) = "", "", (XLO_EXPORTACAO!INS_ESTADUAL)) & "|" & _
         IIf(FunNulo(XLO_EXPORTACAO!INS_MUNICIPAL) = "", "", (XLO_EXPORTACAO!INS_MUNICIPAL)) & "|" & _
@@ -360,6 +388,7 @@ Dim XLT_TEXTO As String
         "" & "|" & _
         "N" & "|" & _
         "" & "|"
+        
     XLT_TEXTO = XLT_TEXTO & _
         "" & "|" & _
         "E" & "|" & _
@@ -382,6 +411,7 @@ Dim XLT_TEXTO As String
         "" & "|" & _
         "" & "|" & _
         "" & "|"
+        
     XLT_TEXTO = XLT_TEXTO & _
         "" & "|" & _
         "" & "|" & _
@@ -402,14 +432,16 @@ Dim XLT_TEXTO As String
         IIf(FunNulo(COD_EFDREINF) = "", "", (COD_EFDREINF)) & "|" & _
         IIf(FunNulo(CLAS_EFDREINF) = "", "", (CLAS_EFDREINF)) & "|" & _
         "" & "|"
+        
     REGISTRO1000 = XLT_TEXTO
+    
 End Function
 
 Public Function REGISTRO3020(XLO_IMPOSTO As ADODB.Recordset, VAL_CONTABIL As String) As String
 
-Dim XLT_TEXTO  As String
+    Dim XLT_TEXTO  As String
 
-    '**********IDENTIFICADOR - IMPOSTOS - NF DE SAIDA**********
+    '********** IDENTIFICADOR - IMPOSTOS - NF DE SERVIÇO **********
     XLT_TEXTO = "3020" & "|" & _
         IIf(FunNulo(XLO_IMPOSTO!COD_IMPOSTO) = "", "", (XLO_IMPOSTO!COD_IMPOSTO)) & "|" & _
         "" & "|" & _
@@ -420,27 +452,31 @@ Dim XLT_TEXTO  As String
         IIf(FunNulo(XLO_IMPOSTO!VAL_OUTRAS) = "", "", (XLO_IMPOSTO!VAL_OUTRAS)) & "|" & _
         IIf(FunNulo(VAL_CONTABIL) = "", "", (VAL_CONTABIL)) & "|" & _
         IIf(FunNulo(XLO_IMPOSTO!COD_RECOLHIMENTO) = "", "", (XLO_IMPOSTO!COD_RECOLHIMENTO)) & "|"
+        
     REGISTRO3020 = XLT_TEXTO
+    
 End Function
 
 Public Function REGISTRO6000() As String
 
-Dim XLT_TEXTO As String
+    Dim XLT_TEXTO As String
 
-    '**********IDENTIFICADOR - LANÇAMENTOS CONTÁBEIS - LOTE**********
+    '********** IDENTIFICADOR - LANÇAMENTOS CONTÁBEIS - LOTE **********
     XLT_TEXTO = "6000" & "|" & _
         "V" & "|" & _
         "" & "|" & _
         "" & "|" & _
         "" & "|"
+        
     REGISTRO6000 = XLT_TEXTO
+    
 End Function
 
 Public Function REGISTRO6100(XLO_LANCAMENTO As ADODB.Recordset) As String
 
-Dim XLT_TEXTO As String
+    Dim XLT_TEXTO As String
     
-    '**********IDENTIFICADOR - LANÇAMENTOS CONTÁBEIS**********
+    '********** IDENTIFICADOR - LANÇAMENTOS CONTÁBEIS **********
     XLT_TEXTO = "6100" & "|" & _
         IIf(FunNulo(XLO_LANCAMENTO!DAT_LANCAMENTO) = "", "", Format((XLO_LANCAMENTO!DAT_LANCAMENTO), "dd/MM/yyyy")) & "|" & _
         IIf(FunNulo(XLO_LANCAMENTO!CONTA_DEBITO) = "", "", (XLO_LANCAMENTO!CONTA_DEBITO)) & "|" & _
@@ -451,27 +487,33 @@ Dim XLT_TEXTO As String
         "" & "|" & _
         txtEmpresa.Text & "|" & _
         "" & "|"
+        
     REGISTRO6100 = XLT_TEXTO
+    
 End Function
 
 Public Function REGISTRO6110(XLO_LANCAMENTO As ADODB.Recordset) As String
 
-Dim XLT_TEXTO As String
+    Dim XLT_TEXTO As String
     
-    '**********IDENTIFICADOR - LANÇAMENTOS CONTÁBEIS**********
+    '********** IDENTIFICADOR - LANÇAMENTOS CONTÁBEIS **********
     XLT_TEXTO = "6110" & "|" & _
         IIf(FunNulo(XLO_LANCAMENTO!CR_DEBITO) = "", "", (XLO_LANCAMENTO!CR_DEBITO)) & "|" & _
         IIf(FunNulo(XLO_LANCAMENTO!CR_CREDITO) = "", "", (XLO_LANCAMENTO!CR_CREDITO)) & "|" & _
         IIf(FunNulo(XLO_LANCAMENTO!VALOR_LANCAMENTO) = "", "", (XLO_LANCAMENTO!VALOR_LANCAMENTO)) & "|"
         
     REGISTRO6110 = XLT_TEXTO
+    
 End Function
 
 Private Sub CmdExportar_Click()
-On Error GoTo TrataErro
+    On Error GoTo TrataErro
+
     Dim XLT_CGCEMP          As String               'CGC da empresa sem m?scara
     Dim DOCUMENTO           As String
     Dim VAL_CONTABIL        As String
+    Dim XLT_CONTA           As String               'CONTA_DB para NF Entrada ou CONT_CR para NF Serviço
+    Dim XLT_CONTA_ANT       As String               'Controle de geração dos rateios p/conta contábil
     Dim XLT_SQL             As String
     Dim XLO_EXPORTACAO      As ADODB.Recordset
     Dim XLO_IMPOSTO         As ADODB.Recordset
@@ -528,7 +570,9 @@ On Error GoTo TrataErro
     Else
         XLB_EXPORTACAO = True
     End If
+    
     XLO_VERIFICADATA.Close
+    
     
     If XLB_EXPORTACAO Then
     
@@ -630,12 +674,12 @@ On Error GoTo TrataErro
             Else
                 DlgSalvar.FileName = "Exportação Domínio Lancamentos_" + Replace(dtpInicio.Value, "/", "-") + " à " + Replace(dtpFim.Value, "/", "-")
             End If
+            
             DlgSalvar.DialogTitle = "Arquivo de Exportação para o Domínio"
             DlgSalvar.InitDir = XGT_LOCALARQ
             DlgSalvar.CancelError = True
             DlgSalvar.ShowSave
-            
-            
+                        
             If DlgSalvar.FileName <> "" Then
                 XGT_LOCALARQ = DlgSalvar.FileName
             Else
@@ -645,39 +689,52 @@ On Error GoTo TrataErro
                     XGT_LOCALARQ = "Exportação Domínio Lancamentos_" + Replace(dtpInicio.Value, "/", "-") + " à " + Replace(dtpFim.Value, "/", "-")
                 End If
             End If
+            
             XGT_ARQUIVO = DlgSalvar.FileTitle
             
             Open XGT_LOCALARQ For Output As #1
             XLB_ARQUIVOABERTO = True
-        
-            
+                    
             XLT_CGCEMP = Mid(XGT_CGC, 1, 2) + Mid(XGT_CGC, 4, 3) + Mid(XGT_CGC, 8, 3) + Mid(XGT_CGC, 12, 4) + Mid(XGT_CGC, 17, 2)
             
-            '**********CABEÇALHO**********
+            
+            '********** IDENTIFICADOR DA EMPRESA **********
             Print #1, "0000" & "|" & IIf(XLT_CGCEMP = "", Space(14), Right(XLT_CGCEMP, 14) & Space(14 - Len(Right(XLT_CGCEMP, 14)))) & "|"
+            
             
             XLO_EXPORTACAO.MoveFirst
             
             If optNF.Value = True Then
+            
                 While Not XLO_EXPORTACAO.EOF
                                  
+                    '
+                    ' Bloco #1 - executa somente 1 vez para cada NF que retorne em XLO_EXPORTACAO
+                    ' Cria as linhas 1000, 1020, ... e 3000, 3020, ...
+                    ' -------------------------------------------------------------------------------------------------------------
+                    
                     If XLO_EXPORTACAO!NUM_DOCUMENTO <> DOCUMENTO And XLO_EXPORTACAO!VAL_CONTABIL <> VAL_CONTABIL Then
+                    
                         COD_EFDREINF = ""
                         CLAS_EFDREINF = ""
 
                         SubQOpenRecordset XLO_IMPOSTO, "SELECT * FROM ConsFINExpFinDominio2 WHERE COD_NF = " & XLO_EXPORTACAO!COD_NF, Estatico
+                        
                         While Not XLO_IMPOSTO.EOF
-                            '**********COMPARAR IMPOSTOS**********
+                        
+                            '********** COMPARAR IMPOSTOS **********
                             If Not IsNull(XLO_IMPOSTO!VAL_INSS) Then
                                 COD_EFDREINF = "100000003"
                                 CLAS_EFDREINF = "0"
                             End If
                             
                             XLO_IMPOSTO.MoveNext
+                            
                         Wend
+                        
                         XLO_IMPOSTO.Close
                         
-                        '**********DETALHE**********
+                        '********** DETALHE **********
                         If ((XLO_EXPORTACAO!NF) = "ENTRADA") Then
                             Print #1, REGISTRO1000(XLO_EXPORTACAO, COD_EFDREINF, CLAS_EFDREINF)
                         Else
@@ -686,6 +743,7 @@ On Error GoTo TrataErro
                         
                         DOCUMENTO = XLO_EXPORTACAO!NUM_DOCUMENTO
                         VAL_CONTABIL = XLO_EXPORTACAO!VAL_CONTABIL
+                        XLT_CONTA_ANT = ""   ' XLO_EXPORTACAO!CONTA_DEBITO
                         
                         'IMPOSTO
                         SubQOpenRecordset XLO_IMPOSTO, "SELECT * FROM ConsFINExpDominioImposto WHERE COD_NF = " & XLO_EXPORTACAO!COD_NF, Estatico
@@ -699,8 +757,36 @@ On Error GoTo TrataErro
                             
                             XLO_IMPOSTO.MoveNext
                         Wend
-                        XLO_IMPOSTO.Close
                         
+                        XLO_IMPOSTO.Close
+                                          
+                    End If
+                    '
+                    ' Fim do Bloco #1
+                    ' -------------------------------------------------------------------------------------------------------------
+                    
+                    
+                    '
+                    ' Bloco #2 (Rateio) - Deve rodar para todas as ocorrências de XLO_EXPORTACAO
+                    ' pelo menos 1 vez para cada conta (débito para NF Entrada e crédito para NF Serviço)
+                    ' Cria as linhas 1300, 1310, ... e 3300, 3310, ...
+                    ' -------------------------------------------------------------------------------------------------------------
+                    
+                    ' Estabelece qual a conta a ser comparada
+                    If ((XLO_EXPORTACAO!NF) = "ENTRADA") Then
+                        XLT_CONTA = XLO_EXPORTACAO!CONTA_DEBITO
+                    Else
+                        XLT_CONTA = XLO_EXPORTACAO!CONTA_CREDITO
+                    End If
+                    
+                    ' Compara a conta atual com a anterior
+                    ' Se 2 ou mais contas repetidas para a mesma nota,
+                    ' a partir da 2a. ocorrência, não serão consideradas, pois isso é um ERRO
+                    If (XLT_CONTA <> XLT_CONTA_ANT) Then
+                    
+                        ' Armazena a conta para posterior comparação
+                         XLT_CONTA_ANT = XLT_CONTA
+                                             
                         'RATEIO
                         'ESSA INFORMAÇÃO DEVE SER ENVIADA CASO A NF SEJA DE SERVIÇO
                         If ((XLO_EXPORTACAO!NF) = "ENTRADA") Then
@@ -728,6 +814,7 @@ On Error GoTo TrataErro
                         Else
                             Print #1, REGISTRO3300(XLO_EXPORTACAO)
                         End If
+
                     Else
                     
                 
@@ -751,19 +838,42 @@ On Error GoTo TrataErro
                         End If
                                       
                         
-                        
-                    End If
                       
+                        
+                        ' SubQOpenRecordset XLO_RATEIO, "SELECT * FROM ConsFINExpFinDominioRateio WHERE COD_NF = " & XLO_EXPORTACAO!COD_NF, Estatico
+                        ' XLT_SQL = "pr_sel_FINExpFinDominioRateio " & XLO_EXPORTACAO!COD_NF & ""
+                        ' XLT_SQL = "pr_sel_FINExpFinDominioRateio2 " & XLO_EXPORTACAO!COD_NF & ", '" & XLO_EXPORTACAO!CONTA_DEBITO & "'"
+                        XLT_SQL = "pr_sel_FINExpFinDominioRateio2 " & XLO_EXPORTACAO!COD_NF & ", '" & XLT_CONTA & "'"
+                        
+                        SubQOpenRecordset XLO_RATEIO, XLT_SQL, Dinamico
+                                                
+                        While Not XLO_RATEIO.EOF
+                            '**********RATEIO**********
+                            Print #1, REGISTRORATEIO(XLO_RATEIO, IIf((XLO_EXPORTACAO!NF) = "ENTRADA", "1310", "3310"))
+                            
+                            XLO_RATEIO.MoveNext
+                        Wend
+                        
+                        XLO_RATEIO.Close
+                    
+
+                    End If
+                    '
+                    ' Fim do Bloco #2
+                    ' -------------------------------------------------------------------------------------------------------------
+
                     XLO_EXPORTACAO.MoveNext
-                
+                                    
                 Wend
 
             ElseIf optLancamento.Value = True Then
-                '**********IDENTIFICADOR - LANÇAMENTOS CONTÁBEIS**********
+            
+                '********** IDENTIFICADOR - LANÇAMENTOS CONTÁBEIS **********
                 Print #1, REGISTRO6000
                 
                 While Not XLO_EXPORTACAO.EOF
-                    '**********LANÇAMENTOS CONTÁBEIS**********
+                
+                    '********** LANÇAMENTOS CONTÁBEIS **********
                     Print #1, REGISTRO6100(XLO_EXPORTACAO)
                                         
                     '**********REATEIO POR CENTRO DE RESULTADO*******************
@@ -778,35 +888,46 @@ On Error GoTo TrataErro
                      End If
                                         
                     XLO_EXPORTACAO.MoveNext
+                    
                 Wend
                 
             End If
             
             XLO_EXPORTACAO.Close
+            
             If (XLB_ARQUIVOABERTO) Then
+            
                 Close #1
                 XLB_ARQUIVOABERTO = False
+                
             End If
 
             Conexao.Execute ("INSERT INTO ExpFinDominio(expf_tx_descricao, expf_dt_inicio, expf_dt_fim, expf_tx_tipo, expf_dt_operacao)" & _
             " VALUES('Exportacao Dominio - " & dtpInicio.Value & " - " & dtpFim.Value & "'" & _
             ", '" & Format(dtpInicio.Value, "MM-dd-yyyy") & "' , '" & Format(dtpFim.Value, "MM-dd-yyyy") & "' , '" & XLT_TIPO_EXPORTACAO & "', '" & Format$(Now, "yyyy/MM/dd HH:mm:ss") & "')")
+            
             MsgBox "Exportação realizada com sucesso!", vbInformation + vbOKOnly, "ATENÇÃO"
+            
         End If
     End If
+    
 Exit Sub
 
 TrataErro:
+
     If XLB_ARQUIVOABERTO Then
         Close #1
     End If
+    
     'ERRO 32755 OCORRE QUANDO O USUÁRIO CLICA EM CANCELAR NA CAIXA DE DIÁLOGO DE SALVAR O ARQUIVO.
     If Err.Number <> 32755 Then
         MsgBox "Ocorreu um erro inesperado. Entre em contato com o suporte. Detalhe do Erro: " & vbCrLf & Err.Description, vbCritical, "Erro"
     Else
         MsgBox "Você cancelou a exportação!", vbExclamation, "Aviso"
     End If
+    
 End Sub
+
 Private Sub Form_Load()
     subManutencaoJanelasAtivas "I", "FrmExpDominio"
     

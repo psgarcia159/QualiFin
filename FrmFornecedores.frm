@@ -169,7 +169,7 @@ Begin VB.Form FrmFornecedores
             CheckBox        =   -1  'True
             CustomFormat    =   "dd/MM/yy"
             DateIsNull      =   -1  'True
-            Format          =   154009601
+            Format          =   88735745
             CurrentDate     =   37825.4625578704
          End
          Begin VB.Label lblDataPesquisaUltimaQualificacao 
@@ -554,7 +554,7 @@ Begin VB.Form FrmFornecedores
                _Version        =   393216
                CheckBox        =   -1  'True
                DateIsNull      =   -1  'True
-               Format          =   153419777
+               Format          =   88735745
                CurrentDate     =   39057
             End
             Begin VB.TextBox TxtRG 
@@ -609,7 +609,7 @@ Begin VB.Form FrmFornecedores
                _Version        =   393216
                CheckBox        =   -1  'True
                DateIsNull      =   -1  'True
-               Format          =   153354241
+               Format          =   88735745
                CurrentDate     =   37180
             End
             Begin MSDataListLib.DataCombo CboProfissao 
@@ -1098,7 +1098,7 @@ Begin VB.Form FrmFornecedores
                _Version        =   393216
                CheckBox        =   -1  'True
                DateIsNull      =   -1  'True
-               Format          =   153157633
+               Format          =   88735745
                CurrentDate     =   37180
             End
             Begin MSDataListLib.DataCombo CboProfConjuge 
@@ -4514,9 +4514,9 @@ Dim ChecaCGCCPF As Boolean 'Esta variável irá checar se o CGC e CPF já foi preen
 Dim CodigoDocumento As Long 'Armazena a chave
 
 'Variáveis para viabilizar utilização dos grids unbound
-Dim Vetor1 As New XArrayDB
-Dim Vetor3 As New XArrayDB
-Dim Vetor2 As New XArrayDB
+Dim Vetor1 As New XArray
+Dim Vetor3 As New XArray
+Dim Vetor2 As New XArray
 
 Dim EntrouImp As Boolean 'Controla a entrada na orelha de impostos
 
@@ -4615,7 +4615,7 @@ Sub DesabHabCampos(XHab As Boolean)
     FraEndereco.Enabled = XHab
     FraContato.Enabled = XHab
     
-    CmdGravar.Enabled = XHab
+    cmdGravar.Enabled = XHab
     
     If FornClie = "C" Then
         LblPCR2.Enabled = XHab
@@ -6486,7 +6486,7 @@ Private Sub Form_Load()
             PanDadosFinanceiros.Enabled = False
             FraDescontos.Enabled = False
             PanDadosPessoais.Enabled = True
-            CmdGravar.Visible = False
+            cmdGravar.Visible = False
         End If
     End If
     
@@ -6540,7 +6540,7 @@ End Sub
 
 
 
-Private Sub Frame2_DragDrop(Source As Control, x As Single, y As Single)
+Private Sub Frame2_DragDrop(Source As Control, X As Single, Y As Single)
 
 End Sub
 

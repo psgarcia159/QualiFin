@@ -315,7 +315,7 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
-Dim VFT_DATASOURCE  As New XArrayDB
+Dim VFT_DATASOURCE  As New XArray
 Dim QTD_LINHAS      As Integer
 Dim Inconsistencia  As Boolean
 Dim ListaInconsistencias As String

@@ -177,7 +177,7 @@ Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 Option Explicit
-Dim x As New XArrayDB
+Dim X As New XArray
 Dim xGrid As Object
 
 Function funTrataCabecalho(XVariavel As String) As String
@@ -291,17 +291,17 @@ Private Sub Form_Load() 'Definição da tabela
     End If
     TelaFiltro.MousePointer = vbDefault
     MaxRows = ContFil
-    x.ReDim 0, MaxRows - 1, 0, 1
+    X.ReDim 0, MaxRows - 1, 0, 1
     
     Dim row As Integer
 
-    For row = x.LowerBound(1) To x.UpperBound(1)
-            x(row, 0) = Val_Col(row, 0)
-            x(row, 1) = Val_Col(row, 1)
+    For row = X.LowerBound(1) To X.UpperBound(1)
+            X(row, 0) = Val_Col(row, 0)
+            X(row, 1) = Val_Col(row, 1)
     Next row
 
-    ' Bind True DBGrid Control to this XArrayDB instance
-    Set TDBGrid1.Array = x
+    ' Bind True DBGrid Control to this XArray instance
+    Set TDBGrid1.Array = X
 
 
 End Sub
@@ -345,21 +345,21 @@ Function Val_Col(row As Integer, Col As Integer) As Variant
 
 Dim Texto As String
 Dim Intervalo, Posicao, coluna As Integer
-Dim x, y As Integer
-x = row + 1
-y = Col + 1
+Dim X, Y As Integer
+X = row + 1
+Y = Col + 1
   
     If Col = 1 Then    'referente a segunda coluna
-       If Filtros(3, x) = "1" Then 'Tipo string
-          Val_Col = Filtros(y, x)
+       If Filtros(3, X) = "1" Then 'Tipo string
+          Val_Col = Filtros(Y, X)
        Else
-          Texto = Filtros(2, x)
+          Texto = Filtros(2, X)
           Posicao = InStr(1, Texto, "AND") 'Guarda a posição do AND
           If Posicao <> 0 Then    'Troca AND por e
              Texto = Left$(Texto, Posicao - 1) + "e " + Right$(Texto, Len(Texto) - Posicao - 3)
              Posicao = InStr(1, Texto, Filtros(1, row + 1))
              If Posicao <> 0 Then
-                Texto = Left$(Texto, Posicao - 1) + Right$(Texto, Len(Texto) - Posicao - Len(Filtros(1, x)))
+                Texto = Left$(Texto, Posicao - 1) + Right$(Texto, Len(Texto) - Posicao - Len(Filtros(1, X)))
              End If
           End If
           Posicao = InStr(1, Texto, "#")
@@ -389,11 +389,11 @@ y = Col + 1
           Val_Col = Texto
        End If
     Else
-       coluna = Procura_Coluna(Filtros(1, x))
+       coluna = Procura_Coluna(Filtros(1, X))
        If coluna >= 0 Then
           Val_Col = xGrid.Columns.item(coluna).Caption
        Else
-          Val_Col = Filtros(1, x)
+          Val_Col = Filtros(1, X)
        End If
     End If
 End Function

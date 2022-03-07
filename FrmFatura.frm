@@ -37,29 +37,29 @@ Begin VB.Form FrmFatura
       TabCaption(1)   =   "Composição de Duplicata"
       TabPicture(1)   =   "FrmFatura.frx":001C
       Tab(1).ControlEnabled=   0   'False
-      Tab(1).Control(0)=   "LblTotalDupl"
+      Tab(1).Control(0)=   "PnlCompDuplicata"
       Tab(1).Control(0).Enabled=   0   'False
-      Tab(1).Control(1)=   "LblValorTotal"
+      Tab(1).Control(1)=   "CmdInsereduplicata"
       Tab(1).Control(1).Enabled=   0   'False
-      Tab(1).Control(2)=   "TDBGrid2"
+      Tab(1).Control(2)=   "CmdAlteraduplicata"
       Tab(1).Control(2).Enabled=   0   'False
       Tab(1).Control(3)=   "CmdExcluiduplicata"
       Tab(1).Control(3).Enabled=   0   'False
-      Tab(1).Control(4)=   "CmdAlteraduplicata"
+      Tab(1).Control(4)=   "TDBGrid2"
       Tab(1).Control(4).Enabled=   0   'False
-      Tab(1).Control(5)=   "CmdInsereduplicata"
+      Tab(1).Control(5)=   "LblValorTotal"
       Tab(1).Control(5).Enabled=   0   'False
-      Tab(1).Control(6)=   "PnlCompDuplicata"
+      Tab(1).Control(6)=   "LblTotalDupl"
       Tab(1).Control(6).Enabled=   0   'False
       Tab(1).ControlCount=   7
       TabCaption(2)   =   "Descontos"
       TabPicture(2)   =   "FrmFatura.frx":0038
       Tab(2).ControlEnabled=   0   'False
-      Tab(2).Control(0)=   "TDBGrid3"
-      Tab(2).Control(1)=   "pandescontos"
+      Tab(2).Control(0)=   "CmdAlteraDesconto"
+      Tab(2).Control(1)=   "CmdInsereDesconto"
       Tab(2).Control(2)=   "CmdExcluiDesconto"
-      Tab(2).Control(3)=   "CmdInsereDesconto"
-      Tab(2).Control(4)=   "CmdAlteraDesconto"
+      Tab(2).Control(3)=   "pandescontos"
+      Tab(2).Control(4)=   "TDBGrid3"
       Tab(2).ControlCount=   5
       Begin Threed.SSPanel PnlCompDuplicata 
          Height          =   2775
@@ -473,7 +473,7 @@ Begin VB.Form FrmFatura
                _ExtentY        =   556
                _Version        =   393216
                DateIsNull      =   -1  'True
-               Format          =   153812993
+               Format          =   88604673
                CurrentDate     =   37460
             End
             Begin MSComCtl2.DTPicker DtpPagamento 
@@ -487,7 +487,7 @@ Begin VB.Form FrmFatura
                _Version        =   393216
                CheckBox        =   -1  'True
                DateIsNull      =   -1  'True
-               Format          =   153812993
+               Format          =   88604673
                CurrentDate     =   37460
             End
             Begin VB.Label LblPagamento 
@@ -1245,7 +1245,7 @@ Begin VB.Form FrmFatura
             _ExtentY        =   556
             _Version        =   393216
             DateIsNull      =   -1  'True
-            Format          =   153157633
+            Format          =   88604673
             CurrentDate     =   37460
          End
          Begin VB.Label LblVlDesconto 
@@ -1985,9 +1985,9 @@ Dim StatusNF As String  'Guarda o status das NFs
 Dim XVlDuplicata As Double
 
 'Variáveis para viabilizar utilização dos grids unbound
-Dim Vetor1 As New XArrayDB
-Dim Vetor2 As New XArrayDB
-Dim Vetor3 As New XArrayDB
+Dim Vetor1 As New XArray
+Dim Vetor2 As New XArray
+Dim Vetor3 As New XArray
 Dim EntrouDesc As Boolean 'Controla a entrada na orelha de desconto
 Dim EntrouDupl As Boolean 'Controla a entrada na orelha de duplicata
 Dim XDuplicata As String 'Armazena o tipo de operação (A:alteração, I: inserção)do grid que será executada
@@ -2035,10 +2035,10 @@ Function FunVerificaTipoDocumento() As Boolean
     FunVerificaTipoDocumento = True
     
 End Function
-Sub subCarregaVetorGrid(Sql As String, VetorCampos As Variant, Vetor As XArrayDB, Grid As TDBGrid)   'Carrega o vetores
+Sub subCarregaVetorGrid(Sql As String, VetorCampos As Variant, Vetor As XArray, Grid As TDBGrid)   'Carrega o vetores
     Dim ResAvaliacao As Object
     Dim Cont As Integer
-    Dim x As Integer
+    Dim X As Integer
     
     'Carrega os valores no vetor
     
@@ -2058,8 +2058,8 @@ Sub subCarregaVetorGrid(Sql As String, VetorCampos As Variant, Vetor As XArrayDB
                 Vetor.Insert 1, Vetor.UpperBound(1) + 1
             End If
             Cont = Vetor.UpperBound(1)
-            For x = 0 To Grid.Columns.Count - 1
-                subSetaVal Vetor, Cont, x, FunNulo(ResAvaliacao(VetorCampos(x)))
+            For X = 0 To Grid.Columns.Count - 1
+                subSetaVal Vetor, Cont, X, FunNulo(ResAvaliacao(VetorCampos(X)))
             Next
             ResAvaliacao.MoveNext
         Loop
@@ -2197,9 +2197,9 @@ Sub subHabilitaBotoes()
         CmdExcluiduplicata.Enabled = True
     End If
 End Sub
-Sub subInsereRegistroVetorDupl(VetorCampos As Variant, Vetor As XArrayDB, Grid As TDBGrid)  'Carrega o vetores
+Sub subInsereRegistroVetorDupl(VetorCampos As Variant, Vetor As XArray, Grid As TDBGrid)  'Carrega o vetores
     Dim Cont As Integer
-    Dim x As Integer
+    Dim X As Integer
     
     'Insere um regitro no vetor
     
@@ -2211,8 +2211,8 @@ Sub subInsereRegistroVetorDupl(VetorCampos As Variant, Vetor As XArrayDB, Grid A
         Vetor.Insert 1, Vetor.UpperBound(1) + 1
     End If
     Cont = Vetor.UpperBound(1)
-    For x = 0 To Grid.Columns.Count - 2
-        subSetaVal Vetor, Cont, x, FunNulo(VetorCampos(x))
+    For X = 0 To Grid.Columns.Count - 2
+        subSetaVal Vetor, Cont, X, FunNulo(VetorCampos(X))
     Next
     With Grid
         .ReBind
@@ -2229,7 +2229,7 @@ Function funChecarCampos() As Boolean
             If FunObrigatorioCBOX(CboTipoPagto1, "O preenchimento do campo Tipo Recebimento é obrigatório.") Then Exit Function
         ElseIf FunObrigatorioCBOX(CboTipoPagto2, "O preenchimento do campo Tipo Pagamento é obrigatório.") Then Exit Function
         End If
-        If FunObrigatorioCBO(CboContaCorrente, "O preenchimento do campo Conta Corrente é obrigatório.") Then Exit Function
+        If FunObrigatorioCBO(cboContaCorrente, "O preenchimento do campo Conta Corrente é obrigatório.") Then Exit Function
         If FunObrigatorioCBOX(CboStatusduplicata, "O preenchimento do campo Status é obrigatório.") Then Exit Function
         If CboStatusduplicata.ListIndex = 2 Then
             If IsNull(DtpPagamento.Value) Then
@@ -2275,7 +2275,7 @@ Sub subPrepararInsercao()
         End If
         
         TxtDocPagto2.Text = ""
-        CboContaCorrente.Text = ""
+        cboContaCorrente.Text = ""
         CboBancoForn2.Text = ""
         DtpVencimento.Value = Format(Now, "dd/MM/yy")
         DtpPagamento.Value = Null
@@ -2296,9 +2296,9 @@ Private Sub CboBancoForn2_Change()
 End Sub
 
 Private Sub CboContaCorrente_Change()
-    If CboContaCorrente.Text <> "" Then
-        DatContaCorrente.Recordset.Bookmark = CboContaCorrente.SelectedItem
-        TxtCCorrente2.Text = CboContaCorrente.BoundText
+    If cboContaCorrente.Text <> "" Then
+        DatContaCorrente.Recordset.Bookmark = cboContaCorrente.SelectedItem
+        TxtCCorrente2.Text = cboContaCorrente.BoundText
     End If
 End Sub
 
@@ -2379,7 +2379,7 @@ Private Sub CboFornecedor_LostFocus()
             vazio = False
             TabFatura.TabEnabled(1) = True
             TabFatura.TabEnabled(2) = True
-            CmdGravar.Enabled = True
+            cmdGravar.Enabled = True
     
             TDBGrid1.MoveFirst
             Do While Not TDBGrid1.EOF
@@ -2493,7 +2493,7 @@ Private Sub CmdAlteraduplicata_Click()
 
     XVlDuplicata = CDbl(TxtValorDuplicata.Text)
 
-    CboContaCorrente.BoundText = TDBGrid2.Columns("CodConta")
+    cboContaCorrente.BoundText = TDBGrid2.Columns("CodConta")
     CboBancoForn2.BoundText = TDBGrid2.Columns("CodBancoForn")
     
 End Sub
@@ -2620,7 +2620,7 @@ Private Sub CmdConfirmaduplicata_Click()
 
         If XDuplicata = "I" Then
             subInsereRegistroVetorDupl Array(xcod, Format(DtpVencimento.Value, "dd/mm/yyyy"), TxtValorDuplicata.Text, XStatus, CboStatusduplicata.Text, _
-            Xtipopagrec, XPagRec, TxtDocPagto2.Text, Format(DtpPagamento.Value, "dd/mm/yyyy"), CboContaCorrente.BoundText, CboContaCorrente.Text, FunNuloValor(CboBancoForn2), CboBancoForn2.Text, ""), Vetor2, TDBGrid2
+            Xtipopagrec, XPagRec, TxtDocPagto2.Text, Format(DtpPagamento.Value, "dd/mm/yyyy"), cboContaCorrente.BoundText, cboContaCorrente.Text, FunNuloValor(CboBancoForn2), CboBancoForn2.Text, ""), Vetor2, TDBGrid2
         ElseIf XDuplicata = "A" Then
             TDBGrid2.Columns("Código").Text = TxtDuplicata.Text
             TDBGrid2.Columns("Vencimento").Text = Format(DtpVencimento.Value, "dd/mm/yyyy")
@@ -2640,8 +2640,8 @@ Private Sub CmdConfirmaduplicata_Click()
                 TDBGrid2.Columns("Data Rec.").Text = Format(DtpPagamento.Value, "dd/mm/yyyy")
             End If
             
-            TDBGrid2.Columns("CodConta").Text = CboContaCorrente.BoundText
-            TDBGrid2.Columns("Conta Corrente (Empresa)").Text = CboContaCorrente.Text
+            TDBGrid2.Columns("CodConta").Text = cboContaCorrente.BoundText
+            TDBGrid2.Columns("Conta Corrente (Empresa)").Text = cboContaCorrente.Text
             TDBGrid2.Update
         End If
 
@@ -2753,7 +2753,7 @@ Private Sub cmdGravar_Click()
 
     On Error GoTo TrataErro
           
-    CmdGravar.Enabled = False
+    cmdGravar.Enabled = False
     Me.MousePointer = vbHourglass
    
     
@@ -2761,7 +2761,7 @@ Private Sub cmdGravar_Click()
     If Vetor2(0, 0) = Empty Then
        MsgBox "É necessário compor Duplicata!", vbCritical, "ATENÇÃO"
        Me.MousePointer = vbDefault
-       CmdGravar.Enabled = True
+       cmdGravar.Enabled = True
        Exit Sub
     End If
     
@@ -2783,12 +2783,12 @@ Private Sub cmdGravar_Click()
         If VetorFat > 0 And (((VetorFat * 100) \ 1) / 100) <> (((CDbl(LblValor.Caption) * 100) \ 1) / 100) Then
             MsgBox "O valor da fatura é diferente da soma das notas selecionadas!", vbCritical, "ATENÇÃO"
             Me.MousePointer = vbDefault
-            CmdGravar.Enabled = True
+            cmdGravar.Enabled = True
             Exit Sub
         ElseIf VetorFat = 0 Then
             MsgBox "Nenhuma nota foi selecionada!", vbCritical, "ATENÇÃO"
             Me.MousePointer = vbDefault
-            CmdGravar.Enabled = True
+            cmdGravar.Enabled = True
             Exit Sub
         End If
     End If
@@ -2796,7 +2796,7 @@ Private Sub cmdGravar_Click()
     'Verifica se o total da nota é igual a soma das duplicatas com os descontos ou se alterou o valor da nota
     If funVerificaValores Then
         Me.MousePointer = vbDefault
-        CmdGravar.Enabled = True
+        cmdGravar.Enabled = True
         Exit Sub
     End If
     
@@ -2895,7 +2895,7 @@ Private Sub cmdGravar_Click()
     '/////////////////////////////////////
         
     Me.MousePointer = vbDefault
-    CmdGravar.Enabled = True
+    cmdGravar.Enabled = True
             
     Unload Me
     Exit Sub
@@ -3058,7 +3058,7 @@ Private Sub Form_Load()
         TDBGrid1.Enabled = False
         TabFatura.TabEnabled(1) = True
         TabFatura.TabEnabled(2) = True
-        CmdGravar.Enabled = True
+        cmdGravar.Enabled = True
         
         If EntSaida = "S" Then
             subConectarControleDadosNV DatBancoFornecedor, "SELECT * FROM ConsFINBancoForn where focl_cd_forncli = " & CboFornecedor.BoundText, "Estatico"
@@ -3144,7 +3144,7 @@ Private Sub TabFatura_Click(PreviousTab As Integer)
     Dim XData As Date
     Dim Ano As Integer
     Dim Mes As Integer
-    Dim x As Byte
+    Dim X As Byte
     
     If TabFatura.Tab <> 0 Then
         If LblValor.Caption = "" Then
@@ -3179,14 +3179,14 @@ Private Sub TabFatura_Click(PreviousTab As Integer)
             CmdInsereduplicata.Enabled = True
         Else
              If XFormulario = "TelaDuplicatas" Then
-                x = 0
-                While x <= Vetor2.UpperBound(1) 'Utilizado para a alteração da fatura, posicionando o cursor no registro desejado
-                    If Vetor2(x, 14) = CStr(ChaveDp) Then
-                        TDBGrid2.Bookmark = x
-                        PosCursor = x
-                        x = Vetor2.UpperBound(1)
+                X = 0
+                While X <= Vetor2.UpperBound(1) 'Utilizado para a alteração da fatura, posicionando o cursor no registro desejado
+                    If Vetor2(X, 14) = CStr(ChaveDp) Then
+                        TDBGrid2.Bookmark = X
+                        PosCursor = X
+                        X = Vetor2.UpperBound(1)
                     End If
-                    x = x + 1
+                    X = X + 1
                 Wend
                 CmdAlteraduplicata_Click
                 TDBGrid2.Bookmark = PosCursor
@@ -3316,7 +3316,7 @@ Private Sub TDBGrid1_DblClick()
    End If
 End Sub
 
-Private Sub TDBGrid1_MouseUp(Button As Integer, Shift As Integer, x As Single, y As Single)
+Private Sub TDBGrid1_MouseUp(Button As Integer, Shift As Integer, X As Single, Y As Single)
     If Button = 2 Then   'Verifica se o botão da direita foi pressionado
         MsgBox "Esta tela não pode ser filtrada."
     End If
@@ -3331,8 +3331,8 @@ End Sub
 
 Private Sub TxtCCorrente2_LostFocus()
     If TxtCCorrente2.Text <> "" Then
-        CboContaCorrente.BoundText = TxtCCorrente2.Text
-        If CboContaCorrente.Text = "" Then
+        cboContaCorrente.BoundText = TxtCCorrente2.Text
+        If cboContaCorrente.Text = "" Then
             MsgBox "Não existe Conta Corrente com este código.", vbCritical + vbOKOnly, "ATENÇÃO"
             TxtCCorrente2.SetFocus
         End If

@@ -119,16 +119,16 @@ Begin VB.Form FrmProvisaoFolhaPagamento
       TabCaption(1)   =   "Base Salários"
       TabPicture(1)   =   "FrmProvisaoFolhaPagamento.frx":001C
       Tab(1).ControlEnabled=   0   'False
-      Tab(1).Control(0)=   "cmdExport"
+      Tab(1).Control(0)=   "adoBaseSalarios"
       Tab(1).Control(1)=   "tdbgDistribuicao"
-      Tab(1).Control(2)=   "adoBaseSalarios"
+      Tab(1).Control(2)=   "cmdExport"
       Tab(1).ControlCount=   3
       TabCaption(2)   =   "INSS sobre Faturamento"
       TabPicture(2)   =   "FrmProvisaoFolhaPagamento.frx":0038
       Tab(2).ControlEnabled=   0   'False
-      Tab(2).Control(0)=   "CmdExportarINSSSobreFaturamento"
+      Tab(2).Control(0)=   "tdbgINSSFaturamento"
       Tab(2).Control(1)=   "adoINSSFaturamento"
-      Tab(2).Control(2)=   "tdbgINSSFaturamento"
+      Tab(2).Control(2)=   "CmdExportarINSSSobreFaturamento"
       Tab(2).ControlCount=   3
       Begin VB.Frame fraRegime 
          Caption         =   "Regime"
@@ -1938,7 +1938,7 @@ Begin VB.Form FrmProvisaoFolhaPagamento
          _ExtentY        =   556
          _Version        =   393216
          CustomFormat    =   "MM/yyyy"
-         Format          =   153681923
+         Format          =   89522179
          CurrentDate     =   37460
       End
       Begin TrueOleDBGrid70.TDBGrid tdbgDistribuicao 
@@ -3349,8 +3349,8 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 Option Explicit
 
-Dim XFV_BASESALARIOS As New XArrayDB
-Dim XFV_INSSFATURAMENTO As New XArrayDB
+Dim XFV_BASESALARIOS As New XArray
+Dim XFV_INSSFATURAMENTO As New XArray
 
 Const GRID1_CR As Integer = 0
 Const GRID1_TOTALPROVENTOS As Integer = 1
@@ -3514,10 +3514,10 @@ Private Function LerArquivo() As Double
                             SubQOpenRecordset XLO_RS, "SELECT cere_cd_Pcr FROM CentroResultados WHERE cere_cd_Estruturado = '" & LTrim(RTrim(Split(XLT_LINHA, ";")(ARQUIVO_CODIGOCR))) & "' AND empr_cd_empresa = " & PCodEmpresa, Estatico
                             If Not XLO_RS.EOF Then
                                XFV_BASESALARIOS(XLI_LINHA, GRID1_CODIGOCR) = CStr(XLO_RS!cere_cd_Pcr)
-                               CmdGravar.Enabled = True
+                               cmdGravar.Enabled = True
                             Else
                                  MsgBox "Código " & LTrim(RTrim(Split(XLT_LINHA, ";")(ARQUIVO_CODIGOCR))) & " referente a um CR presente no arquivo não existe no cadastro", vbExclamation, "Aviso"
-                                 CmdGravar.Enabled = False
+                                 cmdGravar.Enabled = False
                                  Exit Function
                             End If
                             XLO_RS.Close
@@ -3890,7 +3890,7 @@ Private Function LerBancoDados() As Double
     LerBancoDados = XLD_TOTALGERAL
 End Function
 
-Private Sub InsereContasReceberProvisao(Imposto As String, NumeroProvisao As Integer, Lote As Integer, ContaCorrente As Integer, ContaContabilDestino_CUSTO As Integer, ContaContabilDestino_DESPESA As Integer, ValorProvisao As Double, TipoDocumentoReceber As Integer, dados As XArrayDB)
+Private Sub InsereContasReceberProvisao(Imposto As String, NumeroProvisao As Integer, Lote As Integer, ContaCorrente As Integer, ContaContabilDestino_CUSTO As Integer, ContaContabilDestino_DESPESA As Integer, ValorProvisao As Double, TipoDocumentoReceber As Integer, dados As XArray)
         Dim XLI_I As Integer
         Dim XLI_FATURA As Long
         Dim XLI_IDNOTAFISCAL As Long
@@ -4658,8 +4658,8 @@ Private Sub cmdImportarDados_Click()
     If (optConsiderarProventos.Value = True) Then
         If FunObrigatorioTXT(txtINSS, "Percentual de INSS é Obrigatório") Then Exit Sub
     ElseIf (optConsideraContaSalario.Value = True) Then
-        If FunObrigatorioCBO(CboPlanoContasCusto, "Conta Contábil de Custo é Obrigatório") Then Exit Sub
-        If FunObrigatorioCBO(CboPlanoContasDespesa, "Conta Contábil de Despesa é Obrigatório") Then Exit Sub
+        If FunObrigatorioCBO(cboPlanoContasCusto, "Conta Contábil de Custo é Obrigatório") Then Exit Sub
+        If FunObrigatorioCBO(cboPlanoContasDespesa, "Conta Contábil de Despesa é Obrigatório") Then Exit Sub
         If (PEmpresa = "QUALIDADOS C. E SISTEMAS LTDA SALVADOR" And xChave <= 0) Then
             If FunObrigatorioTXT(txtINSS, "Percentual de INSS é Obrigatório") Then Exit Sub
         End If
@@ -4973,7 +4973,7 @@ Private Sub cmdGravar_Click()
     
     lblNumeroProvisao.Caption = CStr(Format(XLI_PROVISAO, "0"))
     
-    CmdGravar.Enabled = False
+    cmdGravar.Enabled = False
     cmdImportarDados.Enabled = False
     
     Me.MousePointer = vbDefault
@@ -5142,13 +5142,13 @@ Private Sub Form_Load()
         txtCCProvisaoINSSSalariosDestino.Text = XLO_RS!coco_cd_destinoINSSFaturamento
         txtCCProvisaoINSSSalariosDestino_LostFocus
         
-        CmdGravar.Enabled = True
+        cmdGravar.Enabled = True
         cmdImportarDados.Enabled = True
         
         MskContaCusto.Enabled = False
-        CboPlanoContasCusto.Enabled = False
+        cboPlanoContasCusto.Enabled = False
         MskContaDespesa.Enabled = False
-        CboPlanoContasDespesa.Enabled = False
+        cboPlanoContasDespesa.Enabled = False
         txtINSS.Enabled = False
     End If
     
@@ -5741,13 +5741,13 @@ Private Sub optConsiderarProvisoes_Click()
     tdbgINSSFaturamento.Refresh
     
     MskContaCusto.Text = ""
-    CboPlanoContasCusto.Text = ""
+    cboPlanoContasCusto.Text = ""
     MskContaCusto.Enabled = False
-    CboPlanoContasCusto.Enabled = False
+    cboPlanoContasCusto.Enabled = False
     MskContaDespesa.Text = ""
-    CboPlanoContasDespesa.Text = ""
+    cboPlanoContasDespesa.Text = ""
     MskContaDespesa.Enabled = False
-    CboPlanoContasDespesa.Enabled = False
+    cboPlanoContasDespesa.Enabled = False
     txtINSS.Text = ""
     txtINSS.Enabled = False
     
@@ -5782,13 +5782,13 @@ Private Sub optConsiderarProventos_Click()
     tdbgINSSFaturamento.Refresh
     
     MskContaCusto.Text = ""
-    CboPlanoContasCusto.Text = ""
+    cboPlanoContasCusto.Text = ""
     MskContaCusto.Enabled = False
-    CboPlanoContasCusto.Enabled = False
+    cboPlanoContasCusto.Enabled = False
     MskContaDespesa.Text = ""
-    CboPlanoContasDespesa.Text = ""
+    cboPlanoContasDespesa.Text = ""
     MskContaDespesa.Enabled = False
-    CboPlanoContasDespesa.Enabled = False
+    cboPlanoContasDespesa.Enabled = False
     txtINSS.Text = ""
     txtINSS.Enabled = True
 End Sub
@@ -5826,8 +5826,8 @@ Private Sub optConsideraContaSalario_Click()
     MskContaCusto.Enabled = True
     MskContaDespesa.Enabled = True
     
-    CboPlanoContasCusto.Enabled = True
-    CboPlanoContasDespesa.Enabled = True
+    cboPlanoContasCusto.Enabled = True
+    cboPlanoContasDespesa.Enabled = True
     
     SubQOpenRecordset PlcoEmpresa, "SELECT plco_cd_ContaCusto_Fun, plco_cd_ContaDespesa_Fun FROM Empresas WHERE empr_cd_empresa =" & PCodEmpresa, Estatico
     
@@ -5857,15 +5857,15 @@ End Sub
 
 Private Sub CboPlanoContasCusto_Change()
     Dim XLO_CHECAR As ADODB.Recordset
-    If CboPlanoContasCusto.Text <> "" Then
-        DatContaCusto.Recordset.Bookmark = CboPlanoContasCusto.SelectedItem
+    If cboPlanoContasCusto.Text <> "" Then
+        DatContaCusto.Recordset.Bookmark = cboPlanoContasCusto.SelectedItem
         If DatContaCusto.Recordset.Fields("plco_tx_tipo") <> "A" Then
             MsgBox "Este item do Plano de Contas não é analítico, logo não pode ser atribuído a uma Nota.", vbCritical + vbOKOnly, "ATENÇÃO"
-            CboPlanoContasCusto.BoundText = MskContaCusto.Text
-            CboPlanoContasCusto.SetFocus
+            cboPlanoContasCusto.BoundText = MskContaCusto.Text
+            cboPlanoContasCusto.SetFocus
             Exit Sub
         End If
-        MskContaCusto.Text = CboPlanoContasCusto.BoundText
+        MskContaCusto.Text = cboPlanoContasCusto.BoundText
     End If
 End Sub
 
@@ -5878,8 +5878,8 @@ Private Sub MskContaCusto_LostFocus()
         If Mid(XGT_MSKCODREDUZIDO, 1, 1) = "0" Then
             MskContaCusto.Text = Format(MskContaCusto.Text, XGT_MSKCODREDUZIDO)
         End If
-        CboPlanoContasCusto.BoundText = MskContaCusto.Text
-        If CboPlanoContasCusto.Text = "" Then
+        cboPlanoContasCusto.BoundText = MskContaCusto.Text
+        If cboPlanoContasCusto.Text = "" Then
             MsgBox "Não existe item do Plano de Contas com este código reduzido.", vbCritical + vbOKOnly, "ATENÇÃO"
             MskContaCusto.SetFocus
         End If
@@ -5888,15 +5888,15 @@ End Sub
 
 Private Sub CboPlanoContasDespesa_Change()
     Dim XLO_CHECAR As ADODB.Recordset
-    If CboPlanoContasDespesa.Text <> "" Then
-        DatContaDespesa.Recordset.Bookmark = CboPlanoContasDespesa.SelectedItem
+    If cboPlanoContasDespesa.Text <> "" Then
+        DatContaDespesa.Recordset.Bookmark = cboPlanoContasDespesa.SelectedItem
         If DatContaDespesa.Recordset.Fields("plco_tx_tipo") <> "A" Then
             MsgBox "Este item do Plano de Contas não é analítico, logo não pode ser atribuído a uma Nota.", vbCritical + vbOKOnly, "ATENÇÃO"
-            CboPlanoContasDespesa.BoundText = MskContaDespesa.Text
-            CboPlanoContasDespesa.SetFocus
+            cboPlanoContasDespesa.BoundText = MskContaDespesa.Text
+            cboPlanoContasDespesa.SetFocus
             Exit Sub
         End If
-        MskContaDespesa.Text = CboPlanoContasDespesa.BoundText
+        MskContaDespesa.Text = cboPlanoContasDespesa.BoundText
     End If
 End Sub
 
@@ -5909,8 +5909,8 @@ Private Sub MskContaDespesa_LostFocus()
         If Mid(XGT_MSKCODREDUZIDO, 1, 1) = "0" Then
             MskContaDespesa.Text = Format(MskContaDespesa.Text, XGT_MSKCODREDUZIDO)
         End If
-        CboPlanoContasDespesa.BoundText = MskContaDespesa.Text
-        If CboPlanoContasDespesa.Text = "" Then
+        cboPlanoContasDespesa.BoundText = MskContaDespesa.Text
+        If cboPlanoContasDespesa.Text = "" Then
             MsgBox "Não existe item do Plano de Contas com este código reduzido.", vbCritical + vbOKOnly, "ATENÇÃO"
             MskContaDespesa.SetFocus
         End If

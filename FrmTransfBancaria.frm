@@ -84,14 +84,14 @@ Begin VB.Form FrmTransfBancaria
       TabCaption(1)   =   "&Complemento"
       TabPicture(1)   =   "FrmTransfBancaria.frx":001C
       Tab(1).ControlEnabled=   0   'False
-      Tab(1).Control(0)=   "PanDistribuicao"
-      Tab(1).Control(1)=   "TDBGrid3"
-      Tab(1).Control(2)=   "CmdInsereComp"
-      Tab(1).Control(3)=   "CmdRemoverComp"
-      Tab(1).Control(4)=   "CmdAlteraComp"
-      Tab(1).Control(5)=   "Frame2"
-      Tab(1).Control(6)=   "LblTotalComplemento"
-      Tab(1).Control(7)=   "LblTotalComplemento2"
+      Tab(1).Control(0)=   "LblTotalComplemento2"
+      Tab(1).Control(1)=   "LblTotalComplemento"
+      Tab(1).Control(2)=   "Frame2"
+      Tab(1).Control(3)=   "CmdAlteraComp"
+      Tab(1).Control(4)=   "CmdRemoverComp"
+      Tab(1).Control(5)=   "CmdInsereComp"
+      Tab(1).Control(6)=   "TDBGrid3"
+      Tab(1).Control(7)=   "PanDistribuicao"
       Tab(1).ControlCount=   8
       Begin Threed.SSPanel PanDistribuicao 
          Height          =   2850
@@ -1319,7 +1319,7 @@ Begin VB.Form FrmTransfBancaria
             _ExtentY        =   556
             _Version        =   393216
             DateIsNull      =   -1  'True
-            Format          =   154075137
+            Format          =   88670209
             CurrentDate     =   37460
          End
          Begin VB.Label LblCarta 
@@ -1765,7 +1765,7 @@ Dim XCCCompl As String 'Armazena o nº da conta contábil do complemento
 Dim XPcrCompl As String 'Armazena o código do Pcr do complemento
 Dim XFL_FATURA As Long 'Armazena nº da fatura correspondente à despesa
 Dim XFT_INSERIR
-Dim Vetor3 As New XArrayDB
+Dim Vetor3 As New XArray
 
 'Variáveis utilizadas na gravação do formulário
 Dim Sql As String
@@ -1779,7 +1779,7 @@ Sub subPreencheCampos()
     Dim ResTransf As Object
     Dim Status As Integer
     Dim xcompl As Boolean
-    Dim x As Integer
+    Dim X As Integer
 
     xcompl = False
     
@@ -1813,9 +1813,9 @@ Sub subPreencheCampos()
                 TxtVlTransf.Text = Format$(ResTransf!dupl_vl_valor, "standard")
                 
                 If Not IsNull(ResTransf!dupl_tx_tipopagrec) Then
-                   For x = 0 To CboTipoPag.ListCount - 1
-                       If CboTipoPag.ItemData(x) = CInt(ResTransf!dupl_tx_tipopagrec) Then
-                           CboTipoPag.ListIndex = x
+                   For X = 0 To CboTipoPag.ListCount - 1
+                       If CboTipoPag.ItemData(X) = CInt(ResTransf!dupl_tx_tipopagrec) Then
+                           CboTipoPag.ListIndex = X
                        End If
                    Next
                 End If
@@ -1896,7 +1896,7 @@ Sub subPreencheCamposConta()
     Dim Sql As String
     Dim ResTransf As Object
     Dim Status As Integer
-    Dim x As Integer
+    Dim X As Integer
     
     SubQOpenRecordset ResTransf, "SELECT * FROM ConsFINCompDuplicata WHERE dupl_nr_fatura = " & NFatura, "Estatico"
     ResTransf.MoveFirst
@@ -2554,7 +2554,7 @@ Private Sub cmdGravar_Click()
     'Cássio Medeiros 16/12/2013
     'Formulário mantem ativo para permitir novos registros após a gravação ao clicar em novo
     MsgBox "Operação realizada com sucesso.", vbInformation + vbOKOnly, "Informação"
-    CmdGravar.Enabled = False
+    cmdGravar.Enabled = False
     'Unload Me
     
 'Exit Sub
@@ -2660,7 +2660,7 @@ Private Sub Form_Load()
     subConectarControleDadosNV DatBanco, "SELECT * FROM Bancos", Estatico
     
     ChkComplemento.Value = 0
-    CmdGravar.Caption = "&Gravar"
+    cmdGravar.Caption = "&Gravar"
 
     'Combo do tipo de pagto/rec
     'Tab 0
@@ -2694,7 +2694,7 @@ Private Sub Form_Load()
         If ResTransfBanc.RecordCount > 1 Then
         
             MsgBox "Esta transferência pertence a um cheque consolidado e não poderá ser alterada! Cancele o cheque para efetuar a operação.", vbCritical + vbOKOnly, "ATENÇÃO"
-            CmdGravar.Enabled = False
+            cmdGravar.Enabled = False
             
         End If
         ResTransfBanc.Close
@@ -2714,9 +2714,9 @@ Private Sub Form_Load()
             FraGeral.Height = 5805
             TabTransfBancaria.Height = 6420
             ChkComplemento.Top = 6840
-            CmdGravar.Top = 6840
+            cmdGravar.Top = 6840
             CmdDesistir.Top = 6840
-            CmdNovo.Top = 6840
+            cmdNovo.Top = 6840
             ChkNaoSaiRelFinanceiro.Top = 6840
             FrmTransfBancaria.Height = 7830
 
@@ -2729,14 +2729,14 @@ Private Sub Form_Load()
             FraGeral.Height = 5205
             TabTransfBancaria.Height = 5820
             ChkComplemento.Top = 6240
-            CmdGravar.Top = 6240
+            cmdGravar.Top = 6240
             CmdDesistir.Top = 6240
             ChkNaoSaiRelFinanceiro.Top = 6240
             FrmTransfBancaria.Height = 7215
          End If
     End If
     XLO_RSEMPRESA.Close
-    CmdGravar.Enabled = True
+    cmdGravar.Enabled = True
 
 End Sub
 
@@ -2979,5 +2979,5 @@ Private Sub LimpaCampos()
     TxtDocPagtoCompl.Text = ""
     ChkNaoSaiRelFinanceiro.Value = Unchecked
     XControleTransf = -1
-    CmdGravar.Enabled = True
+    cmdGravar.Enabled = True
 End Sub

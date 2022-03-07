@@ -481,7 +481,7 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 
 'Variáveis para viabilizar utilização dos grids unbound
-Dim Vetor1 As New XArrayDB
+Dim Vetor1 As New XArray
 Dim xNumRecibo As String
 
 '*****************************************************************************************
@@ -655,7 +655,7 @@ Private Sub cboLocalizar_KeyUp(KeyCode As Integer, Shift As Integer)
 End Sub
 
 
-Private Sub cboLocalizar_MouseUp(Button As Integer, Shift As Integer, x As Single, y As Single)
+Private Sub cboLocalizar_MouseUp(Button As Integer, Shift As Integer, X As Single, Y As Single)
     If cboLocalizar.BoundText <> "" Then
         Adodc1.Recordset.Bookmark = cboLocalizar.SelectedItem
     End If
@@ -925,12 +925,12 @@ Private Sub TDBGrid1_DblClick()
   
 End Sub
 
-Private Sub TDBGrid1_MouseUp(Button As Integer, Shift As Integer, x As Single, y As Single)
+Private Sub TDBGrid1_MouseUp(Button As Integer, Shift As Integer, X As Single, Y As Single)
    cboLocalizar.Text = ""
    If Button = 2 And CmdInserir.Caption = "&Inserir" Then  'Verifica se o botão da direita foi pressionado
         Set Formulario = TelaFatura
         subTelaValoresGlobais "P"
-        FunExecutaFiltro Adodc1, Formulario, x
+        FunExecutaFiltro Adodc1, Formulario, X
         subTelaValoresGlobais "G"
     End If
     
