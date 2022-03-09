@@ -305,7 +305,7 @@ Function AbreArquivo() As Boolean
     Dim XLT_STATUS                      As String
     Dim XLF_VALORLIQUIDO                As String
     Dim XLT_DEBCRED                     As String
-    Dim VLT_DATASOURCE                  As New XArrayDB
+    Dim VLT_DATASOURCE                  As New XArray
     Dim Cont                            As Integer
     Dim linha_col                       As String
     Dim linha                           As String

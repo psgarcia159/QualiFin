@@ -58,24 +58,24 @@ Begin VB.Form FrmGlosaDevolucao
       TabCaption(1)   =   "Composição de Duplicata"
       TabPicture(1)   =   "FrmGlosaDevolucao.frx":001C
       Tab(1).ControlEnabled=   0   'False
-      Tab(1).Control(0)=   "Label14"
-      Tab(1).Control(1)=   "LblValorTotal"
-      Tab(1).Control(2)=   "PnlDados1_1"
-      Tab(1).Control(3)=   "PnlDados1"
-      Tab(1).Control(4)=   "TDBGrid2"
-      Tab(1).Control(5)=   "CmdExcluiduplicata"
+      Tab(1).Control(0)=   "CmdExcluiduplicata"
+      Tab(1).Control(1)=   "TDBGrid2"
+      Tab(1).Control(2)=   "PnlDados1"
+      Tab(1).Control(3)=   "PnlDados1_1"
+      Tab(1).Control(4)=   "LblValorTotal"
+      Tab(1).Control(5)=   "Label14"
       Tab(1).ControlCount=   6
       TabCaption(2)   =   "Distribuição"
       TabPicture(2)   =   "FrmGlosaDevolucao.frx":0038
       Tab(2).ControlEnabled=   0   'False
-      Tab(2).Control(0)=   "Label11"
-      Tab(2).Control(1)=   "LblValorTotalDistrib"
-      Tab(2).Control(2)=   "Label13"
-      Tab(2).Control(3)=   "LblValorNota"
-      Tab(2).Control(4)=   "PnlDados3_3"
-      Tab(2).Control(5)=   "PnlDados3"
-      Tab(2).Control(6)=   "TDBGrid3"
-      Tab(2).Control(7)=   "CmdRemoverDistribuicao"
+      Tab(2).Control(0)=   "CmdRemoverDistribuicao"
+      Tab(2).Control(1)=   "TDBGrid3"
+      Tab(2).Control(2)=   "PnlDados3"
+      Tab(2).Control(3)=   "PnlDados3_3"
+      Tab(2).Control(4)=   "LblValorNota"
+      Tab(2).Control(5)=   "Label13"
+      Tab(2).Control(6)=   "LblValorTotalDistrib"
+      Tab(2).Control(7)=   "Label11"
       Tab(2).ControlCount=   8
       Begin VB.CommandButton CmdRemoverDistribuicao 
          Caption         =   "Excl&uir"
@@ -221,7 +221,7 @@ Begin VB.Form FrmGlosaDevolucao
             _ExtentY        =   556
             _Version        =   393216
             DateIsNull      =   -1  'True
-            Format          =   153944065
+            Format          =   84082689
             CurrentDate     =   37460
          End
          Begin MSComCtl2.DTPicker DtpEmissaoGlosaDev 
@@ -235,7 +235,7 @@ Begin VB.Form FrmGlosaDevolucao
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   153944065
+            Format          =   84082689
             CurrentDate     =   37460
          End
          Begin VB.Label LblHistGlosaDev 
@@ -581,7 +581,7 @@ Begin VB.Form FrmGlosaDevolucao
             _Version        =   393216
             Enabled         =   0   'False
             DateIsNull      =   -1  'True
-            Format          =   153944065
+            Format          =   84082689
             CurrentDate     =   37460
          End
          Begin MSComCtl2.DTPicker DtpEmissao 
@@ -596,7 +596,7 @@ Begin VB.Form FrmGlosaDevolucao
             Enabled         =   0   'False
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   153944065
+            Format          =   84082689
             CurrentDate     =   37460
          End
          Begin VB.Label LblNomeFantasia 
@@ -775,9 +775,9 @@ Begin VB.Form FrmGlosaDevolucao
          TabCaption(1)   =   "Pagamento"
          TabPicture(1)   =   "FrmGlosaDevolucao.frx":0640
          Tab(1).ControlEnabled=   0   'False
-         Tab(1).Control(0)=   "PanPagto1"
+         Tab(1).Control(0)=   "LblBcForn"
          Tab(1).Control(1)=   "CboBancoForn1"
-         Tab(1).Control(2)=   "LblBcForn"
+         Tab(1).Control(2)=   "PanPagto1"
          Tab(1).ControlCount=   3
          Begin Threed.SSPanel PanPagto1 
             Height          =   1080
@@ -846,7 +846,7 @@ Begin VB.Form FrmGlosaDevolucao
                _Version        =   393216
                CheckBox        =   -1  'True
                DateIsNull      =   -1  'True
-               Format          =   153419777
+               Format          =   84082689
                CurrentDate     =   37460
             End
             Begin MSComCtl2.DTPicker DtpPagtoParcelaUnica 
@@ -860,7 +860,7 @@ Begin VB.Form FrmGlosaDevolucao
                _Version        =   393216
                CheckBox        =   -1  'True
                DateIsNull      =   -1  'True
-               Format          =   153419777
+               Format          =   84082689
                CurrentDate     =   37460
             End
             Begin VB.Label LblTipoPagto 
@@ -2101,8 +2101,8 @@ Dim NumDocAnt As String 'armazena o nº do documento no caso de uma alteração
 Dim XLF_GLOSADEVANT As Double
 
 'Variáveis para viabilizar utilização dos grids unbound
-Dim Vetor2 As New XArrayDB
-Dim Vetor3 As New XArrayDB
+Dim Vetor2 As New XArray
+Dim Vetor3 As New XArray
 Dim EntrouDesc As Boolean 'Controla a entrada na orelha de desconto
 Dim EntrouDupl As Boolean 'Controla a entrada na orelha de duplicata
 Dim EntrouDist As Boolean 'Controla a entrada na orelha de distribuicao
@@ -2158,9 +2158,9 @@ Function VerificaValores() As Boolean
         Exit Function
     End If
 End Function
-Sub InsereRegistroVetorDupl(VetorCampos As Variant, Vetor As XArrayDB, Grid As TDBGrid)  'Carrega o vetores
+Sub InsereRegistroVetorDupl(VetorCampos As Variant, Vetor As XArray, Grid As TDBGrid)  'Carrega o vetores
     Dim Cont As Integer
-    Dim x As Integer
+    Dim X As Integer
     
     'Insere um regitro no vetor
     
@@ -2172,8 +2172,8 @@ Sub InsereRegistroVetorDupl(VetorCampos As Variant, Vetor As XArrayDB, Grid As T
         Vetor.Insert 1, Vetor.UpperBound(1) + 1
     End If
     Cont = Vetor.UpperBound(1)
-    For x = 0 To Grid.Columns.Count - 2
-        subSetaVal Vetor, Cont, x, FunNulo(VetorCampos(x))
+    For X = 0 To Grid.Columns.Count - 2
+        subSetaVal Vetor, Cont, X, FunNulo(VetorCampos(X))
     Next
     With Grid
         .ReBind
@@ -2214,7 +2214,7 @@ Sub PreencheCampos()
     Dim ResDist As Object
     Dim RESDUPL As Object
     Dim ResNota As Object
-    Dim x As Integer
+    Dim X As Integer
     
     SubQOpenRecordset ResNota, "SELECT * FROM NotasFiscais WHERE nofi_cd_notafiscal =" & Chave, "Estatico"
     If Not (ResNota.BOF And ResNota.EOF) Then
@@ -2310,9 +2310,9 @@ Sub PreencheCampos()
                 DtpPagtoParcelaUnica.Value = Format$(RESDUPL!dupl_dt_pagrec, "DD/MM/YY")
              End If
              If Not IsNull(RESDUPL!dupl_tx_tipopagrec) Then
-                For x = 0 To CboTipoPagto1.ListCount - 1
-                    If CboTipoPagto1.ItemData(x) = CInt(RESDUPL!dupl_tx_tipopagrec) Then
-                        CboTipoPagto1.ListIndex = x
+                For X = 0 To CboTipoPagto1.ListCount - 1
+                    If CboTipoPagto1.ItemData(X) = CInt(RESDUPL!dupl_tx_tipopagrec) Then
+                        CboTipoPagto1.ListIndex = X
                     End If
                 Next
              End If
@@ -2560,7 +2560,7 @@ Private Sub cmdGravar_Click()
     Dim XStatus As String
     Dim XSerie As String
     Dim ResNF As Object
-    Dim x As Byte
+    Dim X As Byte
     Dim XNumDoc As String
     Dim XCodDupl As String
     Dim ResFat As Object
@@ -2951,9 +2951,9 @@ Conexao.RollbackTrans
 End Sub
 
 
-Sub subGravaVetorGlosa(Tabela As String, CamposTabela As String, Tipos As Variant, QtdCampos As Byte, Colunas As Variant, Complemento As String, Vetor As XArrayDB, Grid As TDBGrid, XLT_ParcDistrib As String)
+Sub subGravaVetorGlosa(Tabela As String, CamposTabela As String, Tipos As Variant, QtdCampos As Byte, Colunas As Variant, Complemento As String, Vetor As XArray, Grid As TDBGrid, XLT_ParcDistrib As String)
     Dim Valores As String
-    Dim x As Integer, y As Integer
+    Dim X As Integer, Y As Integer
     Dim XLO_REGISTRO As Object
     'Tabela - nome da tabela onde serão inseridos os registros do grid
     'CamposTabela - string simples com os campos na respectiva ordem do grid
@@ -2973,24 +2973,24 @@ Sub subGravaVetorGlosa(Tabela As String, CamposTabela As String, Tipos As Varian
             Complemento = ", " & Complemento
         End If
         
-        For x = 0 To Vetor.UpperBound(1)
+        For X = 0 To Vetor.UpperBound(1)
             Valores = ""
-            For y = 0 To QtdCampos - 1
+            For Y = 0 To QtdCampos - 1
                 If Valores <> "" Then
-                    If Tipos(y) = "N" Then
-                        Valores = Valores & ", " & FunNuloBancoVal(Vetor(x, Colunas(y)))
-                    ElseIf Tipos(y) = "T" Then
-                        Valores = Valores & ", '" & Vetor(x, Colunas(y)) & "'"
-                    ElseIf Tipos(y) = "D" Then
-                        Valores = Valores & "," & FunNuloData(Vetor(x, Colunas(y)), NomeSgbd) & ""
+                    If Tipos(Y) = "N" Then
+                        Valores = Valores & ", " & FunNuloBancoVal(Vetor(X, Colunas(Y)))
+                    ElseIf Tipos(Y) = "T" Then
+                        Valores = Valores & ", '" & Vetor(X, Colunas(Y)) & "'"
+                    ElseIf Tipos(Y) = "D" Then
+                        Valores = Valores & "," & FunNuloData(Vetor(X, Colunas(Y)), NomeSgbd) & ""
                     End If
                 Else
-                    If Tipos(y) = "N" Then
-                        Valores = FunNuloBancoVal(Vetor(x, Colunas(y)))
-                    ElseIf Tipos(y) = "T" Then
-                        Valores = "'" & Vetor(x, Colunas(y)) & "'"
-                    ElseIf Tipos(y) = "D" Then
-                        Valores = "" & FunNuloData(Vetor(x, Colunas(y)), NomeSgbd) & ""
+                    If Tipos(Y) = "N" Then
+                        Valores = FunNuloBancoVal(Vetor(X, Colunas(Y)))
+                    ElseIf Tipos(Y) = "T" Then
+                        Valores = "'" & Vetor(X, Colunas(Y)) & "'"
+                    ElseIf Tipos(Y) = "D" Then
+                        Valores = "" & FunNuloData(Vetor(X, Colunas(Y)), NomeSgbd) & ""
                     End If
                 End If
             Next
@@ -2998,13 +2998,13 @@ Sub subGravaVetorGlosa(Tabela As String, CamposTabela As String, Tipos As Varian
             If XInserir = "I" Then
                 'Atualizar a origem (Duplicatas/Distribuicao)
                 If XLT_ParcDistrib = "P" Then 'Parcela
-                    SubQOpenRecordset XLO_REGISTRO, "SELECT dupl_vl_valor, dupl_vl_GlosaDevolucao FROM Duplicatas WHERE dupl_cd_duplicata = " & Vetor(x, 13) & "", Dinamico 'código da duplicata de origem
-                    XLO_REGISTRO!dupl_vl_valor = (XLO_REGISTRO!dupl_vl_valor - CDbl(Vetor(x, 2)))
-                    XLO_REGISTRO!dupl_vl_GlosaDevolucao = CDbl(Vetor(x, 2))
+                    SubQOpenRecordset XLO_REGISTRO, "SELECT dupl_vl_valor, dupl_vl_GlosaDevolucao FROM Duplicatas WHERE dupl_cd_duplicata = " & Vetor(X, 13) & "", Dinamico 'código da duplicata de origem
+                    XLO_REGISTRO!dupl_vl_valor = (XLO_REGISTRO!dupl_vl_valor - CDbl(Vetor(X, 2)))
+                    XLO_REGISTRO!dupl_vl_GlosaDevolucao = CDbl(Vetor(X, 2))
                 Else
-                    SubQOpenRecordset XLO_REGISTRO, "SELECT dist_vl_Valor, dist_vl_GlosaDevolucao FROM Distribuicao WHERE nofi_cd_notafiscal = " & Chave & " and cere_cd_pcr = " & Vetor(x, 0) & " and plco_cd_conta =" & Vetor(x, 2) & "", Dinamico 'código da distribuicao de origem
-                    XLO_REGISTRO!dist_vl_valor = (XLO_REGISTRO!dist_vl_valor - CDbl(Vetor(x, 4)))
-                    XLO_REGISTRO!dist_vl_GlosaDevolucao = CDbl(Vetor(x, 4))
+                    SubQOpenRecordset XLO_REGISTRO, "SELECT dist_vl_Valor, dist_vl_GlosaDevolucao FROM Distribuicao WHERE nofi_cd_notafiscal = " & Chave & " and cere_cd_pcr = " & Vetor(X, 0) & " and plco_cd_conta =" & Vetor(X, 2) & "", Dinamico 'código da distribuicao de origem
+                    XLO_REGISTRO!dist_vl_valor = (XLO_REGISTRO!dist_vl_valor - CDbl(Vetor(X, 4)))
+                    XLO_REGISTRO!dist_vl_GlosaDevolucao = CDbl(Vetor(X, 4))
                 End If
                 XLO_REGISTRO.Update
                 XLO_REGISTRO.Close
@@ -3140,10 +3140,10 @@ Private Sub Form_Load()
           
     If XInserir = "I" Then
         subConectarControleDadosNV DatTipoDoc, "SELECT * FROM Tipodocumentos WHERE ((tido_tx_sigla IS NULL) or tido_tx_sigla='RA' or tido_tx_sigla='NF' or tido_tx_sigla='NFCF' or tido_tx_sigla='NFF' or tido_tx_sigla='NFS'  or tido_tx_sigla='NFFS' or tido_tx_sigla='RGLO') ORDER BY tido_tx_descricao", Estatico
-        CmdGravar.Enabled = True
+        cmdGravar.Enabled = True
     Else
         subConectarControleDadosNV DatTipoDoc, "SELECT * FROM Tipodocumentos ORDER BY tido_tx_descricao", Estatico
-        CmdGravar.Enabled = False
+        cmdGravar.Enabled = False
     End If
     subConectarControleDadosNV DatFornecedor, "SELECT * FROM ConsGENFornCli WHERE empr_cd_empresa = " & PCodEmpresa & " ORDER BY focl_tx_razaosocial ", Estatico
     
@@ -3306,7 +3306,7 @@ Private Sub TabNotasFiscais_Click(PreviousTab As Integer)
     Dim Ano As Integer
     Dim Mes As Integer
     'Variáveis utilizada na alteração da duplicata a partir da Tela de Duplicatas
-    Dim x As Integer
+    Dim X As Integer
     
     If TabNotasFiscais.Tab <> 0 And XFormulario = "TelaNotasFiscais" Then
         If ChecarCamposOrelhaPrincipal Then

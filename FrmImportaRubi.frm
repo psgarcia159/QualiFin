@@ -1244,7 +1244,7 @@ Begin VB.Form FrmImportaRubi
       _ExtentY        =   556
       _Version        =   393216
       CustomFormat    =   "MM/yyyy"
-      Format          =   153419779
+      Format          =   84738051
       CurrentDate     =   37460
    End
    Begin MSAdodcLib.Adodc adoFolhaRubi 
@@ -1579,7 +1579,7 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 Option Explicit
 
-Dim XFV_FOLHARUBI As New XArrayDB
+Dim XFV_FOLHARUBI As New XArray
 
 Const GRID_CR = 0
 Const GRID_VALORRETIDOINSS = 1
@@ -3122,7 +3122,7 @@ Private Sub cmdGravar_Click()
 
     lblNumeroProvisao.Caption = CStr(Format(XLI_NUMEROPROVISAO, "0"))
 
-    CmdGravar.Enabled = False
+    cmdGravar.Enabled = False
     cmdImportarDados.Enabled = False
     
     Me.MousePointer = vbDefault

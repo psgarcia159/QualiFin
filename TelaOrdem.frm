@@ -222,8 +222,8 @@ Dim OrdemAux() As Integer
 Dim ConTelaOrdemAux As Integer
 Dim CurLin As Integer
 Dim Form_ativ As String
-' Dim x As New XArray - Alterado em 27/11/2021 p/Paulo Garcia - a versão TrueDbGrid 7.0 utiliza XArrayDB
-Dim x As New XArrayDB
+' Dim x As New XArray - Alterado em 27/11/2021 p/Paulo Garcia - a versão TrueDbGrid 7.0 utiliza XArray
+Dim X As New XArray
 Private Sub Arruma_Ordem()
     
     Dim row As Integer
@@ -231,17 +231,17 @@ Private Sub Arruma_Ordem()
     
     Posicao = TDBGrid1.Bookmark
     
-    For row = x.LowerBound(1) To x.UpperBound(1)
+    For row = X.LowerBound(1) To X.UpperBound(1)
          If OrdemAux(row) <> 0 Then
            If OrdemAux(row) > OrdemAux(Posicao) Then
-              x(row, 1) = Format$((OrdemAux(row) - 1), "00")
+              X(row, 1) = Format$((OrdemAux(row) - 1), "00")
               OrdemAux(row) = OrdemAux(row) - 1
            End If
         End If
     Next row
     
     'TDBGrid1.Bookmark = Posicao
-    x(Posicao, 1) = ""
+    X(Posicao, 1) = ""
     OrdemAux(Posicao) = 0
     ConTelaOrdemAux = ConTelaOrdemAux - 1
     TDBGrid1.Refresh
@@ -268,18 +268,18 @@ Private Sub Cria_Ordem()
                 
                 Cont = Cont + 1
                 Ordens(Cont) = a + 1
-                If Formulario.TDBGrid1.Columns.item(x(a, 2)).DataField = "CodDocumento" Then
+                If Formulario.TDBGrid1.Columns.item(X(a, 2)).DataField = "CodDocumento" Then
                     xcampo = "Documentos.CodDocumento"
-                ElseIf Formulario.TDBGrid1.Columns.item(x(a, 2)).DataField = "CodGRD" Then
+                ElseIf Formulario.TDBGrid1.Columns.item(X(a, 2)).DataField = "CodGRD" Then
                     xcampo = "GRD.CodGRD"
-                ElseIf Formulario.TDBGrid1.Columns.item(x(a, 2)).DataField = "CodArea" Then
+                ElseIf Formulario.TDBGrid1.Columns.item(X(a, 2)).DataField = "CodArea" Then
                     xcampo = "Documentos.CodArea"
                 Else
-                    xcampo = Formulario.TDBGrid1.Columns.item(x(a, 2)).DataField
+                    xcampo = Formulario.TDBGrid1.Columns.item(X(a, 2)).DataField
                 End If
                 Ordem = Ordem + xcampo + ","
                 If b = 1 Then
-                    xLocalDescricao = Formulario.TDBGrid1.Columns.item(x(a, 2)).Caption
+                    xLocalDescricao = Formulario.TDBGrid1.Columns.item(X(a, 2)).Caption
                     xLocalCampo = xcampo
                 End If
                 Exit For
@@ -367,8 +367,8 @@ Private Sub Botao_Lim_Click()
     ' to the LBound and UBound functions in Visual Basic.
     ' Hard-coded dimensions can be used instead, if known.
     
-    For row = x.LowerBound(1) To x.UpperBound(1)
-            x(row, 1) = ""
+    For row = X.LowerBound(1) To X.UpperBound(1)
+            X(row, 1) = ""
             OrdemAux(row) = 0
     Next row
     
@@ -399,7 +399,7 @@ Private Sub Form_Load()
         MaxRows = 1
     End If
         
-    x.ReDim 0, MaxRows - 1, 0, 2
+    X.ReDim 0, MaxRows - 1, 0, 2
 
     ConTelaOrdemAux = ConTelaOrdem
     
@@ -411,24 +411,24 @@ Private Sub Form_Load()
 
     Dim row As Long
 
-    For row = x.LowerBound(1) To x.UpperBound(1)
-            x(row, 0) = Val_Col(row, 0, row)
-            x(row, 1) = Val_Col(row, 1, row)
-            x(row, 2) = Val_Col(row, 2, row)
+    For row = X.LowerBound(1) To X.UpperBound(1)
+            X(row, 0) = Val_Col(row, 0, row)
+            X(row, 1) = Val_Col(row, 1, row)
+            X(row, 2) = Val_Col(row, 2, row)
     Next row
     row = 0
     
     For a = 0 To Formulario.TDBGrid1.Columns.Count - 1
         If Formulario.TDBGrid1.Columns.item(a).Visible Then
-            x(row, 0) = Val_Col(a, 0, row)
-            x(row, 1) = Val_Col(a, 1, row)
-            x(row, 2) = Val_Col(a, 2, row)
+            X(row, 0) = Val_Col(a, 0, row)
+            X(row, 1) = Val_Col(a, 1, row)
+            X(row, 2) = Val_Col(a, 2, row)
             row = row + 1
         End If
     Next
 
     ' Bind True DBGrid Control to this XArray instance
-    Set TDBGrid1.Array = x
+    Set TDBGrid1.Array = X
     'TDBGrid1.Refresh
     'TDBGrid1.EditActive = True
     'TDBGrid1.EditActive = False
@@ -442,7 +442,7 @@ Private Sub TDBGrid1_DblClick()
            
            If OrdemAux(TDBGrid1.Bookmark) = 0 Then
               ConTelaOrdemAux = ConTelaOrdemAux + 1
-              x(TDBGrid1.Bookmark, 1) = Format$(ConTelaOrdemAux, "00")
+              X(TDBGrid1.Bookmark, 1) = Format$(ConTelaOrdemAux, "00")
               OrdemAux(TDBGrid1.Bookmark) = ConTelaOrdemAux
            Else
               Arruma_Ordem
@@ -459,13 +459,13 @@ Private Sub TDBGrid1_DblClick()
 
 
 End Sub
-Private Sub TDBGrid1_MouseUp(Button As Integer, Shift As Integer, x As Single, y As Single)
+Private Sub TDBGrid1_MouseUp(Button As Integer, Shift As Integer, X As Single, Y As Single)
     
     If Button = 1 Or Button = 2 Then
        
        'CurLin é a posição da linha visível na tela
        'a partir da segunda tela não coincide com bookmark
-       CurLin = TDBGrid1.RowContaining(y)
+       CurLin = TDBGrid1.RowContaining(Y)
        
        If CurLin >= 0 Then
            TDBGrid1.row = CurLin

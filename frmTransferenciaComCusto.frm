@@ -79,15 +79,15 @@ Begin VB.Form frmTransferenciaComCusto
       TabCaption(1)   =   "Distribuição"
       TabPicture(1)   =   "frmTransferenciaComCusto.frx":001C
       Tab(1).ControlEnabled=   0   'False
-      Tab(1).Control(0)=   "pnlDistribuicao"
-      Tab(1).Control(1)=   "cmdExcluirContaCorrenteDestino"
-      Tab(1).Control(2)=   "cmdAlterarContaCorrenteDestino"
-      Tab(1).Control(3)=   "cmdInserirContaCorrenteDestino"
+      Tab(1).Control(0)=   "Label13"
+      Tab(1).Control(1)=   "LblValorNota"
+      Tab(1).Control(2)=   "Label9"
+      Tab(1).Control(3)=   "LblValorTotalDistrib"
       Tab(1).Control(4)=   "tdbDistribuicao"
-      Tab(1).Control(5)=   "LblValorTotalDistrib"
-      Tab(1).Control(6)=   "Label9"
-      Tab(1).Control(7)=   "LblValorNota"
-      Tab(1).Control(8)=   "Label13"
+      Tab(1).Control(5)=   "cmdInserirContaCorrenteDestino"
+      Tab(1).Control(6)=   "cmdAlterarContaCorrenteDestino"
+      Tab(1).Control(7)=   "cmdExcluirContaCorrenteDestino"
+      Tab(1).Control(8)=   "pnlDistribuicao"
       Tab(1).ControlCount=   9
       Begin Threed.SSFrame FraBcDestino 
          Height          =   1035
@@ -466,7 +466,7 @@ Begin VB.Form frmTransferenciaComCusto
          _ExtentY        =   556
          _Version        =   393216
          DateIsNull      =   -1  'True
-         Format          =   153878529
+         Format          =   84738049
          CurrentDate     =   37460
       End
       Begin Threed.SSFrame FraBcOrigem 
@@ -1257,7 +1257,7 @@ Dim XPcrDestino As String 'Armazena o código do Pcr do banco destino
 
 Dim XFL_FATURA As Long 'Armazena nº da fatura correspondente à despesa
 Dim XFT_INSERIR As String
-Dim arrDistribuicao As New XArrayDB
+Dim arrDistribuicao As New XArray
 
 'Variáveis utilizadas na gravação do formulário
 Dim Sql As String
@@ -1271,7 +1271,7 @@ Dim EntrouDist As Boolean
 Dim XLT_CodigoCentroCustoDestinoANT As String
 Dim XLT_CentroCustoDestinoANT As String
 Dim XLT_ValorDistribuicaoANT As String
-Dim Vetor3 As New XArrayDB 'Armazena os dados da distribuição (CRS e valores distribuídos)
+Dim Vetor3 As New XArray 'Armazena os dados da distribuição (CRS e valores distribuídos)
 Dim PrimeiraAlteracao As Boolean 'Será = True quando o botão Alterar da tela de Notas Fiscais (ou Duplicatas) for pressionado e for a primeira alteração nos registros da tabela de Distribuição(tdbDistribuicao).
 Dim PrimeiraInsercao As Boolean 'Será = True quando o botão Alterar da tela de Notas Fiscais (ou Duplicatas) for pressionado e for a primeira alteração nos registros da tabela de Distribuição(tdbDistribuicao).
 Dim ValorSomaVetor As Double 'somatório das distribuições armazenadas no grid
@@ -1284,7 +1284,7 @@ Sub subPreencheCampos()
     Dim Sql As String
     Dim ResTransf As Object
     Dim Status As Integer
-    Dim x As Integer
+    Dim X As Integer
 
     
 '       Sql = "SELECT * FROM ConsFINTransfBancaria WHERE nofi_tx_controle ='" & XControleTransf & "' AND left(nofi_nr_documento, 1) = 'R'  and empr_cd_empresa = " & PCodEmpresa & ""
@@ -1314,9 +1314,9 @@ Sub subPreencheCampos()
                 TxtVlTransf.Text = Format$(ResTransf!dupl_vl_valor, "standard")
                 
                 If Not IsNull(ResTransf!dupl_tx_tipopagrec) Then
-                   For x = 0 To CboTipoPag.ListCount - 1
-                       If CboTipoPag.ItemData(x) = CInt(ResTransf!dupl_tx_tipopagrec) Then
-                           CboTipoPag.ListIndex = x
+                   For X = 0 To CboTipoPag.ListCount - 1
+                       If CboTipoPag.ItemData(X) = CInt(ResTransf!dupl_tx_tipopagrec) Then
+                           CboTipoPag.ListIndex = X
                        End If
                    Next
                 End If
@@ -1658,7 +1658,7 @@ Private Sub cmdAlterarContaCorrenteDestino_Click()
             txtValorDistribuicao.Text = Format(CDbl(tdbDistribuicao.Columns(2).Text), "standard")
         End If
         
-        CmdGravar.Enabled = False
+        cmdGravar.Enabled = False
         
         If txtCodigoCentroCustoDestino.Enabled = True Then txtCodigoCentroCustoDestino.SetFocus
         
@@ -1789,7 +1789,7 @@ Private Sub cmdConfirmarContaCorrenteDestino_Click()
         subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' and (plco_tx_recdesp= 'D' or plco_tx_recdesp= 'G') ORDER BY plco_tx_desccontabil", Estatico
     End If
     '----------------------------------------------------------
-    CmdGravar.Enabled = True
+    cmdGravar.Enabled = True
     PrimeiraInsercao = False
     
 'End If
@@ -2064,7 +2064,7 @@ Private Sub Form_Load()
     subConectarControleDadosNV DatBanco, "SELECT * FROM Bancos", Estatico
     
     
-    CmdGravar.Caption = "&Gravar"
+    cmdGravar.Caption = "&Gravar"
 
     'Combo do tipo de pagto/rec
     'Tab 0
@@ -2090,7 +2090,7 @@ Private Sub Form_Load()
         If ResTransfBanc.RecordCount > 1 Then
         
             MsgBox "Esta transferência pertence a um cheque consolidado e não poderá ser alterada! Cancele o cheque para efetuar a operação.", vbCritical + vbOKOnly, "ATENÇÃO"
-            CmdGravar.Enabled = False
+            cmdGravar.Enabled = False
         'amiga, eu estou tão feliz! cosegui um novo emprego! estava louca para sair daqui :) Vou para o hospiatal S Rafael
             
         End If
@@ -2260,36 +2260,36 @@ Private Sub TxtVlTransf_LostFocus()
 
     ValorTotalDistribuicao = CDbl(LblValorTotalDistrib.Caption)
 End Sub
-Function ExisteDistribuicao(Numchaves As Byte, coluna As Variant, VALOR As Variant, Vetor As XArrayDB, Grid As TDBGrid) As Boolean
+Function ExisteDistribuicao(Numchaves As Byte, coluna As Variant, VALOR As Variant, Vetor As XArray, Grid As TDBGrid) As Boolean
     Dim Cont As Integer, Achou As Boolean
-    Dim x As Integer, y As Integer
+    Dim X As Integer, Y As Integer
     
     'Verifica se o registro está cadastrado no vetor
     
     ExisteDistribuicao = False
     
-    While x <= Vetor.UpperBound(1)
-        If Vetor(x, coluna(0)) = CStr(VALOR(0)) Then
+    While X <= Vetor.UpperBound(1)
+        If Vetor(X, coluna(0)) = CStr(VALOR(0)) Then
             If Numchaves = 1 Then
                 ExisteDistribuicao = True
-                x = Vetor.UpperBound(1)
+                X = Vetor.UpperBound(1)
             Else
                 Achou = True
-                y = 1
-                While Achou And y <= Numchaves - 1
+                Y = 1
+                While Achou And Y <= Numchaves - 1
                     'If coluna(Y) <> Valor(Y) Then
-                    If Vetor(x, coluna(y)) <> CStr(VALOR(y)) Then
+                    If Vetor(X, coluna(Y)) <> CStr(VALOR(Y)) Then
                         Achou = False
                     End If
-                    y = y + 1
+                    Y = Y + 1
                 Wend
                 If Achou Then
                     ExisteDistribuicao = True
-                    x = Vetor.UpperBound(1)
+                    X = Vetor.UpperBound(1)
                 End If
             End If
         End If
-        x = x + 1
+        X = X + 1
     Wend
 End Function
 Sub PrepararInsercao()

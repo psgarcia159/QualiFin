@@ -420,7 +420,7 @@ Begin VB.Form FrmTransfCusto
                _ExtentY        =   556
                _Version        =   393216
                DateIsNull      =   -1  'True
-               Format          =   153944065
+               Format          =   84082689
                CurrentDate     =   37460
             End
             Begin VB.Label Label1 
@@ -743,7 +743,7 @@ Sub subImprimeAL(XLT_NUMAVISO As String, XLT_DATA As String, XLT_CCUSTOORIGEM As
   Dim NumFat As Long
   Dim ResProc As Object
   Dim XFatura As Long
-  Dim Qtd As Integer, x As Integer
+  Dim Qtd As Integer, X As Integer
   Dim XDtVenc As String, Xvalor As String
   Dim Xhistorico As String, Sql As String
   Dim XLD_VALORBRUTO As Double
@@ -910,11 +910,11 @@ Private Sub cmdGravar_Click()
     Dim XLI_DATA As Date
     Dim XFB_PROVISIONA As Boolean   'Indica se a NF deve ou não ser provisionada
     Dim XNumDupl As Integer
-    Dim Vetor2 As New XArrayDB
+    Dim Vetor2 As New XArray
     Dim RESDUPL As Object
     Dim XLL_CODDUPL As Long
 
-    If CmdGravar.Caption = "&Gravar" Then
+    If cmdGravar.Caption = "&Gravar" Then
         If (CboPcr.BoundText = CboPcr3.BoundText) And (CboPlanoContas.BoundText = CboPlanoContas3.BoundText) Then
             MsgBox "Não é possível transferir para o mesmos Centro Custo e a mesma Conta Contábil!", vbCritical, "ATENÇÃO"
             Exit Sub
@@ -1106,7 +1106,7 @@ Private Sub cmdGravar_Click()
 
         
         subImprimeAL XLT_NUMAVISO, CStr(DtpDtTransf.Value), XLT_CCUSTOORIGEM, XLT_CCUSTODESTINO, XLT_CONTABILORIGEM, XLT_CONTABILDESTINO, CboHistorico.Text, TxtVlTransf.Text
-        CmdGravar.Caption = "&Novo"
+        cmdGravar.Caption = "&Novo"
     Else
         DtpDtTransf.Value = Format$(Now, "DD/MM/YY")
         TxtVlTransf.Text = ""
@@ -1126,7 +1126,7 @@ Private Sub cmdGravar_Click()
         MskConta3.Text = ""
         CboPlanoContas3.Text = ""
         DtpDtTransf.SetFocus
-        CmdGravar.Caption = "&Gravar"
+        cmdGravar.Caption = "&Gravar"
     End If
 Exit Sub
 ResumoDoErro:
@@ -1210,7 +1210,7 @@ Sub subPreencheCampos()
     Dim ResTransf As Object
     Dim Status As String
     Dim xcompl As Boolean
-    Dim x As Integer
+    Dim X As Integer
 
     SubQOpenRecordset ResTransf, "SELECT * FROM ConsFINTransfBancaria WHERE nofi_tx_controle ='" & XControleTransf & "'  and empr_cd_empresa = " & PCodEmpresa & "", "Estatico"
     ResTransf.MoveFirst
@@ -1249,7 +1249,7 @@ Sub subPreencheCampos()
     ResTransf.Close
     CmdImpAL.Visible = True
     FraGeral.Enabled = False
-    CmdGravar.Enabled = False
+    cmdGravar.Enabled = False
     
     'Desabilita os combos de contas contábeis p/ fazer verificação do vínculo CC x CR - Larissa 31/07/08
     If pVinculaCrCc = True Then
@@ -1347,6 +1347,6 @@ Private Sub TxtVlTransf_KeyPress(KeyAscii As Integer)
 End Sub
 
 Private Sub TxtVlTransf_LostFocus()
-    Dim x As String
+    Dim X As String
     TxtVlTransf.Text = Format$(TxtVlTransf.Text, "standard")
 End Sub

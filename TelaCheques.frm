@@ -580,7 +580,7 @@ Begin VB.Form TelaCheques
          _ExtentY        =   556
          _Version        =   393216
          DateIsNull      =   -1  'True
-         Format          =   154075137
+         Format          =   3997697
          CurrentDate     =   37460
       End
       Begin VB.Frame FraImpressora 
@@ -854,7 +854,7 @@ Begin VB.Form TelaCheques
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
-         Format          =   154009601
+         Format          =   3997697
          CurrentDate     =   37825.4625578704
       End
       Begin MSComCtl2.DTPicker DtpEmissao2 
@@ -868,7 +868,7 @@ Begin VB.Form TelaCheques
          _ExtentY        =   556
          _Version        =   393216
          DateIsNull      =   -1  'True
-         Format          =   154009601
+         Format          =   3997697
          CurrentDate     =   37460
       End
       Begin MSComCtl2.DTPicker DtpDataFim 
@@ -883,7 +883,7 @@ Begin VB.Form TelaCheques
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
-         Format          =   154009601
+         Format          =   3997697
          CurrentDate     =   37825.4635648148
       End
       Begin MSAdodcLib.Adodc DatFornecedor 
@@ -1959,7 +1959,7 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
-Dim Vetor1 As New XArrayDB
+Dim Vetor1 As New XArray
 Dim ResForm As Object
 Dim TipoCh As String 'Indica o tipo de impressão do cheque
                      'U:somente um cheque será impresso
@@ -2046,10 +2046,10 @@ Sub subAjustarTela()
     Formulario.SSFrame1.Width = Formulario.Width - 300
 End Sub
 
-Sub subCarregaVetorGrid(Sql As String, VetorCampos As Variant, Vetor As XArrayDB, Grid As TDBGrid)   'Carrega o vetores
+Sub subCarregaVetorGrid(Sql As String, VetorCampos As Variant, Vetor As XArray, Grid As TDBGrid)   'Carrega o vetores
     Dim ResAvaliacao As Object
     Dim Cont As Integer
-    Dim x As Integer
+    Dim X As Integer
     
     'Carrega os valores no vetor
     
@@ -2071,8 +2071,8 @@ Sub subCarregaVetorGrid(Sql As String, VetorCampos As Variant, Vetor As XArrayDB
                 Vetor.Insert 1, Vetor.UpperBound(1) + 1
             End If
             Cont = Vetor.UpperBound(1)
-            For x = 0 To Grid.Columns.Count - 3
-                subSetaVal Vetor, Cont, x, FunNulo(ResAvaliacao(VetorCampos(x)))
+            For X = 0 To Grid.Columns.Count - 3
+                subSetaVal Vetor, Cont, X, FunNulo(ResAvaliacao(VetorCampos(X)))
             Next
             ResAvaliacao.MoveNext
         Loop
@@ -2766,7 +2766,7 @@ Sub subImpChSelOutrosBancos(NumCh As Double)
             'Valor do cheque por extenso
             RecebeCampo = funExtenso(XValPag)
 
-            Dim XFim As Single, final As Integer, x As Integer
+            Dim XFim As Single, final As Integer, X As Integer
             Dim linha1 As String
             Dim linha2 As String
 
@@ -3376,7 +3376,7 @@ Sub subImpChSelANTIGA(NumCh As Double)
             GuardaY = Printer.CurrentY
             RecebeCampo = funExtenso(XValPag)
 
-            Dim XFim As Single, final As Integer, x As Integer
+            Dim XFim As Single, final As Integer, X As Integer
             Dim linha1 As String
             Dim linha2 As String
 
@@ -4160,7 +4160,7 @@ Private Sub CmdChConsol_Click()
     If Not ExisteSel Then
         MsgBox "Não existem pagamentos selecionados.", vbCritical, "ATENÇÃO"
         subHabilitaBotoes
-        CmdPesquisar.Enabled = True
+        cmdPesquisar.Enabled = True
         CmdSair.Enabled = True
         TDBGrid1.Enabled = True
         Exit Sub
@@ -4169,7 +4169,7 @@ Private Sub CmdChConsol_Click()
     If Cont < 2 Then
         MsgBox "Para pagamento consolidado selecione mais de uma duplicata.", vbCritical, "ATENÇÃO"
         subHabilitaBotoes
-        CmdPesquisar.Enabled = True
+        cmdPesquisar.Enabled = True
         CmdSair.Enabled = True
         TDBGrid1.Enabled = True
         Exit Sub
@@ -4180,7 +4180,7 @@ Private Sub CmdChConsol_Click()
     TDBGrid1.Enabled = False
     DtpData.Enabled = False
     DtpDataFim.Enabled = False
-    CmdPesquisar.Enabled = False
+    cmdPesquisar.Enabled = False
     CmdSair.Enabled = False
     subDesabilitaBotoes
     
@@ -4259,7 +4259,7 @@ Private Sub CmdCheque_Click()
         TDBGrid1.Enabled = False
         DtpData.Enabled = False
         DtpDataFim.Enabled = False
-        CmdPesquisar.Enabled = False
+        cmdPesquisar.Enabled = False
         CmdSair.Enabled = False
         
         subDesabilitaBotoes
@@ -4332,7 +4332,7 @@ Private Sub CmdCheque_Click()
         If Not ExisteSel Then
             MsgBox "Não existem pagamentos selecionados.", vbCritical, "ATENÇÃO"
             subHabilitaBotoes
-            CmdPesquisar.Enabled = True
+            cmdPesquisar.Enabled = True
             CmdSair.Enabled = True
             TDBGrid1.Enabled = True
             Exit Sub
@@ -4477,7 +4477,7 @@ Private Sub CmdChSel_Click()
     DtpData.Enabled = False
     DtpDataFim.Enabled = False
     CmdSair.Enabled = False
-    CmdPesquisar.Enabled = False
+    cmdPesquisar.Enabled = False
     
     subDesabilitaBotoes
     
@@ -5280,7 +5280,7 @@ Private Sub CmdImprimir_Click()
         If Not ExisteSel Then
             MsgBox "Não existem pagamentos selecionados.", vbCritical, "ATENÇÃO"
             subHabilitaBotoes
-            CmdPesquisar.Enabled = True
+            cmdPesquisar.Enabled = True
             CmdSair.Enabled = True
             TDBGrid1.Enabled = True
             Exit Sub
@@ -5351,7 +5351,7 @@ Private Sub CmdNominal_Click()
     TDBGrid1.Enabled = False
     DtpData.Enabled = False
     DtpDataFim.Enabled = False
-    CmdPesquisar.Enabled = False
+    cmdPesquisar.Enabled = False
     CmdSair.Enabled = False
         
     subDesabilitaBotoes
@@ -5486,7 +5486,7 @@ Private Sub CmdRetBordero_Click()
     TDBGrid1.Enabled = True
     DtpData.Enabled = True
     DtpDataFim.Enabled = True
-    CmdPesquisar.Enabled = True
+    cmdPesquisar.Enabled = True
     PanBordero.Visible = False
     PanBordero.Enabled = False
     subHabilitaBotoes
@@ -5497,7 +5497,7 @@ Private Sub CmdRetornar_Click()
     TDBGrid1.Enabled = True
     DtpData.Enabled = True
     DtpDataFim.Enabled = True
-    CmdPesquisar.Enabled = True
+    cmdPesquisar.Enabled = True
     PanCheque.Visible = False
     PanCheque.Enabled = False
     subHabilitaBotoes
@@ -5512,7 +5512,7 @@ Private Sub CmdRetornaVerso_Click()
     TDBGrid1.Enabled = True
     DtpData.Enabled = True
     DtpDataFim.Enabled = True
-    CmdPesquisar.Enabled = True
+    cmdPesquisar.Enabled = True
     PanVerso.Visible = False
     PanVerso.Enabled = False
     subHabilitaBotoes
@@ -5629,7 +5629,7 @@ Private Sub TDBGrid1_FetchRowStyle(ByVal Split As Integer, Bookmark As Variant, 
     End If
 End Sub
 
-Private Sub TDBGrid1_MouseUp(Button As Integer, Shift As Integer, x As Single, y As Single)
+Private Sub TDBGrid1_MouseUp(Button As Integer, Shift As Integer, X As Single, Y As Single)
     If Button = 2 Then   'Verifica se o botão da direita foi pressionado
         MsgBox "Esta tela não pode ser filtrada."
     End If

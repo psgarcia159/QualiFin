@@ -459,26 +459,26 @@ Dim BancoSADE As Object
 Dim xCodigo1 As Long           'Código para relacionar documentos
 Dim xCodigo2 As Long           'Código para relacionar documentos
 
-Dim campos As New XArrayDB
-Dim Campos2 As New XArrayDB
-Dim CamposForn As New XArrayDB
-Dim CamposCliente As New XArrayDB
-Dim CamposBanco As New XArrayDB
-Dim CamposDesc As New XArrayDB
-Dim CamposImp As New XArrayDB
-Dim CamposDescAcresc As New XArrayDB
-Dim CamposTipoDoc As New XArrayDB
-Dim CamposDistrib As New XArrayDB
-Dim CamposDupl As New XArrayDB
-Dim CamposNF As New XArrayDB
-Dim CamposNFE As New XArrayDB
+Dim campos As New XArray
+Dim Campos2 As New XArray
+Dim CamposForn As New XArray
+Dim CamposCliente As New XArray
+Dim CamposBanco As New XArray
+Dim CamposDesc As New XArray
+Dim CamposImp As New XArray
+Dim CamposDescAcresc As New XArray
+Dim CamposTipoDoc As New XArray
+Dim CamposDistrib As New XArray
+Dim CamposDupl As New XArray
+Dim CamposNF As New XArray
+Dim CamposNFE As New XArray
 
 Dim XCodEmpresa As Integer
 Dim XLT_EMPRESAS As String 'Concatena o código das empresas que já foram importadas
 
-Sub subGravaVetorQualifin(Tabela As String, CamposTabela As String, Tipos As Variant, QtdCampos As Byte, Colunas As Variant, Complemento As String, Vetor As XArrayDB)
+Sub subGravaVetorQualifin(Tabela As String, CamposTabela As String, Tipos As Variant, QtdCampos As Byte, Colunas As Variant, Complemento As String, Vetor As XArray)
     Dim Valores As String
-    Dim x As Integer, y As Integer
+    Dim X As Integer, Y As Integer
     'Tabela - nome da tabela onde serão inseridos os registros do grid
     'CamposTabela - string simples com os campos na respectiva ordem do grid
     
@@ -497,24 +497,24 @@ Sub subGravaVetorQualifin(Tabela As String, CamposTabela As String, Tipos As Var
             Complemento = ", " & Complemento
         End If
         
-        For x = 0 To Vetor.UpperBound(1)
+        For X = 0 To Vetor.UpperBound(1)
             Valores = ""
-            For y = 0 To QtdCampos - 1
+            For Y = 0 To QtdCampos - 1
                 If Valores <> "" Then
-                    If Tipos(y) = "N" Then
-                        Valores = Valores & ", " & Str(Vetor(x, Colunas(y)))
-                    ElseIf Tipos(y) = "T" Then
-                        Valores = Valores & ", '" & Vetor(x, Colunas(y)) & "'"
-                    ElseIf Tipos(y) = "D" Then
-                        Valores = Valores & "," & FunNuloData(Vetor(x, Colunas(y)), NomeSgbd) & ""
+                    If Tipos(Y) = "N" Then
+                        Valores = Valores & ", " & Str(Vetor(X, Colunas(Y)))
+                    ElseIf Tipos(Y) = "T" Then
+                        Valores = Valores & ", '" & Vetor(X, Colunas(Y)) & "'"
+                    ElseIf Tipos(Y) = "D" Then
+                        Valores = Valores & "," & FunNuloData(Vetor(X, Colunas(Y)), NomeSgbd) & ""
                     End If
                 Else
-                    If Tipos(y) = "N" Then
-                        Valores = Str(Vetor(x, Colunas(y)))
-                    ElseIf Tipos(y) = "T" Then
-                        Valores = "'" & Vetor(x, Colunas(y)) & "'"
-                    ElseIf Tipos(y) = "D" Then
-                        Valores = "" & FunNuloData(Vetor(x, Colunas(y)), NomeSgbd) & ""
+                    If Tipos(Y) = "N" Then
+                        Valores = Str(Vetor(X, Colunas(Y)))
+                    ElseIf Tipos(Y) = "T" Then
+                        Valores = "'" & Vetor(X, Colunas(Y)) & "'"
+                    ElseIf Tipos(Y) = "D" Then
+                        Valores = "" & FunNuloData(Vetor(X, Colunas(Y)), NomeSgbd) & ""
                     End If
                 End If
             Next
@@ -662,8 +662,8 @@ End Sub
 Private Sub CmdConfirmar_Click()
     Dim ResFonte As Object
     Dim ResPadrao As Object
-    Dim y As Integer
-    Dim x As Integer
+    Dim Y As Integer
+    Dim X As Integer
     Dim NumReg As Long
        
     ConexaoMfin.Provider = "Microsoft.Jet.OLEDB.4.0"
@@ -835,9 +835,9 @@ Private Sub CmdConfirmar_Click()
   
 End Sub
 
-Sub subInsereRegistroCampos(VetorCampos As Variant, Vetor As XArrayDB, Tamanho As Integer)  'Carrega o vetores
+Sub subInsereRegistroCampos(VetorCampos As Variant, Vetor As XArray, Tamanho As Integer)  'Carrega o vetores
     Dim Cont As Integer
-    Dim x As Integer
+    Dim X As Integer
     
     'Insere um regitro no vetor
     
@@ -849,8 +849,8 @@ Sub subInsereRegistroCampos(VetorCampos As Variant, Vetor As XArrayDB, Tamanho A
         Vetor.Insert 1, Vetor.UpperBound(1) + 1
     End If
     Cont = Vetor.UpperBound(1)
-    For x = 0 To Tamanho
-        subSetaVal Vetor, Cont, x, FunNulo(VetorCampos(x))
+    For X = 0 To Tamanho
+        subSetaVal Vetor, Cont, X, FunNulo(VetorCampos(X))
     Next
 '    With Grid
 '        .ReBind
@@ -862,7 +862,7 @@ Private Sub CmdContinua_Click()
     Dim ResPadrao As Object
     Dim ResChecar As Object
     Dim XLO_QUALIFIN As Object
-    Dim x As Integer, xNumFat As Long, y As Integer, j As Integer
+    Dim X As Integer, xNumFat As Long, Y As Integer, j As Integer
     Dim XCodNovo As String, XCCorrente As String, XBForn As String
     Dim XcodEstrut As String, XConta As String, XConcilia As String
     Dim Pcr As String, ContaRecDesp As String, Xnatureza As String
@@ -1052,11 +1052,11 @@ Private Sub CmdContinua_Click()
     NumReg = 0
     Sql = "UPDATE ContasCorrente SET CodVelho = Null"
     Conexao.Execute Sql
-    For x = 0 To CamposBanco.UpperBound(1)
+    For X = 0 To CamposBanco.UpperBound(1)
         NumReg = NumReg + 1
         LblNReg.Caption = NumReg
         'Pega a conta contabil da conta corrente
-        SubQOpenRecordset ResPadrao, "SELECT plco_cd_conta FROM PlanoContas WHERE plco_cd_codreduzido='" & CamposBanco(x, 4) & "'  and empr_cd_empresa= " & XCodEmpresa & "", Estatico
+        SubQOpenRecordset ResPadrao, "SELECT plco_cd_conta FROM PlanoContas WHERE plco_cd_codreduzido='" & CamposBanco(X, 4) & "'  and empr_cd_empresa= " & XCodEmpresa & "", Estatico
         If Not ResPadrao.EOF Then
             XConta = ResPadrao!plco_cd_conta
         Else
@@ -1069,17 +1069,17 @@ Private Sub CmdContinua_Click()
         SubQOpenRecordset ResPadrao, "SELECT * FROM ContasCorrente WHERE coco_cd_codigo= -1", Dinamico
         ResPadrao.AddNew
 
-        ResPadrao!banc_cd_codigo = CamposBanco(x, 0)
-        ResPadrao!coco_tx_descricao = CamposBanco(x, 6)
-        ResPadrao!coco_cd_agencia = CamposBanco(x, 1)
-        ResPadrao!coco_nm_agencia = CamposBanco(x, 2)
-        ResPadrao!coco_tx_conta = CamposBanco(x, 3)
+        ResPadrao!banc_cd_codigo = CamposBanco(X, 0)
+        ResPadrao!coco_tx_descricao = CamposBanco(X, 6)
+        ResPadrao!coco_cd_agencia = CamposBanco(X, 1)
+        ResPadrao!coco_nm_agencia = CamposBanco(X, 2)
+        ResPadrao!coco_tx_conta = CamposBanco(X, 3)
         ResPadrao!plco_cd_conta = XConta
         ResPadrao!empr_cd_empresa = XCodEmpresa
-        ResPadrao!CodVelho = CamposBanco(x, 5)
+        ResPadrao!CodVelho = CamposBanco(X, 5)
 
         ResPadrao.Update
-        subSetaVal CamposBanco, x, 7, ResPadrao!coco_cd_codigo
+        subSetaVal CamposBanco, X, 7, ResPadrao!coco_cd_codigo
         ResPadrao.MoveNext
     Next
     ResPadrao.Close
@@ -1089,27 +1089,27 @@ Private Sub CmdContinua_Click()
     '****************************************************
     PanMensagem.Caption = "Importando Cheques Cancelados"
     NumReg = 0
-    For x = 0 To CamposBanco.UpperBound(1)
+    For X = 0 To CamposBanco.UpperBound(1)
         NumReg = NumReg + 1
         LblNReg.Caption = NumReg
-        subQOpenRecordset2 ResPadrao, "SELECT * FROM CheqCanc where numban = '" & CamposBanco(x, 5) & "'", Estatico
+        subQOpenRecordset2 ResPadrao, "SELECT * FROM CheqCanc where numban = '" & CamposBanco(X, 5) & "'", Estatico
         While Not ResPadrao.EOF
             Sql = "INSERT INTO ChequesCancelados(coco_cd_codigo,chca_tx_numcheque,chca_dt_emissao,chca_vl_valor)" & _
-                  " VALUES (" & CamposBanco(x, 7) & ",'" & ResPadrao!num_cheque & "'," & FunNuloData(ResPadrao!Dt_Emissao, NomeSgbd) & "," & FunTrataFloat(ResPadrao!VALOR) & ")"
+                  " VALUES (" & CamposBanco(X, 7) & ",'" & ResPadrao!num_cheque & "'," & FunNuloData(ResPadrao!Dt_Emissao, NomeSgbd) & "," & FunTrataFloat(ResPadrao!VALOR) & ")"
             Conexao.Execute Sql
 
             ResPadrao.MoveNext
         Wend
         ResPadrao.Close
 
-        subQOpenRecordset2 ResPadrao, "SELECT * FROM VersoChq where numban = '" & CamposBanco(x, 5) & "'", Estatico
+        subQOpenRecordset2 ResPadrao, "SELECT * FROM VersoChq where numban = '" & CamposBanco(X, 5) & "'", Estatico
         While Not ResPadrao.EOF
             'No Mfin é possível encontrar registros duplicados nessa tabela
-            SubQOpenRecordset XLO_QUALIFIN, "SELECT * FROM VersoCheques WHERE coco_cd_codigo=" & CamposBanco(x, 7) & " AND vech_tx_numcheque='" & ResPadrao!num_cheque & "'", Dinamico
+            SubQOpenRecordset XLO_QUALIFIN, "SELECT * FROM VersoCheques WHERE coco_cd_codigo=" & CamposBanco(X, 7) & " AND vech_tx_numcheque='" & ResPadrao!num_cheque & "'", Dinamico
             If XLO_QUALIFIN.EOF Then
                 XLO_QUALIFIN.AddNew
 
-                XLO_QUALIFIN!coco_cd_codigo = CamposBanco(x, 7)
+                XLO_QUALIFIN!coco_cd_codigo = CamposBanco(X, 7)
                 XLO_QUALIFIN!vech_tx_numcheque = ResPadrao!num_cheque
                 XLO_QUALIFIN!vech_tx_descricaonominal = FunNulo(ResPadrao!Nominal)
                 XLO_QUALIFIN!vech_tx_descricaoverso = FunNulo(ResPadrao!Verso)
@@ -3170,7 +3170,7 @@ Private Sub Command6_Click()
     Dim XLT_SQL As String
     Dim XLO_NOTA As New ADODB.Recordset
     Dim XLO_FORN As New ADODB.Recordset
-    Dim XLO_VETOR As New XArrayDB
+    Dim XLO_VETOR As New XArray
     
     Dim i As Integer
     Dim intCount, intCountNulls As Integer

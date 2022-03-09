@@ -90,7 +90,7 @@ Begin VB.Form FrmExpDominio
          _ExtentY        =   556
          _Version        =   393216
          CustomFormat    =   "dd/MM/yyyy"
-         Format          =   98697217
+         Format          =   84738049
          CurrentDate     =   43101
       End
       Begin MSComCtl2.DTPicker dtpFim 
@@ -103,7 +103,7 @@ Begin VB.Form FrmExpDominio
          _ExtentY        =   556
          _Version        =   393216
          CustomFormat    =   "dd/MM/yyyy"
-         Format          =   98697217
+         Format          =   84738049
          CurrentDate     =   43101
       End
       Begin VB.Label Label2 
@@ -495,6 +495,11 @@ End Function
 
 Private Sub CmdExportar_Click()
     On Error GoTo TrataErro
+    
+    ' ================================================================================== '
+    ' Alterado em 08/03/2022 para atualização/merge do repositórioGit no branch master   '
+    ' versão 7.79 (remover este comentário em publicação de nova versão)                 '                                                                      '
+    ' ================================================================================== '
 
     Dim XLT_CGCEMP          As String               'CGC da empresa sem m?scara
     Dim DOCUMENTO           As String

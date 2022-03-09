@@ -127,7 +127,7 @@ Global XLT_CONTADOACAO              As String   'Armazena a conta de Doação de R
 Global XGV_MATERIAIS                As Variant  'Armazena código do material
 
 'globais
-Global VGV_Chave As New XArrayDB      'Vetor de chave para o caso de ter mais de uma chave
+Global VGV_Chave As New XArray      'Vetor de chave para o caso de ter mais de uma chave
 Global Chave As Variant             'armazena chave
 Global xChave As Variant            'Armazena o valor do bookmark
 Global Sql As String                'Armazena a string Sql da query

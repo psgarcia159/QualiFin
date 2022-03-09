@@ -104,7 +104,7 @@ Begin VB.Form TelaRecolhimentos
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   134348801
+            Format          =   84082689
             CurrentDate     =   37455
          End
          Begin MSComCtl2.DTPicker dtpFim 
@@ -118,7 +118,7 @@ Begin VB.Form TelaRecolhimentos
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   134348801
+            Format          =   84082689
             CurrentDate     =   37455
          End
          Begin VB.Label Lblinicio 
@@ -761,7 +761,7 @@ Begin VB.Form TelaRecolhimentos
          _ExtentY        =   556
          _Version        =   393216
          DateIsNull      =   -1  'True
-         Format          =   153157633
+         Format          =   84082689
          CurrentDate     =   37455
       End
       Begin MSDataListLib.DataCombo CboIdentificador 
@@ -1336,7 +1336,7 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 Option Explicit
 
-Dim Vetor1 As New XArrayDB
+Dim Vetor1 As New XArray
 Dim ResForm As Object
 Dim TipoCh As String 'Indica o tipo de impressão do cheque
                      'U:somente um cheque será impresso
@@ -2187,7 +2187,7 @@ Private Sub TDBGrid1_FetchRowStyle(ByVal Split As Integer, Bookmark As Variant, 
 End Sub
 
 
-Private Sub TDBGrid1_MouseUp(Button As Integer, Shift As Integer, x As Single, y As Single)
+Private Sub TDBGrid1_MouseUp(Button As Integer, Shift As Integer, X As Single, Y As Single)
     If Button = 2 Then   'Verifica se o botão da direita foi pressionado
         MsgBox "Esta tela não pode ser filtrada."
 '        Set Formulario = TelaCheques
