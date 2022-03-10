@@ -104,7 +104,7 @@ Begin VB.Form TelaRecolhimentos
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   89522177
+            Format          =   84082689
             CurrentDate     =   37455
          End
          Begin MSComCtl2.DTPicker dtpFim 
@@ -118,7 +118,7 @@ Begin VB.Form TelaRecolhimentos
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   89522177
+            Format          =   84082689
             CurrentDate     =   37455
          End
          Begin VB.Label Lblinicio 
@@ -761,7 +761,7 @@ Begin VB.Form TelaRecolhimentos
          _ExtentY        =   556
          _Version        =   393216
          DateIsNull      =   -1  'True
-         Format          =   89522177
+         Format          =   84082689
          CurrentDate     =   37455
       End
       Begin MSDataListLib.DataCombo CboIdentificador 

@@ -1574,7 +1574,7 @@ Begin VB.Form FrmNotasFiscais
                _ExtentY        =   556
                _Version        =   393216
                DateIsNull      =   -1  'True
-               Format          =   88997889
+               Format          =   84738049
                CurrentDate     =   36494
             End
             Begin MSComCtl2.DTPicker DtpPagamento 
@@ -1587,7 +1587,7 @@ Begin VB.Form FrmNotasFiscais
                _ExtentY        =   556
                _Version        =   393216
                CheckBox        =   -1  'True
-               Format          =   88997889
+               Format          =   84738049
                CurrentDate     =   37603
             End
             Begin VB.Label LblVencimento2 
@@ -1922,7 +1922,7 @@ Begin VB.Form FrmNotasFiscais
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   88997889
+            Format          =   84738049
             CurrentDate     =   37460
          End
          Begin MSDataListLib.DataCombo CboFornecedor 
@@ -1989,7 +1989,7 @@ Begin VB.Form FrmNotasFiscais
             _ExtentX        =   2249
             _ExtentY        =   556
             _Version        =   393216
-            Format          =   88997889
+            Format          =   84738049
             CurrentDate     =   37460
          End
          Begin VB.Label LblNumChamado 
@@ -2492,7 +2492,7 @@ Begin VB.Form FrmNotasFiscais
                _Version        =   393216
                CheckBox        =   -1  'True
                DateIsNull      =   -1  'True
-               Format          =   88997889
+               Format          =   84738049
                CurrentDate     =   37460
             End
             Begin MSComCtl2.DTPicker DtpPagtoParcelaUnica 
@@ -2506,7 +2506,7 @@ Begin VB.Form FrmNotasFiscais
                _Version        =   393216
                CheckBox        =   -1  'True
                DateIsNull      =   -1  'True
-               Format          =   88997889
+               Format          =   84738049
                CurrentDate     =   37460
             End
             Begin Threed.SSCommand CmdEntMultiplas 
@@ -3099,7 +3099,7 @@ Begin VB.Form FrmNotasFiscais
             _ExtentY        =   556
             _Version        =   393216
             DateIsNull      =   -1  'True
-            Format          =   88997889
+            Format          =   84738049
             CurrentDate     =   37460
          End
          Begin VB.Label LblVlDesc 
@@ -5593,11 +5593,10 @@ Sub PreencheCampos(XForm As String)
         If Not IsNull(ResNota!nofi_vl_valor) Then
             TxtValor.Text = Format$(ResNota!nofi_vl_valor, "standard")
         End If
-        If (PEmpresa = "QUALIDADOS C. E SISTEMAS LTDA SALVADOR" And PEmpresa = "QUALINFO S. DE INFORMATICA LTDA - EPP SALVADOR") Then
-            If Not IsNull(ResNota!nofi_nr_chamado) Then
-                TxtChamado.Text = ResNota!nofi_nr_chamado
-            End If
-        End If
+        
+        If Not IsNull(ResNota!nofi_nr_chamado) Then
+            TxtChamado.Text = ResNota!nofi_nr_chamado
+    End If
         
     End If
     chkSigiloso.Value = IIf(Not IsNull(ResNota!nofi_bl_Sigiloso) And ResNota!nofi_bl_Sigiloso = True, 1, 0)
@@ -9829,10 +9828,7 @@ Private Sub cmdGravar_Click()
         ResFormulario!nofi_nr_fatura = xNumFat
         ResFormulario!nofi_tx_tipofatura = XTipoFatura
         ResFormulario!empr_cd_empresa = PCodEmpresa
-        
-        If (PEmpresa = "QUALIDADOS C. E SISTEMAS LTDA SALVADOR" And PEmpresa = "QUALINFO S. DE INFORMATICA LTDA - EPP SALVADOR") Then
-            ResFormulario!nofi_nr_chamado = FunNuloVal(TxtChamado.Text)
-        End If
+        ResFormulario!nofi_nr_chamado = FunNuloVal(TxtChamado.Text)
         If (EntSaida = "S") And (PCliente = "QUALIDADOS") Then
             ResFormulario!plco_cd_contacredito = DatContaContabilCredito.Recordset.Fields("plco_cd_conta")
         End If

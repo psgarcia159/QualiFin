@@ -14,8 +14,8 @@ GO
 -- CREATION DATE: 03/03/2020    
 -- DESCRIPTION  : Exportação dos Lançamentos Contabéis para o Domínio    
 -- TESTE  		: EXEC pr_sel_FINExpFinDominioLancamento '10/13/2019', '10/13/2019', 1   
--- Obsesrvação	: Alterado em 04/03/2022 por Paulo Garcia <paulo@interativabr.com>
---				  Correção da view, erro 8152, estouro da coluna Historico da tabela temporária #LANC
+-- Observação	: Alterado em 04/03/2022 por Paulo Garcia <paulo@interativabr.com>
+--				  Correção da procedure, erro 8152, estouro da coluna Historico da tabela temporária #LANC
 -- ======================================================================================================    
 CREATE OR ALTER PROCEDURE [dbo].[pr_sel_FINExpFinDominioLancamento]
  (    

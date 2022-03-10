@@ -221,7 +221,7 @@ Begin VB.Form FrmGlosaDevolucao
             _ExtentY        =   556
             _Version        =   393216
             DateIsNull      =   -1  'True
-            Format          =   88735745
+            Format          =   84082689
             CurrentDate     =   37460
          End
          Begin MSComCtl2.DTPicker DtpEmissaoGlosaDev 
@@ -235,7 +235,7 @@ Begin VB.Form FrmGlosaDevolucao
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   88735745
+            Format          =   84082689
             CurrentDate     =   37460
          End
          Begin VB.Label LblHistGlosaDev 
@@ -581,7 +581,7 @@ Begin VB.Form FrmGlosaDevolucao
             _Version        =   393216
             Enabled         =   0   'False
             DateIsNull      =   -1  'True
-            Format          =   88735745
+            Format          =   84082689
             CurrentDate     =   37460
          End
          Begin MSComCtl2.DTPicker DtpEmissao 
@@ -596,7 +596,7 @@ Begin VB.Form FrmGlosaDevolucao
             Enabled         =   0   'False
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   88735745
+            Format          =   84082689
             CurrentDate     =   37460
          End
          Begin VB.Label LblNomeFantasia 
@@ -846,7 +846,7 @@ Begin VB.Form FrmGlosaDevolucao
                _Version        =   393216
                CheckBox        =   -1  'True
                DateIsNull      =   -1  'True
-               Format          =   88735745
+               Format          =   84082689
                CurrentDate     =   37460
             End
             Begin MSComCtl2.DTPicker DtpPagtoParcelaUnica 
@@ -860,7 +860,7 @@ Begin VB.Form FrmGlosaDevolucao
                _Version        =   393216
                CheckBox        =   -1  'True
                DateIsNull      =   -1  'True
-               Format          =   88735745
+               Format          =   84082689
                CurrentDate     =   37460
             End
             Begin VB.Label LblTipoPagto 

@@ -169,7 +169,7 @@ Begin VB.Form FrmFornecedores
             CheckBox        =   -1  'True
             CustomFormat    =   "dd/MM/yy"
             DateIsNull      =   -1  'True
-            Format          =   88735745
+            Format          =   84279297
             CurrentDate     =   37825.4625578704
          End
          Begin VB.Label lblDataPesquisaUltimaQualificacao 
@@ -554,7 +554,7 @@ Begin VB.Form FrmFornecedores
                _Version        =   393216
                CheckBox        =   -1  'True
                DateIsNull      =   -1  'True
-               Format          =   88735745
+               Format          =   84279297
                CurrentDate     =   39057
             End
             Begin VB.TextBox TxtRG 
@@ -609,7 +609,7 @@ Begin VB.Form FrmFornecedores
                _Version        =   393216
                CheckBox        =   -1  'True
                DateIsNull      =   -1  'True
-               Format          =   88735745
+               Format          =   84279297
                CurrentDate     =   37180
             End
             Begin MSDataListLib.DataCombo CboProfissao 
@@ -1098,7 +1098,7 @@ Begin VB.Form FrmFornecedores
                _Version        =   393216
                CheckBox        =   -1  'True
                DateIsNull      =   -1  'True
-               Format          =   88735745
+               Format          =   84279297
                CurrentDate     =   37180
             End
             Begin MSDataListLib.DataCombo CboProfConjuge 

@@ -3762,7 +3762,7 @@ Sub subImprimePP(NumFat As Long, XLB_FATURA As Boolean)
   Dim ResNF As Object
   Dim ResProc As Object
   Dim XFatura As Long
-  Dim Qtd As Integer, X As Integer
+  Dim Qtd As Integer, x As Integer
   Dim XDtVenc As String, Xvalor As String
   Dim Xhistorico As String, Sql As String
   Dim XL0_RSSUBRELATORIO As ADODB.Recordset
@@ -3805,7 +3805,7 @@ Sub subImprimePP(NumFat As Long, XLB_FATURA As Boolean)
   'Inserção dos Registros de Duplicatas
   Sql = "SELECT * FROM ConsFINProcPagto WHERE nofi_nr_fatura = " & NumFat & " order by dupl_nr_duplicata"
   SubQOpenRecordset ResProc, Sql, Estatico
-  X = 1
+  x = 1
   Qtd = ResProc.RecordCount
   
   While Not ResProc.EOF
@@ -3815,9 +3815,9 @@ Sub subImprimePP(NumFat As Long, XLB_FATURA As Boolean)
           Xvalor = ResProc!dupl_vl_valor
           
           Sql = "INSERT INTO ProcPagto_Temp (prte_cd_Controle, prte_tx_descricao,prte_vl_valor,nofi_nr_fatura,prte_nr_parcela) " _
-              & "Values('" & XControle & "','" & Xhistorico & "'," & FunTrataFloat(Xvalor) & "," & XFatura & "," & X & ")"
+              & "Values('" & XControle & "','" & Xhistorico & "'," & FunTrataFloat(Xvalor) & "," & XFatura & "," & x & ")"
           Conexao.Execute Sql
-          X = X + 1
+          x = x + 1
           ResProc.MoveNext
   Wend
         

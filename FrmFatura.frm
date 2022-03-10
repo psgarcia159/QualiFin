@@ -473,7 +473,7 @@ Begin VB.Form FrmFatura
                _ExtentY        =   556
                _Version        =   393216
                DateIsNull      =   -1  'True
-               Format          =   88604673
+               Format          =   84738049
                CurrentDate     =   37460
             End
             Begin MSComCtl2.DTPicker DtpPagamento 
@@ -487,7 +487,7 @@ Begin VB.Form FrmFatura
                _Version        =   393216
                CheckBox        =   -1  'True
                DateIsNull      =   -1  'True
-               Format          =   88604673
+               Format          =   84738049
                CurrentDate     =   37460
             End
             Begin VB.Label LblPagamento 
@@ -1245,7 +1245,7 @@ Begin VB.Form FrmFatura
             _ExtentY        =   556
             _Version        =   393216
             DateIsNull      =   -1  'True
-            Format          =   88604673
+            Format          =   84738049
             CurrentDate     =   37460
          End
          Begin VB.Label LblVlDesconto 

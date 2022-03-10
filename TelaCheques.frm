@@ -580,7 +580,7 @@ Begin VB.Form TelaCheques
          _ExtentY        =   556
          _Version        =   393216
          DateIsNull      =   -1  'True
-         Format          =   89522177
+         Format          =   3997697
          CurrentDate     =   37460
       End
       Begin VB.Frame FraImpressora 
@@ -854,7 +854,7 @@ Begin VB.Form TelaCheques
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
-         Format          =   89522177
+         Format          =   3997697
          CurrentDate     =   37825.4625578704
       End
       Begin MSComCtl2.DTPicker DtpEmissao2 
@@ -868,7 +868,7 @@ Begin VB.Form TelaCheques
          _ExtentY        =   556
          _Version        =   393216
          DateIsNull      =   -1  'True
-         Format          =   89522177
+         Format          =   3997697
          CurrentDate     =   37460
       End
       Begin MSComCtl2.DTPicker DtpDataFim 
@@ -883,7 +883,7 @@ Begin VB.Form TelaCheques
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
          DateIsNull      =   -1  'True
-         Format          =   89522177
+         Format          =   3997697
          CurrentDate     =   37825.4635648148
       End
       Begin MSAdodcLib.Adodc DatFornecedor 

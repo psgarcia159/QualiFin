@@ -805,7 +805,7 @@ Begin VB.Form TelaPCR
          _Version        =   393216
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
-         Format          =   88670209
+         Format          =   84082689
          CurrentDate     =   40827
       End
       Begin MSAdodcLib.Adodc DatGestor 

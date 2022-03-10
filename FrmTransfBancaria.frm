@@ -1319,7 +1319,7 @@ Begin VB.Form FrmTransfBancaria
             _ExtentY        =   556
             _Version        =   393216
             DateIsNull      =   -1  'True
-            Format          =   88670209
+            Format          =   84082689
             CurrentDate     =   37460
          End
          Begin VB.Label LblCarta 

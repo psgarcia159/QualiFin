@@ -113,7 +113,7 @@ Begin VB.Form TelaConcBancaria
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   89522177
+            Format          =   84738049
             CurrentDate     =   37455
          End
          Begin MSComCtl2.DTPicker DtpFim 
@@ -127,7 +127,7 @@ Begin VB.Form TelaConcBancaria
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   89522177
+            Format          =   84738049
             CurrentDate     =   37455
          End
          Begin VB.Label Lblinicio 

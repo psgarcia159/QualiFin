@@ -466,7 +466,7 @@ Begin VB.Form frmTransferenciaComCusto
          _ExtentY        =   556
          _Version        =   393216
          DateIsNull      =   -1  'True
-         Format          =   88997889
+         Format          =   84738049
          CurrentDate     =   37460
       End
       Begin Threed.SSFrame FraBcOrigem 

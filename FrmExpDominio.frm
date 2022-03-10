@@ -90,7 +90,7 @@ Begin VB.Form FrmExpDominio
          _ExtentY        =   556
          _Version        =   393216
          CustomFormat    =   "dd/MM/yyyy"
-         Format          =   98697217
+         Format          =   84738049
          CurrentDate     =   43101
       End
       Begin MSComCtl2.DTPicker dtpFim 
@@ -103,7 +103,7 @@ Begin VB.Form FrmExpDominio
          _ExtentY        =   556
          _Version        =   393216
          CustomFormat    =   "dd/MM/yyyy"
-         Format          =   98697217
+         Format          =   84738049
          CurrentDate     =   43101
       End
       Begin VB.Label Label2 
@@ -235,19 +235,6 @@ Public Function REGISTRO1300(XLO_EXPORTACAO As ADODB.Recordset)
     
 End Function
 
-Public Function REGISTRO1310(XLO_RATEIO As ADODB.Recordset)
-
-Dim XLT_TEXTO As String
-Dim XLT_CONTA_CREDITO As String
-
-    XLT_TEXTO = "1310" & "|" & _
-        IIf(FunNulo(XLO_RATEIO!CR_DEBITO) = "", "", (XLO_RATEIO!CR_DEBITO)) & "|" & _
-        IIf(FunNulo(XLO_RATEIO!CR_CREDITO) = "", "", (XLO_RATEIO!CR_CREDITO)) & "|" & _
-        IIf(FunNulo(XLO_RATEIO!VALOR_RATEIO) = "", FunZeros(7), (XLO_RATEIO!VALOR_RATEIO)) & "|"
-    REGISTRO1310 = XLT_TEXTO
-End Function
-
-
 Public Function REGISTRORATEIO(XLO_RATEIO As ADODB.Recordset, COD_RATEIO As String)
 
     Dim XLT_TEXTO As String
@@ -333,7 +320,7 @@ Public Function REGISTRO1000(XLO_EXPORTACAO As ADODB.Recordset, COD_EFDREINF As 
     XLT_TEXTO = "1000" & "|" & _
         IIf(FunNulo(XLO_EXPORTACAO!COD_ESPECIE) = "", "", (XLO_EXPORTACAO!COD_ESPECIE)) & "|" & _
         IIf(FunNulo(XLO_EXPORTACAO!CGC_FORNECEDOR) = "", "", (XLO_EXPORTACAO!CGC_FORNECEDOR)) & "|" & _
-        "" & "|" & _
+        IIf(FunNulo(XLO_EXPORTACAO!VAL_ALIQUOTA) = "", "", (XLO_EXPORTACAO!VAL_ALIQUOTA)) & "|" & _
         IIf(FunNulo(XLO_EXPORTACAO!COD_ACUMULADOR) = "", "", (XLO_EXPORTACAO!COD_ACUMULADOR)) & "|" & _
         IIf(FunNulo(XLO_EXPORTACAO!COD_CFOP) = "", "", (XLO_EXPORTACAO!COD_CFOP)) & "|" & _
         "" & "|" & _
@@ -508,6 +495,11 @@ End Function
 
 Private Sub CmdExportar_Click()
     On Error GoTo TrataErro
+    
+    ' ================================================================================== '
+    ' Alterado em 08/03/2022 para atualização/merge do repositórioGit no branch master   '
+    ' versão 7.79 (remover este comentário em publicação de nova versão)                 '                                                                      '
+    ' ================================================================================== '
 
     Dim XLT_CGCEMP          As String               'CGC da empresa sem m?scara
     Dim DOCUMENTO           As String
@@ -578,77 +570,10 @@ Private Sub CmdExportar_Click()
     
         If optNF.Value = True Then
             'CONTAS A PAGAR E RECEBER
-            XLT_SQL = "SELECT DISTINCT " & _
-                    " NF " & _
-                    " ,COD_NF " & _
-                    " ,COD_EMPRESA " & _
-                    " ,CGC_FORNECEDOR " & _
-                    " ,TIP_FORNECEDOR " & _
-                    " ,COD_ESPECIE " & _
-                    " ,NUM_DOCUMENTO " & _
-                    " ,SERIE " & _
-                    " ,DAT_ENTRADA " & _
-                    " ,DAT_EMISSAO " & _
-                    " ,VAL_CONTABIL " & _
-                    " ,OBS " & _
-                    " ,HISTORICO "
-                     
-                    XLT_SQL = XLT_SQL & _
-                    " ,EST_FORNECEDOR " & _
-                    " ,INS_ESTADUAL " & _
-                    " ,INS_MUNICIPAL " & _
-                    " ,COD_ACUMULADOR " & _
-                    " ,COD_CFOP " & _
-                    " ,COD_CFPS " & _
-                    " ,MUN_FORNECEDOR " & _
-                    " ,VAL_ITEM " & _
-                    " ,CONTA_DEBITO " & _
-                    " ,CONTA_CREDITO " & _
-                    " ,CONTA_CREDITO_SAIDA " & _
-                    " ,VAL_RATEIO "
-                    
-                    XLT_SQL = XLT_SQL & _
-                    " ,SUM(ISNULL(VAL_PIS, 0.00)) VAL_PIS " & _
-                    " ,SUM(ISNULL(VAL_COFINS, 0.00)) VAL_COFINS " & _
-                    " ,SUM(ISNULL(VAL_CSOC, 0.00)) VAL_CSOC " & _
-                    " ,SUM(ISNULL(VAL_IRRF, 0.00)) VAL_IRRF " & _
-                    " ,SUM(ISNULL(VAL_CSRF, 0.00)) VAL_CSRF " & _
-                    " ,SUM(ISNULL(VAL_ISS, 0.00)) VAL_ISS " & _
-                    " ,SUM(ISNULL(VAL_IRPJ, 0.00)) VAL_IRPJ " & _
-                    " ,SUM(ISNULL(VAL_INSS, 0.00)) VAL_INSS " & _
-                    " FROM ConsFINExpFinDominio2 " & _
+            XLT_SQL = "SELECT * FROM ConsFINExpFinDominio2 " & _
                     " WHERE DAT_EMISSAO >= " & FunNuloData(dtpInicio.Value, NomeSgbd) & "" & _
                     " AND DAT_EMISSAO <= " & FunNuloData(dtpFim.Value, NomeSgbd) & "" & _
-                    " AND COD_EMPRESA = " & PCodEmpresa & ""
-                
-                 XLT_SQL = XLT_SQL & "GROUP BY " & _
-                    " NF " & _
-                    " ,COD_NF " & _
-                    " ,COD_EMPRESA " & _
-                    " ,CGC_FORNECEDOR " & _
-                    " ,TIP_FORNECEDOR " & _
-                    " ,COD_ESPECIE " & _
-                    " ,NUM_DOCUMENTO " & _
-                    " ,SERIE " & _
-                    " ,DAT_ENTRADA " & _
-                    " ,DAT_EMISSAO " & _
-                    " ,VAL_CONTABIL " & _
-                    " ,OBS " & _
-                    " ,HISTORICO "
-                     
-                    XLT_SQL = XLT_SQL & _
-                    " ,EST_FORNECEDOR " & _
-                    " ,INS_ESTADUAL " & _
-                    " ,INS_MUNICIPAL " & _
-                    " ,COD_ACUMULADOR " & _
-                    " ,COD_CFOP " & _
-                    " ,COD_CFPS " & _
-                    " ,MUN_FORNECEDOR " & _
-                    " ,VAL_ITEM " & _
-                    " ,CONTA_DEBITO " & _
-                    " ,CONTA_CREDITO " & _
-                    " ,CONTA_CREDITO_SAIDA " & _
-                    " ,VAL_RATEIO " & _
+                    " AND COD_EMPRESA = " & PCodEmpresa & "" & _
                     " ORDER BY NF, NUM_DOCUMENTO"
         ElseIf optLancamento.Value = True Then
            'LANÇAMENTOS
@@ -791,54 +716,9 @@ Private Sub CmdExportar_Click()
                         'ESSA INFORMAÇÃO DEVE SER ENVIADA CASO A NF SEJA DE SERVIÇO
                         If ((XLO_EXPORTACAO!NF) = "ENTRADA") Then
                             Print #1, REGISTRO1300(XLO_EXPORTACAO)
-                            
-                            '**********REATEIO DE VALORES********************************
-                            '*** 15-12-2021 | Michel Souza                            ***
-                            '*** Incluído para adicionar o rateio por centro de custo ***
-                            '************************************************************
-                        
-                            
-                            XLT_SQL = "SELECT DISTINCT NF, CR_DEBITO, CR_CREDITO, VALOR_RATEIO FROM ConsFINExpFinDominioRateio " & _
-                                  " WHERE COD_NF = " & XLO_EXPORTACAO!COD_NF & "" & _
-                                  " AND CONTA_DEBITO = " & XLO_EXPORTACAO!CONTA_DEBITO & "" & _
-                                  " ORDER BY NF"
-                       
-                            SubQOpenRecordset XLO_RATEIO, XLT_SQL, Estatico
-                            
-                            While Not XLO_RATEIO.EOF
-                                Print #1, REGISTRO1310(XLO_RATEIO)
-                                XLO_RATEIO.MoveNext
-                                
-                            Wend
-                            XLO_RATEIO.Close
                         Else
                             Print #1, REGISTRO3300(XLO_EXPORTACAO)
                         End If
-
-                    Else
-                    
-                
-                        If ((XLO_EXPORTACAO!NF) = "ENTRADA") Then
-                           
-                            XLT_SQL = "SELECT DISTINCT NF, CR_DEBITO, CR_CREDITO, VALOR_RATEIO FROM ConsFINExpFinDominioRateio " & _
-                                      " WHERE COD_NF = " & XLO_EXPORTACAO!COD_NF & "" & _
-                                      " AND CONTA_DEBITO = " & XLO_EXPORTACAO!CONTA_DEBITO & "" & _
-                                      " ORDER BY NF"
-                                      
-                            SubQOpenRecordset XLO_RATEIO, XLT_SQL, Estatico
-                            
-                            While Not XLO_RATEIO.EOF
-                                Print #1, REGISTRO1310(XLO_RATEIO)
-                                XLO_RATEIO.MoveNext
-                            
-                            Wend
-                            XLO_RATEIO.Close
-                        Else
-                             Print #1, REGISTRO3300(XLO_EXPORTACAO)
-                        End If
-                                      
-                        
-                      
                         
                         ' SubQOpenRecordset XLO_RATEIO, "SELECT * FROM ConsFINExpFinDominioRateio WHERE COD_NF = " & XLO_EXPORTACAO!COD_NF, Estatico
                         ' XLT_SQL = "pr_sel_FINExpFinDominioRateio " & XLO_EXPORTACAO!COD_NF & ""
@@ -856,7 +736,6 @@ Private Sub CmdExportar_Click()
                         
                         XLO_RATEIO.Close
                     
-
                     End If
                     '
                     ' Fim do Bloco #2
