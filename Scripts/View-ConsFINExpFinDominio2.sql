@@ -1,7 +1,11 @@
--- USE [admfin_qualidados_prod]
--- GO
+USE [admfin_qualidados]
+GO
 
-/****** Object:  View [dbo].[ConsFINExpFinDominio2]    Script Date: 16/12/2021 11:32:17 ******/
+/****** Object:  View [dbo].[ConsFINExpFinDominio2]    Script Date: 08/03/2022 13:01:28 ******/
+DROP VIEW [dbo].[ConsFINExpFinDominio2]
+GO
+
+/****** Object:  View [dbo].[ConsFINExpFinDominio2]    Script Date: 08/03/2022 13:01:28 ******/
 SET ANSI_NULLS ON
 GO
 
@@ -9,7 +13,13 @@ SET QUOTED_IDENTIFIER ON
 GO
 
 
-CREATE OR ALTER VIEW [dbo].[ConsFINExpFinDominio2]  
+-- ======================================================================================================    
+-- Observação	: Alterado em 08/03/2022 por Paulo Garcia <paulo@interativabr.com>
+--				  Correção da view, campos truncados devido ao uso de "CONVERT(VARCHAR, ..." s/ definição
+--				  de tamanho; foi alterado para "CONVERT(VARCHAR(500), ..."
+-- ======================================================================================================    
+
+CREATE   VIEW [dbo].[ConsFINExpFinDominio2]  
 AS  
  SELECT    
   NF,  
@@ -60,8 +70,8 @@ AS
    NotasFiscais.nofi_dt_entrada [DAT_ENTRADA],    
    NotasFiscais.nofi_dt_emissao [DAT_EMISSAO],    
    NotasFiscais.nofi_vl_valor [VAL_CONTABIL],    
-   CASE WHEN RTRIM(LTRIM(CONVERT(VARCHAR, NotasFiscais.nofi_tx_Observacao))) = '' THEN NULL ELSE RTRIM(LTRIM(CONVERT(VARCHAR, NotasFiscais.nofi_tx_Observacao))) END [OBS],    
-   CASE WHEN RTRIM(LTRIM(CONVERT(VARCHAR, NotasFiscais.nofi_tx_historico))) = '' THEN NULL ELSE SUBSTRING(RTRIM(LTRIM(CONVERT(VARCHAR, NotasFiscais.nofi_tx_historico))), 1, 200) END [HISTORICO],    
+   CASE WHEN RTRIM(LTRIM(CONVERT(VARCHAR(500), NotasFiscais.nofi_tx_Observacao))) = '' THEN NULL ELSE RTRIM(LTRIM(CONVERT(VARCHAR(500), NotasFiscais.nofi_tx_Observacao))) END [OBS],    
+   CASE WHEN RTRIM(LTRIM(CONVERT(VARCHAR(500), NotasFiscais.nofi_tx_historico))) = '' THEN NULL ELSE SUBSTRING(RTRIM(LTRIM(CONVERT(VARCHAR(500), NotasFiscais.nofi_tx_historico))), 1, 200) END [HISTORICO],    
    FornClientes.focl_tx_Estado [EST_FORNECEDOR],    
    FornClientes.focl_tx_IEstadual [INS_ESTADUAL],    
    FornClientes.focl_tx_IMunicipal [INS_MUNICIPAL],    
@@ -121,8 +131,8 @@ LEFT JOIN PlanoContas pl_credito ON (NotasFiscais.plco_cd_contacredito = pl_cred
    NotasFiscais.nofi_dt_entrada [DAT_ENTRADA],    
    NotasFiscais.nofi_dt_emissao [DAT_EMISSAO],    
    NotasFiscais.nofi_vl_valor [VAL_CONTABIL],    
-   CASE WHEN RTRIM(LTRIM(CONVERT(VARCHAR, NotasFiscais.nofi_tx_Observacao))) = '' THEN NULL ELSE RTRIM(LTRIM(CONVERT(VARCHAR, NotasFiscais.nofi_tx_Observacao))) END [OBS],    
-   CASE WHEN RTRIM(LTRIM(CONVERT(VARCHAR, NotasFiscais.nofi_tx_historico))) = '' THEN NULL ELSE SUBSTRING(RTRIM(LTRIM(CONVERT(VARCHAR, NotasFiscais.nofi_tx_historico))), 1, 200) END [HISTORICO],    
+   CASE WHEN RTRIM(LTRIM(CONVERT(VARCHAR(500), NotasFiscais.nofi_tx_Observacao))) = '' THEN NULL ELSE RTRIM(LTRIM(CONVERT(VARCHAR(500), NotasFiscais.nofi_tx_Observacao))) END [OBS],    
+   CASE WHEN RTRIM(LTRIM(CONVERT(VARCHAR(500), NotasFiscais.nofi_tx_historico))) = '' THEN NULL ELSE SUBSTRING(RTRIM(LTRIM(CONVERT(VARCHAR(500), NotasFiscais.nofi_tx_historico))), 1, 200) END [HISTORICO],    
    FornClientes.focl_tx_Estado [EST_FORNECEDOR],    
    FornClientes.focl_tx_IEstadual [INS_ESTADUAL],    
    FornClientes.focl_tx_IMunicipal [INS_MUNICIPAL],    
@@ -179,6 +189,7 @@ WHERE DAT_EMISSAO >= '01/01/2020'
  AND COD_EMPRESA = 1  
 ORDER BY NF, NUM_DOCUMENTO  
 */
+
 GO
 
 
