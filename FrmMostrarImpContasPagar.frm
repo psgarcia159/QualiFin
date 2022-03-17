@@ -629,7 +629,7 @@ Private Sub btnConfirmar_Click()
                 Else
         
                    If VFT_DATASOURCE(Cont, INDICE_CAMPOSARQUIVO.DATA_COMPETECIA) <> VFT_DATASOURCE(Cont, INDICE_CAMPOSARQUIVO.DATA_EMISSAO) Then
-                        XLT_DetalheErro = XLT_DetalheErro + " Data da Competência e de Emissão são diferentes"
+                        XLT_DetalheErro = XLT_DetalheErro + " Data de Entrada e Data de Emissão são diferentes"
                    End If
                 End If
             End If

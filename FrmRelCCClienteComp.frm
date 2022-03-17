@@ -80,7 +80,7 @@ Begin VB.Form FrmRelCCClienteComp
          EndProperty
          CheckBox        =   -1  'True
          DateIsNull      =   -1  'True
-         Format          =   22544385
+         Format          =   82116609
          CurrentDate     =   37455
       End
       Begin MSComCtl2.DTPicker dtpFim 
@@ -103,7 +103,7 @@ Begin VB.Form FrmRelCCClienteComp
          EndProperty
          CheckBox        =   -1  'True
          DateIsNull      =   -1  'True
-         Format          =   22544385
+         Format          =   82116609
          CurrentDate     =   37455
       End
       Begin VB.Label Label2 
@@ -370,14 +370,14 @@ End Sub
 
 Sub SubRelCCFornBCaixa()
   Me.Caption = "Conta Corrente Fornecedor (Base Caixa)"
-  fraPeriodo.Caption = "Período (Vencimento/Pagamento)"
+  FraPeriodo.Caption = "Período (Vencimento/Pagamento)"
   CmdLimpar.Visible = False
   CboFornecedor.Width = 4005
 End Sub
 
 Sub SubRelCCClienteBComp()
   Me.Caption = "Conta Corrente Cliente (Base Competência)"
-  fraPeriodo.Caption = "Período (Competência)"
+  FraPeriodo.Caption = "Período (Entrada)"
   'CmdLimpar.Visible = False
   'CboFornecedor.Width = 4005
 End Sub
@@ -389,7 +389,7 @@ Sub SubRelCCAdiant()
 End Sub
 
 Sub SubRelDemSaldo()
-  fraPeriodo.Visible = False
+  FraPeriodo.Visible = False
   LblNomeFantasia.Top = 405
   CboFornecedor.Top = 360
   CmdImprimir.Top = 975
@@ -542,7 +542,7 @@ Private Sub CmdImprimir_Click()
   'Carrega os relatórios
   If XFormulario = "RelCCClienteBComp" Then
     FrmVisRelatorios.Caption = "Conta Corrente Caixa (Base Competência)"
-    Set XGR_RELATORIO = XGR_APLICACAO.OpenReport(App.Path + "\Relatorios\RelCCFornecBComp.rpt")
+    Set XGR_RELATORIO = XGR_APLICACAO.OpenReport(App.path + "\Relatorios\RelCCFornecBComp.rpt")
   End If
   
   'Passa o recordset para o relatório

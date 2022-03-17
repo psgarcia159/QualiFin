@@ -106,7 +106,7 @@ Begin VB.Form FrmRelCCFornec
          EndProperty
          CheckBox        =   -1  'True
          DateIsNull      =   -1  'True
-         Format          =   57606145
+         Format          =   82116609
          CurrentDate     =   37455
       End
       Begin MSComCtl2.DTPicker dtpFim 
@@ -129,7 +129,7 @@ Begin VB.Form FrmRelCCFornec
          EndProperty
          CheckBox        =   -1  'True
          DateIsNull      =   -1  'True
-         Format          =   57606145
+         Format          =   82116609
          CurrentDate     =   37455
       End
       Begin VB.Label Label2 
@@ -278,7 +278,7 @@ End Sub
 
 Sub SubRelCCFornBComp()
   FrmRelCCFornec.Caption = "Conta Corrente Fornecedor (Base Competência)"
-  FraPeriodo.Caption = "Período (Competência)"
+  FraPeriodo.Caption = "Período (Entrada)"
   CmdLimpar.Visible = False
   CboFornecedor.Width = 4005
 End Sub
@@ -316,11 +316,11 @@ Private Sub Form_Load()
   subConectarControleDadosNV DatFornecedor, "SELECT * FROM FornClientes WHERE focl_tx_classe = 'F' ORDER BY focl_tx_razaosocial", Estatico
 End Sub
 
-Private Sub cmdCancelar_Click()
+Private Sub CmdCancelar_Click()
   Unload Me
 End Sub
 
-Private Sub cmdImprimir_Click()
+Private Sub CmdImprimir_Click()
   Dim FiltroPeriodo As String
   Dim FiltroSaldoAnt As String
   Dim FiltroForn As String
@@ -480,23 +480,23 @@ Private Sub cmdImprimir_Click()
   'Carrega os relatórios
   If XFormulario = "RelDemSaldo" Then
     FrmVisRelatorios.Caption = "Demonstrativo de Saldo de Fornecedores"
-    Set XGR_RELATORIO = XGR_APLICACAO.OpenReport(App.Path + "\Relatorios\Relsaldofornec.rpt")
+    Set XGR_RELATORIO = XGR_APLICACAO.OpenReport(App.path + "\Relatorios\Relsaldofornec.rpt")
   ElseIf XFormulario = "RelCCAdiant" Then
     FrmVisRelatorios.Caption = "Conta Corrente Adiantamento a Fornecedores"
     If ChkResumido.Value = 1 Then
-        Set XGR_RELATORIO = XGR_APLICACAO.OpenReport(App.Path + "\Relatorios\Relccadiantfornecresumido.rpt")
+        Set XGR_RELATORIO = XGR_APLICACAO.OpenReport(App.path + "\Relatorios\Relccadiantfornecresumido.rpt")
     Else
-        Set XGR_RELATORIO = XGR_APLICACAO.OpenReport(App.Path + "\Relatorios\Relccadiantfornec.rpt")
+        Set XGR_RELATORIO = XGR_APLICACAO.OpenReport(App.path + "\Relatorios\Relccadiantfornec.rpt")
     End If
   ElseIf XFormulario = "RelCCFornBComp" Then
     FrmVisRelatorios.Caption = "Conta Corrente Fornecedores (Base Competência)"
-    Set XGR_RELATORIO = XGR_APLICACAO.OpenReport(App.Path + "\Relatorios\RelCCFornecBComp.rpt")
+    Set XGR_RELATORIO = XGR_APLICACAO.OpenReport(App.path + "\Relatorios\RelCCFornecBComp.rpt")
   ElseIf XFormulario = "RelCCFornBCaixa" Then
     FrmVisRelatorios.Caption = "Conta Corrente Fornecedores (Base Caixa)"
-    Set XGR_RELATORIO = XGR_APLICACAO.OpenReport(App.Path + "\Relatorios\RelCCFornecBCaixa.rpt")
+    Set XGR_RELATORIO = XGR_APLICACAO.OpenReport(App.path + "\Relatorios\RelCCFornecBCaixa.rpt")
   ElseIf XFormulario = "RelResumoCCForn" Then
     FrmVisRelatorios.Caption = "Resumo Conta Corrente Fornecedores"
-    Set XGR_RELATORIO = XGR_APLICACAO.OpenReport(App.Path + "\Relatorios\RelResumoCCFornec.rpt")
+    Set XGR_RELATORIO = XGR_APLICACAO.OpenReport(App.path + "\Relatorios\RelResumoCCFornec.rpt")
   End If
   
   'Passa o recordset para o relatório
@@ -593,7 +593,7 @@ Private Function funCCFornecedorBComp()
   'Carrega os relatórios
   If XFormulario = "RelCCFornBComp" Then
     FrmVisRelatorios.Caption = "Conta Corrente Fornecedores (Base Competência)"
-    Set XGR_RELATORIO = XGR_APLICACAO.OpenReport(App.Path + "\Relatorios\RelCCFornecBComp.rpt")
+    Set XGR_RELATORIO = XGR_APLICACAO.OpenReport(App.path + "\Relatorios\RelCCFornecBComp.rpt")
   End If
   
   'Passa o recordset para o relatório

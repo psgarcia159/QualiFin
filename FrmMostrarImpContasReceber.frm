@@ -50,7 +50,7 @@ Begin VB.Form FrmMostrarImpContasReceber
       Columns(4)._PropDict=   "_MaxComboItems,516,2;_VlistStyle,514,3"
       Columns(5)._VlistStyle=   0
       Columns(5)._MaxComboItems=   5
-      Columns(5).Caption=   "Data da Competência"
+      Columns(5).Caption=   "Data de Entrada"
       Columns(5).DataField=   ""
       Columns(5)._PropDict=   "_MaxComboItems,516,2;_VlistStyle,514,3"
       Columns(6)._VlistStyle=   0
@@ -508,7 +508,7 @@ Private Sub btnConfirmar_Click()
         Else
 
            If VFT_DATASOURCE(Cont, COLUNASGRID_DTCOMPETENCIA) <> VFT_DATASOURCE(Cont, COLUNASGRID_DTEMISSAO) Then
-                XLT_DetalheErro = XLT_DetalheErro + " Data da Competência e de Emissão são diferentes"
+                XLT_DetalheErro = XLT_DetalheErro + " Data de Entrada e Data de Emissão são diferentes"
            End If
            
 Erro:

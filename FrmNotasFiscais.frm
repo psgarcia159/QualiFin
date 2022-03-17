@@ -10,107 +10,16 @@ Object = "{DEF7CADD-83C0-11D0-A0F1-00A024703500}#7.0#0"; "todg7.ocx"
 Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "MSCOMCT2.OCX"
 Begin VB.Form FrmNotasFiscais 
    Caption         =   "Cadastro de Contas a Pagar"
-   ClientHeight    =   7260
+   ClientHeight    =   8595
    ClientLeft      =   60
    ClientTop       =   1305
-   ClientWidth     =   10065
+   ClientWidth     =   15945
    LinkTopic       =   "Form1"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   ScaleHeight     =   7260
-   ScaleWidth      =   10065
+   ScaleHeight     =   8595
+   ScaleWidth      =   15945
    StartUpPosition =   1  'CenterOwner
-   Begin MSAdodcLib.Adodc DatContaContabilCredito 
-      Height          =   495
-      Left            =   6360
-      Top             =   5880
-      Visible         =   0   'False
-      Width           =   2415
-      _ExtentX        =   4260
-      _ExtentY        =   873
-      ConnectMode     =   0
-      CursorLocation  =   3
-      IsolationLevel  =   -1
-      ConnectionTimeout=   15
-      CommandTimeout  =   30
-      CursorType      =   3
-      LockType        =   3
-      CommandType     =   8
-      CursorOptions   =   0
-      CacheSize       =   50
-      MaxRecords      =   0
-      BOFAction       =   0
-      EOFAction       =   0
-      ConnectStringType=   1
-      Appearance      =   1
-      BackColor       =   -2147483643
-      ForeColor       =   -2147483640
-      Orientation     =   0
-      Enabled         =   -1
-      Connect         =   ""
-      OLEDBString     =   ""
-      OLEDBFile       =   ""
-      DataSourceName  =   ""
-      OtherAttributes =   ""
-      UserName        =   ""
-      Password        =   ""
-      RecordSource    =   ""
-      Caption         =   "Adodc2"
-      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-         Name            =   "MS Sans Serif"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      _Version        =   393216
-   End
-   Begin MSComDlg.CommonDialog CommonDialog1 
-      Left            =   9480
-      Top             =   7200
-      _ExtentX        =   847
-      _ExtentY        =   847
-      _Version        =   393216
-   End
-   Begin VB.CheckBox chkPendente 
-      Caption         =   "Pendente"
-      BeginProperty Font 
-         Name            =   "MS Sans Serif"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   700
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H000000FF&
-      Height          =   255
-      Left            =   120
-      TabIndex        =   156
-      Top             =   6480
-      Width           =   1815
-   End
-   Begin VB.CheckBox ChkDistribuicao 
-      Caption         =   "Com &Distribuição"
-      Enabled         =   0   'False
-      BeginProperty Font 
-         Name            =   "MS Sans Serif"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   700
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H000000FF&
-      Height          =   255
-      Left            =   120
-      TabIndex        =   57
-      Top             =   6195
-      Width           =   1815
-   End
    Begin TabDlg.SSTab TabNotasFiscais 
       Height          =   5865
       Left            =   120
@@ -121,85 +30,80 @@ Begin VB.Form FrmNotasFiscais
       _ExtentY        =   10345
       _Version        =   393216
       Tabs            =   4
+      Tab             =   3
       TabsPerRow      =   4
       TabHeight       =   520
       TabCaption(0)   =   "Dados Gerais"
       TabPicture(0)   =   "FrmNotasFiscais.frx":0000
-      Tab(0).ControlEnabled=   -1  'True
-      Tab(0).Control(0)=   "PanFornecedor"
-      Tab(0).Control(0).Enabled=   0   'False
-      Tab(0).Control(1)=   "TabAuxiliar"
-      Tab(0).Control(1).Enabled=   0   'False
-      Tab(0).Control(2)=   "SSPanel1"
-      Tab(0).Control(2).Enabled=   0   'False
-      Tab(0).Control(3)=   "PanNotasFiscais"
-      Tab(0).Control(3).Enabled=   0   'False
+      Tab(0).ControlEnabled=   0   'False
+      Tab(0).Control(0)=   "PanNotasFiscais"
+      Tab(0).Control(1)=   "SSPanel1"
+      Tab(0).Control(2)=   "TabAuxiliar"
+      Tab(0).Control(3)=   "PanFornecedor"
       Tab(0).ControlCount=   4
       TabCaption(1)   =   "Composição de Duplicata"
       TabPicture(1)   =   "FrmNotasFiscais.frx":001C
       Tab(1).ControlEnabled=   0   'False
-      Tab(1).Control(0)=   "Label14"
-      Tab(1).Control(1)=   "LblValorTotal"
-      Tab(1).Control(2)=   "CmdDuplMultiplas"
-      Tab(1).Control(3)=   "PnlDados1_1"
-      Tab(1).Control(4)=   "PnlDados1"
-      Tab(1).Control(5)=   "TDBGrid2"
-      Tab(1).Control(6)=   "CmdExcluiduplicata"
-      Tab(1).Control(7)=   "CmdAlteraduplicata"
-      Tab(1).Control(8)=   "CmdInsereduplicata"
-      Tab(1).Control(9)=   "PnlCompDuplicata"
+      Tab(1).Control(0)=   "PnlCompDuplicata"
+      Tab(1).Control(1)=   "CmdInsereduplicata"
+      Tab(1).Control(2)=   "CmdAlteraduplicata"
+      Tab(1).Control(3)=   "CmdExcluiduplicata"
+      Tab(1).Control(4)=   "TDBGrid2"
+      Tab(1).Control(5)=   "PnlDados1"
+      Tab(1).Control(6)=   "PnlDados1_1"
+      Tab(1).Control(7)=   "CmdDuplMultiplas"
+      Tab(1).Control(8)=   "LblValorTotal"
+      Tab(1).Control(9)=   "Label14"
       Tab(1).ControlCount=   10
       TabCaption(2)   =   "Descontos"
       TabPicture(2)   =   "FrmNotasFiscais.frx":0038
       Tab(2).ControlEnabled=   0   'False
-      Tab(2).Control(0)=   "CmdExcluirTodos"
-      Tab(2).Control(1)=   "CmdAlteraDesconto"
-      Tab(2).Control(2)=   "CmdExcluiDesconto"
-      Tab(2).Control(3)=   "CmdInsereDesconto"
-      Tab(2).Control(4)=   "pandescontos"
-      Tab(2).Control(5)=   "TDBGrid1"
-      Tab(2).Control(6)=   "PnlDados2"
-      Tab(2).Control(7)=   "PnlDados2_2"
+      Tab(2).Control(0)=   "PnlDados2_2"
+      Tab(2).Control(1)=   "PnlDados2"
+      Tab(2).Control(2)=   "TDBGrid1"
+      Tab(2).Control(3)=   "pandescontos"
+      Tab(2).Control(4)=   "CmdInsereDesconto"
+      Tab(2).Control(5)=   "CmdExcluiDesconto"
+      Tab(2).Control(6)=   "CmdAlteraDesconto"
+      Tab(2).Control(7)=   "CmdExcluirTodos"
       Tab(2).ControlCount=   8
       TabCaption(3)   =   "Distribuição"
       TabPicture(3)   =   "FrmNotasFiscais.frx":0054
-      Tab(3).ControlEnabled=   0   'False
+      Tab(3).ControlEnabled=   -1  'True
       Tab(3).Control(0)=   "LblValorNota"
+      Tab(3).Control(0).Enabled=   0   'False
       Tab(3).Control(1)=   "Label13"
+      Tab(3).Control(1).Enabled=   0   'False
       Tab(3).Control(2)=   "LblValorTotalDistrib"
+      Tab(3).Control(2).Enabled=   0   'False
       Tab(3).Control(3)=   "Label11"
+      Tab(3).Control(3).Enabled=   0   'False
       Tab(3).Control(4)=   "PnlDados3_3"
+      Tab(3).Control(4).Enabled=   0   'False
       Tab(3).Control(5)=   "PnlDados3"
+      Tab(3).Control(5).Enabled=   0   'False
       Tab(3).Control(6)=   "CmdInsereDistribuicao"
+      Tab(3).Control(6).Enabled=   0   'False
       Tab(3).Control(7)=   "CmdRemoverDistribuicao"
+      Tab(3).Control(7).Enabled=   0   'False
       Tab(3).Control(8)=   "CmdAlteraDistribuicao"
+      Tab(3).Control(8).Enabled=   0   'False
       Tab(3).Control(9)=   "CmdCriterio"
+      Tab(3).Control(9).Enabled=   0   'False
       Tab(3).Control(10)=   "TDBGrid3"
-      Tab(3).Control(11)=   "PainelCriterios"
-      Tab(3).Control(12)=   "PanDistribuicao"
-      Tab(3).Control(13)=   "CmdImportarPlanilha"
+      Tab(3).Control(10).Enabled=   0   'False
+      Tab(3).Control(11)=   "CmdImportarPlanilha"
+      Tab(3).Control(11).Enabled=   0   'False
+      Tab(3).Control(12)=   "PainelCriterios"
+      Tab(3).Control(12).Enabled=   0   'False
+      Tab(3).Control(13)=   "PanDistribuicao"
+      Tab(3).Control(13).Enabled=   0   'False
       Tab(3).ControlCount=   14
-      Begin VB.CommandButton CmdExcluirTodos 
-         Caption         =   "Excluir Todos"
-         Height          =   365
-         Left            =   -67080
-         TabIndex        =   166
-         Top             =   2220
-         Width           =   1095
-      End
-      Begin VB.CommandButton CmdImportarPlanilha 
-         Caption         =   "Importar"
-         Height          =   330
-         Left            =   -66885
-         TabIndex        =   165
-         Top             =   2215
-         Width           =   1095
-      End
       Begin Threed.SSPanel PanDistribuicao 
          Height          =   1845
-         Left            =   -74760
+         Left            =   960
          TabIndex        =   76
-         Top             =   1320
+         Top             =   2880
          Visible         =   0   'False
          Width           =   9420
          _Version        =   65536
@@ -504,9 +408,9 @@ Begin VB.Form FrmNotasFiscais
       End
       Begin Threed.SSPanel PainelCriterios 
          Height          =   4215
-         Left            =   -74640
+         Left            =   -1560
          TabIndex        =   157
-         Top             =   480
+         Top             =   1560
          Visible         =   0   'False
          Width           =   8895
          _Version        =   65536
@@ -919,9 +823,25 @@ Begin VB.Form FrmNotasFiscais
             Width           =   735
          End
       End
+      Begin VB.CommandButton CmdExcluirTodos 
+         Caption         =   "Excluir Todos"
+         Height          =   365
+         Left            =   -67080
+         TabIndex        =   166
+         Top             =   2220
+         Width           =   1095
+      End
+      Begin VB.CommandButton CmdImportarPlanilha 
+         Caption         =   "Importar"
+         Height          =   330
+         Left            =   8115
+         TabIndex        =   165
+         Top             =   2215
+         Width           =   1095
+      End
       Begin TrueDBGrid70.TDBGrid TDBGrid3 
          Height          =   3135
-         Left            =   -74280
+         Left            =   720
          TabIndex        =   88
          Top             =   960
          Width           =   7335
@@ -998,7 +918,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(2)=   "Column(0).DividerColor=0"
          Splits(0)._ColumnProps(3)=   "Column(0)._WidthInPix=2646"
          Splits(0)._ColumnProps(4)=   "Column(0)._EditAlways=0"
-         Splits(0)._ColumnProps(5)=   "Column(0)._ColStyle=65808"
+         Splits(0)._ColumnProps(5)=   "Column(0)._ColStyle=1048848"
          Splits(0)._ColumnProps(6)=   "Column(0).Visible=0"
          Splits(0)._ColumnProps(7)=   "Column(0).WrapText=1"
          Splits(0)._ColumnProps(8)=   "Column(0).Order=1"
@@ -1006,7 +926,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(10)=   "Column(1).DividerColor=0"
          Splits(0)._ColumnProps(11)=   "Column(1)._WidthInPix=2487"
          Splits(0)._ColumnProps(12)=   "Column(1)._EditAlways=0"
-         Splits(0)._ColumnProps(13)=   "Column(1)._ColStyle=66064"
+         Splits(0)._ColumnProps(13)=   "Column(1)._ColStyle=1049104"
          Splits(0)._ColumnProps(14)=   "Column(1).WrapText=1"
          Splits(0)._ColumnProps(15)=   "Column(1).AllowFocus=0"
          Splits(0)._ColumnProps(16)=   "Column(1).Order=2"
@@ -1015,7 +935,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(19)=   "Column(2).DividerColor=0"
          Splits(0)._ColumnProps(20)=   "Column(2)._WidthInPix=2646"
          Splits(0)._ColumnProps(21)=   "Column(2)._EditAlways=0"
-         Splits(0)._ColumnProps(22)=   "Column(2)._ColStyle=65808"
+         Splits(0)._ColumnProps(22)=   "Column(2)._ColStyle=1048848"
          Splits(0)._ColumnProps(23)=   "Column(2).Visible=0"
          Splits(0)._ColumnProps(24)=   "Column(2).WrapText=1"
          Splits(0)._ColumnProps(25)=   "Column(2).Order=3"
@@ -1024,7 +944,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(28)=   "Column(3).DividerColor=0"
          Splits(0)._ColumnProps(29)=   "Column(3)._WidthInPix=2540"
          Splits(0)._ColumnProps(30)=   "Column(3)._EditAlways=0"
-         Splits(0)._ColumnProps(31)=   "Column(3)._ColStyle=66064"
+         Splits(0)._ColumnProps(31)=   "Column(3)._ColStyle=1049104"
          Splits(0)._ColumnProps(32)=   "Column(3).WrapText=1"
          Splits(0)._ColumnProps(33)=   "Column(3).AllowFocus=0"
          Splits(0)._ColumnProps(34)=   "Column(3).Order=4"
@@ -1033,7 +953,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(37)=   "Column(4).DividerColor=0"
          Splits(0)._ColumnProps(38)=   "Column(4)._WidthInPix=2487"
          Splits(0)._ColumnProps(39)=   "Column(4)._EditAlways=0"
-         Splits(0)._ColumnProps(40)=   "Column(4)._ColStyle=66322"
+         Splits(0)._ColumnProps(40)=   "Column(4)._ColStyle=1049362"
          Splits(0)._ColumnProps(41)=   "Column(4).WrapText=1"
          Splits(0)._ColumnProps(42)=   "Column(4).AllowFocus=0"
          Splits(0)._ColumnProps(43)=   "Column(4).Order=5"
@@ -1042,7 +962,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(46)=   "Column(5).DividerColor=0"
          Splits(0)._ColumnProps(47)=   "Column(5)._WidthInPix=2646"
          Splits(0)._ColumnProps(48)=   "Column(5)._EditAlways=0"
-         Splits(0)._ColumnProps(49)=   "Column(5)._ColStyle=66322"
+         Splits(0)._ColumnProps(49)=   "Column(5)._ColStyle=1049362"
          Splits(0)._ColumnProps(50)=   "Column(5).Visible=0"
          Splits(0)._ColumnProps(51)=   "Column(5).WrapText=1"
          Splits(0)._ColumnProps(52)=   "Column(5).Order=6"
@@ -1050,7 +970,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(54)=   "Column(6).DividerColor=0"
          Splits(0)._ColumnProps(55)=   "Column(6)._WidthInPix=2646"
          Splits(0)._ColumnProps(56)=   "Column(6)._EditAlways=0"
-         Splits(0)._ColumnProps(57)=   "Column(6)._ColStyle=66322"
+         Splits(0)._ColumnProps(57)=   "Column(6)._ColStyle=1049362"
          Splits(0)._ColumnProps(58)=   "Column(6).Visible=0"
          Splits(0)._ColumnProps(59)=   "Column(6).WrapText=1"
          Splits(0)._ColumnProps(60)=   "Column(6).Order=7"
@@ -1058,7 +978,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(62)=   "Column(7).DividerColor=0"
          Splits(0)._ColumnProps(63)=   "Column(7)._WidthInPix=1667"
          Splits(0)._ColumnProps(64)=   "Column(7)._EditAlways=0"
-         Splits(0)._ColumnProps(65)=   "Column(7)._ColStyle=66066"
+         Splits(0)._ColumnProps(65)=   "Column(7)._ColStyle=1049106"
          Splits(0)._ColumnProps(66)=   "Column(7).WrapText=1"
          Splits(0)._ColumnProps(67)=   "Column(7).AllowFocus=0"
          Splits(0)._ColumnProps(68)=   "Column(7).Order=8"
@@ -1067,7 +987,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(71)=   "Column(8)._WidthInPix=2646"
          Splits(0)._ColumnProps(72)=   "Column(8)._EditAlways=0"
          Splits(0)._ColumnProps(73)=   "Column(8).AllowSizing=0"
-         Splits(0)._ColumnProps(74)=   "Column(8)._ColStyle=66064"
+         Splits(0)._ColumnProps(74)=   "Column(8)._ColStyle=1049104"
          Splits(0)._ColumnProps(75)=   "Column(8).Visible=0"
          Splits(0)._ColumnProps(76)=   "Column(8).WrapText=1"
          Splits(0)._ColumnProps(77)=   "Column(8).Order=9"
@@ -1075,7 +995,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(79)=   "Column(9).DividerColor=0"
          Splits(0)._ColumnProps(80)=   "Column(9)._WidthInPix=2646"
          Splits(0)._ColumnProps(81)=   "Column(9)._EditAlways=0"
-         Splits(0)._ColumnProps(82)=   "Column(9)._ColStyle=66064"
+         Splits(0)._ColumnProps(82)=   "Column(9)._ColStyle=1049104"
          Splits(0)._ColumnProps(83)=   "Column(9).WrapText=1"
          Splits(0)._ColumnProps(84)=   "Column(9).Order=10"
          Splits.Count    =   1
@@ -1199,7 +1119,7 @@ Begin VB.Form FrmNotasFiscais
       Begin VB.CommandButton CmdCriterio 
          Caption         =   "&Critério de Rateio"
          Height          =   450
-         Left            =   -66885
+         Left            =   8115
          TabIndex        =   161
          Top             =   3600
          Width           =   1095
@@ -1215,7 +1135,7 @@ Begin VB.Form FrmNotasFiscais
       Begin VB.CommandButton CmdAlteraDistribuicao 
          Caption         =   "&Al&terar"
          Height          =   330
-         Left            =   -66885
+         Left            =   8115
          TabIndex        =   104
          Top             =   1380
          Width           =   1080
@@ -1574,7 +1494,7 @@ Begin VB.Form FrmNotasFiscais
                _ExtentY        =   556
                _Version        =   393216
                DateIsNull      =   -1  'True
-               Format          =   84738049
+               Format          =   81788929
                CurrentDate     =   36494
             End
             Begin MSComCtl2.DTPicker DtpPagamento 
@@ -1587,7 +1507,7 @@ Begin VB.Form FrmNotasFiscais
                _ExtentY        =   556
                _Version        =   393216
                CheckBox        =   -1  'True
-               Format          =   84738049
+               Format          =   81788929
                CurrentDate     =   37603
             End
             Begin VB.Label LblVencimento2 
@@ -1722,7 +1642,7 @@ Begin VB.Form FrmNotasFiscais
       Begin VB.CommandButton CmdRemoverDistribuicao 
          Caption         =   "Excl&uir"
          Height          =   330
-         Left            =   -66885
+         Left            =   8115
          TabIndex        =   81
          Top             =   1800
          Width           =   1080
@@ -1730,14 +1650,14 @@ Begin VB.Form FrmNotasFiscais
       Begin VB.CommandButton CmdInsereDistribuicao 
          Caption         =   "Ins&erir"
          Height          =   330
-         Left            =   -66885
+         Left            =   8115
          TabIndex        =   80
          Top             =   960
          Width           =   1080
       End
       Begin Threed.SSPanel PanNotasFiscais 
          Height          =   2145
-         Left            =   120
+         Left            =   -74880
          TabIndex        =   61
          Top             =   1080
          Width           =   9615
@@ -1922,7 +1842,7 @@ Begin VB.Form FrmNotasFiscais
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   84738049
+            Format          =   81788929
             CurrentDate     =   37460
          End
          Begin MSDataListLib.DataCombo CboFornecedor 
@@ -1989,7 +1909,7 @@ Begin VB.Form FrmNotasFiscais
             _ExtentX        =   2249
             _ExtentY        =   556
             _Version        =   393216
-            Format          =   84738049
+            Format          =   81788929
             CurrentDate     =   37460
          End
          Begin VB.Label LblNumChamado 
@@ -2096,7 +2016,7 @@ Begin VB.Form FrmNotasFiscais
          End
          Begin VB.Label LblEntrada 
             Alignment       =   1  'Right Justify
-            Caption         =   "Competência:"
+            Caption         =   "Entrada:"
             BeginProperty Font 
                Name            =   "MS Sans Serif"
                Size            =   8.25
@@ -2205,7 +2125,7 @@ Begin VB.Form FrmNotasFiscais
       End
       Begin Threed.SSPanel SSPanel1 
          Height          =   555
-         Left            =   120
+         Left            =   -74880
          TabIndex        =   67
          Top             =   435
          Width           =   9615
@@ -2341,7 +2261,7 @@ Begin VB.Form FrmNotasFiscais
       End
       Begin TabDlg.SSTab TabAuxiliar 
          Height          =   2535
-         Left            =   120
+         Left            =   -74880
          TabIndex        =   72
          Top             =   3240
          Width           =   9615
@@ -2391,9 +2311,9 @@ Begin VB.Form FrmNotasFiscais
          TabCaption(1)   =   "Pagamento"
          TabPicture(1)   =   "FrmNotasFiscais.frx":1833
          Tab(1).ControlEnabled=   0   'False
-         Tab(1).Control(0)=   "LblBcForn"
+         Tab(1).Control(0)=   "PanPagto1"
          Tab(1).Control(1)=   "CboBancoForn1"
-         Tab(1).Control(2)=   "PanPagto1"
+         Tab(1).Control(2)=   "LblBcForn"
          Tab(1).ControlCount=   3
          Begin VB.CheckBox chkSigiloso 
             Caption         =   "Não exibir este lançamento na listagem"
@@ -2492,7 +2412,7 @@ Begin VB.Form FrmNotasFiscais
                _Version        =   393216
                CheckBox        =   -1  'True
                DateIsNull      =   -1  'True
-               Format          =   84738049
+               Format          =   81788929
                CurrentDate     =   37460
             End
             Begin MSComCtl2.DTPicker DtpPagtoParcelaUnica 
@@ -2506,7 +2426,7 @@ Begin VB.Form FrmNotasFiscais
                _Version        =   393216
                CheckBox        =   -1  'True
                DateIsNull      =   -1  'True
-               Format          =   84738049
+               Format          =   81788929
                CurrentDate     =   37460
             End
             Begin Threed.SSCommand CmdEntMultiplas 
@@ -3099,7 +3019,7 @@ Begin VB.Form FrmNotasFiscais
             _ExtentY        =   556
             _Version        =   393216
             DateIsNull      =   -1  'True
-            Format          =   84738049
+            Format          =   81788929
             CurrentDate     =   37460
          End
          Begin VB.Label LblVlDesc 
@@ -3234,7 +3154,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(2)=   "Column(0).DividerColor=0"
          Splits(0)._ColumnProps(3)=   "Column(0)._WidthInPix=6033"
          Splits(0)._ColumnProps(4)=   "Column(0)._EditAlways=0"
-         Splits(0)._ColumnProps(5)=   "Column(0)._ColStyle=74256"
+         Splits(0)._ColumnProps(5)=   "Column(0)._ColStyle=1057296"
          Splits(0)._ColumnProps(6)=   "Column(0).WrapText=1"
          Splits(0)._ColumnProps(7)=   "Column(0).AllowFocus=0"
          Splits(0)._ColumnProps(8)=   "Column(0).Order=1"
@@ -3243,7 +3163,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(11)=   "Column(1).DividerColor=0"
          Splits(0)._ColumnProps(12)=   "Column(1)._WidthInPix=2540"
          Splits(0)._ColumnProps(13)=   "Column(1)._EditAlways=0"
-         Splits(0)._ColumnProps(14)=   "Column(1)._ColStyle=66065"
+         Splits(0)._ColumnProps(14)=   "Column(1)._ColStyle=1049105"
          Splits(0)._ColumnProps(15)=   "Column(1).WrapText=1"
          Splits(0)._ColumnProps(16)=   "Column(1).AllowFocus=0"
          Splits(0)._ColumnProps(17)=   "Column(1).Order=2"
@@ -3251,7 +3171,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(19)=   "Column(2).DividerColor=0"
          Splits(0)._ColumnProps(20)=   "Column(2)._WidthInPix=2646"
          Splits(0)._ColumnProps(21)=   "Column(2)._EditAlways=0"
-         Splits(0)._ColumnProps(22)=   "Column(2)._ColStyle=66322"
+         Splits(0)._ColumnProps(22)=   "Column(2)._ColStyle=1049362"
          Splits(0)._ColumnProps(23)=   "Column(2).WrapText=1"
          Splits(0)._ColumnProps(24)=   "Column(2).AllowFocus=0"
          Splits(0)._ColumnProps(25)=   "Column(2).Order=3"
@@ -3260,7 +3180,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(28)=   "Column(3).DividerColor=0"
          Splits(0)._ColumnProps(29)=   "Column(3)._WidthInPix=1984"
          Splits(0)._ColumnProps(30)=   "Column(3)._EditAlways=0"
-         Splits(0)._ColumnProps(31)=   "Column(3)._ColStyle=65808"
+         Splits(0)._ColumnProps(31)=   "Column(3)._ColStyle=1048848"
          Splits(0)._ColumnProps(32)=   "Column(3).Visible=0"
          Splits(0)._ColumnProps(33)=   "Column(3).WrapText=1"
          Splits(0)._ColumnProps(34)=   "Column(3).Order=4"
@@ -3268,7 +3188,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(36)=   "Column(4).DividerColor=0"
          Splits(0)._ColumnProps(37)=   "Column(4)._WidthInPix=2646"
          Splits(0)._ColumnProps(38)=   "Column(4)._EditAlways=0"
-         Splits(0)._ColumnProps(39)=   "Column(4)._ColStyle=65808"
+         Splits(0)._ColumnProps(39)=   "Column(4)._ColStyle=1048848"
          Splits(0)._ColumnProps(40)=   "Column(4).Visible=0"
          Splits(0)._ColumnProps(41)=   "Column(4).WrapText=1"
          Splits(0)._ColumnProps(42)=   "Column(4).Order=5"
@@ -3277,7 +3197,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(45)=   "Column(5)._WidthInPix=2646"
          Splits(0)._ColumnProps(46)=   "Column(5)._EditAlways=0"
          Splits(0)._ColumnProps(47)=   "Column(5).AllowSizing=0"
-         Splits(0)._ColumnProps(48)=   "Column(5)._ColStyle=74000"
+         Splits(0)._ColumnProps(48)=   "Column(5)._ColStyle=1057040"
          Splits(0)._ColumnProps(49)=   "Column(5).Visible=0"
          Splits(0)._ColumnProps(50)=   "Column(5).WrapText=1"
          Splits(0)._ColumnProps(51)=   "Column(5).AllowFocus=0"
@@ -3287,7 +3207,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(55)=   "Column(6)._WidthInPix=2646"
          Splits(0)._ColumnProps(56)=   "Column(6)._EditAlways=0"
          Splits(0)._ColumnProps(57)=   "Column(6).AllowSizing=0"
-         Splits(0)._ColumnProps(58)=   "Column(6)._ColStyle=74000"
+         Splits(0)._ColumnProps(58)=   "Column(6)._ColStyle=1057040"
          Splits(0)._ColumnProps(59)=   "Column(6).Visible=0"
          Splits(0)._ColumnProps(60)=   "Column(6).WrapText=1"
          Splits(0)._ColumnProps(61)=   "Column(6).AllowFocus=0"
@@ -3539,7 +3459,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(2)=   "Column(0).DividerColor=0"
          Splits(0)._ColumnProps(3)=   "Column(0)._WidthInPix=979"
          Splits(0)._ColumnProps(4)=   "Column(0)._EditAlways=0"
-         Splits(0)._ColumnProps(5)=   "Column(0)._ColStyle=74256"
+         Splits(0)._ColumnProps(5)=   "Column(0)._ColStyle=1057296"
          Splits(0)._ColumnProps(6)=   "Column(0).WrapText=1"
          Splits(0)._ColumnProps(7)=   "Column(0).AllowFocus=0"
          Splits(0)._ColumnProps(8)=   "Column(0).Order=1"
@@ -3547,7 +3467,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(10)=   "Column(1).DividerColor=0"
          Splits(0)._ColumnProps(11)=   "Column(1)._WidthInPix=1614"
          Splits(0)._ColumnProps(12)=   "Column(1)._EditAlways=0"
-         Splits(0)._ColumnProps(13)=   "Column(1)._ColStyle=74257"
+         Splits(0)._ColumnProps(13)=   "Column(1)._ColStyle=1057297"
          Splits(0)._ColumnProps(14)=   "Column(1).WrapText=1"
          Splits(0)._ColumnProps(15)=   "Column(1).AllowFocus=0"
          Splits(0)._ColumnProps(16)=   "Column(1).Order=2"
@@ -3555,7 +3475,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(18)=   "Column(2).DividerColor=0"
          Splits(0)._ColumnProps(19)=   "Column(2)._WidthInPix=2196"
          Splits(0)._ColumnProps(20)=   "Column(2)._EditAlways=0"
-         Splits(0)._ColumnProps(21)=   "Column(2)._ColStyle=74514"
+         Splits(0)._ColumnProps(21)=   "Column(2)._ColStyle=1057554"
          Splits(0)._ColumnProps(22)=   "Column(2).WrapText=1"
          Splits(0)._ColumnProps(23)=   "Column(2).AllowFocus=0"
          Splits(0)._ColumnProps(24)=   "Column(2).Order=3"
@@ -3564,7 +3484,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(27)=   "Column(3).DividerColor=0"
          Splits(0)._ColumnProps(28)=   "Column(3)._WidthInPix=2646"
          Splits(0)._ColumnProps(29)=   "Column(3)._EditAlways=0"
-         Splits(0)._ColumnProps(30)=   "Column(3)._ColStyle=74514"
+         Splits(0)._ColumnProps(30)=   "Column(3)._ColStyle=1057554"
          Splits(0)._ColumnProps(31)=   "Column(3).Visible=0"
          Splits(0)._ColumnProps(32)=   "Column(3).WrapText=1"
          Splits(0)._ColumnProps(33)=   "Column(3).Order=4"
@@ -3572,7 +3492,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(35)=   "Column(4).DividerColor=0"
          Splits(0)._ColumnProps(36)=   "Column(4)._WidthInPix=2646"
          Splits(0)._ColumnProps(37)=   "Column(4)._EditAlways=0"
-         Splits(0)._ColumnProps(38)=   "Column(4)._ColStyle=74514"
+         Splits(0)._ColumnProps(38)=   "Column(4)._ColStyle=1057554"
          Splits(0)._ColumnProps(39)=   "Column(4).Visible=0"
          Splits(0)._ColumnProps(40)=   "Column(4).WrapText=1"
          Splits(0)._ColumnProps(41)=   "Column(4).Order=5"
@@ -3580,7 +3500,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(43)=   "Column(5).DividerColor=0"
          Splits(0)._ColumnProps(44)=   "Column(5)._WidthInPix=1984"
          Splits(0)._ColumnProps(45)=   "Column(5)._EditAlways=0"
-         Splits(0)._ColumnProps(46)=   "Column(5)._ColStyle=66322"
+         Splits(0)._ColumnProps(46)=   "Column(5)._ColStyle=1049362"
          Splits(0)._ColumnProps(47)=   "Column(5).Visible=0"
          Splits(0)._ColumnProps(48)=   "Column(5).WrapText=1"
          Splits(0)._ColumnProps(49)=   "Column(5).AllowFocus=0"
@@ -3589,7 +3509,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(52)=   "Column(6).DividerColor=0"
          Splits(0)._ColumnProps(53)=   "Column(6)._WidthInPix=2064"
          Splits(0)._ColumnProps(54)=   "Column(6)._EditAlways=0"
-         Splits(0)._ColumnProps(55)=   "Column(6)._ColStyle=74256"
+         Splits(0)._ColumnProps(55)=   "Column(6)._ColStyle=1057296"
          Splits(0)._ColumnProps(56)=   "Column(6).WrapText=1"
          Splits(0)._ColumnProps(57)=   "Column(6).AllowFocus=0"
          Splits(0)._ColumnProps(58)=   "Column(6).Order=7"
@@ -3597,7 +3517,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(60)=   "Column(7).DividerColor=0"
          Splits(0)._ColumnProps(61)=   "Column(7)._WidthInPix=2646"
          Splits(0)._ColumnProps(62)=   "Column(7)._EditAlways=0"
-         Splits(0)._ColumnProps(63)=   "Column(7)._ColStyle=65808"
+         Splits(0)._ColumnProps(63)=   "Column(7)._ColStyle=1048848"
          Splits(0)._ColumnProps(64)=   "Column(7).Visible=0"
          Splits(0)._ColumnProps(65)=   "Column(7).WrapText=1"
          Splits(0)._ColumnProps(66)=   "Column(7).Order=8"
@@ -3605,7 +3525,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(68)=   "Column(8).DividerColor=0"
          Splits(0)._ColumnProps(69)=   "Column(8)._WidthInPix=1905"
          Splits(0)._ColumnProps(70)=   "Column(8)._EditAlways=0"
-         Splits(0)._ColumnProps(71)=   "Column(8)._ColStyle=74256"
+         Splits(0)._ColumnProps(71)=   "Column(8)._ColStyle=1057296"
          Splits(0)._ColumnProps(72)=   "Column(8).WrapText=1"
          Splits(0)._ColumnProps(73)=   "Column(8).AllowFocus=0"
          Splits(0)._ColumnProps(74)=   "Column(8).Order=9"
@@ -3613,7 +3533,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(76)=   "Column(9).DividerColor=0"
          Splits(0)._ColumnProps(77)=   "Column(9)._WidthInPix=1640"
          Splits(0)._ColumnProps(78)=   "Column(9)._EditAlways=0"
-         Splits(0)._ColumnProps(79)=   "Column(9)._ColStyle=74256"
+         Splits(0)._ColumnProps(79)=   "Column(9)._ColStyle=1057296"
          Splits(0)._ColumnProps(80)=   "Column(9).WrapText=1"
          Splits(0)._ColumnProps(81)=   "Column(9).AllowFocus=0"
          Splits(0)._ColumnProps(82)=   "Column(9).Order=10"
@@ -3621,7 +3541,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(84)=   "Column(10).DividerColor=0"
          Splits(0)._ColumnProps(85)=   "Column(10)._WidthInPix=1455"
          Splits(0)._ColumnProps(86)=   "Column(10)._EditAlways=0"
-         Splits(0)._ColumnProps(87)=   "Column(10)._ColStyle=74257"
+         Splits(0)._ColumnProps(87)=   "Column(10)._ColStyle=1057297"
          Splits(0)._ColumnProps(88)=   "Column(10).WrapText=1"
          Splits(0)._ColumnProps(89)=   "Column(10).AllowFocus=0"
          Splits(0)._ColumnProps(90)=   "Column(10).Order=11"
@@ -3629,7 +3549,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(92)=   "Column(11).DividerColor=0"
          Splits(0)._ColumnProps(93)=   "Column(11)._WidthInPix=2646"
          Splits(0)._ColumnProps(94)=   "Column(11)._EditAlways=0"
-         Splits(0)._ColumnProps(95)=   "Column(11)._ColStyle=65808"
+         Splits(0)._ColumnProps(95)=   "Column(11)._ColStyle=1048848"
          Splits(0)._ColumnProps(96)=   "Column(11).Visible=0"
          Splits(0)._ColumnProps(97)=   "Column(11).WrapText=1"
          Splits(0)._ColumnProps(98)=   "Column(11).Order=12"
@@ -3637,7 +3557,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(100)=   "Column(12).DividerColor=0"
          Splits(0)._ColumnProps(101)=   "Column(12)._WidthInPix=3784"
          Splits(0)._ColumnProps(102)=   "Column(12)._EditAlways=0"
-         Splits(0)._ColumnProps(103)=   "Column(12)._ColStyle=74256"
+         Splits(0)._ColumnProps(103)=   "Column(12)._ColStyle=1057296"
          Splits(0)._ColumnProps(104)=   "Column(12).WrapText=1"
          Splits(0)._ColumnProps(105)=   "Column(12).AllowFocus=0"
          Splits(0)._ColumnProps(106)=   "Column(12).Order=13"
@@ -3645,7 +3565,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(108)=   "Column(13).DividerColor=0"
          Splits(0)._ColumnProps(109)=   "Column(13)._WidthInPix=1191"
          Splits(0)._ColumnProps(110)=   "Column(13)._EditAlways=0"
-         Splits(0)._ColumnProps(111)=   "Column(13)._ColStyle=65808"
+         Splits(0)._ColumnProps(111)=   "Column(13)._ColStyle=1048848"
          Splits(0)._ColumnProps(112)=   "Column(13).Visible=0"
          Splits(0)._ColumnProps(113)=   "Column(13).WrapText=1"
          Splits(0)._ColumnProps(114)=   "Column(13).Order=14"
@@ -3653,7 +3573,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(116)=   "Column(14).DividerColor=0"
          Splits(0)._ColumnProps(117)=   "Column(14)._WidthInPix=3836"
          Splits(0)._ColumnProps(118)=   "Column(14)._EditAlways=0"
-         Splits(0)._ColumnProps(119)=   "Column(14)._ColStyle=74256"
+         Splits(0)._ColumnProps(119)=   "Column(14)._ColStyle=1057296"
          Splits(0)._ColumnProps(120)=   "Column(14).WrapText=1"
          Splits(0)._ColumnProps(121)=   "Column(14).AllowFocus=0"
          Splits(0)._ColumnProps(122)=   "Column(14).Order=15"
@@ -3661,7 +3581,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(124)=   "Column(15).DividerColor=0"
          Splits(0)._ColumnProps(125)=   "Column(15)._WidthInPix=2646"
          Splits(0)._ColumnProps(126)=   "Column(15)._EditAlways=0"
-         Splits(0)._ColumnProps(127)=   "Column(15)._ColStyle=65808"
+         Splits(0)._ColumnProps(127)=   "Column(15)._ColStyle=1048848"
          Splits(0)._ColumnProps(128)=   "Column(15).Visible=0"
          Splits(0)._ColumnProps(129)=   "Column(15).WrapText=1"
          Splits(0)._ColumnProps(130)=   "Column(15).Order=16"
@@ -3669,14 +3589,14 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(132)=   "Column(16).DividerColor=0"
          Splits(0)._ColumnProps(133)=   "Column(16)._WidthInPix=2646"
          Splits(0)._ColumnProps(134)=   "Column(16)._EditAlways=0"
-         Splits(0)._ColumnProps(135)=   "Column(16)._ColStyle=65808"
+         Splits(0)._ColumnProps(135)=   "Column(16)._ColStyle=1048848"
          Splits(0)._ColumnProps(136)=   "Column(16).WrapText=1"
          Splits(0)._ColumnProps(137)=   "Column(16).Order=17"
          Splits(0)._ColumnProps(138)=   "Column(17).Width=2725"
          Splits(0)._ColumnProps(139)=   "Column(17).DividerColor=0"
          Splits(0)._ColumnProps(140)=   "Column(17)._WidthInPix=2646"
          Splits(0)._ColumnProps(141)=   "Column(17)._EditAlways=0"
-         Splits(0)._ColumnProps(142)=   "Column(17)._ColStyle=65808"
+         Splits(0)._ColumnProps(142)=   "Column(17)._ColStyle=1048848"
          Splits(0)._ColumnProps(143)=   "Column(17).Visible=0"
          Splits(0)._ColumnProps(144)=   "Column(17).WrapText=1"
          Splits(0)._ColumnProps(145)=   "Column(17).Order=18"
@@ -3684,7 +3604,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(147)=   "Column(18).DividerColor=0"
          Splits(0)._ColumnProps(148)=   "Column(18)._WidthInPix=2646"
          Splits(0)._ColumnProps(149)=   "Column(18)._EditAlways=0"
-         Splits(0)._ColumnProps(150)=   "Column(18)._ColStyle=65808"
+         Splits(0)._ColumnProps(150)=   "Column(18)._ColStyle=1048848"
          Splits(0)._ColumnProps(151)=   "Column(18).Visible=0"
          Splits(0)._ColumnProps(152)=   "Column(18).WrapText=1"
          Splits(0)._ColumnProps(153)=   "Column(18).Order=19"
@@ -3692,7 +3612,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(155)=   "Column(19).DividerColor=0"
          Splits(0)._ColumnProps(156)=   "Column(19)._WidthInPix=2646"
          Splits(0)._ColumnProps(157)=   "Column(19)._EditAlways=0"
-         Splits(0)._ColumnProps(158)=   "Column(19)._ColStyle=65808"
+         Splits(0)._ColumnProps(158)=   "Column(19)._ColStyle=1048848"
          Splits(0)._ColumnProps(159)=   "Column(19).Visible=0"
          Splits(0)._ColumnProps(160)=   "Column(19).WrapText=1"
          Splits(0)._ColumnProps(161)=   "Column(19).Order=20"
@@ -3701,7 +3621,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(164)=   "Column(20).DividerColor=0"
          Splits(0)._ColumnProps(165)=   "Column(20)._WidthInPix=2646"
          Splits(0)._ColumnProps(166)=   "Column(20)._EditAlways=0"
-         Splits(0)._ColumnProps(167)=   "Column(20)._ColStyle=65808"
+         Splits(0)._ColumnProps(167)=   "Column(20)._ColStyle=1048848"
          Splits(0)._ColumnProps(168)=   "Column(20).Visible=0"
          Splits(0)._ColumnProps(169)=   "Column(20).WrapText=1"
          Splits(0)._ColumnProps(170)=   "Column(20).Order=21"
@@ -3709,7 +3629,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(172)=   "Column(21).DividerColor=0"
          Splits(0)._ColumnProps(173)=   "Column(21)._WidthInPix=2646"
          Splits(0)._ColumnProps(174)=   "Column(21)._EditAlways=0"
-         Splits(0)._ColumnProps(175)=   "Column(21)._ColStyle=65808"
+         Splits(0)._ColumnProps(175)=   "Column(21)._ColStyle=1048848"
          Splits(0)._ColumnProps(176)=   "Column(21).WrapText=1"
          Splits(0)._ColumnProps(177)=   "Column(21).Order=22"
          Splits.Count    =   1
@@ -3973,7 +3893,7 @@ Begin VB.Form FrmNotasFiscais
       End
       Begin Threed.SSPanel PnlDados3 
          Height          =   360
-         Left            =   -74400
+         Left            =   600
          TabIndex        =   109
          Top             =   480
          Width           =   6120
@@ -3994,7 +3914,7 @@ Begin VB.Form FrmNotasFiscais
       End
       Begin Threed.SSPanel PnlDados3_3 
          Height          =   360
-         Left            =   -68160
+         Left            =   6840
          TabIndex        =   110
          Top             =   480
          Width           =   2280
@@ -4031,7 +3951,7 @@ Begin VB.Form FrmNotasFiscais
       End
       Begin Threed.SSPanel PanFornecedor 
          Height          =   1680
-         Left            =   120
+         Left            =   -74880
          TabIndex        =   137
          Top             =   1125
          Visible         =   0   'False
@@ -4146,7 +4066,7 @@ Begin VB.Form FrmNotasFiscais
          EndProperty
          ForeColor       =   &H00400040&
          Height          =   210
-         Left            =   -70080
+         Left            =   4920
          TabIndex        =   103
          Top             =   4365
          Width           =   1170
@@ -4183,7 +4103,7 @@ Begin VB.Form FrmNotasFiscais
          BackStyle       =   0  'Transparent
          BorderStyle     =   1  'Fixed Single
          Height          =   315
-         Left            =   -69000
+         Left            =   6000
          TabIndex        =   85
          Top             =   4320
          Width           =   1485
@@ -4221,7 +4141,7 @@ Begin VB.Form FrmNotasFiscais
          EndProperty
          ForeColor       =   &H00400040&
          Height          =   210
-         Left            =   -73920
+         Left            =   1080
          TabIndex        =   83
          Top             =   4365
          Width           =   1410
@@ -4230,11 +4150,102 @@ Begin VB.Form FrmNotasFiscais
          BackStyle       =   0  'Transparent
          BorderStyle     =   1  'Fixed Single
          Height          =   315
-         Left            =   -72600
+         Left            =   2400
          TabIndex        =   82
          Top             =   4320
          Width           =   1485
       End
+   End
+   Begin MSAdodcLib.Adodc DatContaContabilCredito 
+      Height          =   495
+      Left            =   6360
+      Top             =   5880
+      Visible         =   0   'False
+      Width           =   2415
+      _ExtentX        =   4260
+      _ExtentY        =   873
+      ConnectMode     =   0
+      CursorLocation  =   3
+      IsolationLevel  =   -1
+      ConnectionTimeout=   15
+      CommandTimeout  =   30
+      CursorType      =   3
+      LockType        =   3
+      CommandType     =   8
+      CursorOptions   =   0
+      CacheSize       =   50
+      MaxRecords      =   0
+      BOFAction       =   0
+      EOFAction       =   0
+      ConnectStringType=   1
+      Appearance      =   1
+      BackColor       =   -2147483643
+      ForeColor       =   -2147483640
+      Orientation     =   0
+      Enabled         =   -1
+      Connect         =   ""
+      OLEDBString     =   ""
+      OLEDBFile       =   ""
+      DataSourceName  =   ""
+      OtherAttributes =   ""
+      UserName        =   ""
+      Password        =   ""
+      RecordSource    =   ""
+      Caption         =   "Adodc2"
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         Name            =   "MS Sans Serif"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      _Version        =   393216
+   End
+   Begin MSComDlg.CommonDialog CommonDialog1 
+      Left            =   9480
+      Top             =   7200
+      _ExtentX        =   847
+      _ExtentY        =   847
+      _Version        =   393216
+   End
+   Begin VB.CheckBox chkPendente 
+      Caption         =   "Pendente"
+      BeginProperty Font 
+         Name            =   "MS Sans Serif"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H000000FF&
+      Height          =   255
+      Left            =   120
+      TabIndex        =   156
+      Top             =   6480
+      Width           =   1815
+   End
+   Begin VB.CheckBox ChkDistribuicao 
+      Caption         =   "Com &Distribuição"
+      Enabled         =   0   'False
+      BeginProperty Font 
+         Name            =   "MS Sans Serif"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H000000FF&
+      Height          =   255
+      Left            =   120
+      TabIndex        =   57
+      Top             =   6195
+      Width           =   1815
    End
    Begin Threed.SSCommand CmdGravar 
       Height          =   330
@@ -4768,7 +4779,6 @@ Dim XLT_CONTAVERSO As Integer 'guarda o número da conta corrente para exclusão d
 'Variável que armazena as alterações realizadas na nota fiscal
 Dim XFT_DESCRICAO As String
   
-
 'Variáveis para viabilizar utilização dos grids unbound
 Dim Vetor1 As New XArray
 Dim Vetor2 As New XArray
@@ -4790,7 +4800,6 @@ Dim Data_EmpObr As String ' Declaração em 09/06/08 - Patrícia
 Dim XMENSAGEM As String ' Declaração em 10/06/08 - Patrícia
 Dim XLT_CONSOLIDADO As String 'Armazena se a duplicata realizada é consolidada - Declaração em 09/07/09 - Larissa
 
-
 'Variáveis usadas na geração dos logs das operações realizadas - Larissa 25/06/2008
 Dim XFV_VETORLOG() As Variant
 Dim XFT_LOG As String
@@ -4800,13 +4809,16 @@ Dim XFM_MATRIZPAGAMENTO As Variant
 Dim XFM_MATRIZAPROPRIACAO As Variant
 Dim XLT_VALORDIFFNOTA As Double
 
-
 'Variável utilizada na alteração da duplicata
 Dim PosCursor As Integer 'Guarda o Bookmark do grid
 
 Dim ERRLOOP As ADODB.Error
 Dim STRERROR As String
 Dim XFT_NOVO As Byte '13/11/09
+
+'Variável utilizada para controle de Contas associadas a CRs (CboPcr e CboPlanoContas) - 17/03/2022 - Paulo Garcia
+Dim XFT_CR As String
+
 
 
 Function FunVerificaClassEmprObr(CentroCusto As String, CContabil As String, Empresa As Integer) As String
@@ -4863,6 +4875,7 @@ End Function
 Public Property Get CARREGAGRID()
     CARREGAGRID = Reload
 End Property
+
 Function FunVerificaDuplicataCancelada() As Boolean
     
     Do While Not TDBGrid2.EOF
@@ -4876,6 +4889,7 @@ Function FunVerificaDuplicataCancelada() As Boolean
     FunVerificaDuplicataCancelada = True
     
 End Function
+
 Sub subGravaVetorDupl(Tabela As String, CamposTabela As String, Tipos As Variant, QtdCampos As Byte, Colunas As Variant, Complemento As String, Vetor As XArray, Grid As TDBGrid)
     Dim Valores As String
     Dim X As Integer, Y As Integer
@@ -5098,6 +5112,7 @@ Function VerificaValores() As Boolean
         Exit Function
     End If
 End Function
+
 Sub InsereRegistroVetorDupl(VetorCampos As Variant, Vetor As XArray, Grid As TDBGrid)  'Carrega o vetores
     Dim Cont As Integer
     Dim X As Integer
@@ -5433,6 +5448,7 @@ Sub HabilitaBotoes()
         CmdAlteraDistribuicao.Enabled = True
     End If
 End Sub
+
 Sub PreencheCampos(XForm As String)
     Dim Sql As String
     Dim ResDoc As Object
@@ -5724,6 +5740,7 @@ Sub PreencheCampos(XForm As String)
     End If
     
 End Sub
+
 Sub CarregaVetorDescAcresc(Sql As String, VetorCampos As Variant, Vetor As XArray, Tam As Integer)    'Carrega o vetores
     Dim ResAvaliacao As Object
     Dim Cont As Integer
@@ -5755,8 +5772,6 @@ Sub CarregaVetorDescAcresc(Sql As String, VetorCampos As Variant, Vetor As XArra
     End If
     ResAvaliacao.Close
 End Sub
-
-
 
 Function ChecarCamposOrelhaPrincipal() As Boolean
     ChecarCamposOrelhaPrincipal = True
@@ -6027,8 +6042,6 @@ Private Sub CboDescontos_Change()
     End If
 End Sub
 
-
-
 Private Sub CboFornecedor_Change()
     Dim XLO_ADIANTAMENTO As ADODB.Recordset
     Dim XLT_SQL As String
@@ -6227,8 +6240,6 @@ Private Sub VerificaImpostosAReter()
 
 End Sub
 
-
-
 Private Sub CboFornecedor_LostFocus()
     If CboFornecedor.Text <> "" Then
         MskNumdocumento.Enabled = True
@@ -6257,16 +6268,16 @@ Private Sub CboHistorico_KeyPress(KeyAscii As Integer)
     End If
 End Sub
 
-
 Private Sub CboIdentificador2_LostFocus()
     If TabAuxiliar.TabEnabled(1) = True Then
         TabAuxiliar.Tab = 1
     End If
 End Sub
 
-
 Private Sub CboPcr_Change()
+
     Dim XLO_CHECAR As ADODB.Recordset
+    
     If CboPcr.Text <> "" Then
         DatPcr.Recordset.Bookmark = CboPcr.SelectedItem
         If DatPcr.Recordset.Fields("cere_tx_tipo") <> "A" Then
@@ -6293,25 +6304,45 @@ Private Sub CboPcr_Change()
         MskPcr.Text = CboPcr.BoundText
         Verifica_DataEmissao 'Inserido em 31/07/08 - Larissa
         
-'        'inserido em 07/07/10 - Patrícia
+        ' inserido em 07/07/10 - Patrícia
         SubQOpenRecordset XLO_CHECAR, "SELECT cere_cd_Pcr FROM CR_CC where cere_cd_pcr = " & DatPcr.Recordset.Fields("cere_cd_pcr"), Estatico
         If Not (XLO_CHECAR.EOF) Then
-            If CboPlanoContas.Text = "" Then
+        
+            ' Alterado em 17/03/22 - Paulo Garcia
+            ' Força a (re)carga do DatConta sempre que haja mudança na opção do centro de custo,
+            ' obrigando a escolha de nova conta que esteja associada ao centro de custo escolhido
+            
+            ' If CboPlanoContas.Text = "" Then
+        
+            If (XFT_CR <> "" And XFT_CR <> DatPcr.Recordset.Fields("cere_cd_pcr")) Then
+            
+                Mskconta.Text = ""
+                CboPlanoContas.Text = ""
+                
                 If EntSaida = "E" Then
                     subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' and (plco_tx_recdesp= 'R' or plco_tx_recdesp= 'G') AND plco_cd_Conta IN (SELECT plco_cd_Conta FROM CR_CC WHERE cere_cd_Pcr = " & DatPcr.Recordset.Fields("cere_cd_pcr") & ") AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
                 ElseIf EntSaida = "S" Then
                     subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' and (plco_tx_recdesp= 'D' or plco_tx_recdesp= 'G') AND plco_cd_Conta IN (SELECT plco_cd_Conta FROM CR_CC WHERE cere_cd_Pcr = " & DatPcr.Recordset.Fields("cere_cd_pcr") & ") AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
                 End If
+                                                    
             End If
+            
+            XFT_CR = DatPcr.Recordset.Fields("cere_cd_pcr")
+            
+            ' End If
+            
             XLO_CHECAR.Close
             Set XLO_CHECAR = Nothing
+            
         End If
         
     End If
 End Sub
 
 Private Sub CboPcr2_Change()
+
     Dim XLO_CHECAR As ADODB.Recordset
+    
     If CboPcr2.Text <> "" Then
         DatPcr.Recordset.Bookmark = CboPcr2.SelectedItem
         If DatPcr.Recordset.Fields("cere_tx_tipo") <> "A" Then
@@ -6320,42 +6351,66 @@ Private Sub CboPcr2_Change()
             CboPcr2.SetFocus
             Exit Sub
         End If
+        
         MskPcr2.Text = CboPcr2.BoundText
         Verifica_DataEmissao
+        
         'inserido em 07/07/10 - Patrícia
         SubQOpenRecordset XLO_CHECAR, "SELECT cere_cd_Pcr FROM CR_CC where cere_cd_pcr = " & DatPcr.Recordset.Fields("cere_cd_pcr"), Estatico
         If Not (XLO_CHECAR.EOF) Then
-            If CboPlanoContas2.Text = "" Then
+        
+            ' Alterado em 17/03/22 - Paulo Garcia
+            ' Força a (re)carga do DatConta sempre que haja mudança na opção do centro de custo,
+            ' obrigando a escolha de nova conta que esteja associada ao centro de custo escolhido
+            
+            ' If CboPlanoContas2.Text = "" Then
+            
+            If (XFT_CR <> "" And XFT_CR <> DatPcr.Recordset.Fields("cere_cd_pcr")) Then
+            
+                MskConta2.Text = ""
+                CboPlanoContas2.Text = ""
+            
                 If EntSaida = "E" Then
                     subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' and (plco_tx_recdesp= 'R' or plco_tx_recdesp= 'G') AND plco_cd_Conta IN (SELECT plco_cd_Conta FROM CR_CC WHERE cere_cd_Pcr = " & DatPcr.Recordset.Fields("cere_cd_pcr") & ") AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
                 ElseIf EntSaida = "S" Then
                     subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' and (plco_tx_recdesp= 'D' or plco_tx_recdesp= 'G') AND plco_cd_Conta IN (SELECT plco_cd_Conta FROM CR_CC WHERE cere_cd_Pcr = " & DatPcr.Recordset.Fields("cere_cd_pcr") & ") AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
                 End If
+                                    
             End If
+            
+            XFT_CR = DatPcr.Recordset.Fields("cere_cd_pcr")
+                
+            ' End If
+            
             XLO_CHECAR.Close
             Set XLO_CHECAR = Nothing
+            
         End If
 
     End If
 End Sub
+
 Private Sub cboPlanoContas_Change()
     Dim XLO_CHECAR As ADODB.Recordset
     
     If CboPlanoContas.Text <> "" Then
+    
         DatConta.Recordset.Bookmark = CboPlanoContas.SelectedItem
+        
         If DatConta.Recordset.Fields("plco_tx_tipo") <> "A" Then
             MsgBox "Este item do Plano de Contas não é analítico, logo não pode ser atribuído a uma Nota.", vbCritical + vbOKOnly, "ATENÇÃO"
             CboPlanoContas.BoundText = Mskconta.Text
             CboPlanoContas.SetFocus
             Exit Sub
         End If
+        
         XLT_VALORDIFFNOTA = CreditoDebitoCC()
         
-        '******* Comentado para resolver problema de limpar o CR na tela *****
-       '*** 02-12-2021 | Dino                                           *****
-       '*** Solicitação de Marco Antônio, Cooddenador financeiro        *****
-       '*********************************************************************
-        'inserido em 07/07/10 - Patrícia
+'       '******* Comentado para resolver problema de limpar o CR na tela *****
+'       '*** 02-12-2021 | Dino                                           *****
+'       '*** Solicitação de Marco Antônio, Cooddenador financeiro        *****
+'       '*********************************************************************
+'        'inserido em 07/07/10 - Patrícia
 '        If CboPcr.Text <> "" Then
 '            SubQOpenRecordset XLO_CHECAR, "SELECT plco_cd_Conta FROM CR_CC where plco_cd_Conta = " & DatConta.Recordset.Fields("plco_cd_Conta") & " and cere_cd_pcr= " & DatPcr.Recordset.Fields("cere_cd_pcr"), Estatico
 '            If Not (XLO_CHECAR.EOF) Then
@@ -6400,6 +6455,7 @@ Function CreditoDebitoCC() As Double
             " inner join planocontas on planocontas.plco_cd_Conta = distribuicao.plco_cd_Conta" & _
             " WHERE notasfiscais.nofi_tx_TipoMov = 'E' AND notasfiscais.nofi_tx_status = 'R' AND YEAR(notasfiscais.nofi_dt_emissao) = YEAR(GETDATE()) " & _
             " AND planocontas.plco_cd_Estruturado = " & CREstruturado & ""
+            
     SubQOpenRecordset XLO_VALORENTRADA, XLT_SQL, Estatico
     
     If Not XLO_VALORENTRADA.EOF Then
@@ -6415,6 +6471,7 @@ Function CreditoDebitoCC() As Double
             " inner join planocontas on planocontas.plco_cd_Conta = distribuicao.plco_cd_Conta" & _
             " WHERE  notasfiscais.nofi_tx_TipoMov = 'S' AND notasfiscais.nofi_tx_status = 'R' AND YEAR(notasfiscais.nofi_dt_emissao) = YEAR(GETDATE()) " & _
             " AND planocontas.plco_cd_Estruturado = " & CREstruturado & ""
+            
     SubQOpenRecordset XLO_VALORSAIDA, XLT_SQL, Estatico
     
     If Not XLO_VALORSAIDA.EOF Then
@@ -6446,7 +6503,6 @@ Private Sub CboPlanoContas2_DblClick(Area As Integer)
                 
 End Sub
 
-
 Private Sub CboPlanoContas2_Change()
     Dim XLO_CHECAR As ADODB.Recordset
     If CboPlanoContas2.Text <> "" Then
@@ -6457,6 +6513,7 @@ Private Sub CboPlanoContas2_Change()
             CboPlanoContas2.SetFocus
             Exit Sub
         End If
+        
         'inserido em 07/07/10 - Patrícia
         If CboPcr2.Text <> "" Then
             SubQOpenRecordset XLO_CHECAR, "SELECT plco_cd_Conta FROM CR_CC where plco_cd_Conta = " & DatConta.Recordset.Fields("plco_cd_Conta") & " and cere_cd_pcr= " & DatPcr.Recordset.Fields("cere_cd_pcr"), Estatico
@@ -6483,6 +6540,7 @@ Private Sub CboPlanoContas2_Change()
         End If
         MskConta2.Text = CboPlanoContas2.BoundText
     End If
+    
 End Sub
 
 Private Sub cboPlanoContasCredito_Change()
@@ -6745,6 +6803,10 @@ Private Sub CmdAlteraDesconto_Click()
 End Sub
 
 Private Sub CmdAlteraDistribuicao_Click()
+
+    Dim ResCentroResultado As ADODB.Recordset
+    Dim Sql As String
+
     If TabNotasFiscais.Tab = 3 Then
         
         DesabilitaBotoes
@@ -6757,6 +6819,36 @@ Private Sub CmdAlteraDistribuicao_Click()
         'Lucas Santiago - 27.01.09 - tratamento de variável nula ou vazia.
         If IsNull(TDBGrid3.Columns(1).Text) = False And TDBGrid3.Columns(1).Text <> "" Then
             MskPcr2.Text = TDBGrid3.Columns(1).Text & Space(Len(pPCRmascara) - Len(TDBGrid3.Columns(1).Text))
+            
+            
+            '
+            ' Carga inicial de DatConta (combo Contas contábeis), conforme as opções de Inserção ou Alteração e Entrada ou Saida
+            ' Alterado em 17/03/2022 - Paulo Garcia
+            ' -------------------------------------------------------------------------------------------------------------------
+            XFT_CR = TDBGrid3.Columns(1).Text  ' armazena o codigo CR
+            
+            Sql = "SELECT cere_cd_Pcr FROM CentroResultados WHERE empr_cd_empresa = " & PCodEmpresa & " AND cere_cd_Estruturado = '" & TDBGrid3.Columns(1).Text & "'"
+              
+            SubQOpenRecordset ResCentroResultado, Sql, "Estatico"
+        
+            If Not (ResCentroResultado.BOF And ResCentroResultado.EOF) And ResCentroResultado.RecordCount = 1 Then
+            
+                If XInserir = "A" Then
+                    If EntSaida = "E" Then
+                        subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " AND plco_tx_tipo = 'A' AND plco_tx_status = 'A' AND (plco_tx_recdesp= 'R' OR plco_tx_recdesp= 'G') AND plco_cd_Conta IN (SELECT plco_cd_Conta FROM CR_CC WHERE cere_cd_Pcr = " & ResCentroResultado!cere_cd_Pcr & ") ORDER BY plco_tx_desccontabil", Estatico
+                    ElseIf EntSaida = "S" Then
+                        subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " AND plco_tx_tipo = 'A' AND plco_tx_status = 'A' AND (plco_tx_recdesp= 'D' OR plco_tx_recdesp= 'G') AND plco_cd_Conta IN (SELECT plco_cd_Conta FROM CR_CC WHERE cere_cd_Pcr = " & ResCentroResultado!cere_cd_Pcr & ") ORDER BY plco_tx_desccontabil", Estatico
+                    End If
+                ElseIf XInserir = "I" Then
+                    If EntSaida = "E" Then
+                        subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " AND plco_tx_tipo = 'A' AND plco_tx_status = 'A' AND (plco_tx_recdesp= 'R' or plco_tx_recdesp= 'G') ORDER BY plco_tx_desccontabil", Estatico
+                    ElseIf EntSaida = "S" Then
+                        subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " AND plco_tx_tipo = 'A' AND plco_tx_status = 'A' AND (plco_tx_recdesp= 'D' or plco_tx_recdesp= 'G') ORDER BY plco_tx_desccontabil", Estatico
+                    End If
+                End If
+            
+            End If
+                
         End If
              
         MskConta2.Text = TDBGrid3.Columns(3).Text
@@ -10718,13 +10810,13 @@ MskPcr.Mask = ""
             XLO_CHECAR.Close
             Set XLO_CHECAR = Nothing
     End If
-
     
     If EntSaida = "E" Then
         subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' and (plco_tx_recdesp= 'R' or plco_tx_recdesp= 'G') AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
     ElseIf EntSaida = "S" Then
         subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' and (plco_tx_recdesp= 'D' or plco_tx_recdesp= 'G') AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
     End If
+    
 End Sub
 
 Private Sub CmdLimparCR2_Click()
@@ -10749,6 +10841,7 @@ Dim XLO_CHECAR As ADODB.Recordset
     ElseIf EntSaida = "S" Then
         subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' and (plco_tx_recdesp= 'D' or plco_tx_recdesp= 'G') AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
     End If
+    
 End Sub
 
 Private Sub CmdLimparHistorico_Click()
@@ -11148,10 +11241,12 @@ Private Sub Form_Load()
     Data_EmpObr = "10/06/2008" ' Alteração em 09/06/08 - Patrícia
     XFT_NOVO = 0 '13/11/09 - Patrícia
     
+    XFT_CR = "" ' 17/03/2022 - Paulo Garcia
+    
     If FunVerifica_Permissao_SemMsg("TelaNotasFiscais", "12") Then
-     chkSigiloso.Visible = True
-     Else
-     chkSigiloso.Visible = False
+        chkSigiloso.Visible = True
+    Else
+        chkSigiloso.Visible = False
     End If
         
     Reload = False
@@ -11200,7 +11295,9 @@ Private Sub Form_Load()
         Sql = "SELECT CentroResultados.cere_cd_Pcr, CentroResultados.cere_tx_status FROM Distribuicao INNER JOIN CentroResultados ON CentroResultados.cere_cd_Pcr = Distribuicao.cere_cd_Pcr" & _
               " INNER JOIN NotasFiscais ON NotasFiscais.nofi_cd_notafiscal = Distribuicao.nofi_cd_notafiscal" & _
               " WHERE NotasFiscais.nofi_cd_notafiscal = " & Chave & ""
+              
         SubQOpenRecordset ResCentroResultado, Sql, "Estatico"
+        
         If Not (ResCentroResultado.BOF And ResCentroResultado.EOF) And ResCentroResultado.RecordCount = 1 Then
             'Verifica se o CR vinculado à nota está inativo
             If ResCentroResultado!cere_tx_status = "I" And CboStatus.ListIndex = 2 Then
@@ -11215,13 +11312,33 @@ Private Sub Form_Load()
     MskcontaCredito.Visible = False
     lblContaCredito.Visible = False
     
+    '
+    ' Carga inicial de DatConta (combo Contas contábeis), conforme as opções de Inserção ou Alteração e Entrada ou Saida
+    ' Alterado em 17/03/2022 - Paulo Garcia
+    ' -------------------------------------------------------------------------------------------------------------------
+    If XInserir = "A" Then
+        If EntSaida = "E" Then
+            subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " AND plco_tx_tipo = 'A' AND plco_tx_status = 'A' AND (plco_tx_recdesp= 'R' OR plco_tx_recdesp= 'G') AND plco_cd_Conta IN (SELECT plco_cd_Conta FROM CR_CC WHERE cere_cd_Pcr = " & ResCentroResultado!cere_cd_Pcr & ") ORDER BY plco_tx_desccontabil", Estatico
+        ElseIf EntSaida = "S" Then
+            subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " AND plco_tx_tipo = 'A' AND plco_tx_status = 'A' AND (plco_tx_recdesp= 'D' OR plco_tx_recdesp= 'G') AND plco_cd_Conta IN (SELECT plco_cd_Conta FROM CR_CC WHERE cere_cd_Pcr = " & ResCentroResultado!cere_cd_Pcr & ") ORDER BY plco_tx_desccontabil", Estatico
+        End If
+    ElseIf XInserir = "I" Then
+        If EntSaida = "E" Then
+            subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " AND plco_tx_tipo = 'A' AND plco_tx_status = 'A' AND (plco_tx_recdesp= 'R' or plco_tx_recdesp= 'G') ORDER BY plco_tx_desccontabil", Estatico
+        ElseIf EntSaida = "S" Then
+            subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " AND plco_tx_tipo = 'A' AND plco_tx_status = 'A' AND (plco_tx_recdesp= 'D' or plco_tx_recdesp= 'G') ORDER BY plco_tx_desccontabil", Estatico
+        End If
+    End If
+    
+    
     If EntSaida = "E" Then
+    
         FrmNotasFiscais.Caption = "Cadastro de Contas a Receber"
         LblNomeFantasia.Caption = "Cliente:"
         LblValorNota2.Caption = "Valor a Receber:"
         subConectarControleDadosNV DatHistorico, "SELECT * FROM Historicos WHERE hist_tx_Tipo = 'R' ORDER BY hist_tx_descricao", Estatico
         subConectarControleDadosNV DatFornecedor, "SELECT * FROM ConsGENFornCli WHERE focl_tx_classe = 'C' and empr_cd_empresa = " & PCodEmpresa & " ORDER BY focl_tx_razaosocial ", Estatico
-        subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' and (plco_tx_recdesp= 'R' or plco_tx_recdesp= 'G') AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
+        ' subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' and (plco_tx_recdesp= 'R' or plco_tx_recdesp= 'G') AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
         subConectarControleDadosNV DatContaContabilCredito, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' and (plco_tx_recdesp= 'R' or plco_tx_recdesp= 'G') AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
         
         cboPlanoContasCredito.Visible = False
@@ -11254,13 +11371,16 @@ Private Sub Form_Load()
         TabAuxiliar.TabCaption(1) = "Recebimento"
         LblVencimento3.Visible = False
         DtpVencDesconto.Visible = False
+        
     ElseIf EntSaida = "S" Then
+    
         LblNomeFantasia.Caption = "Fornecedor:"
         LblValorNota2.Caption = "Valor a Pagar"
         subConectarControleDadosNV DatHistorico, "SELECT * FROM Historicos WHERE hist_tx_Tipo = 'D' ORDER BY hist_tx_descricao", Estatico
-        subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' and (plco_tx_recdesp= 'D' or plco_tx_recdesp= 'G') AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
+        ' subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' and (plco_tx_recdesp= 'D' or plco_tx_recdesp= 'G') AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
         subConectarControleDadosNV DatFornecedor, "SELECT * FROM ConsGENFornCli WHERE focl_tx_classe = 'F' and empr_cd_empresa = " & PCodEmpresa & " ORDER BY focl_tx_razaosocial ", Estatico
         subConectarControleDadosNV DatContaContabilCredito, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' and (plco_tx_recdesp= 'D' or plco_tx_recdesp= 'G') AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
+       
        If (EntSaida = "S") And (PCliente = "QUALIDADOS") Then
             cboPlanoContasCredito.Visible = True
             MskcontaCredito.Visible = True
@@ -11782,7 +11902,9 @@ Private Sub TabNotasFiscais_Click(PreviousTab As Integer)
                             " AS DescricaoCombo, * FROM ConsFINPlCDescImp " & _
                             " WHERE desc_tx_classe = 'D' and (empr_cd_empresa= " & PCodEmpresa & " or (empr_cd_empresa is null)) ORDER BY desc_tx_descricao"
                 End If
+                
                 subConectarControleDadosNV DatDescontosNF, Sql, "Estatico"
+                
             Else  'É um Cliente
                 If XGT_ORDEMDESCONTO = "C" Then
                     'Ordernar por código reduzido
@@ -11797,11 +11919,15 @@ Private Sub TabNotasFiscais_Click(PreviousTab As Integer)
                             " AS DescricaoCombo, * FROM ConsFINPlCDescImp " & _
                             " WHERE desc_tx_classe = 'I' and desc_tx_fonte = 'S' and (empr_cd_empresa= " & PCodEmpresa & " or (empr_cd_empresa is null)) ORDER BY desc_tx_descricao"
                 End If
+                
                 subConectarControleDadosNV DatDescontosNF, Sql, "Estatico"
+                
             End If
             
             Sql = "SELECT DescontosNF.*,DescontosImpostos.desc_tx_descricao FROM DescontosNF LEFT JOIN DescontosImpostos ON DescontosNF.desc_cd_desconto = DescontosImpostos.desc_cd_desconto WHERE DescontosNF.deen_nr_fatura = " & NFatura
+            
             subCarregaVetor Sql, Array("desc_tx_descricao", "deen_dt_prevrecolhimento", "deen_vl_valor", "desc_cd_desconto", "deen_nr_fatura", "deen_dt_recolhimento", "deen_nr_DarfDam"), Vetor1, TDBGrid1
+            
             If Vetor1(0, 0) = Empty Then
                 DesabilitaBotoes
                 If XFB_QUALIFAT = False Then 'A Nota não é do QualiFat
@@ -12108,6 +12234,7 @@ Private Sub TabNotasFiscais_Click(PreviousTab As Integer)
         
     'ORELHA DE DISTRIBUICAO
     ElseIf TabNotasFiscais.Tab = 3 And Not EntrouDist Then
+    
         'Sql = "SELECT Distribuicao.*,Notasfiscais.nofi_vl_valor,(Distribuicao.dist_vl_valor / NotasFiscais.nofi_vl_valor) AS Percentual,CentroResultados.cere_cd_estruturado, PlanoContas.plco_cd_codreduzido " & _
         "FROM NotasFiscais,Distribuicao,CentroResultados, PlanoContas WHERE NotasFiscais.nofi_cd_notafiscal = " & Chave & " and Distribuicao.nofi_cd_notafiscal = " & Chave & " and Distribuicao.cere_cd_pcr =CentroResultados.cere_cd_pcr and Distribuicao.plco_cd_conta = PlanoContas.plco_cd_conta"
         'subCarregaVetor Sql, Array("cere_cd_pcr", "cere_cd_estruturado", "plco_cd_conta", "plco_cd_codreduzido", "dist_vl_valor", "percentual"), Vetor3, TDBGrid3
@@ -12118,21 +12245,26 @@ Private Sub TabNotasFiscais_Click(PreviousTab As Integer)
         
         '       Incluído por Felipe Andrade - 28/09/2021 - Carregando novamente o DatPcr e DatConta, para servir de fonte de dados do CboPcr2 eCboPlanoContas2
         subConectarControleDadosNV DatPcr, "SELECT * FROM ConsGENCRcombo WHERE empr_cd_empresa = " & PCodEmpresa & " AND cere_tx_status = 'A' ORDER BY cere_cd_estruturado", Estatico
-            If EntSaida = "E" Then
-                subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' and (plco_tx_recdesp= 'R' or plco_tx_recdesp= 'G') AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
-            ElseIf EntSaida = "S" Then
-                subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' and (plco_tx_recdesp= 'D' or plco_tx_recdesp= 'G') AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
-            End If
+            
+        If EntSaida = "E" Then
+            subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' and (plco_tx_recdesp= 'R' or plco_tx_recdesp= 'G') AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
+        ElseIf EntSaida = "S" Then
+            subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' and (plco_tx_recdesp= 'D' or plco_tx_recdesp= 'G') AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
+        End If
         
         EntrouDist = True
+        
         If Vetor3(0, 0) = Empty Then
             DesabilitaBotoes
             CmdInsereDistribuicao.Enabled = True
         End If
+        
         LblValorNota.Caption = Format$(TxtValor.Text, "##,##0.00")
         LblValorTotalDistrib.Caption = funSomaColuna(Vetor3, 4)
         ValorTotalDistribuicao = CDbl(LblValorTotalDistrib.Caption)
+        
     End If
+    
 End Sub
 
 

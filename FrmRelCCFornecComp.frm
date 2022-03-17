@@ -80,7 +80,7 @@ Begin VB.Form FrmRelCCFornecComp
          EndProperty
          CheckBox        =   -1  'True
          DateIsNull      =   -1  'True
-         Format          =   64618497
+         Format          =   82116609
          CurrentDate     =   37455
       End
       Begin MSComCtl2.DTPicker dtpFim 
@@ -103,7 +103,7 @@ Begin VB.Form FrmRelCCFornecComp
          EndProperty
          CheckBox        =   -1  'True
          DateIsNull      =   -1  'True
-         Format          =   64618497
+         Format          =   82116609
          CurrentDate     =   37455
       End
       Begin VB.Label Label2 
@@ -370,14 +370,14 @@ End Sub
 
 Sub SubRelCCFornBCaixa()
   FrmRelCCFornec.Caption = "Conta Corrente Fornecedor (Base Caixa)"
-  fraPeriodo.Caption = "Período (Vencimento/Pagamento)"
+  FraPeriodo.Caption = "Período (Vencimento/Pagamento)"
   CmdLimpar.Visible = False
   CboFornecedor.Width = 4005
 End Sub
 
 Sub SubRelCCFornBComp()
   FrmRelCCFornec.Caption = "Conta Corrente Fornecedor (Base Competência)"
-  fraPeriodo.Caption = "Período (Competência)"
+  FraPeriodo.Caption = "Período (Entrada)"
   'CmdLimpar.Visible = False
   'CboFornecedor.Width = 4005
 End Sub
@@ -389,7 +389,7 @@ Sub SubRelCCAdiant()
 End Sub
 
 Sub SubRelDemSaldo()
-  fraPeriodo.Visible = False
+  FraPeriodo.Visible = False
   LblNomeFantasia.Top = 405
   CboFornecedor.Top = 360
   CmdImprimir.Top = 975
@@ -475,7 +475,7 @@ Private Sub CmdImprimir_Click()
   'PCR
   If CboPcr.Text <> "" Then
     DatPcr.Recordset.Bookmark = CboPcr.SelectedItem
-    XGT_SELECAO = XGT_SELECAO & XGT_CONJUNCAO & "cere_cd_pcr = " & DatPcr.Recordset.Fields!cere_cd_pcr
+    XGT_SELECAO = XGT_SELECAO & XGT_CONJUNCAO & "cere_cd_pcr = " & DatPcr.Recordset.Fields!cere_cd_Pcr
     FiltroPcr = "Centro de Custo: " & CboPcr.Text
     XGT_CONJUNCAO = " AND "
     XLT_CONJUNCAOANT = " AND "
@@ -544,7 +544,7 @@ Private Sub CmdImprimir_Click()
   'Carrega os relatórios
   If XFormulario = "RelCCFornBComp" Then
     FrmVisRelatorios.Caption = "Conta Corrente Fornecedores (Base Competência)"
-    Set XGR_RELATORIO = XGR_APLICACAO.OpenReport(App.Path + "\Relatorios\RelCCFornecBComp.rpt")
+    Set XGR_RELATORIO = XGR_APLICACAO.OpenReport(App.path + "\Relatorios\RelCCFornecBComp.rpt")
   End If
   
   'Passa o recordset para o relatório

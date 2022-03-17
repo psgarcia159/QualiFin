@@ -235,7 +235,7 @@ Begin VB.Form FrmRelPagtoRealizar
          _Version        =   393216
          CheckBox        =   -1  'True
          DateIsNull      =   -1  'True
-         Format          =   103088129
+         Format          =   82116609
          CurrentDate     =   37459
       End
       Begin MSComCtl2.DTPicker dtpIniEmissao 
@@ -249,7 +249,7 @@ Begin VB.Form FrmRelPagtoRealizar
          _Version        =   393216
          CheckBox        =   -1  'True
          DateIsNull      =   -1  'True
-         Format          =   103088129
+         Format          =   82116609
          CurrentDate     =   37459
       End
       Begin VB.Label LblFimEmissao 
@@ -940,7 +940,7 @@ Begin VB.Form FrmRelPagtoRealizar
          _Version        =   393216
          CheckBox        =   -1  'True
          DateIsNull      =   -1  'True
-         Format          =   103088129
+         Format          =   82116609
          CurrentDate     =   37459
       End
       Begin MSComCtl2.DTPicker dtpFim 
@@ -954,7 +954,7 @@ Begin VB.Form FrmRelPagtoRealizar
          _Version        =   393216
          CheckBox        =   -1  'True
          DateIsNull      =   -1  'True
-         Format          =   103088129
+         Format          =   82116609
          CurrentDate     =   37459
       End
       Begin VB.Label LblInicio 
@@ -1128,19 +1128,19 @@ Private Sub CmdImprimir_Click()
                 "(ConsFINRelFinanceiros.nofi_dt_entrada >= " & FunNuloData(dtpInicio.Value, NomeSgbd) & _
                 " AND ConsFINRelFinanceiros.nofi_dt_entrada <= " & FunNuloData(dtpFim.Value, NomeSgbd) & " )"
             XGT_CONJUNCAO = " AND "
-            FiltroPeriodo = "Período (Data Competência): " & Format$(dtpInicio.Value, "dd/mm/yy") & " a " & Format$(dtpFim.Value, "dd/mm/yy")
+            FiltroPeriodo = "Período (Data Entrada): " & Format$(dtpInicio.Value, "dd/mm/yy") & " a " & Format$(dtpFim.Value, "dd/mm/yy")
         ElseIf (Not IsNull(dtpInicio.Value) And IsNull(dtpFim.Value)) Then
             XGT_SELECAO = XGT_SELECAO & XGT_CONJUNCAO & _
                 "(ConsFINRelFinanceiros.nofi_dt_entrada >= " & FunNuloData(dtpInicio.Value, NomeSgbd) & ")"
             XGT_CONJUNCAO = " AND "
-            FiltroPeriodo = "Período (Data Competência): A partir de " & Format$(dtpInicio.Value, "dd/mm/yy")
+            FiltroPeriodo = "Período (Data Entrada): A partir de " & Format$(dtpInicio.Value, "dd/mm/yy")
         ElseIf (IsNull(dtpInicio.Value)) And (Not IsNull(dtpFim.Value)) Then
             XGT_SELECAO = XGT_SELECAO & XGT_CONJUNCAO & _
                 "(ConsFINRelFinanceiros.nofi_dt_entrada <= " & FunNuloData(dtpFim.Value, NomeSgbd) & ")"
             XGT_CONJUNCAO = " AND "
-            FiltroPeriodo = "Período (Data Competência): Até " & Format$(dtpFim.Value, "dd/mm/yy")
+            FiltroPeriodo = "Período (Data Entrada): Até " & Format$(dtpFim.Value, "dd/mm/yy")
         Else
-            FiltroPeriodo = "Período (Data Competência): Geral"
+            FiltroPeriodo = "Período (Data Entrada): Geral"
         End If
     Else
         If (Not IsNull(dtpInicio.Value)) And (Not IsNull(dtpFim.Value)) Then
@@ -1502,7 +1502,7 @@ Private Sub CmdImprimir_Click()
     'Carrega os relatórios
     If XFormulario = "RelPagtoAnalitico" Or XFormulario = "RelPagtoAnaliticoCompetencia" Then
         If XFormulario = "RelPagtoAnaliticoCompetencia" Then
-            FrmVisRelatorios.Caption = "Relação de Pagamentos - Analítico (Por Data de Competência)"
+            FrmVisRelatorios.Caption = "Relação de Pagamentos - Analítico (Por Data de Entrada)"
         Else
             FrmVisRelatorios.Caption = "Relação de Pagamentos - Analítico"
         End If
@@ -1589,6 +1589,18 @@ Private Sub CmdLimparIdentif_Click()
   CboIdentificador.Text = ""
 End Sub
 
+Private Sub dtpFim_CallbackKeyDown(ByVal KeyCode As Integer, ByVal Shift As Integer, ByVal CallbackField As String, CallbackDate As Date)
+
+End Sub
+
+Private Sub dtpFimEmissao_CallbackKeyDown(ByVal KeyCode As Integer, ByVal Shift As Integer, ByVal CallbackField As String, CallbackDate As Date)
+
+End Sub
+
+Private Sub dtpIniEmissao_CallbackKeyDown(ByVal KeyCode As Integer, ByVal Shift As Integer, ByVal CallbackField As String, CallbackDate As Date)
+
+End Sub
+
 Private Sub Form_Load()
   Dim Diferencial As Integer
 
@@ -1623,9 +1635,9 @@ Private Sub Form_Load()
     FraPeriodo.Caption = "Período (Vencimento/Pagamento)"
     chkDestacarDistribuicao.Visible = True
   ElseIf XFormulario = "RelPagtoAnaliticoCompetencia" Then
-    FrmRelPagtoRealizar.Caption = "Relação de Pagamentos - Analítico (Por Data de Competência)"
+    FrmRelPagtoRealizar.Caption = "Relação de Pagamentos - Analítico (Por Data de Entrada)"
     subConectarControleDadosNV DatFornecedor, "SELECT * FROM FornClientes WHERE focl_tx_classe = 'F' ORDER BY focl_tx_fantasia ", Estatico
-    FraPeriodo.Caption = "Período (Competência)"
+    FraPeriodo.Caption = "Período (Entrada)"
   ElseIf XFormulario = "RelPagtoSintetico" Then
     FrmRelPagtoRealizar.Caption = "Relação de Pagamentos - Sintético"
     subConectarControleDadosNV DatFornecedor, "SELECT * FROM FornClientes WHERE focl_tx_classe = 'F' ORDER BY focl_tx_fantasia ", Estatico
@@ -1639,8 +1651,8 @@ Private Sub Form_Load()
     FraEmissao.Visible = True
     FraPeriodo.Left = FraEmissao.Left + FraEmissao.Width + 90
     FraPeriodo.Width = FraEmissao.Width
-    Lblinicio.Left = Lbliniemissao.Left
-    lblfim.Left = Lblfimemissao.Left
+    LblInicio.Left = Lbliniemissao.Left
+    LblFim.Left = Lblfimemissao.Left
     dtpInicio.Left = dtpIniEmissao.Left
     dtpFim.Left = dtpFimEmissao.Left
     chkExibirColunaIdentificador.Visible = True
@@ -1652,8 +1664,8 @@ Private Sub Form_Load()
     FraEmissao.Visible = True
     FraPeriodo.Left = FraEmissao.Left + FraEmissao.Width + 90
     FraPeriodo.Width = FraEmissao.Width
-    Lblinicio.Left = Lbliniemissao.Left
-    lblfim.Left = Lblfimemissao.Left
+    LblInicio.Left = Lbliniemissao.Left
+    LblFim.Left = Lblfimemissao.Left
     dtpInicio.Left = dtpIniEmissao.Left
     dtpFim.Left = dtpFimEmissao.Left
   End If
@@ -1703,6 +1715,10 @@ Private Sub Form_Load()
    'Adiciona as empresas cadastradas à lista
    CarregaListaEmpresas
   
+End Sub
+
+Private Sub FraEmissao_DragDrop(Source As Control, X As Single, Y As Single)
+
 End Sub
 
 Private Sub MskConta_GotFocus()

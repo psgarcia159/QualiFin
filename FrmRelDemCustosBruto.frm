@@ -234,7 +234,7 @@ Begin VB.Form FrmRelDemCustosBruto
          End
       End
       Begin VB.Frame FraCompetencia 
-         Caption         =   "Competência"
+         Caption         =   "Entrada"
          BeginProperty Font 
             Name            =   "Tahoma"
             Size            =   8.25
@@ -261,7 +261,7 @@ Begin VB.Form FrmRelDemCustosBruto
             Enabled         =   0   'False
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   105381889
+            Format          =   82116609
             CurrentDate     =   37460
          End
          Begin MSComCtl2.DTPicker dtpInicioCompetencia 
@@ -276,7 +276,7 @@ Begin VB.Form FrmRelDemCustosBruto
             Enabled         =   0   'False
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   105381889
+            Format          =   82116609
             CurrentDate     =   37460
          End
          Begin VB.Label Label2 
@@ -664,7 +664,7 @@ Begin VB.Form FrmRelDemCustosBruto
             Enabled         =   0   'False
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   105381889
+            Format          =   82116609
             CurrentDate     =   37460
          End
          Begin MSComCtl2.DTPicker dtpFimEmissao 
@@ -679,7 +679,7 @@ Begin VB.Form FrmRelDemCustosBruto
             Enabled         =   0   'False
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   105381889
+            Format          =   82116609
             CurrentDate     =   37460
          End
          Begin VB.Label Lblfimemissao 
@@ -737,7 +737,7 @@ Begin VB.Form FrmRelDemCustosBruto
             EndProperty
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   105381889
+            Format          =   82116609
             CurrentDate     =   37460
          End
          Begin MSComCtl2.DTPicker dtpFim 
@@ -760,7 +760,7 @@ Begin VB.Form FrmRelDemCustosBruto
             EndProperty
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   105381889
+            Format          =   82116609
             CurrentDate     =   37460
          End
          Begin VB.Label LblInicio 
@@ -1289,7 +1289,7 @@ Private Sub CmdImprimir_Click()
   FiltroMoeda = "Moeda: Real"
   FiltroCCusto = "Centro de Custo: Geral"
   FiltroEmissao = "Emissão: Geral"
-  FiltroCompetencia = "Compentência: Geral"
+  FiltroCompetencia = "Entrada: Geral"
   FiltroIdentificador = "Identificador: Geral"
   FiltroCCorrente = "Conta Corrente: Geral"
   
@@ -1498,18 +1498,18 @@ Private Function FunFiltrarPeriodo(XLT_TIPO As String) As String
           XLT_FILTRO = " AND DTENTRADA >= " & FunNuloData(dtpInicioCompetencia.Value, NomeSgbd) & _
           " AND DTENTRADA <= " & FunNuloData(dtpFimCompetencia.Value, NomeSgbd)
           XGT_CONJUNCAO = " AND "
-          FiltroCompetencia = "Competência: " & Format$(dtpInicioCompetencia.Value, "dd/mm/yy") & " a " _
+          FiltroCompetencia = "Entrada: " & Format$(dtpInicioCompetencia.Value, "dd/mm/yy") & " a " _
           & Format$(dtpFimCompetencia.Value, "dd/mm/yy")
         ElseIf (Not IsNull(dtpInicioCompetencia.Value)) And (IsNull(dtpFimCompetencia.Value)) Then
           XLT_FILTRO = " AND DTENTRADA >= " & FunNuloData(dtpInicioCompetencia.Value, NomeSgbd)
           XGT_CONJUNCAO = " AND "
-          FiltroCompetencia = "Competência: A partir de " & Format$(dtpInicioCompetencia.Value, "dd/mm/yy")
+          FiltroCompetencia = "Entrada: A partir de " & Format$(dtpInicioCompetencia.Value, "dd/mm/yy")
         ElseIf (IsNull(dtpInicioCompetencia.Value)) And (Not IsNull(dtpFimCompetencia.Value)) Then
           XLT_FILTRO = " AND DTENTRADA <= " & FunNuloData(dtpFimCompetencia.Value, NomeSgbd)
           XGT_CONJUNCAO = " AND "
-          FiltroCompetencia = "Competência: Até " & Format$(dtpFimCompetencia.Value, "dd/mm/yy")
+          FiltroCompetencia = "Entrada: Até " & Format$(dtpFimCompetencia.Value, "dd/mm/yy")
         Else
-          FiltroCompetencia = "Competência: Geral"
+          FiltroCompetencia = "Entrada: Geral"
         End If
 
   

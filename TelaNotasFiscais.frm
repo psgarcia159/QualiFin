@@ -69,7 +69,7 @@ Begin VB.Form TelaNotasFiscais
          _ExtentY        =   556
          _Version        =   393216
          DateIsNull      =   -1  'True
-         Format          =   84738049
+         Format          =   90832897
          CurrentDate     =   37460
       End
       Begin VB.CommandButton cmdConfirmarCancelamento 
@@ -102,9 +102,9 @@ Begin VB.Form TelaNotasFiscais
    End
    Begin Threed.SSPanel PanEstorno 
       Height          =   2625
-      Left            =   120
+      Left            =   4080
       TabIndex        =   45
-      Top             =   840
+      Top             =   2640
       Visible         =   0   'False
       Width           =   8640
       _Version        =   65536
@@ -341,7 +341,7 @@ Begin VB.Form TelaNotasFiscais
          _ExtentY        =   556
          _Version        =   393216
          DateIsNull      =   -1  'True
-         Format          =   84738049
+         Format          =   90832897
          CurrentDate     =   37460
       End
       Begin MSAdodcLib.Adodc DatTipoDoc 
@@ -549,7 +549,7 @@ Begin VB.Form TelaNotasFiscais
       Begin VB.Label LblEntrada 
          Alignment       =   1  'Right Justify
          BackColor       =   &H00E0E0E0&
-         Caption         =   "Competência:"
+         Caption         =   "Entrada:"
          BeginProperty Font 
             Name            =   "MS Sans Serif"
             Size            =   8.25
@@ -563,7 +563,7 @@ Begin VB.Form TelaNotasFiscais
          Left            =   330
          TabIndex        =   57
          Top             =   525
-         Width           =   1185
+         Width           =   1260
       End
       Begin VB.Label LblConta 
          Alignment       =   1  'Right Justify
@@ -606,9 +606,9 @@ Begin VB.Form TelaNotasFiscais
    End
    Begin Threed.SSPanel PanAltDistribRecolhimento 
       Height          =   2760
-      Left            =   0
+      Left            =   3480
       TabIndex        =   20
-      Top             =   360
+      Top             =   480
       Visible         =   0   'False
       Width           =   9060
       _Version        =   65536
@@ -1046,7 +1046,7 @@ Begin VB.Form TelaNotasFiscais
          Splits(0)._ColumnProps(2)=   "Column(0).DividerColor=0"
          Splits(0)._ColumnProps(3)=   "Column(0)._WidthInPix=2646"
          Splits(0)._ColumnProps(4)=   "Column(0)._EditAlways=0"
-         Splits(0)._ColumnProps(5)=   "Column(0)._ColStyle=65808"
+         Splits(0)._ColumnProps(5)=   "Column(0)._ColStyle=1048848"
          Splits(0)._ColumnProps(6)=   "Column(0).Visible=0"
          Splits(0)._ColumnProps(7)=   "Column(0).WrapText=1"
          Splits(0)._ColumnProps(8)=   "Column(0).Order=1"
@@ -1054,7 +1054,7 @@ Begin VB.Form TelaNotasFiscais
          Splits(0)._ColumnProps(10)=   "Column(1).DividerColor=0"
          Splits(0)._ColumnProps(11)=   "Column(1)._WidthInPix=2487"
          Splits(0)._ColumnProps(12)=   "Column(1)._EditAlways=0"
-         Splits(0)._ColumnProps(13)=   "Column(1)._ColStyle=66064"
+         Splits(0)._ColumnProps(13)=   "Column(1)._ColStyle=1049104"
          Splits(0)._ColumnProps(14)=   "Column(1).WrapText=1"
          Splits(0)._ColumnProps(15)=   "Column(1).AllowFocus=0"
          Splits(0)._ColumnProps(16)=   "Column(1).Order=2"
@@ -1063,7 +1063,7 @@ Begin VB.Form TelaNotasFiscais
          Splits(0)._ColumnProps(19)=   "Column(2).DividerColor=0"
          Splits(0)._ColumnProps(20)=   "Column(2)._WidthInPix=2646"
          Splits(0)._ColumnProps(21)=   "Column(2)._EditAlways=0"
-         Splits(0)._ColumnProps(22)=   "Column(2)._ColStyle=65808"
+         Splits(0)._ColumnProps(22)=   "Column(2)._ColStyle=1048848"
          Splits(0)._ColumnProps(23)=   "Column(2).Visible=0"
          Splits(0)._ColumnProps(24)=   "Column(2).WrapText=1"
          Splits(0)._ColumnProps(25)=   "Column(2).Order=3"
@@ -1072,7 +1072,7 @@ Begin VB.Form TelaNotasFiscais
          Splits(0)._ColumnProps(28)=   "Column(3).DividerColor=0"
          Splits(0)._ColumnProps(29)=   "Column(3)._WidthInPix=2540"
          Splits(0)._ColumnProps(30)=   "Column(3)._EditAlways=0"
-         Splits(0)._ColumnProps(31)=   "Column(3)._ColStyle=66064"
+         Splits(0)._ColumnProps(31)=   "Column(3)._ColStyle=1049104"
          Splits(0)._ColumnProps(32)=   "Column(3).WrapText=1"
          Splits(0)._ColumnProps(33)=   "Column(3).AllowFocus=0"
          Splits(0)._ColumnProps(34)=   "Column(3).Order=4"
@@ -1081,7 +1081,7 @@ Begin VB.Form TelaNotasFiscais
          Splits(0)._ColumnProps(37)=   "Column(4).DividerColor=0"
          Splits(0)._ColumnProps(38)=   "Column(4)._WidthInPix=2487"
          Splits(0)._ColumnProps(39)=   "Column(4)._EditAlways=0"
-         Splits(0)._ColumnProps(40)=   "Column(4)._ColStyle=66322"
+         Splits(0)._ColumnProps(40)=   "Column(4)._ColStyle=1049362"
          Splits(0)._ColumnProps(41)=   "Column(4).WrapText=1"
          Splits(0)._ColumnProps(42)=   "Column(4).AllowFocus=0"
          Splits(0)._ColumnProps(43)=   "Column(4).Order=5"
@@ -1090,7 +1090,7 @@ Begin VB.Form TelaNotasFiscais
          Splits(0)._ColumnProps(46)=   "Column(5).DividerColor=0"
          Splits(0)._ColumnProps(47)=   "Column(5)._WidthInPix=2646"
          Splits(0)._ColumnProps(48)=   "Column(5)._EditAlways=0"
-         Splits(0)._ColumnProps(49)=   "Column(5)._ColStyle=66322"
+         Splits(0)._ColumnProps(49)=   "Column(5)._ColStyle=1049362"
          Splits(0)._ColumnProps(50)=   "Column(5).Visible=0"
          Splits(0)._ColumnProps(51)=   "Column(5).WrapText=1"
          Splits(0)._ColumnProps(52)=   "Column(5).Order=6"
@@ -1098,7 +1098,7 @@ Begin VB.Form TelaNotasFiscais
          Splits(0)._ColumnProps(54)=   "Column(6).DividerColor=0"
          Splits(0)._ColumnProps(55)=   "Column(6)._WidthInPix=2646"
          Splits(0)._ColumnProps(56)=   "Column(6)._EditAlways=0"
-         Splits(0)._ColumnProps(57)=   "Column(6)._ColStyle=66322"
+         Splits(0)._ColumnProps(57)=   "Column(6)._ColStyle=1049362"
          Splits(0)._ColumnProps(58)=   "Column(6).Visible=0"
          Splits(0)._ColumnProps(59)=   "Column(6).WrapText=1"
          Splits(0)._ColumnProps(60)=   "Column(6).Order=7"
@@ -1106,7 +1106,7 @@ Begin VB.Form TelaNotasFiscais
          Splits(0)._ColumnProps(62)=   "Column(7).DividerColor=0"
          Splits(0)._ColumnProps(63)=   "Column(7)._WidthInPix=1667"
          Splits(0)._ColumnProps(64)=   "Column(7)._EditAlways=0"
-         Splits(0)._ColumnProps(65)=   "Column(7)._ColStyle=66066"
+         Splits(0)._ColumnProps(65)=   "Column(7)._ColStyle=1049106"
          Splits(0)._ColumnProps(66)=   "Column(7).WrapText=1"
          Splits(0)._ColumnProps(67)=   "Column(7).AllowFocus=0"
          Splits(0)._ColumnProps(68)=   "Column(7).Order=8"
@@ -1115,7 +1115,7 @@ Begin VB.Form TelaNotasFiscais
          Splits(0)._ColumnProps(71)=   "Column(8)._WidthInPix=2646"
          Splits(0)._ColumnProps(72)=   "Column(8)._EditAlways=0"
          Splits(0)._ColumnProps(73)=   "Column(8).AllowSizing=0"
-         Splits(0)._ColumnProps(74)=   "Column(8)._ColStyle=66064"
+         Splits(0)._ColumnProps(74)=   "Column(8)._ColStyle=1049104"
          Splits(0)._ColumnProps(75)=   "Column(8).Visible=0"
          Splits(0)._ColumnProps(76)=   "Column(8).WrapText=1"
          Splits(0)._ColumnProps(77)=   "Column(8).Order=9"
@@ -1123,7 +1123,7 @@ Begin VB.Form TelaNotasFiscais
          Splits(0)._ColumnProps(79)=   "Column(9).DividerColor=0"
          Splits(0)._ColumnProps(80)=   "Column(9)._WidthInPix=2646"
          Splits(0)._ColumnProps(81)=   "Column(9)._EditAlways=0"
-         Splits(0)._ColumnProps(82)=   "Column(9)._ColStyle=66064"
+         Splits(0)._ColumnProps(82)=   "Column(9)._ColStyle=1049104"
          Splits(0)._ColumnProps(83)=   "Column(9).WrapText=1"
          Splits(0)._ColumnProps(84)=   "Column(9).Order=10"
          Splits.Count    =   1
@@ -1434,7 +1434,7 @@ Begin VB.Form TelaNotasFiscais
       _WasPersistedAsPixels=   0
       Columns(0)._VlistStyle=   0
       Columns(0)._MaxComboItems=   5
-      Columns(0).Caption=   "Competência"
+      Columns(0).Caption=   "Entrada"
       Columns(0).DataField=   "nofi_dt_entrada"
       Columns(0).NumberFormat=   "dd/mm/yy"
       Columns(0)._PropDict=   "_MaxComboItems,516,2;_VlistStyle,514,3"
@@ -2189,7 +2189,7 @@ Begin VB.Form TelaNotasFiscais
    End
    Begin VB.Label lblLocalizar 
       Alignment       =   1  'Right Justify
-      Caption         =   "Localizar Competência:"
+      Caption         =   "Localizar Entrada:"
       ForeColor       =   &H00800000&
       Height          =   255
       Left            =   60

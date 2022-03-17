@@ -573,7 +573,7 @@ Begin VB.Form FrmRelDemCustos
             CheckBox        =   -1  'True
             CustomFormat    =   "MM/yyyy"
             DateIsNull      =   -1  'True
-            Format          =   99418115
+            Format          =   82116611
             CurrentDate     =   37460
          End
          Begin VB.Label Label2 
@@ -624,7 +624,7 @@ Begin VB.Form FrmRelDemCustos
             CheckBox        =   -1  'True
             CustomFormat    =   "MM/yyyy"
             DateIsNull      =   -1  'True
-            Format          =   99418115
+            Format          =   82116611
             CurrentDate     =   37654
          End
          Begin VB.Label Label1 
@@ -675,7 +675,7 @@ Begin VB.Form FrmRelDemCustos
             CheckBox        =   -1  'True
             CustomFormat    =   "MM/yyyy"
             DateIsNull      =   -1  'True
-            Format          =   99418115
+            Format          =   82116611
             CurrentDate     =   37460
          End
          Begin VB.Label Label3 
@@ -715,7 +715,7 @@ Begin VB.Form FrmRelDemCustos
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   99418113
+            Format          =   82116609
             CurrentDate     =   37460
          End
          Begin MSComCtl2.DTPicker dtpFimEmissao 
@@ -729,7 +729,7 @@ Begin VB.Form FrmRelDemCustos
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   99418113
+            Format          =   82116609
             CurrentDate     =   37460
          End
          Begin VB.Label Lblfimemissao 
@@ -787,7 +787,7 @@ Begin VB.Form FrmRelDemCustos
             EndProperty
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   99418113
+            Format          =   82116609
             CurrentDate     =   37460
          End
          Begin MSComCtl2.DTPicker dtpFim 
@@ -810,7 +810,7 @@ Begin VB.Form FrmRelDemCustos
             EndProperty
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   99418113
+            Format          =   82116609
             CurrentDate     =   37460
          End
          Begin VB.Label LblInicio 
@@ -1488,8 +1488,8 @@ Private Sub optCC_Click()
 End Sub
 
 Private Sub optComp_Click()
-    FraMesAno.Caption = "Período (Competência):"
-    FraPeriodo.Caption = "Período (Competência):"
+    FraMesAno.Caption = "Período (Entrada):"
+    FraPeriodo.Caption = "Período (Entrada):"
 End Sub
 
 Private Sub optConta_Click()

@@ -399,7 +399,6 @@ Sub subCarregaVetorSemGrid(Sql As String, XVO_DESTINO As XArray)      'Carrega o
   XLO_RS.Close
 End Sub
 
-
 'Calcula a soma dos valores de uma determinada coluna do vetor
 Function funSomaColuna(Vetor As XArray, coluna As Byte) As String
     Dim row As Long, Col As Long
@@ -414,6 +413,7 @@ Function funSomaColuna(Vetor As XArray, coluna As Byte) As String
     Next row
     funSomaColuna = Format$(Acumulador, "standard")
 End Function
+
 'Limpa os registros do vetor, caso ele não esteja vazio
 Sub subLimpaVetor(Vetor As XArray, Grid As TDBGrid)
 
@@ -421,7 +421,9 @@ Sub subLimpaVetor(Vetor As XArray, Grid As TDBGrid)
         Grid.MoveFirst
         subRemoveRegistroVetor Vetor, Grid
     Wend
+    
 End Sub
+
 'Remove os registros do vetor
 Sub subRemoveRegistroVetor(Vetor As XArray, Grid As TDBGrid)
     Dim Cont As Integer

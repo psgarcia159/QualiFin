@@ -300,23 +300,23 @@ Option Explicit
   
   Dim XLT_SQL As String
   Dim XLO_RECORDSET As ADODB.Recordset
-Private Sub Botao_Alt_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
+Private Sub Botao_Alt_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
     MdiPrincipal.BarraStatus.Panels(1).Text = "Edita as informações do operador selecionado"
 End Sub
 
-Private Sub Botao_Hab_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
+Private Sub Botao_Hab_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
     MdiPrincipal.BarraStatus.Panels(1).Text = "Edita as permissões do operador selecionado"
 End Sub
 
-Private Sub Botao_Ins_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
+Private Sub Botao_Ins_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
     MdiPrincipal.BarraStatus.Panels(1).Text = "Insere um novo operador no sistema"
 End Sub
 
-Private Sub Botao_Rem_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
+Private Sub Botao_Rem_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
     MdiPrincipal.BarraStatus.Panels(1).Text = "Remove do sistema o operador selecionado"
 End Sub
 
-Private Sub Botao_Ret_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
+Private Sub Botao_Ret_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
     MdiPrincipal.BarraStatus.Panels(1).Text = "Retorna à tela principal"
 End Sub
 
@@ -336,15 +336,15 @@ Private Sub CmdVinculosCR_Click()
   TelaOperador.MousePointer = vbDefault
 End Sub
 
-Private Sub Form_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
+Private Sub Form_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
   MdiPrincipal.BarraStatus.Panels(1).Text = ""
 End Sub
 
 Private Sub Form_Activate()
 
-If ModuloGenerico.getVersion = "Windows 7" Then
-    Adodc1.ConnectionString = Adodc1.ConnectionString & ";Password=qd;"
-End If
+'If ModuloGenerico.getVersion = "Windows 7" Then
+'    Adodc1.ConnectionString = Adodc1.ConnectionString & ";Password=qd;"
+'End If
     
   Adodc1.Refresh
   Set Formulario = TelaOperador
