@@ -5,7 +5,7 @@ Object = "{0D623638-DBA2-11D1-B5DF-0060976089D0}#7.0#0"; "tdbg7.ocx"
 Object = "{0BA686C6-F7D3-101A-993E-0000C0EF6F5E}#1.0#0"; "THREED32.OCX"
 Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "MSADODC.OCX"
 Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "MSDATLST.OCX"
-Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "MSCOMCT2.OCX"
+Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "mscomct2.ocx"
 Begin VB.Form frmTransferenciaComCusto 
    Caption         =   "Transferência Bancária com Apropriação de Custo"
    ClientHeight    =   6105
@@ -21,8 +21,8 @@ Begin VB.Form frmTransferenciaComCusto
       Left            =   120
       TabIndex        =   18
       Top             =   120
-      Width           =   10215
-      _ExtentX        =   18018
+      Width           =   9495
+      _ExtentX        =   16748
       _ExtentY        =   9128
       _Version        =   393216
       Tabs            =   2
@@ -219,9 +219,9 @@ Begin VB.Form frmTransferenciaComCusto
       End
       Begin Threed.SSPanel pnlDistribuicao 
          Height          =   1455
-         Left            =   -74640
+         Left            =   -75000
          TabIndex        =   35
-         Top             =   2400
+         Top             =   2280
          Visible         =   0   'False
          Width           =   9735
          _Version        =   65536
@@ -466,7 +466,7 @@ Begin VB.Form frmTransferenciaComCusto
          _ExtentY        =   556
          _Version        =   393216
          DateIsNull      =   -1  'True
-         Format          =   84738049
+         Format          =   94437377
          CurrentDate     =   37460
       End
       Begin Threed.SSFrame FraBcOrigem 
@@ -599,8 +599,8 @@ Begin VB.Form frmTransferenciaComCusto
       End
       Begin MSAdodcLib.Adodc DatHistorico 
          Height          =   330
-         Left            =   7080
-         Top             =   1560
+         Left            =   9120
+         Top             =   2760
          Visible         =   0   'False
          Width           =   2265
          _ExtentX        =   3995
@@ -676,8 +676,8 @@ Begin VB.Form frmTransferenciaComCusto
       End
       Begin MSAdodcLib.Adodc DatContaCorrente 
          Height          =   330
-         Left            =   7080
-         Top             =   2640
+         Left            =   9120
+         Top             =   3840
          Visible         =   0   'False
          Width           =   2265
          _ExtentX        =   3995
@@ -723,8 +723,8 @@ Begin VB.Form frmTransferenciaComCusto
       End
       Begin MSAdodcLib.Adodc DatConta 
          Height          =   330
-         Left            =   7080
-         Top             =   3000
+         Left            =   9120
+         Top             =   4200
          Visible         =   0   'False
          Width           =   2265
          _ExtentX        =   3995
@@ -770,8 +770,8 @@ Begin VB.Form frmTransferenciaComCusto
       End
       Begin MSAdodcLib.Adodc DatPCR 
          Height          =   330
-         Left            =   7080
-         Top             =   1920
+         Left            =   9120
+         Top             =   3120
          Visible         =   0   'False
          Width           =   2265
          _ExtentX        =   3995
@@ -817,8 +817,8 @@ Begin VB.Form frmTransferenciaComCusto
       End
       Begin MSAdodcLib.Adodc DatBanco 
          Height          =   330
-         Left            =   7080
-         Top             =   2265
+         Left            =   9120
+         Top             =   3480
          Visible         =   0   'False
          Width           =   2265
          _ExtentX        =   3995
@@ -1758,6 +1758,7 @@ Private Sub cmdConfirmarContaCorrenteDestino_Click()
     pnlDistribuicao.Visible = False
     ValorTotalDistribuicao = 0
     tdbDistribuicao.MoveFirst
+    
     While Not tdbDistribuicao.EOF
         ValorTotalDistribuicao = ValorTotalDistribuicao + CDbl(tdbDistribuicao.Columns(2).Text)
         tdbDistribuicao.MoveNext

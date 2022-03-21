@@ -5,7 +5,7 @@ Object = "{0D623638-DBA2-11D1-B5DF-0060976089D0}#7.0#0"; "tdbg7.ocx"
 Object = "{0BA686C6-F7D3-101A-993E-0000C0EF6F5E}#1.0#0"; "THREED32.OCX"
 Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "MSADODC.OCX"
 Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "MSDATLST.OCX"
-Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "MSCOMCT2.OCX"
+Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "mscomct2.ocx"
 Begin VB.Form FrmTransfBancaria 
    Caption         =   "Transferência Bancária"
    ClientHeight    =   6705
@@ -85,13 +85,21 @@ Begin VB.Form FrmTransfBancaria
       TabPicture(1)   =   "FrmTransfBancaria.frx":001C
       Tab(1).ControlEnabled=   0   'False
       Tab(1).Control(0)=   "LblTotalComplemento2"
+      Tab(1).Control(0).Enabled=   0   'False
       Tab(1).Control(1)=   "LblTotalComplemento"
+      Tab(1).Control(1).Enabled=   0   'False
       Tab(1).Control(2)=   "Frame2"
+      Tab(1).Control(2).Enabled=   0   'False
       Tab(1).Control(3)=   "CmdAlteraComp"
+      Tab(1).Control(3).Enabled=   0   'False
       Tab(1).Control(4)=   "CmdRemoverComp"
+      Tab(1).Control(4).Enabled=   0   'False
       Tab(1).Control(5)=   "CmdInsereComp"
+      Tab(1).Control(5).Enabled=   0   'False
       Tab(1).Control(6)=   "TDBGrid3"
+      Tab(1).Control(6).Enabled=   0   'False
       Tab(1).Control(7)=   "PanDistribuicao"
+      Tab(1).Control(7).Enabled=   0   'False
       Tab(1).ControlCount=   8
       Begin Threed.SSPanel PanDistribuicao 
          Height          =   2850
@@ -1319,7 +1327,7 @@ Begin VB.Form FrmTransfBancaria
             _ExtentY        =   556
             _Version        =   393216
             DateIsNull      =   -1  'True
-            Format          =   84082689
+            Format          =   94437377
             CurrentDate     =   37460
          End
          Begin VB.Label LblCarta 
@@ -1773,6 +1781,10 @@ Dim XTipoDoc As Integer
 Dim XControle As Long
 Dim XFL_CODDUPL As Long     'Armazena o código de pelo 1 das partes da duplicata para utilizar na exp. para contabilidade
 Dim XLT_NAOSAIRELFINANCEIRO As String  'Indica se a transferencia sairá ou não nos relatórios financeiros
+
+'Variável utilizada para controle de Contas associadas a CRs (CboPcr/2 e CboPlanoContas/2) - 21/03/2022 - Paulo Garcia
+Dim XFT_CR As String
+
 
 Sub subPreencheCampos()
     Dim Sql As String
@@ -2318,6 +2330,26 @@ Private Sub CboPcr_Change()
         End If
         MskPcr.Text = CboPcr.BoundText
         XPcrOrigem = DatPcr.Recordset.Fields("cere_cd_pcr")
+        
+        Dim XLO_CHECAR As ADODB.Recordset
+
+        SubQOpenRecordset XLO_CHECAR, "SELECT cere_cd_Pcr FROM CR_CC where cere_cd_pcr = " & DatPcr.Recordset.Fields("cere_cd_pcr"), Estatico
+        
+        If Not (XLO_CHECAR.EOF) Then
+           
+'            ' Se informação de vinculação a nível de empresa for verdadeira
+'            If pVinculaCrCc = True Then
+                subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' AND plco_cd_Conta IN (SELECT plco_cd_Conta FROM CR_CC WHERE cere_cd_Pcr = " & DatPcr.Recordset.Fields("cere_cd_pcr") & ") AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
+'            Else
+'                subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
+'            End If
+
+        End If
+        
+        XLO_CHECAR.Close
+        Set XLO_CHECAR = Nothing
+                    
+        
     End If
 End Sub
 
@@ -2332,6 +2364,25 @@ Private Sub CboPcr2_Change()
         End If
         MskPcr2.Text = CboPcr2.BoundText
         XPcrCompl = DatPcr.Recordset.Fields("cere_cd_pcr")
+        
+        Dim XLO_CHECAR As ADODB.Recordset
+
+        SubQOpenRecordset XLO_CHECAR, "SELECT cere_cd_Pcr FROM CR_CC where cere_cd_pcr = " & DatPcr.Recordset.Fields("cere_cd_pcr"), Estatico
+        
+        If Not (XLO_CHECAR.EOF) Then
+           
+'            ' Se informação de vinculação a nível de empresa for verdadeira
+'            If pVinculaCrCc = True Then
+                subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' AND plco_cd_Conta IN (SELECT plco_cd_Conta FROM CR_CC WHERE cere_cd_Pcr = " & DatPcr.Recordset.Fields("cere_cd_pcr") & ") AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
+'            Else
+'                subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
+'            End If
+
+        End If
+        
+        XLO_CHECAR.Close
+        Set XLO_CHECAR = Nothing
+                    
     End If
 End Sub
 
@@ -2346,6 +2397,25 @@ Private Sub CboPcr3_Change()
         End If
         MskPcr3.Text = CboPcr3.BoundText
         XPcrDestino = DatPcr.Recordset.Fields("cere_cd_pcr")
+        
+        Dim XLO_CHECAR As ADODB.Recordset
+
+        SubQOpenRecordset XLO_CHECAR, "SELECT cere_cd_Pcr FROM CR_CC where cere_cd_pcr = " & DatPcr.Recordset.Fields("cere_cd_pcr"), Estatico
+        
+        If Not (XLO_CHECAR.EOF) Then
+           
+'            ' Se informação de vinculação a nível de empresa for verdadeira
+'            If pVinculaCrCc = True Then
+                subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' AND plco_cd_Conta IN (SELECT plco_cd_Conta FROM CR_CC WHERE cere_cd_Pcr = " & DatPcr.Recordset.Fields("cere_cd_pcr") & ") AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
+'            Else
+'                subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
+'            End If
+
+        End If
+        
+        XLO_CHECAR.Close
+        Set XLO_CHECAR = Nothing
+                    
     End If
 End Sub
 
@@ -2648,14 +2718,17 @@ Private Sub Form_Load()
     Dim XLO_RSEMPRESA As ADODB.Recordset ' Declaração em 20/10/08 - Patrícia
     
     subManutencaoJanelasAtivas "I", "FrmTransfBancaria"
+    
     'Pesquisa por CGC Raiz - Samuel 26/09/18
     subConectarControleDadosNV DatHistorico, "SELECT * FROM Historicos ORDER BY hist_tx_descricao", Estatico
     subConectarControleDadosNV DatPcr, "SELECT * FROM ConsGENCRcombo WHERE empr_cd_empresa = " & PCodEmpresa & " ORDER BY cere_cd_estruturado", Estatico
+    
     If Mid(PEmpresa, 1, 10) = "QUALIDADOS" Or Mid(PEmpresa, 1, 8) = "QUALINFO" Then
         subConectarControleDadosNV DatContaCorrente, "SELECT * FROM ConsGENCCcombo WHERE coco_tx_CGCRaiz = '" & Mid(XGT_CGC, 1, 10) & "' AND coco_tx_status = 'A' ORDER BY coco_tx_Descricao", Estatico
     Else
         subConectarControleDadosNV DatContaCorrente, "SELECT * FROM ConsGENCCcombo where empr_cd_empresa=" & PCodEmpresa & " AND coco_tx_status = 'A' ORDER BY coco_tx_Descricao", Estatico
     End If
+    
     subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_Tipo = 'A' ORDER BY plco_tx_desccontabil", Estatico
     subConectarControleDadosNV DatBanco, "SELECT * FROM Bancos", Estatico
     
