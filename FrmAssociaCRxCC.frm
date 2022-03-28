@@ -142,35 +142,35 @@ Begin VB.Form FrmAssociaCRxCC
       Splits(0)._ColumnProps(2)=   "Column(0).DividerColor=0"
       Splits(0)._ColumnProps(3)=   "Column(0)._WidthInPix=2646"
       Splits(0)._ColumnProps(4)=   "Column(0)._EditAlways=0"
-      Splits(0)._ColumnProps(5)=   "Column(0)._ColStyle=1048848"
+      Splits(0)._ColumnProps(5)=   "Column(0)._ColStyle=65808"
       Splits(0)._ColumnProps(6)=   "Column(0).WrapText=1"
       Splits(0)._ColumnProps(7)=   "Column(0).Order=1"
       Splits(0)._ColumnProps(8)=   "Column(1).Width=2778"
       Splits(0)._ColumnProps(9)=   "Column(1).DividerColor=0"
       Splits(0)._ColumnProps(10)=   "Column(1)._WidthInPix=2699"
       Splits(0)._ColumnProps(11)=   "Column(1)._EditAlways=0"
-      Splits(0)._ColumnProps(12)=   "Column(1)._ColStyle=1049104"
+      Splits(0)._ColumnProps(12)=   "Column(1)._ColStyle=66064"
       Splits(0)._ColumnProps(13)=   "Column(1).WrapText=1"
       Splits(0)._ColumnProps(14)=   "Column(1).Order=2"
       Splits(0)._ColumnProps(15)=   "Column(2).Width=2725"
       Splits(0)._ColumnProps(16)=   "Column(2).DividerColor=0"
       Splits(0)._ColumnProps(17)=   "Column(2)._WidthInPix=2646"
       Splits(0)._ColumnProps(18)=   "Column(2)._EditAlways=0"
-      Splits(0)._ColumnProps(19)=   "Column(2)._ColStyle=1048848"
+      Splits(0)._ColumnProps(19)=   "Column(2)._ColStyle=65808"
       Splits(0)._ColumnProps(20)=   "Column(2).WrapText=1"
       Splits(0)._ColumnProps(21)=   "Column(2).Order=3"
       Splits(0)._ColumnProps(22)=   "Column(3).Width=10081"
       Splits(0)._ColumnProps(23)=   "Column(3).DividerColor=0"
       Splits(0)._ColumnProps(24)=   "Column(3)._WidthInPix=10001"
       Splits(0)._ColumnProps(25)=   "Column(3)._EditAlways=0"
-      Splits(0)._ColumnProps(26)=   "Column(3)._ColStyle=1048848"
+      Splits(0)._ColumnProps(26)=   "Column(3)._ColStyle=65808"
       Splits(0)._ColumnProps(27)=   "Column(3).WrapText=1"
       Splits(0)._ColumnProps(28)=   "Column(3).Order=4"
       Splits(0)._ColumnProps(29)=   "Column(4).Width=609"
       Splits(0)._ColumnProps(30)=   "Column(4).DividerColor=0"
       Splits(0)._ColumnProps(31)=   "Column(4)._WidthInPix=529"
       Splits(0)._ColumnProps(32)=   "Column(4)._EditAlways=0"
-      Splits(0)._ColumnProps(33)=   "Column(4)._ColStyle=1049105"
+      Splits(0)._ColumnProps(33)=   "Column(4)._ColStyle=66065"
       Splits(0)._ColumnProps(34)=   "Column(4).WrapText=1"
       Splits(0)._ColumnProps(35)=   "Column(4).Order=5"
       Splits.Count    =   1
@@ -298,7 +298,7 @@ Begin VB.Form FrmAssociaCRxCC
       MatchEntry      =   -1  'True
       Style           =   2
       ListField       =   "desccombo"
-      BoundColumn     =   "cere_cd_Pcr"
+      BoundColumn     =   "cere_cd_estruturado"
       Text            =   ""
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Courier New"
@@ -380,159 +380,153 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
-Dim Vetor1 As New XArray
+Option Explicit
+
+Dim XLT_CDPCR   As String
+Dim Vetor1      As New XArray
+
 
 Private Sub PopulaGrid()
 
     Dim XLO_VERIFICA As ADODB.Recordset
     
-    FrmAssociaCRxCC.MousePointer = vbHourglass
+    Me.MousePointer = vbHourglass
     
     If CboPcr.Text <> "" Then
         DatPcr.Recordset.Bookmark = CboPcr.SelectedItem
+        
         If DatPcr.Recordset.Fields("cere_tx_tipo") <> "A" Then
             MsgBox "Este item do Centro de Resultado não é analítico.", vbCritical + vbOKOnly, "ATENÇÃO"
             CboPcr.BoundText = MskPcr.Text
             CboPcr.SetFocus
             Exit Sub
-        Else
-            CmdImprimir.Enabled = True
-            
-            FrmAssociaCRxCC.MousePointer = vbHourglass
-            MskPcr.PromptInclude = False
-            MskPcr.Text = CboPcr.BoundText
-            MskPcr.PromptInclude = True
-            
-            Dim Sql  As String
-            Sql = "SELECT" & _
-                  "      plco.plco_cd_Conta" & _
-                  "     ,plco.plco_cd_Estruturado" & _
-                  "     ,plco.plco_cd_CodReduzido" & _
-                  "     ,plco.plco_tx_DescContabil" & _
-                  "     ,1 AS plco_bl_Selecionado" & _
-                  "     ,plco.empr_cd_Empresa" & _
-                  "     ,cere.cere_cd_Pcr " & _
-                  "FROM  PlanoContas plco " & _
-                  "      INNER JOIN CR_CC ON CR_CC.plco_cd_Conta = plco.plco_cd_Conta AND CR_CC.empr_cd_Empresa = plco.empr_cd_Empresa " & _
-                  "      INNER JOIN CentroResultados cere ON cere.cere_cd_Pcr = CR_CC.cere_cd_Pcr " & _
-                  "WHERE plco.empr_cd_Empresa = " & PCodEmpresa & _
-                  "  AND cere.cere_cd_Pcr = '" & MskPcr.Text & "'" & _
-                  "  AND plco_tx_tipo = 'A' " & _
-                  "  AND substring(plco_cd_Estruturado, 1, 1) in ('3', '4', '5') "
-                  
-                ' "  AND natu_cd_Natureza in (3, 4, 5) "
-
-            Sql = Sql & "  Union  "
-
-            Sql = Sql & _
-                  "SELECT" & _
-                  "      plco.plco_cd_Conta" & _
-                  "     ,plco.plco_cd_Estruturado" & _
-                  "     ,plco.plco_cd_CodReduzido" & _
-                  "     ,plco.plco_tx_DescContabil" & _
-                  "     ,0 AS plco_bl_Selecionado" & _
-                  "     ,plco.empr_cd_Empresa" & _
-                  "     ,cere.cere_cd_Pcr " & _
-                  "FROM  PlanoContas plco " & _
-                  "      LEFT JOIN Empresas empr ON plco.empr_cd_Empresa = empr.empr_cd_Empresa " & _
-                  "      LEFT JOIN CentroResultados cere ON cere.empr_cd_Empresa = cere.empr_cd_Empresa " & _
-                  "      LEFT JOIN CR_CC ON CR_CC.cere_cd_Pcr = cere.cere_cd_Pcr AND CR_CC.empr_cd_Empresa = empr.empr_cd_Empresa AND CR_CC.plco_cd_Conta = plco.plco_cd_Conta  " & _
-                  "WHERE plco.empr_cd_Empresa = " & PCodEmpresa & _
-                  "  AND cere.cere_cd_Pcr = '" & MskPcr.Text & "'" & _
-                  "  AND CR_CC.empr_cd_Empresa IS NULL " & _
-                  "  AND plco_tx_tipo = 'A' " & _
-                  "  AND substring(plco_cd_Estruturado, 1, 1) in ('3', '4', '5') "
-
-                ' "  AND natu_cd_Natureza in (3, 4, 5) "
-                       
-            Sql = Sql & "ORDER BY plco.plco_cd_Estruturado "
-           
-            SubQOpenRecordset XLO_VERIFICA, Sql, Estatico
-            
-            'Se possue conta Atrelada
-            If Not (XLO_VERIFICA.EOF) Then
-            
-                 subCarregaVetor Sql, Array("plco_cd_Conta", "plco_cd_Estruturado", "plco_cd_CodReduzido", "plco_tx_DescContabil", _
-                 "plco_bl_Selecionado"), Vetor1, TDBGrid1
-
-            'Else
-                ' Se não existe conta atrelada
-            End If
-             
-            TDBGrid1.SetFocus
-            TDBGrid1.Refresh
-             
-            If Vetor1(0, 0) = Empty Then
-            
-               CmdImprimir = False
-               cmdGravar.Enabled = False
-               CmdSair.Enabled = True
-               
-            Else
-            
-                TDBGrid1.MoveFirst
-                
-            End If
-           
         End If
         
+        cmdImprimir.Enabled = True
+        MskPcr.PromptInclude = False
+        MskPcr.Text = CboPcr.BoundText
+        MskPcr.PromptInclude = True
+        
+        XLT_CDPCR = DatPcr.Recordset.Fields("cere_cd_pcr")
+        
+        Dim Sql  As String
+        Sql = "SELECT" & _
+              "      plco.plco_cd_Conta" & _
+              "     ,plco.plco_cd_Estruturado" & _
+              "     ,plco.plco_cd_CodReduzido" & _
+              "     ,plco.plco_tx_DescContabil" & _
+              "     ,1 AS plco_bl_Selecionado" & _
+              "     ,plco.empr_cd_Empresa" & _
+              "     ,cere.cere_cd_Pcr " & _
+              "FROM  PlanoContas plco " & _
+              "      INNER JOIN CR_CC ON CR_CC.plco_cd_Conta = plco.plco_cd_Conta AND CR_CC.empr_cd_Empresa = plco.empr_cd_Empresa " & _
+              "      INNER JOIN CentroResultados cere ON cere.cere_cd_Pcr = CR_CC.cere_cd_Pcr " & _
+              "WHERE plco.empr_cd_Empresa = " & PCodEmpresa & _
+              "  AND cere.cere_cd_Pcr = '" & XLT_CDPCR & "'" & _
+              "  AND plco_tx_tipo = 'A' " & _
+              "  AND substring(plco_cd_Estruturado, 1, 1) in ('3', '4', '5') "
+              
+        Sql = Sql & "  Union  "
+
+        Sql = Sql & _
+              "SELECT" & _
+              "      plco.plco_cd_Conta" & _
+              "     ,plco.plco_cd_Estruturado" & _
+              "     ,plco.plco_cd_CodReduzido" & _
+              "     ,plco.plco_tx_DescContabil" & _
+              "     ,0 AS plco_bl_Selecionado" & _
+              "     ,plco.empr_cd_Empresa" & _
+              "     ,cere.cere_cd_Pcr " & _
+              "FROM  PlanoContas plco " & _
+              "      LEFT JOIN Empresas empr ON plco.empr_cd_Empresa = empr.empr_cd_Empresa " & _
+              "      LEFT JOIN CentroResultados cere ON cere.empr_cd_Empresa = cere.empr_cd_Empresa " & _
+              "      LEFT JOIN CR_CC ON CR_CC.cere_cd_Pcr = cere.cere_cd_Pcr AND CR_CC.empr_cd_Empresa = empr.empr_cd_Empresa AND CR_CC.plco_cd_Conta = plco.plco_cd_Conta  " & _
+              "WHERE plco.empr_cd_Empresa = " & PCodEmpresa & _
+              "  AND cere.cere_cd_Pcr = '" & XLT_CDPCR & "'" & _
+              "  AND CR_CC.empr_cd_Empresa IS NULL " & _
+              "  AND plco_tx_tipo = 'A' " & _
+              "  AND substring(plco_cd_Estruturado, 1, 1) in ('3', '4', '5') "
+
+        Sql = Sql & "ORDER BY plco.plco_cd_Estruturado "
+       
+        SubQOpenRecordset XLO_VERIFICA, Sql, Estatico
+        
+        'Se possue conta Atrelada
+        If Not (XLO_VERIFICA.EOF) And XLO_VERIFICA.RecordCount > 0 Then
+        
+             subCarregaVetor Sql, Array("plco_cd_Conta", "plco_cd_Estruturado", "plco_cd_CodReduzido", "plco_tx_DescContabil", _
+             "plco_bl_Selecionado"), Vetor1, tdbGrid1
+             
+            tdbGrid1.SetFocus
+            tdbGrid1.Refresh
+             
+            If Vetor1(0, 0) = Empty Then
+               cmdImprimir = False
+               cmdGravar.Enabled = False
+               cmdSair.Enabled = True
+            Else
+                tdbGrid1.MoveFirst
+            End If
+       
+        End If
+         
     End If
     
-    FrmAssociaCRxCC.MousePointer = vbDefault
+    Me.MousePointer = vbDefault
 
 End Sub
-
 
 Private Sub cmdGravar_Click()
 
     On Error GoTo TrataErro
 
+    ' Verifica se CboPcr.Text é nulo
+    If CboPcr.Text = "" Then Exit Sub
+    
     Me.MousePointer = vbHourglass
         
     Dim XFT_SQL As String
     Dim XLI_CONT As Integer
     
-    CmdImprimir.Enabled = True
-    TDBGrid1.MoveFirst
+    cmdImprimir.Enabled = True
+    tdbGrid1.MoveFirst
     
-    If Not (TDBGrid1.EOF) Then
+    If Not (tdbGrid1.EOF) Then
     
         ' Remove todos os vinculos entre contas para o CR definido
         ' ---------------------------------------------------------------------------
-        XFT_SQL = "DELETE FROM CR_CC WHERE cere_cd_Pcr = '" & Trim(MskPcr.Text) & "' "
+        XFT_SQL = "DELETE FROM CR_CC WHERE cere_cd_Pcr = '" & Trim(XLT_CDPCR) & "' "
         
         Conexao.Execute (XFT_SQL)
         
-        TDBGrid1.MoveFirst
+        tdbGrid1.MoveFirst
         
         ' Adiciona os vinculos entre CR e Contas, para as contas marcadas no Grid
         ' ---------------------------------------------------------------------------
         For XLI_CONT = 0 To Vetor1.UpperBound(1)
         
-            If TDBGrid1.Columns("Selecionar").Value <> "0" Then
+            If tdbGrid1.Columns("Selecionar").Value <> "0" Then
         
                XFT_SQL = "INSERT INTO CR_CC (cere_cd_Pcr, plco_cd_Conta, empr_cd_Empresa) VALUES (" & _
-               "'" & Trim(MskPcr.Text) & "', '" & Vetor1(TDBGrid1.Bookmark) & "', " & PCodEmpresa & ") "
+               "'" & Trim(XLT_CDPCR) & "', '" & Vetor1(tdbGrid1.Bookmark) & "', " & PCodEmpresa & ") "
         
                Conexao.Execute (XFT_SQL)
                
             End If
             
-            TDBGrid1.MoveNext
+            tdbGrid1.MoveNext
             
         Next
     
-        subLimpaVetor Vetor1, TDBGrid1
+        subLimpaVetor Vetor1, tdbGrid1
         
     End If
     
-    CmdImprimir.Enabled = False
+    cmdImprimir.Enabled = False
     Me.MousePointer = vbDefault
     PopulaGrid
     
     Exit Sub
-    
-   ' Me.MousePointer = vbDefault
     
 TrataErro:
     funTrataErros (ComMensagem)
@@ -540,7 +534,12 @@ TrataErro:
 End Sub
 
 Private Sub CmdImprimir_Click()
-    ImprimeRelatorio ("SELECT * FROM ConsFinRelCr_CC WHERE cere_cd_Pcr = '" & Trim(MskPcr.Text) & "' AND empr_cd_empresa = " & PCodEmpresa & " ORDER BY plco_cd_Estruturado")
+
+    ' Verifica se CboPcr.Text é nulo
+    If CboPcr.Text = "" Then Exit Sub
+    
+    ImprimeRelatorio ("SELECT * FROM ConsFinRelCr_CC WHERE cere_cd_Pcr = '" & Trim(XLT_CDPCR) & "' AND empr_cd_empresa = " & PCodEmpresa & " ORDER BY plco_cd_Estruturado")
+    
 End Sub
 
 Private Sub CmdSair_Click()
@@ -548,9 +547,14 @@ Private Sub CmdSair_Click()
 End Sub
 
 Private Sub Form_Load()
-On Error GoTo TrataErro
+
+    On Error GoTo TrataErro
+
     subConectarControleDadosNV DatPcr, "SELECT * FROM ConsGENCRcombo WHERE empr_cd_empresa = " & PCodEmpresa & " ORDER BY cere_cd_estruturado", Estatico
-Exit Sub
+
+    MskPcr.Mask = pPCRmascara
+    
+    Exit Sub
 
 TrataErro:
     funTrataErros ComMensagem
@@ -561,21 +565,28 @@ Private Sub MskPcr_GotFocus()
 End Sub
 
 Private Sub MskPcr_LostFocus()
-'    MskPcr.PromptInclude = False
+
+    MskPcr.PromptInclude = False
+    
     If MskPcr.Text <> "" Then
 '        If Len(MskPcr.Text) <> Len(pPCRmascara) And pPCRnivel = 1 Then
 '            MskPcr.Text = funFormataCCusto(MskPcr.Text)
 '        End If
-    
-'        MskPcr.Mask = pPCRmascara
-'        MskPcr.PromptInclude = True
+        MskPcr.Mask = pPCRmascara
+        MskPcr.PromptInclude = True
         CboPcr.BoundText = MskPcr.Text
+        
         If CboPcr.Text = "" Then
             MsgBox "Não existe item do Centro de Custo com este código.", vbCritical + vbOKOnly, "ATENÇÃO"
             If MskPcr.Visible = True Then MskPcr.SetFocus
         End If
+        
+    Else
+        CboPcr.Text = ""
     End If
+    
     MskPcr.PromptInclude = True
+    
 End Sub
 
 Private Sub CboPcr_Change()
@@ -584,7 +595,7 @@ End Sub
 
 Private Sub subHabilitaBotoes()
     cmdGravar.Enabled = True
-    CmdSair.Enabled = True
+    cmdSair.Enabled = True
 End Sub
 
 Private Sub ImprimeRelatorio(Comando As String)
