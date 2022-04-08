@@ -1,11 +1,11 @@
 VERSION 5.00
 Object = "{BDC217C8-ED16-11CD-956C-0000C04E4C0A}#1.1#0"; "TABCTL32.OCX"
-Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "COMDLG32.OCX"
+Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "comdlg32.ocx"
 Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "MSMASK32.OCX"
 Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "MSADODC.OCX"
 Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "MSDATLST.OCX"
 Object = "{DEF7CADD-83C0-11D0-A0F1-00A024703500}#7.0#0"; "todg7.ocx"
-Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "MSCOMCT2.OCX"
+Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "mscomct2.ocx"
 Begin VB.Form FrmProvisaoFolhaPagamento 
    Caption         =   "Provisão da Folha de Pagamento"
    ClientHeight    =   10200
@@ -83,45 +83,35 @@ Begin VB.Form FrmProvisaoFolhaPagamento
       _ExtentX        =   22463
       _ExtentY        =   14631
       _Version        =   393216
+      Tab             =   1
       TabHeight       =   520
       TabCaption(0)   =   "Doc. Pagto.:"
       TabPicture(0)   =   "FrmProvisaoFolhaPagamento.frx":0000
-      Tab(0).ControlEnabled=   -1  'True
-      Tab(0).Control(0)=   "lblData"
-      Tab(0).Control(0).Enabled=   0   'False
-      Tab(0).Control(1)=   "dtpProvisao"
-      Tab(0).Control(1).Enabled=   0   'False
-      Tab(0).Control(2)=   "frmProvisao"
-      Tab(0).Control(2).Enabled=   0   'False
-      Tab(0).Control(3)=   "frmINSS13"
-      Tab(0).Control(3).Enabled=   0   'False
-      Tab(0).Control(4)=   "Frame2"
-      Tab(0).Control(4).Enabled=   0   'False
-      Tab(0).Control(5)=   "Frame3"
-      Tab(0).Control(5).Enabled=   0   'False
-      Tab(0).Control(6)=   "Frame4"
-      Tab(0).Control(6).Enabled=   0   'False
-      Tab(0).Control(7)=   "Frame5"
-      Tab(0).Control(7).Enabled=   0   'False
-      Tab(0).Control(8)=   "Frame6"
-      Tab(0).Control(8).Enabled=   0   'False
-      Tab(0).Control(9)=   "fraNumeroProvisao"
-      Tab(0).Control(9).Enabled=   0   'False
-      Tab(0).Control(10)=   "Frame1"
-      Tab(0).Control(10).Enabled=   0   'False
-      Tab(0).Control(11)=   "Frame7"
-      Tab(0).Control(11).Enabled=   0   'False
-      Tab(0).Control(12)=   "Frame8"
-      Tab(0).Control(12).Enabled=   0   'False
-      Tab(0).Control(13)=   "fraRegime"
-      Tab(0).Control(13).Enabled=   0   'False
+      Tab(0).ControlEnabled=   0   'False
+      Tab(0).Control(0)=   "fraRegime"
+      Tab(0).Control(1)=   "Frame8"
+      Tab(0).Control(2)=   "Frame7"
+      Tab(0).Control(3)=   "Frame1"
+      Tab(0).Control(4)=   "fraNumeroProvisao"
+      Tab(0).Control(5)=   "Frame6"
+      Tab(0).Control(6)=   "Frame5"
+      Tab(0).Control(7)=   "Frame4"
+      Tab(0).Control(8)=   "Frame3"
+      Tab(0).Control(9)=   "Frame2"
+      Tab(0).Control(10)=   "frmINSS13"
+      Tab(0).Control(11)=   "frmProvisao"
+      Tab(0).Control(12)=   "dtpProvisao"
+      Tab(0).Control(13)=   "lblData"
       Tab(0).ControlCount=   14
       TabCaption(1)   =   "Base Salários"
       TabPicture(1)   =   "FrmProvisaoFolhaPagamento.frx":001C
-      Tab(1).ControlEnabled=   0   'False
+      Tab(1).ControlEnabled=   -1  'True
       Tab(1).Control(0)=   "adoBaseSalarios"
+      Tab(1).Control(0).Enabled=   0   'False
       Tab(1).Control(1)=   "tdbgDistribuicao"
+      Tab(1).Control(1).Enabled=   0   'False
       Tab(1).Control(2)=   "cmdExport"
+      Tab(1).Control(2).Enabled=   0   'False
       Tab(1).ControlCount=   3
       TabCaption(2)   =   "INSS sobre Faturamento"
       TabPicture(2)   =   "FrmProvisaoFolhaPagamento.frx":0038
@@ -133,7 +123,7 @@ Begin VB.Form FrmProvisaoFolhaPagamento
       Begin VB.Frame fraRegime 
          Caption         =   "Regime"
          Height          =   580
-         Left            =   240
+         Left            =   -74760
          TabIndex        =   91
          Top             =   360
          Width           =   3135
@@ -176,7 +166,7 @@ Begin VB.Form FrmProvisaoFolhaPagamento
             Strikethrough   =   0   'False
          EndProperty
          Height          =   735
-         Left            =   240
+         Left            =   -74760
          TabIndex        =   82
          Top             =   7440
          Width           =   12135
@@ -339,7 +329,7 @@ Begin VB.Form FrmProvisaoFolhaPagamento
       End
       Begin VB.CommandButton cmdExport 
          Height          =   330
-         Left            =   -74880
+         Left            =   120
          Picture         =   "FrmProvisaoFolhaPagamento.frx":0260
          Style           =   1  'Graphical
          TabIndex        =   81
@@ -358,7 +348,7 @@ Begin VB.Form FrmProvisaoFolhaPagamento
             Strikethrough   =   0   'False
          EndProperty
          Height          =   735
-         Left            =   240
+         Left            =   -74760
          TabIndex        =   77
          Top             =   6000
          Width           =   12135
@@ -531,7 +521,7 @@ Begin VB.Form FrmProvisaoFolhaPagamento
             Strikethrough   =   0   'False
          EndProperty
          Height          =   735
-         Left            =   240
+         Left            =   -74760
          TabIndex        =   74
          Top             =   3120
          Width           =   12135
@@ -695,7 +685,7 @@ Begin VB.Form FrmProvisaoFolhaPagamento
       Begin VB.Frame fraNumeroProvisao 
          Caption         =   "Número da Provisão"
          Height          =   520
-         Left            =   9600
+         Left            =   -65400
          TabIndex        =   72
          Top             =   420
          Width           =   2655
@@ -729,7 +719,7 @@ Begin VB.Form FrmProvisaoFolhaPagamento
             Strikethrough   =   0   'False
          EndProperty
          Height          =   735
-         Left            =   240
+         Left            =   -74760
          TabIndex        =   67
          Top             =   6720
          Width           =   12135
@@ -902,7 +892,7 @@ Begin VB.Form FrmProvisaoFolhaPagamento
             Strikethrough   =   0   'False
          EndProperty
          Height          =   735
-         Left            =   240
+         Left            =   -74760
          TabIndex        =   64
          Top             =   5280
          Width           =   12135
@@ -1075,7 +1065,7 @@ Begin VB.Form FrmProvisaoFolhaPagamento
             Strikethrough   =   0   'False
          EndProperty
          Height          =   735
-         Left            =   240
+         Left            =   -74760
          TabIndex        =   61
          Top             =   4560
          Width           =   12135
@@ -1248,7 +1238,7 @@ Begin VB.Form FrmProvisaoFolhaPagamento
             Strikethrough   =   0   'False
          EndProperty
          Height          =   735
-         Left            =   240
+         Left            =   -74760
          TabIndex        =   58
          Top             =   3840
          Width           =   12135
@@ -1421,7 +1411,7 @@ Begin VB.Form FrmProvisaoFolhaPagamento
             Strikethrough   =   0   'False
          EndProperty
          Height          =   735
-         Left            =   240
+         Left            =   -74760
          TabIndex        =   55
          Top             =   2400
          Width           =   12135
@@ -1594,7 +1584,7 @@ Begin VB.Form FrmProvisaoFolhaPagamento
             Strikethrough   =   0   'False
          EndProperty
          Height          =   735
-         Left            =   240
+         Left            =   -74760
          TabIndex        =   52
          Top             =   1680
          Width           =   12135
@@ -1767,7 +1757,7 @@ Begin VB.Form FrmProvisaoFolhaPagamento
             Strikethrough   =   0   'False
          EndProperty
          Height          =   735
-         Left            =   240
+         Left            =   -74760
          TabIndex        =   49
          Top             =   960
          Width           =   12135
@@ -1930,7 +1920,7 @@ Begin VB.Form FrmProvisaoFolhaPagamento
       End
       Begin MSComCtl2.DTPicker dtpProvisao 
          Height          =   315
-         Left            =   5640
+         Left            =   -69360
          TabIndex        =   0
          Top             =   540
          Width           =   1035
@@ -1938,12 +1928,12 @@ Begin VB.Form FrmProvisaoFolhaPagamento
          _ExtentY        =   556
          _Version        =   393216
          CustomFormat    =   "MM/yyyy"
-         Format          =   84738051
+         Format          =   88342531
          CurrentDate     =   37460
       End
       Begin TrueOleDBGrid70.TDBGrid tdbgDistribuicao 
          Height          =   7095
-         Left            =   -74880
+         Left            =   120
          TabIndex        =   48
          Top             =   420
          Width           =   12495
@@ -3034,7 +3024,7 @@ Begin VB.Form FrmProvisaoFolhaPagamento
       End
       Begin MSAdodcLib.Adodc adoBaseSalarios 
          Height          =   375
-         Left            =   -74400
+         Left            =   600
          Top             =   7620
          Visible         =   0   'False
          Width           =   3495
@@ -3091,7 +3081,7 @@ Begin VB.Form FrmProvisaoFolhaPagamento
             Strikethrough   =   0   'False
          EndProperty
          Height          =   225
-         Left            =   3600
+         Left            =   -71400
          TabIndex        =   46
          Top             =   600
          Width           =   2010

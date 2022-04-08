@@ -105,9 +105,15 @@ FuncoesGenericas = 162, 19, 1383, 769, C
 FrmNotasFiscais = 550, 0, 1100, 624, C, 627, 141, 1385, 686, C
 FrmRelBancario = 2, 180, 1038, 630, C, 264, 264, 1022, 834, C
 frmPagamentosFolha = 75, 75, 1771, 880, C, 22, 22, 890, 696, C
+<<<<<<< HEAD
 FrmTransfCusto = 0, 0, 550, 624, C, 83, 50, 841, 620, C
 FrmRelPagtoRealizar = 166, -1, 1544, 749, C, 476, 88, 1234, 681, C
 MdiPrincipal = -3, 19, 1373, 769, C, 77, 22, 835, 592, C
+=======
+FrmTransfCusto = 176, 176, 984, 558, C, 176, 176, 934, 746, C
+FrmRelPagtoRealizar = 166, 0, 1542, 749, Z, 476, 88, 1234, 681, C
+MdiPrincipal = -3, 19, 1373, 769, I, 77, 22, 835, 592, I
+>>>>>>> SM20220328-QD
 FrmPlanoContas = -209, 67, 1570, 875, C, 180, 45, 952, 752, C
 FrmAssociaCRxCC = 3, 317, 1095, 633, C, 22, 22, 635, 638, C
 FrmImportaRubi = 150, 150, 1045, 581, C, 154, 154, 767, 770, C
