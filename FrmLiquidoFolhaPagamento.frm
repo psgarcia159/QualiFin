@@ -107,7 +107,7 @@ Begin VB.Form FrmLiquidoFolhaPagamento
          _ExtentY        =   556
          _Version        =   393216
          CustomFormat    =   "MM/yyyy"
-         Format          =   52297731
+         Format          =   94502915
          CurrentDate     =   37460
       End
       Begin VB.Label Label1 
@@ -137,26 +137,24 @@ Begin VB.Form FrmLiquidoFolhaPagamento
       _ExtentX        =   17171
       _ExtentY        =   14896
       _Version        =   393216
-      Tab             =   1
       TabHeight       =   520
       TabCaption(0)   =   "Líquido Total"
       TabPicture(0)   =   "FrmLiquidoFolhaPagamento.frx":0000
-      Tab(0).ControlEnabled=   0   'False
+      Tab(0).ControlEnabled=   -1  'True
       Tab(0).Control(0)=   "tdbgDistribuicaoTarifas"
+      Tab(0).Control(0).Enabled=   0   'False
       Tab(0).ControlCount=   1
       TabCaption(1)   =   "Funcionários"
       TabPicture(1)   =   "FrmLiquidoFolhaPagamento.frx":001C
-      Tab(1).ControlEnabled=   -1  'True
+      Tab(1).ControlEnabled=   0   'False
       Tab(1).Control(0)=   "TDBFuncionarios"
-      Tab(1).Control(0).Enabled=   0   'False
       Tab(1).Control(1)=   "Frame3"
-      Tab(1).Control(1).Enabled=   0   'False
       Tab(1).ControlCount=   2
       TabCaption(2)   =   "Sócios"
       TabPicture(2)   =   "FrmLiquidoFolhaPagamento.frx":0038
       Tab(2).ControlEnabled=   0   'False
-      Tab(2).Control(0)=   "TDBSocios"
-      Tab(2).Control(1)=   "Frame4"
+      Tab(2).Control(0)=   "Frame4"
+      Tab(2).Control(1)=   "TDBSocios"
       Tab(2).ControlCount=   2
       Begin VB.Frame Frame4 
          Height          =   2535
@@ -354,7 +352,7 @@ Begin VB.Form FrmLiquidoFolhaPagamento
             _ExtentY        =   556
             _Version        =   393216
             DateIsNull      =   -1  'True
-            Format          =   52297729
+            Format          =   94502913
             CurrentDate     =   37460
          End
          Begin MSMask.MaskEdBox MskContaContabilCustoSocio 
@@ -430,7 +428,7 @@ Begin VB.Form FrmLiquidoFolhaPagamento
             _ExtentY        =   556
             _Version        =   393216
             DateIsNull      =   -1  'True
-            Format          =   52297729
+            Format          =   94502913
             CurrentDate     =   37460
          End
          Begin MSMask.MaskEdBox MskContaContabilDespesaSocio 
@@ -700,7 +698,7 @@ Begin VB.Form FrmLiquidoFolhaPagamento
       End
       Begin VB.Frame Frame3 
          Height          =   2535
-         Left            =   120
+         Left            =   -74880
          TabIndex        =   13
          Top             =   5760
          Width           =   9495
@@ -894,7 +892,7 @@ Begin VB.Form FrmLiquidoFolhaPagamento
             _ExtentY        =   556
             _Version        =   393216
             DateIsNull      =   -1  'True
-            Format          =   52297729
+            Format          =   94502913
             CurrentDate     =   37460
          End
          Begin MSMask.MaskEdBox MskContaContabilCusto 
@@ -970,7 +968,7 @@ Begin VB.Form FrmLiquidoFolhaPagamento
             _ExtentY        =   556
             _Version        =   393216
             DateIsNull      =   -1  'True
-            Format          =   52297729
+            Format          =   94502913
             CurrentDate     =   37460
          End
          Begin MSMask.MaskEdBox MskContaContabilDespesa 
@@ -1254,7 +1252,7 @@ Begin VB.Form FrmLiquidoFolhaPagamento
             _ExtentY        =   556
             _Version        =   393216
             CustomFormat    =   "MM/yyyy"
-            Format          =   52297731
+            Format          =   94502915
             CurrentDate     =   37460
          End
          Begin VB.Label lblData 
@@ -1278,7 +1276,7 @@ Begin VB.Form FrmLiquidoFolhaPagamento
       Begin TrueOleDBGrid70.TDBGrid tdbgDistribuicaoTarifas 
          Bindings        =   "FrmLiquidoFolhaPagamento.frx":2C8C
          Height          =   7815
-         Left            =   -74880
+         Left            =   120
          TabIndex        =   8
          Top             =   480
          Width           =   9495
@@ -1720,7 +1718,7 @@ Begin VB.Form FrmLiquidoFolhaPagamento
       End
       Begin TrueDBGrid70.TDBGrid TDBFuncionarios 
          Height          =   5265
-         Left            =   120
+         Left            =   -74880
          TabIndex        =   29
          Top             =   480
          Width           =   9465
@@ -2279,7 +2277,7 @@ End Function
 Private Sub CboContaCorrente_Click(Area As Integer)
     If cboContaCorrente.Text <> "" Then
         adoContaCorrente.Recordset.Bookmark = cboContaCorrente.SelectedItem
-        TxtContaCorrente.Text = cboContaCorrente.BoundText
+        txtContaCorrente.Text = cboContaCorrente.BoundText
     End If
 End Sub
 
@@ -2625,7 +2623,7 @@ End Sub
 Private Sub CmdLimparContaCorrente_Click()
     cboContaCorrente.BoundText = 0
     cboContaCorrente.Text = ""
-    TxtContaCorrente.Text = ""
+    txtContaCorrente.Text = ""
 End Sub
 
 Private Sub CmdLimparContaCorrenteSocio_Click()
@@ -2647,7 +2645,7 @@ Private Sub CmdLimparCContabilDespesaSocio_Click()
 End Sub
 
 Private Sub CmdLimparHistorico_Click()
-    TxtHistorico.Text = ""
+    txtHistorico.Text = ""
 End Sub
 
 Private Sub CmdLimparHistoricoSocio_Click()
@@ -2695,7 +2693,7 @@ Private Sub Form_Load()
     txtTipoDocSocio_LostFocus
     
     'Historico
-    TxtHistorico.Text = "PG FOLHA MÊS " & Format$(dtpCompetencia.Value, "MM/YYYY")
+    txtHistorico.Text = "PG FOLHA MÊS " & Format$(dtpCompetencia.Value, "MM/YYYY")
     
     'HistoricoSocio
     txtHistoricoSocio.Text = "PG PRO-LABORE MÊS " & Format$(dtpCompetencia.Value, "MM/YYYY")
@@ -2751,9 +2749,9 @@ Private Sub Form_Load()
     
     If Not (CocoFun.EOF And CocoFun.BOF) Then
         If Not IsNull(CocoFun!coco_cd_codigo_Fun) Then
-            TxtContaCorrente.Text = CocoFun!coco_cd_codigo_Fun
+            txtContaCorrente.Text = CocoFun!coco_cd_codigo_Fun
         Else
-            TxtContaCorrente.Text = ""
+            txtContaCorrente.Text = ""
         End If
             txtContaCorrente_LostFocus
     End If
@@ -2878,16 +2876,16 @@ Private Sub MskContaContabilDespesaSocio_LostFocus()
 End Sub
 
 Private Sub txtContaCorrente_GotFocus()
-    Call subSelecionaTXT(TxtContaCorrente)
+    Call subSelecionaTXT(txtContaCorrente)
 End Sub
 
 Private Sub txtContaCorrente_LostFocus()
-    If TxtContaCorrente.Text <> "" Then
-        cboContaCorrente.BoundText = TxtContaCorrente.Text
+    If txtContaCorrente.Text <> "" Then
+        cboContaCorrente.BoundText = txtContaCorrente.Text
         adoContaCorrente.Recordset.Bookmark = cboContaCorrente.SelectedItem
         If cboContaCorrente.Text = "" Then
             MsgBox "Não existe banco cadastrado com este código.", vbCritical + vbOKOnly, "ATENÇÃO"
-            TxtContaCorrente.SetFocus
+            txtContaCorrente.SetFocus
         End If
     End If
 End Sub
