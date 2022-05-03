@@ -58,24 +58,24 @@ Begin VB.Form FrmGlosaDevolucao
       TabCaption(1)   =   "Composição de Duplicata"
       TabPicture(1)   =   "FrmGlosaDevolucao.frx":001C
       Tab(1).ControlEnabled=   0   'False
-      Tab(1).Control(0)=   "CmdExcluiduplicata"
-      Tab(1).Control(1)=   "TDBGrid2"
-      Tab(1).Control(2)=   "PnlDados1"
-      Tab(1).Control(3)=   "PnlDados1_1"
-      Tab(1).Control(4)=   "LblValorTotal"
-      Tab(1).Control(5)=   "Label14"
+      Tab(1).Control(0)=   "Label14"
+      Tab(1).Control(1)=   "LblValorTotal"
+      Tab(1).Control(2)=   "PnlDados1_1"
+      Tab(1).Control(3)=   "PnlDados1"
+      Tab(1).Control(4)=   "TDBGrid2"
+      Tab(1).Control(5)=   "CmdExcluiduplicata"
       Tab(1).ControlCount=   6
       TabCaption(2)   =   "Distribuição"
       TabPicture(2)   =   "FrmGlosaDevolucao.frx":0038
       Tab(2).ControlEnabled=   0   'False
-      Tab(2).Control(0)=   "CmdRemoverDistribuicao"
-      Tab(2).Control(1)=   "TDBGrid3"
-      Tab(2).Control(2)=   "PnlDados3"
-      Tab(2).Control(3)=   "PnlDados3_3"
-      Tab(2).Control(4)=   "LblValorNota"
-      Tab(2).Control(5)=   "Label13"
-      Tab(2).Control(6)=   "LblValorTotalDistrib"
-      Tab(2).Control(7)=   "Label11"
+      Tab(2).Control(0)=   "Label11"
+      Tab(2).Control(1)=   "LblValorTotalDistrib"
+      Tab(2).Control(2)=   "Label13"
+      Tab(2).Control(3)=   "LblValorNota"
+      Tab(2).Control(4)=   "PnlDados3_3"
+      Tab(2).Control(5)=   "PnlDados3"
+      Tab(2).Control(6)=   "TDBGrid3"
+      Tab(2).Control(7)=   "CmdRemoverDistribuicao"
       Tab(2).ControlCount=   8
       Begin VB.CommandButton CmdRemoverDistribuicao 
          Caption         =   "Excl&uir"
@@ -221,7 +221,7 @@ Begin VB.Form FrmGlosaDevolucao
             _ExtentY        =   556
             _Version        =   393216
             DateIsNull      =   -1  'True
-            Format          =   84082689
+            Format          =   82116609
             CurrentDate     =   37460
          End
          Begin MSComCtl2.DTPicker DtpEmissaoGlosaDev 
@@ -235,7 +235,7 @@ Begin VB.Form FrmGlosaDevolucao
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   84082689
+            Format          =   82116609
             CurrentDate     =   37460
          End
          Begin VB.Label LblHistGlosaDev 
@@ -294,7 +294,7 @@ Begin VB.Form FrmGlosaDevolucao
          End
          Begin VB.Label LblCompGlosaDev 
             Alignment       =   1  'Right Justify
-            Caption         =   "Competência:"
+            Caption         =   "Entrada:"
             BeginProperty Font 
                Name            =   "MS Sans Serif"
                Size            =   8.25
@@ -581,7 +581,7 @@ Begin VB.Form FrmGlosaDevolucao
             _Version        =   393216
             Enabled         =   0   'False
             DateIsNull      =   -1  'True
-            Format          =   84082689
+            Format          =   82116609
             CurrentDate     =   37460
          End
          Begin MSComCtl2.DTPicker DtpEmissao 
@@ -596,7 +596,7 @@ Begin VB.Form FrmGlosaDevolucao
             Enabled         =   0   'False
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   84082689
+            Format          =   82116609
             CurrentDate     =   37460
          End
          Begin VB.Label LblNomeFantasia 
@@ -709,7 +709,7 @@ Begin VB.Form FrmGlosaDevolucao
          End
          Begin VB.Label LblEntrada 
             Alignment       =   1  'Right Justify
-            Caption         =   "Competência:"
+            Caption         =   "Entrada:"
             BeginProperty Font 
                Name            =   "MS Sans Serif"
                Size            =   8.25
@@ -775,9 +775,9 @@ Begin VB.Form FrmGlosaDevolucao
          TabCaption(1)   =   "Pagamento"
          TabPicture(1)   =   "FrmGlosaDevolucao.frx":0640
          Tab(1).ControlEnabled=   0   'False
-         Tab(1).Control(0)=   "LblBcForn"
+         Tab(1).Control(0)=   "PanPagto1"
          Tab(1).Control(1)=   "CboBancoForn1"
-         Tab(1).Control(2)=   "PanPagto1"
+         Tab(1).Control(2)=   "LblBcForn"
          Tab(1).ControlCount=   3
          Begin Threed.SSPanel PanPagto1 
             Height          =   1080
@@ -846,7 +846,7 @@ Begin VB.Form FrmGlosaDevolucao
                _Version        =   393216
                CheckBox        =   -1  'True
                DateIsNull      =   -1  'True
-               Format          =   84082689
+               Format          =   82116609
                CurrentDate     =   37460
             End
             Begin MSComCtl2.DTPicker DtpPagtoParcelaUnica 
@@ -860,7 +860,7 @@ Begin VB.Form FrmGlosaDevolucao
                _Version        =   393216
                CheckBox        =   -1  'True
                DateIsNull      =   -1  'True
-               Format          =   84082689
+               Format          =   82116609
                CurrentDate     =   37460
             End
             Begin VB.Label LblTipoPagto 
@@ -1202,7 +1202,7 @@ Begin VB.Form FrmGlosaDevolucao
          Splits(0)._ColumnProps(2)=   "Column(0).DividerColor=0"
          Splits(0)._ColumnProps(3)=   "Column(0)._WidthInPix=979"
          Splits(0)._ColumnProps(4)=   "Column(0)._EditAlways=0"
-         Splits(0)._ColumnProps(5)=   "Column(0)._ColStyle=74256"
+         Splits(0)._ColumnProps(5)=   "Column(0)._ColStyle=1057296"
          Splits(0)._ColumnProps(6)=   "Column(0).WrapText=1"
          Splits(0)._ColumnProps(7)=   "Column(0).AllowFocus=0"
          Splits(0)._ColumnProps(8)=   "Column(0).Order=1"
@@ -1210,7 +1210,7 @@ Begin VB.Form FrmGlosaDevolucao
          Splits(0)._ColumnProps(10)=   "Column(1).DividerColor=0"
          Splits(0)._ColumnProps(11)=   "Column(1)._WidthInPix=1614"
          Splits(0)._ColumnProps(12)=   "Column(1)._EditAlways=0"
-         Splits(0)._ColumnProps(13)=   "Column(1)._ColStyle=74257"
+         Splits(0)._ColumnProps(13)=   "Column(1)._ColStyle=1057297"
          Splits(0)._ColumnProps(14)=   "Column(1).WrapText=1"
          Splits(0)._ColumnProps(15)=   "Column(1).AllowFocus=0"
          Splits(0)._ColumnProps(16)=   "Column(1).Order=2"
@@ -1218,7 +1218,7 @@ Begin VB.Form FrmGlosaDevolucao
          Splits(0)._ColumnProps(18)=   "Column(2).DividerColor=0"
          Splits(0)._ColumnProps(19)=   "Column(2)._WidthInPix=2196"
          Splits(0)._ColumnProps(20)=   "Column(2)._EditAlways=0"
-         Splits(0)._ColumnProps(21)=   "Column(2)._ColStyle=66322"
+         Splits(0)._ColumnProps(21)=   "Column(2)._ColStyle=1049362"
          Splits(0)._ColumnProps(22)=   "Column(2).WrapText=1"
          Splits(0)._ColumnProps(23)=   "Column(2).Order=3"
          Splits(0)._ColumnProps(24)=   "Column(2)._MinWidth=1953261894"
@@ -1226,7 +1226,7 @@ Begin VB.Form FrmGlosaDevolucao
          Splits(0)._ColumnProps(26)=   "Column(3).DividerColor=0"
          Splits(0)._ColumnProps(27)=   "Column(3)._WidthInPix=1984"
          Splits(0)._ColumnProps(28)=   "Column(3)._EditAlways=0"
-         Splits(0)._ColumnProps(29)=   "Column(3)._ColStyle=66322"
+         Splits(0)._ColumnProps(29)=   "Column(3)._ColStyle=1049362"
          Splits(0)._ColumnProps(30)=   "Column(3).Visible=0"
          Splits(0)._ColumnProps(31)=   "Column(3).WrapText=1"
          Splits(0)._ColumnProps(32)=   "Column(3).AllowFocus=0"
@@ -1235,7 +1235,7 @@ Begin VB.Form FrmGlosaDevolucao
          Splits(0)._ColumnProps(35)=   "Column(4).DividerColor=0"
          Splits(0)._ColumnProps(36)=   "Column(4)._WidthInPix=2064"
          Splits(0)._ColumnProps(37)=   "Column(4)._EditAlways=0"
-         Splits(0)._ColumnProps(38)=   "Column(4)._ColStyle=74256"
+         Splits(0)._ColumnProps(38)=   "Column(4)._ColStyle=1057296"
          Splits(0)._ColumnProps(39)=   "Column(4).WrapText=1"
          Splits(0)._ColumnProps(40)=   "Column(4).AllowFocus=0"
          Splits(0)._ColumnProps(41)=   "Column(4).Order=5"
@@ -1243,7 +1243,7 @@ Begin VB.Form FrmGlosaDevolucao
          Splits(0)._ColumnProps(43)=   "Column(5).DividerColor=0"
          Splits(0)._ColumnProps(44)=   "Column(5)._WidthInPix=2646"
          Splits(0)._ColumnProps(45)=   "Column(5)._EditAlways=0"
-         Splits(0)._ColumnProps(46)=   "Column(5)._ColStyle=65808"
+         Splits(0)._ColumnProps(46)=   "Column(5)._ColStyle=1048848"
          Splits(0)._ColumnProps(47)=   "Column(5).Visible=0"
          Splits(0)._ColumnProps(48)=   "Column(5).WrapText=1"
          Splits(0)._ColumnProps(49)=   "Column(5).Order=6"
@@ -1251,7 +1251,7 @@ Begin VB.Form FrmGlosaDevolucao
          Splits(0)._ColumnProps(51)=   "Column(6).DividerColor=0"
          Splits(0)._ColumnProps(52)=   "Column(6)._WidthInPix=1905"
          Splits(0)._ColumnProps(53)=   "Column(6)._EditAlways=0"
-         Splits(0)._ColumnProps(54)=   "Column(6)._ColStyle=74256"
+         Splits(0)._ColumnProps(54)=   "Column(6)._ColStyle=1057296"
          Splits(0)._ColumnProps(55)=   "Column(6).WrapText=1"
          Splits(0)._ColumnProps(56)=   "Column(6).AllowFocus=0"
          Splits(0)._ColumnProps(57)=   "Column(6).Order=7"
@@ -1259,7 +1259,7 @@ Begin VB.Form FrmGlosaDevolucao
          Splits(0)._ColumnProps(59)=   "Column(7).DividerColor=0"
          Splits(0)._ColumnProps(60)=   "Column(7)._WidthInPix=1640"
          Splits(0)._ColumnProps(61)=   "Column(7)._EditAlways=0"
-         Splits(0)._ColumnProps(62)=   "Column(7)._ColStyle=74256"
+         Splits(0)._ColumnProps(62)=   "Column(7)._ColStyle=1057296"
          Splits(0)._ColumnProps(63)=   "Column(7).WrapText=1"
          Splits(0)._ColumnProps(64)=   "Column(7).AllowFocus=0"
          Splits(0)._ColumnProps(65)=   "Column(7).Order=8"
@@ -1267,14 +1267,14 @@ Begin VB.Form FrmGlosaDevolucao
          Splits(0)._ColumnProps(67)=   "Column(8).DividerColor=0"
          Splits(0)._ColumnProps(68)=   "Column(8)._WidthInPix=1455"
          Splits(0)._ColumnProps(69)=   "Column(8)._EditAlways=0"
-         Splits(0)._ColumnProps(70)=   "Column(8)._ColStyle=66065"
+         Splits(0)._ColumnProps(70)=   "Column(8)._ColStyle=1049105"
          Splits(0)._ColumnProps(71)=   "Column(8).WrapText=1"
          Splits(0)._ColumnProps(72)=   "Column(8).Order=9"
          Splits(0)._ColumnProps(73)=   "Column(9).Width=2725"
          Splits(0)._ColumnProps(74)=   "Column(9).DividerColor=0"
          Splits(0)._ColumnProps(75)=   "Column(9)._WidthInPix=2646"
          Splits(0)._ColumnProps(76)=   "Column(9)._EditAlways=0"
-         Splits(0)._ColumnProps(77)=   "Column(9)._ColStyle=65808"
+         Splits(0)._ColumnProps(77)=   "Column(9)._ColStyle=1048848"
          Splits(0)._ColumnProps(78)=   "Column(9).Visible=0"
          Splits(0)._ColumnProps(79)=   "Column(9).WrapText=1"
          Splits(0)._ColumnProps(80)=   "Column(9).Order=10"
@@ -1282,7 +1282,7 @@ Begin VB.Form FrmGlosaDevolucao
          Splits(0)._ColumnProps(82)=   "Column(10).DividerColor=0"
          Splits(0)._ColumnProps(83)=   "Column(10)._WidthInPix=3784"
          Splits(0)._ColumnProps(84)=   "Column(10)._EditAlways=0"
-         Splits(0)._ColumnProps(85)=   "Column(10)._ColStyle=74256"
+         Splits(0)._ColumnProps(85)=   "Column(10)._ColStyle=1057296"
          Splits(0)._ColumnProps(86)=   "Column(10).WrapText=1"
          Splits(0)._ColumnProps(87)=   "Column(10).AllowFocus=0"
          Splits(0)._ColumnProps(88)=   "Column(10).Order=11"
@@ -1290,7 +1290,7 @@ Begin VB.Form FrmGlosaDevolucao
          Splits(0)._ColumnProps(90)=   "Column(11).DividerColor=0"
          Splits(0)._ColumnProps(91)=   "Column(11)._WidthInPix=1191"
          Splits(0)._ColumnProps(92)=   "Column(11)._EditAlways=0"
-         Splits(0)._ColumnProps(93)=   "Column(11)._ColStyle=65808"
+         Splits(0)._ColumnProps(93)=   "Column(11)._ColStyle=1048848"
          Splits(0)._ColumnProps(94)=   "Column(11).Visible=0"
          Splits(0)._ColumnProps(95)=   "Column(11).WrapText=1"
          Splits(0)._ColumnProps(96)=   "Column(11).Order=12"
@@ -1298,7 +1298,7 @@ Begin VB.Form FrmGlosaDevolucao
          Splits(0)._ColumnProps(98)=   "Column(12).DividerColor=0"
          Splits(0)._ColumnProps(99)=   "Column(12)._WidthInPix=3836"
          Splits(0)._ColumnProps(100)=   "Column(12)._EditAlways=0"
-         Splits(0)._ColumnProps(101)=   "Column(12)._ColStyle=74256"
+         Splits(0)._ColumnProps(101)=   "Column(12)._ColStyle=1057296"
          Splits(0)._ColumnProps(102)=   "Column(12).WrapText=1"
          Splits(0)._ColumnProps(103)=   "Column(12).AllowFocus=0"
          Splits(0)._ColumnProps(104)=   "Column(12).Order=13"
@@ -1306,7 +1306,7 @@ Begin VB.Form FrmGlosaDevolucao
          Splits(0)._ColumnProps(106)=   "Column(13).DividerColor=0"
          Splits(0)._ColumnProps(107)=   "Column(13)._WidthInPix=2646"
          Splits(0)._ColumnProps(108)=   "Column(13)._EditAlways=0"
-         Splits(0)._ColumnProps(109)=   "Column(13)._ColStyle=65808"
+         Splits(0)._ColumnProps(109)=   "Column(13)._ColStyle=1048848"
          Splits(0)._ColumnProps(110)=   "Column(13).Visible=0"
          Splits(0)._ColumnProps(111)=   "Column(13).WrapText=1"
          Splits(0)._ColumnProps(112)=   "Column(13).Order=14"
@@ -1552,7 +1552,7 @@ Begin VB.Form FrmGlosaDevolucao
          Splits(0)._ColumnProps(2)=   "Column(0).DividerColor=0"
          Splits(0)._ColumnProps(3)=   "Column(0)._WidthInPix=2646"
          Splits(0)._ColumnProps(4)=   "Column(0)._EditAlways=0"
-         Splits(0)._ColumnProps(5)=   "Column(0)._ColStyle=65808"
+         Splits(0)._ColumnProps(5)=   "Column(0)._ColStyle=1048848"
          Splits(0)._ColumnProps(6)=   "Column(0).Visible=0"
          Splits(0)._ColumnProps(7)=   "Column(0).WrapText=1"
          Splits(0)._ColumnProps(8)=   "Column(0).Order=1"
@@ -1560,7 +1560,7 @@ Begin VB.Form FrmGlosaDevolucao
          Splits(0)._ColumnProps(10)=   "Column(1).DividerColor=0"
          Splits(0)._ColumnProps(11)=   "Column(1)._WidthInPix=3228"
          Splits(0)._ColumnProps(12)=   "Column(1)._EditAlways=0"
-         Splits(0)._ColumnProps(13)=   "Column(1)._ColStyle=66064"
+         Splits(0)._ColumnProps(13)=   "Column(1)._ColStyle=1049104"
          Splits(0)._ColumnProps(14)=   "Column(1).WrapText=1"
          Splits(0)._ColumnProps(15)=   "Column(1).AllowFocus=0"
          Splits(0)._ColumnProps(16)=   "Column(1).Order=2"
@@ -1569,7 +1569,7 @@ Begin VB.Form FrmGlosaDevolucao
          Splits(0)._ColumnProps(19)=   "Column(2).DividerColor=0"
          Splits(0)._ColumnProps(20)=   "Column(2)._WidthInPix=2646"
          Splits(0)._ColumnProps(21)=   "Column(2)._EditAlways=0"
-         Splits(0)._ColumnProps(22)=   "Column(2)._ColStyle=65808"
+         Splits(0)._ColumnProps(22)=   "Column(2)._ColStyle=1048848"
          Splits(0)._ColumnProps(23)=   "Column(2).Visible=0"
          Splits(0)._ColumnProps(24)=   "Column(2).WrapText=1"
          Splits(0)._ColumnProps(25)=   "Column(2).Order=3"
@@ -1578,7 +1578,7 @@ Begin VB.Form FrmGlosaDevolucao
          Splits(0)._ColumnProps(28)=   "Column(3).DividerColor=0"
          Splits(0)._ColumnProps(29)=   "Column(3)._WidthInPix=3254"
          Splits(0)._ColumnProps(30)=   "Column(3)._EditAlways=0"
-         Splits(0)._ColumnProps(31)=   "Column(3)._ColStyle=66064"
+         Splits(0)._ColumnProps(31)=   "Column(3)._ColStyle=1049104"
          Splits(0)._ColumnProps(32)=   "Column(3).WrapText=1"
          Splits(0)._ColumnProps(33)=   "Column(3).AllowFocus=0"
          Splits(0)._ColumnProps(34)=   "Column(3).Order=4"
@@ -1587,7 +1587,7 @@ Begin VB.Form FrmGlosaDevolucao
          Splits(0)._ColumnProps(37)=   "Column(4).DividerColor=0"
          Splits(0)._ColumnProps(38)=   "Column(4)._WidthInPix=2963"
          Splits(0)._ColumnProps(39)=   "Column(4)._EditAlways=0"
-         Splits(0)._ColumnProps(40)=   "Column(4)._ColStyle=66322"
+         Splits(0)._ColumnProps(40)=   "Column(4)._ColStyle=1049362"
          Splits(0)._ColumnProps(41)=   "Column(4).WrapText=1"
          Splits(0)._ColumnProps(42)=   "Column(4).Order=5"
          Splits(0)._ColumnProps(43)=   "Column(4)._MinWidth=86573588"
@@ -1595,7 +1595,7 @@ Begin VB.Form FrmGlosaDevolucao
          Splits(0)._ColumnProps(45)=   "Column(5).DividerColor=0"
          Splits(0)._ColumnProps(46)=   "Column(5)._WidthInPix=2328"
          Splits(0)._ColumnProps(47)=   "Column(5)._EditAlways=0"
-         Splits(0)._ColumnProps(48)=   "Column(5)._ColStyle=66066"
+         Splits(0)._ColumnProps(48)=   "Column(5)._ColStyle=1049106"
          Splits(0)._ColumnProps(49)=   "Column(5).WrapText=1"
          Splits(0)._ColumnProps(50)=   "Column(5).AllowFocus=0"
          Splits(0)._ColumnProps(51)=   "Column(5).Order=6"
@@ -2520,7 +2520,7 @@ Private Sub CmdDesistir_Click()
           TelaNotasFiscais.CmdOrdem.Enabled = True
           TelaNotasFiscais.CmdDuplicata.Enabled = True
           TelaNotasFiscais.CmdRecibo.Enabled = True
-          TelaNotasFiscais.CmdSair.Enabled = True
+          TelaNotasFiscais.cmdSair.Enabled = True
         End If
     ElseIf XFormulario = "TelaDuplicatas" Then
         TelaDuplicatas.Adodc1.Recordset.CancelUpdate
@@ -3108,7 +3108,7 @@ End Sub
 
 Private Sub DtpCompGlosaDev_LostFocus()
     If DtpCompGlosaDev.Value < DtpEntrada.Value Then
-        MsgBox "A competência da Glosa é menor que a competência da Nota de origem!", vbCritical, "ATENÇÃO"
+        MsgBox "A data de entrada da Glosa é menor que a data de entrada da Nota de origem!", vbCritical, "ATENÇÃO"
         DtpCompGlosaDev.SetFocus
         Exit Sub
     End If

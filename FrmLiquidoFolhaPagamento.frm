@@ -6,7 +6,7 @@ Object = "{0BA686C6-F7D3-101A-993E-0000C0EF6F5E}#1.0#0"; "THREED32.OCX"
 Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "MSADODC.OCX"
 Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "MSDATLST.OCX"
 Object = "{DEF7CADD-83C0-11D0-A0F1-00A024703500}#7.0#0"; "todg7.ocx"
-Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "MSCOMCT2.OCX"
+Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "mscomct2.ocx"
 Begin VB.Form FrmLiquidoFolhaPagamento 
    Caption         =   "Líquido da Folha"
    ClientHeight    =   9495
@@ -107,7 +107,7 @@ Begin VB.Form FrmLiquidoFolhaPagamento
          _ExtentY        =   556
          _Version        =   393216
          CustomFormat    =   "MM/yyyy"
-         Format          =   3997699
+         Format          =   94502915
          CurrentDate     =   37460
       End
       Begin VB.Label Label1 
@@ -147,8 +147,8 @@ Begin VB.Form FrmLiquidoFolhaPagamento
       TabCaption(1)   =   "Funcionários"
       TabPicture(1)   =   "FrmLiquidoFolhaPagamento.frx":001C
       Tab(1).ControlEnabled=   0   'False
-      Tab(1).Control(0)=   "Frame3"
-      Tab(1).Control(1)=   "TDBFuncionarios"
+      Tab(1).Control(0)=   "TDBFuncionarios"
+      Tab(1).Control(1)=   "Frame3"
       Tab(1).ControlCount=   2
       TabCaption(2)   =   "Sócios"
       TabPicture(2)   =   "FrmLiquidoFolhaPagamento.frx":0038
@@ -352,7 +352,7 @@ Begin VB.Form FrmLiquidoFolhaPagamento
             _ExtentY        =   556
             _Version        =   393216
             DateIsNull      =   -1  'True
-            Format          =   3997697
+            Format          =   94502913
             CurrentDate     =   37460
          End
          Begin MSMask.MaskEdBox MskContaContabilCustoSocio 
@@ -428,7 +428,7 @@ Begin VB.Form FrmLiquidoFolhaPagamento
             _ExtentY        =   556
             _Version        =   393216
             DateIsNull      =   -1  'True
-            Format          =   3997697
+            Format          =   94502913
             CurrentDate     =   37460
          End
          Begin MSMask.MaskEdBox MskContaContabilDespesaSocio 
@@ -892,7 +892,7 @@ Begin VB.Form FrmLiquidoFolhaPagamento
             _ExtentY        =   556
             _Version        =   393216
             DateIsNull      =   -1  'True
-            Format          =   3997697
+            Format          =   94502913
             CurrentDate     =   37460
          End
          Begin MSMask.MaskEdBox MskContaContabilCusto 
@@ -968,7 +968,7 @@ Begin VB.Form FrmLiquidoFolhaPagamento
             _ExtentY        =   556
             _Version        =   393216
             DateIsNull      =   -1  'True
-            Format          =   3997697
+            Format          =   94502913
             CurrentDate     =   37460
          End
          Begin MSMask.MaskEdBox MskContaContabilDespesa 
@@ -1252,7 +1252,7 @@ Begin VB.Form FrmLiquidoFolhaPagamento
             _ExtentY        =   556
             _Version        =   393216
             CustomFormat    =   "MM/yyyy"
-            Format          =   3997699
+            Format          =   94502915
             CurrentDate     =   37460
          End
          Begin VB.Label lblData 
@@ -2374,7 +2374,7 @@ Private Sub cmdGravar_Click()
 
         TDBFuncionarios.MoveFirst
         
-        For XLI_COUNT = 0 To XLO_ARRAYFUN.UpperBound(1)
+        For XLI_COUNT = 0 To (XLO_ARRAYFUN.UpperBound(1) - 1)   '-- exclui a linha de TOTAL
             If XLO_ARRAYFUN(XLI_COUNT, GRID_SELECIONAR) <> 0 Then
                 XLD_VALOR = XLD_VALOR + XLO_ARRAYFUN(XLI_COUNT, GRID_LIQUIDO)
                 XLI_VERIFICARFUN = True
@@ -2409,7 +2409,7 @@ Private Sub cmdGravar_Click()
             
             'Faz a distribuição da folha
             TDBFuncionarios.MoveFirst
-            For XLI_COUNT = 0 To XLO_ARRAYFUN.UpperBound(1)
+            For XLI_COUNT = 0 To (XLO_ARRAYFUN.UpperBound(1) - 1)   '-- exclui a linha de TOTAL
                 If XLO_ARRAYFUN(XLI_COUNT, GRID_SELECIONAR) <> 0 Then
                 
                     SubQOpenRecordset XLO_CR, "SELECT cere_tx_classe FROM CentroResultados WHERE cere_cd_Estruturado = '" & XLO_ARRAYFUN(XLI_COUNT, GRID_CODESTRUTURADO) & "' AND empr_cd_Empresa = " & CStr(PCodEmpresa) & "", Dinamico
@@ -2472,7 +2472,7 @@ Private Sub cmdGravar_Click()
     If Not TDBSocios.EOF Then
         XLI_VERIFICARSOCIO = False
         TDBSocios.MoveFirst
-        For XLI_COUNT = 0 To XLO_ARRAYSOCIO.UpperBound(1)
+        For XLI_COUNT = 0 To (XLO_ARRAYSOCIO.UpperBound(1) - 1)     '-- exclui a linha de TOTAL
             If XLO_ARRAYSOCIO(XLI_COUNT, GRID_SELECIONAR) <> 0 Then
                 XLI_VERIFICARSOCIO = True
                 SubQOpenRecordset XLO_CR, "SELECT cere_tx_classe FROM CentroResultados WHERE cere_cd_Estruturado = '" & XLO_ARRAYSOCIO(XLI_COUNT, GRID_CODESTRUTURADO) & "' AND empr_cd_Empresa = " & CStr(PCodEmpresa) & "", Dinamico

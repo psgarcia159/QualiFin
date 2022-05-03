@@ -45,7 +45,7 @@ Begin VB.Form FrmRelPagtoAutonomo
          _Version        =   393216
          CheckBox        =   -1  'True
          DateIsNull      =   -1  'True
-         Format          =   88670209
+         Format          =   82116609
          CurrentDate     =   37459
       End
       Begin MSComCtl2.DTPicker dtpIniEmissao 
@@ -59,7 +59,7 @@ Begin VB.Form FrmRelPagtoAutonomo
          _Version        =   393216
          CheckBox        =   -1  'True
          DateIsNull      =   -1  'True
-         Format          =   88670209
+         Format          =   82116609
          CurrentDate     =   37459
       End
       Begin VB.Label Label2 
@@ -116,7 +116,7 @@ Begin VB.Form FrmRelPagtoAutonomo
       Width           =   1035
    End
    Begin VB.Frame FraCompetencia 
-      Caption         =   "Competência"
+      Caption         =   "Entrada"
       BeginProperty Font 
          Name            =   "Tahoma"
          Size            =   8.25
@@ -142,7 +142,7 @@ Begin VB.Form FrmRelPagtoAutonomo
          _Version        =   393216
          CheckBox        =   -1  'True
          DateIsNull      =   -1  'True
-         Format          =   88670209
+         Format          =   82116609
          CurrentDate     =   37459
       End
       Begin MSComCtl2.DTPicker dtpInicioCompetencia 
@@ -156,7 +156,7 @@ Begin VB.Form FrmRelPagtoAutonomo
          _Version        =   393216
          CheckBox        =   -1  'True
          DateIsNull      =   -1  'True
-         Format          =   88670209
+         Format          =   82116609
          CurrentDate     =   37459
       End
       Begin VB.Label LblFimEmissao 
@@ -465,7 +465,7 @@ Begin VB.Form FrmRelPagtoAutonomo
          _Version        =   393216
          CheckBox        =   -1  'True
          DateIsNull      =   -1  'True
-         Format          =   88670209
+         Format          =   82116609
          CurrentDate     =   37459
       End
       Begin MSComCtl2.DTPicker dtpFim 
@@ -479,7 +479,7 @@ Begin VB.Form FrmRelPagtoAutonomo
          _Version        =   393216
          CheckBox        =   -1  'True
          DateIsNull      =   -1  'True
-         Format          =   88670209
+         Format          =   82116609
          CurrentDate     =   37459
       End
       Begin VB.Label LblInicio 
@@ -611,7 +611,7 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 Option Explicit
 
-Private Sub cmdImprimir_Click()
+Private Sub CmdImprimir_Click()
     Dim XStatus As String               'Status Escolhido
     Dim XStatus2 As String              'Status Escolhido
     Dim XStatus3 As String              'Status Escolhido
@@ -827,7 +827,7 @@ End Sub
 
 Private Sub CboTipoDoc_Change()
     If CboTipoDoc.Text <> "" Then
-        DatTipoDoc.Recordset.bookmark = CboTipoDoc.SelectedItem
+        DatTipoDoc.Recordset.Bookmark = CboTipoDoc.SelectedItem
         TxtCodTipoDoc.Text = CboTipoDoc.BoundText
     End If
 End Sub

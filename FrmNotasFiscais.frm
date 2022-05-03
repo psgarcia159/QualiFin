@@ -1,13 +1,13 @@
 VERSION 5.00
 Object = "{BDC217C8-ED16-11CD-956C-0000C04E4C0A}#1.1#0"; "TABCTL32.OCX"
-Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "COMDLG32.OCX"
+Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "comdlg32.ocx"
 Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "MSMASK32.OCX"
 Object = "{0D623638-DBA2-11D1-B5DF-0060976089D0}#7.0#0"; "tdbg7.ocx"
 Object = "{0BA686C6-F7D3-101A-993E-0000C0EF6F5E}#1.0#0"; "THREED32.OCX"
 Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "MSADODC.OCX"
 Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "MSDATLST.OCX"
 Object = "{DEF7CADD-83C0-11D0-A0F1-00A024703500}#7.0#0"; "todg7.ocx"
-Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "MSCOMCT2.OCX"
+Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "mscomct2.ocx"
 Begin VB.Form FrmNotasFiscais 
    Caption         =   "Cadastro de Contas a Pagar"
    ClientHeight    =   7260
@@ -138,16 +138,16 @@ Begin VB.Form FrmNotasFiscais
       TabCaption(1)   =   "Composição de Duplicata"
       TabPicture(1)   =   "FrmNotasFiscais.frx":001C
       Tab(1).ControlEnabled=   0   'False
-      Tab(1).Control(0)=   "Label14"
-      Tab(1).Control(1)=   "LblValorTotal"
-      Tab(1).Control(2)=   "CmdDuplMultiplas"
-      Tab(1).Control(3)=   "PnlDados1_1"
-      Tab(1).Control(4)=   "PnlDados1"
-      Tab(1).Control(5)=   "TDBGrid2"
-      Tab(1).Control(6)=   "CmdExcluiduplicata"
-      Tab(1).Control(7)=   "CmdAlteraduplicata"
-      Tab(1).Control(8)=   "CmdInsereduplicata"
-      Tab(1).Control(9)=   "PnlCompDuplicata"
+      Tab(1).Control(0)=   "PnlCompDuplicata"
+      Tab(1).Control(1)=   "CmdInsereduplicata"
+      Tab(1).Control(2)=   "CmdAlteraduplicata"
+      Tab(1).Control(3)=   "CmdExcluiduplicata"
+      Tab(1).Control(4)=   "TDBGrid2"
+      Tab(1).Control(5)=   "PnlDados1"
+      Tab(1).Control(6)=   "PnlDados1_1"
+      Tab(1).Control(7)=   "CmdDuplMultiplas"
+      Tab(1).Control(8)=   "LblValorTotal"
+      Tab(1).Control(9)=   "Label14"
       Tab(1).ControlCount=   10
       TabCaption(2)   =   "Descontos"
       TabPicture(2)   =   "FrmNotasFiscais.frx":0038
@@ -164,20 +164,20 @@ Begin VB.Form FrmNotasFiscais
       TabCaption(3)   =   "Distribuição"
       TabPicture(3)   =   "FrmNotasFiscais.frx":0054
       Tab(3).ControlEnabled=   0   'False
-      Tab(3).Control(0)=   "LblValorNota"
-      Tab(3).Control(1)=   "Label13"
-      Tab(3).Control(2)=   "LblValorTotalDistrib"
-      Tab(3).Control(3)=   "Label11"
-      Tab(3).Control(4)=   "PnlDados3_3"
-      Tab(3).Control(5)=   "PnlDados3"
-      Tab(3).Control(6)=   "CmdInsereDistribuicao"
-      Tab(3).Control(7)=   "CmdRemoverDistribuicao"
-      Tab(3).Control(8)=   "CmdAlteraDistribuicao"
-      Tab(3).Control(9)=   "CmdCriterio"
-      Tab(3).Control(10)=   "TDBGrid3"
-      Tab(3).Control(11)=   "PainelCriterios"
-      Tab(3).Control(12)=   "PanDistribuicao"
-      Tab(3).Control(13)=   "CmdImportarPlanilha"
+      Tab(3).Control(0)=   "CmdImportarPlanilha"
+      Tab(3).Control(1)=   "PanDistribuicao"
+      Tab(3).Control(2)=   "PainelCriterios"
+      Tab(3).Control(3)=   "TDBGrid3"
+      Tab(3).Control(4)=   "CmdCriterio"
+      Tab(3).Control(5)=   "CmdAlteraDistribuicao"
+      Tab(3).Control(6)=   "CmdRemoverDistribuicao"
+      Tab(3).Control(7)=   "CmdInsereDistribuicao"
+      Tab(3).Control(8)=   "PnlDados3"
+      Tab(3).Control(9)=   "PnlDados3_3"
+      Tab(3).Control(10)=   "Label11"
+      Tab(3).Control(11)=   "LblValorTotalDistrib"
+      Tab(3).Control(12)=   "Label13"
+      Tab(3).Control(13)=   "LblValorNota"
       Tab(3).ControlCount=   14
       Begin VB.CommandButton CmdExcluirTodos 
          Caption         =   "Excluir Todos"
@@ -1574,7 +1574,7 @@ Begin VB.Form FrmNotasFiscais
                _ExtentY        =   556
                _Version        =   393216
                DateIsNull      =   -1  'True
-               Format          =   84738049
+               Format          =   96010241
                CurrentDate     =   36494
             End
             Begin MSComCtl2.DTPicker DtpPagamento 
@@ -1587,7 +1587,7 @@ Begin VB.Form FrmNotasFiscais
                _ExtentY        =   556
                _Version        =   393216
                CheckBox        =   -1  'True
-               Format          =   84738049
+               Format          =   96010241
                CurrentDate     =   37603
             End
             Begin VB.Label LblVencimento2 
@@ -1922,7 +1922,7 @@ Begin VB.Form FrmNotasFiscais
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   84738049
+            Format          =   96010241
             CurrentDate     =   37460
          End
          Begin MSDataListLib.DataCombo CboFornecedor 
@@ -1989,7 +1989,7 @@ Begin VB.Form FrmNotasFiscais
             _ExtentX        =   2249
             _ExtentY        =   556
             _Version        =   393216
-            Format          =   84738049
+            Format          =   96010241
             CurrentDate     =   37460
          End
          Begin VB.Label LblNumChamado 
@@ -2096,7 +2096,7 @@ Begin VB.Form FrmNotasFiscais
          End
          Begin VB.Label LblEntrada 
             Alignment       =   1  'Right Justify
-            Caption         =   "Competência:"
+            Caption         =   "Dt. Entrada:"
             BeginProperty Font 
                Name            =   "MS Sans Serif"
                Size            =   8.25
@@ -2492,7 +2492,7 @@ Begin VB.Form FrmNotasFiscais
                _Version        =   393216
                CheckBox        =   -1  'True
                DateIsNull      =   -1  'True
-               Format          =   84738049
+               Format          =   96010241
                CurrentDate     =   37460
             End
             Begin MSComCtl2.DTPicker DtpPagtoParcelaUnica 
@@ -2506,7 +2506,7 @@ Begin VB.Form FrmNotasFiscais
                _Version        =   393216
                CheckBox        =   -1  'True
                DateIsNull      =   -1  'True
-               Format          =   84738049
+               Format          =   96010241
                CurrentDate     =   37460
             End
             Begin Threed.SSCommand CmdEntMultiplas 
@@ -3099,7 +3099,7 @@ Begin VB.Form FrmNotasFiscais
             _ExtentY        =   556
             _Version        =   393216
             DateIsNull      =   -1  'True
-            Format          =   84738049
+            Format          =   96010241
             CurrentDate     =   37460
          End
          Begin VB.Label LblVlDesc 
@@ -4804,10 +4804,13 @@ Dim XLT_VALORDIFFNOTA As Double
 'Variável utilizada na alteração da duplicata
 Dim PosCursor As Integer 'Guarda o Bookmark do grid
 
-Dim ERRLOOP As ADODB.Error
+Dim ERRLOOP  As ADODB.Error
 Dim STRERROR As String
 Dim XFT_NOVO As Byte '13/11/09
 
+'Variáveis utilizadas para controle de Contas associadas a CRs (CboPcr/2 e CboPlanoContas/2) - 21/03/2022 - Paulo Garcia
+Dim XFT_CR  As String
+Dim XFT_CT As String
 
 Function FunVerificaClassEmprObr(CentroCusto As String, CContabil As String, Empresa As Integer) As String
 'Criação da Função em 09/06/08 - Patrícia
@@ -4859,10 +4862,10 @@ Function FunVerificaClassEmprObr(CentroCusto As String, CContabil As String, Emp
   FunVerificaClassEmprObr = Mensagen
 End Function
 
-
 Public Property Get CARREGAGRID()
     CARREGAGRID = Reload
 End Property
+
 Function FunVerificaDuplicataCancelada() As Boolean
     
     Do While Not TDBGrid2.EOF
@@ -4876,6 +4879,7 @@ Function FunVerificaDuplicataCancelada() As Boolean
     FunVerificaDuplicataCancelada = True
     
 End Function
+
 Sub subGravaVetorDupl(Tabela As String, CamposTabela As String, Tipos As Variant, QtdCampos As Byte, Colunas As Variant, Complemento As String, Vetor As XArray, Grid As TDBGrid)
     Dim Valores As String
     Dim X As Integer, Y As Integer
@@ -5098,6 +5102,7 @@ Function VerificaValores() As Boolean
         Exit Function
     End If
 End Function
+
 Sub InsereRegistroVetorDupl(VetorCampos As Variant, Vetor As XArray, Grid As TDBGrid)  'Carrega o vetores
     Dim Cont As Integer
     Dim X As Integer
@@ -5120,7 +5125,7 @@ Sub InsereRegistroVetorDupl(VetorCampos As Variant, Vetor As XArray, Grid As TDB
     End With
 End Sub
 
-Function ExisteDistribuicao(Numchaves As Byte, coluna As Variant, VALOR As Variant, Vetor As XArray, Grid As TDBGrid) As Boolean
+Function ExisteDistribuicao(Numchaves As Byte, Coluna As Variant, VALOR As Variant, Vetor As XArray, Grid As TDBGrid) As Boolean
     Dim Cont As Integer, Achou As Boolean
     Dim X As Integer, Y As Integer
     
@@ -5129,7 +5134,7 @@ Function ExisteDistribuicao(Numchaves As Byte, coluna As Variant, VALOR As Varia
     ExisteDistribuicao = False
     
     While X <= Vetor.UpperBound(1)
-        If Vetor(X, coluna(0)) = CStr(VALOR(0)) Then
+        If Vetor(X, Coluna(0)) = CStr(VALOR(0)) Then
             If Numchaves = 1 Then
                 ExisteDistribuicao = True
                 X = Vetor.UpperBound(1)
@@ -5138,7 +5143,7 @@ Function ExisteDistribuicao(Numchaves As Byte, coluna As Variant, VALOR As Varia
                 Y = 1
                 While Achou And Y <= Numchaves - 1
                     'If coluna(Y) <> Valor(Y) Then
-                    If Vetor(X, coluna(Y)) <> CStr(VALOR(Y)) Then
+                    If Vetor(X, Coluna(Y)) <> CStr(VALOR(Y)) Then
                         Achou = False
                     End If
                     Y = Y + 1
@@ -5166,7 +5171,7 @@ Sub HabilitaControles()
         DtpEmissao.Enabled = False
         TxtValor.Enabled = True
         CboHistorico.Enabled = True
-        txtHistorico.Enabled = True
+        TxtHistorico.Enabled = True
         CmdLimparHistorico.Enabled = True
         LblValorLiquido1.Enabled = True
         TxtChamado.Enabled = True
@@ -5219,7 +5224,7 @@ Sub HabilitaControles()
         DtpEmissao.Enabled = True
         TxtValor.Enabled = True
         CboHistorico.Enabled = True
-        txtHistorico.Enabled = True
+        TxtHistorico.Enabled = True
         CmdLimparHistorico.Enabled = True
         LblValorLiquido1.Enabled = True
         TxtChamado.Enabled = True
@@ -5306,7 +5311,7 @@ End Sub
 
 Sub DesabilitaRealizado(XLT_DOCUMENTO As String, XLB_TRUEFALSE As Boolean)
     If XLT_DOCUMENTO = "Nota" Or XLT_DOCUMENTO = "Estoque" Then
-        cmdGravar.Enabled = False
+        CmdGravar.Enabled = False
         PanNotasFiscais.Enabled = True
         CboStatus.Enabled = False
         CboTipoDoc.Enabled = False
@@ -5318,7 +5323,7 @@ Sub DesabilitaRealizado(XLT_DOCUMENTO As String, XLB_TRUEFALSE As Boolean)
         DtpEmissao.Enabled = False
         TxtValor.Enabled = False
         CboHistorico.Enabled = False
-        txtHistorico.Enabled = False
+        TxtHistorico.Enabled = False
         CmdLimparHistorico.Enabled = False
         TabAuxiliar.Enabled = True
         TxtChamado.Enabled = True
@@ -5433,6 +5438,7 @@ Sub HabilitaBotoes()
         CmdAlteraDistribuicao.Enabled = True
     End If
 End Sub
+
 Sub PreencheCampos(XForm As String)
     Dim Sql As String
     Dim ResDoc As Object
@@ -5442,8 +5448,6 @@ Sub PreencheCampos(XForm As String)
     Dim X As Integer
     Dim ResCentroResultado As Object
     Dim ResPlano As Object
-       
-    
     
     'Tab 0
     TabNotasFiscais.TabEnabled(1) = True
@@ -5645,25 +5649,35 @@ Sub PreencheCampos(XForm As String)
     Else
         LblValorLiquido1.Caption = Format$(CDbl(TxtValor.Text) - CDbl(TxtDevolucao), "##,##0.00")
     End If
+    
     If Status = "0" Or XDistribuido = "N" Then 'É previsto ou não foi realizada distribuição e sim apropriação
+        
         SubQOpenRecordset ResDist, "SELECT Distribuicao.*,PlanoContas.plco_cd_codreduzido, PlanoContas.plco_tx_desccontabil,CentroResultados.cere_cd_estruturado ,CentroResultados.cere_tx_descricao FROM ((Distribuicao LEFT JOIN PlanoContas ON Distribuicao.plco_cd_conta = PlanoContas.plco_cd_conta) LEFT JOIN CentroResultados ON Distribuicao.cere_cd_pcr = CentroResultados.cere_cd_pcr) where nofi_cd_notafiscal =" & Chave, "Estatico"
+        
         If Not (ResDist.BOF And ResDist.EOF) Then
+        
             If (Len(Trim(ResDist!cere_cd_estruturado)) = Len(MskPcr.Mask)) Then
                 MskPcr.Text = ResDist!cere_cd_estruturado
             Else
-                MskPcr.Mask = ""
+                MskPcr.Mask = pPCRmascara
                 MskPcr.Text = ""
                 CboPcr.BoundText = 0
                 CboPcr.Text = ""
-                MskPcr.Mask = pPCRmascara
             End If
+            
            Mskconta.Text = ResDist!plco_cd_CodReduzido
          
            CboPcr.BoundText = MskPcr.Text 'Inserido em 09/06/08 - Patrícia
            Verifica_DataEmissao 'Inserido em 31/07/08 - Larissa
+           
            CboPlanoContas.BoundText = Mskconta.Text
            CboIdentificador2.BoundText = FunNulo(ResDist!iden_cd_Projeto)
+           
+           XFT_CR = MskPcr.Text             ' armazena o codigo CR
+           XFT_CT = Mskconta.Text           ' armazena o codigo Conta Contábil
+           
         End If
+        
         ResDist.Close
     End If
     
@@ -5724,6 +5738,7 @@ Sub PreencheCampos(XForm As String)
     End If
     
 End Sub
+
 Sub CarregaVetorDescAcresc(Sql As String, VetorCampos As Variant, Vetor As XArray, Tam As Integer)    'Carrega o vetores
     Dim ResAvaliacao As Object
     Dim Cont As Integer
@@ -5755,8 +5770,6 @@ Sub CarregaVetorDescAcresc(Sql As String, VetorCampos As Variant, Vetor As XArra
     End If
     ResAvaliacao.Close
 End Sub
-
-
 
 Function ChecarCamposOrelhaPrincipal() As Boolean
     ChecarCamposOrelhaPrincipal = True
@@ -5858,7 +5871,7 @@ Sub PrepararInsercao()
         DtpEntrada.Value = Format$(Now, "dd/mm/yy")
         DtpEmissao.Value = Format$(Now, "dd/mm/yy")
         TxtValor.Text = ""
-        txtHistorico.Text = ""
+        TxtHistorico.Text = ""
         CboHistorico.Text = ""
         LblValorLiquido1.Caption = ""
         TxtChamado.Text = ""
@@ -6026,8 +6039,6 @@ Private Sub CboDescontos_Change()
         End If
     End If
 End Sub
-
-
 
 Private Sub CboFornecedor_Change()
     Dim XLO_ADIANTAMENTO As ADODB.Recordset
@@ -6227,8 +6238,6 @@ Private Sub VerificaImpostosAReter()
 
 End Sub
 
-
-
 Private Sub CboFornecedor_LostFocus()
     If CboFornecedor.Text <> "" Then
         MskNumdocumento.Enabled = True
@@ -6244,7 +6253,7 @@ End Sub
 Private Sub CboHistorico_Change()
     If CboHistorico.Text <> "" And Not IsNull(CboHistorico.SelectedItem) Then
         DatHistorico.Recordset.Bookmark = CboHistorico.SelectedItem
-        txtHistorico.Text = CboHistorico.BoundText
+        TxtHistorico.Text = CboHistorico.BoundText
     End If
 End Sub
 
@@ -6257,32 +6266,89 @@ Private Sub CboHistorico_KeyPress(KeyAscii As Integer)
     End If
 End Sub
 
-
 Private Sub CboIdentificador2_LostFocus()
     If TabAuxiliar.TabEnabled(1) = True Then
         TabAuxiliar.Tab = 1
     End If
 End Sub
 
+'Private Sub CboPcr_Change()
+'
+'    Dim XLO_CHECAR As ADODB.Recordset
+'
+'    If CboPcr.Text <> "" Then
+'        DatPcr.Recordset.Bookmark = CboPcr.SelectedItem
+'        If DatPcr.Recordset.Fields("cere_tx_tipo") <> "A" Then
+'            MsgBox "Este item do Centro de Custo não é analítico, logo não pode ser atribuído a uma Nota.", vbCritical + vbOKOnly, "ATENÇÃO"
+'            CboPcr.BoundText = MskPcr.Text
+'            CboPcr.SetFocus
+'            'Cássio 08/07/2016
+'            'Se o usuário informou um CR sintético através da máscara, não permite a vinculação.
+'            If Not IsNull(CboPcr.SelectedItem) Then DatPcr.Recordset.Bookmark = CboPcr.SelectedItem
+'
+'            If DatPcr.Recordset.Fields("cere_tx_tipo") <> "A" Then
+'                MskPcr.Mask = ""
+'                MskPcr.Text = ""
+'                MskPcr.Mask = pPCRmascara
+'                CboPcr.Text = ""
+'            End If
+'
+'            Exit Sub
+'        ElseIf DatPcr.Recordset.Fields("cere_tx_status") = "I" Then
+'            'Cássio 21/06/2013
+'            'Se o centro de custo for inativo não permite selecioná-lo
+'            CboPcr.BoundText = MskPcr.Text
+'            Exit Sub
+'        End If
+'
+'        MskPcr.Text = CboPcr.BoundText
+'        Verifica_DataEmissao 'Inserido em 31/07/08 - Larissa
+'
+''        'inserido em 07/07/10 - Patrícia
+'        SubQOpenRecordset XLO_CHECAR, "SELECT cere_cd_Pcr FROM CR_CC where cere_cd_pcr = " & DatPcr.Recordset.Fields("cere_cd_pcr"), Estatico
+'        If Not (XLO_CHECAR.EOF) Then
+'            If CboPlanoContas.Text = "" Then
+'                If EntSaida = "E" Then
+'                    subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' and (plco_tx_recdesp= 'R' or plco_tx_recdesp= 'G') AND plco_cd_Conta IN (SELECT plco_cd_Conta FROM CR_CC WHERE cere_cd_Pcr = " & DatPcr.Recordset.Fields("cere_cd_pcr") & ") AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
+'                ElseIf EntSaida = "S" Then
+'                    subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' and (plco_tx_recdesp= 'D' or plco_tx_recdesp= 'G') AND plco_cd_Conta IN (SELECT plco_cd_Conta FROM CR_CC WHERE cere_cd_Pcr = " & DatPcr.Recordset.Fields("cere_cd_pcr") & ") AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
+'                End If
+'            End If
+'            XLO_CHECAR.Close
+'            Set XLO_CHECAR = Nothing
+'        End If
+'
+'    End If
+'End Sub
 
+'
+' Subrotina para carregar/manipular o compbo de Centros de Custo (tela de Dados Gerais NF)
+' ----------------------------------------------------------------------------------------
 Private Sub CboPcr_Change()
+
     Dim XLO_CHECAR As ADODB.Recordset
+    
     If CboPcr.Text <> "" Then
+    
         DatPcr.Recordset.Bookmark = CboPcr.SelectedItem
+        
         If DatPcr.Recordset.Fields("cere_tx_tipo") <> "A" Then
             MsgBox "Este item do Centro de Custo não é analítico, logo não pode ser atribuído a uma Nota.", vbCritical + vbOKOnly, "ATENÇÃO"
             CboPcr.BoundText = MskPcr.Text
             CboPcr.SetFocus
+            
             'Cássio 08/07/2016
             'Se o usuário informou um CR sintético através da máscara, não permite a vinculação.
             If Not IsNull(CboPcr.SelectedItem) Then DatPcr.Recordset.Bookmark = CboPcr.SelectedItem
+            
             If DatPcr.Recordset.Fields("cere_tx_tipo") <> "A" Then
-                MskPcr.Mask = ""
-                MskPcr.Text = ""
                 MskPcr.Mask = pPCRmascara
+                MskPcr.Text = ""
                 CboPcr.Text = ""
             End If
+            
             Exit Sub
+            
         ElseIf DatPcr.Recordset.Fields("cere_tx_status") = "I" Then
             'Cássio 21/06/2013
             'Se o centro de custo for inativo não permite selecioná-lo
@@ -6293,96 +6359,222 @@ Private Sub CboPcr_Change()
         MskPcr.Text = CboPcr.BoundText
         Verifica_DataEmissao 'Inserido em 31/07/08 - Larissa
         
-'        'inserido em 07/07/10 - Patrícia
-        SubQOpenRecordset XLO_CHECAR, "SELECT cere_cd_Pcr FROM CR_CC where cere_cd_pcr = " & DatPcr.Recordset.Fields("cere_cd_pcr"), Estatico
-        If Not (XLO_CHECAR.EOF) Then
-            If CboPlanoContas.Text = "" Then
-                If EntSaida = "E" Then
-                    subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' and (plco_tx_recdesp= 'R' or plco_tx_recdesp= 'G') AND plco_cd_Conta IN (SELECT plco_cd_Conta FROM CR_CC WHERE cere_cd_Pcr = " & DatPcr.Recordset.Fields("cere_cd_pcr") & ") AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
-                ElseIf EntSaida = "S" Then
-                    subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' and (plco_tx_recdesp= 'D' or plco_tx_recdesp= 'G') AND plco_cd_Conta IN (SELECT plco_cd_Conta FROM CR_CC WHERE cere_cd_Pcr = " & DatPcr.Recordset.Fields("cere_cd_pcr") & ") AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
-                End If
-            End If
-            XLO_CHECAR.Close
-            Set XLO_CHECAR = Nothing
-        End If
+       ' Se informação de vinculação a nível de empresa for verdadeira
+'       If pVinculaCrCc = True Then
         
+            ' Alterado em 21/03/22 - Paulo Garcia
+            ' Força a (re)carga do CboPlanoContas sempre que haja mudança na opção do centro de custo,
+            ' pelo usuário, obrigando a escolha de nova conta que esteja associada ao centro de custo
+            ' escolhido.
+            ' Testa se o formulário está carregado (visivel e habilitado), única garantia de que a
+            ' execução desta subrotina será em função da opção do usuário
+            ' ----------------------------------------------------------------------------------------
+            If (CboPcr.Visible = True And CboPcr.Enabled = True) Then
+            
+                ' inserido em 07/07/10 - Patrícia
+                SubQOpenRecordset XLO_CHECAR, "SELECT cere_cd_Pcr FROM CR_CC where cere_cd_pcr = " & DatPcr.Recordset.Fields("cere_cd_pcr"), Estatico
+                
+                ' Recarrega DatConta (dataset para o combo de contas) com as contas vinculadas ao C/C
+                If Not (XLO_CHECAR.EOF) Then
+        
+                    If EntSaida = "E" Then
+                        subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' and (plco_tx_recdesp= 'R' or plco_tx_recdesp= 'G') AND plco_cd_Conta IN (SELECT plco_cd_Conta FROM CR_CC WHERE cere_cd_Pcr = " & DatPcr.Recordset.Fields("cere_cd_pcr") & ") AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
+                    ElseIf EntSaida = "S" Then
+                        subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' and (plco_tx_recdesp= 'D' or plco_tx_recdesp= 'G') AND plco_cd_Conta IN (SELECT plco_cd_Conta FROM CR_CC WHERE cere_cd_Pcr = " & DatPcr.Recordset.Fields("cere_cd_pcr") & ") AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
+                    End If
+                                                     
+                End If
+                
+                XLO_CHECAR.Close
+                Set XLO_CHECAR = Nothing
+                    
+                ' Limpa o combo de Contas Contábeis se código CR selecionado difere do anterior
+                If (XFT_CR <> MskPcr.Text) Then
+                
+                    Mskconta.Text = ""
+                    CboPlanoContas.Text = ""
+                    CboPlanoContas.BoundText = 0
+                        
+                End If
+                    
+                XFT_CR = MskPcr.Text
+                
+            End If
+            
+        ' End If
+                    
     End If
+    
 End Sub
 
+'Private Sub CboPcr2_Change()
+'    Dim XLO_CHECAR As ADODB.Recordset
+'    If CboPcr2.Text <> "" Then
+'        DatPcr.Recordset.Bookmark = CboPcr2.SelectedItem
+'        If DatPcr.Recordset.Fields("cere_tx_tipo") <> "A" Then
+'            MsgBox "Este item do Centro de Custo não é analítico, logo não pode ser atribuído a uma Nota.", vbCritical + vbOKOnly, "ATENÇÃO"
+'            CboPcr2.BoundText = MskPcr2.Text
+'            CboPcr2.SetFocus
+'            Exit Sub
+'        End If
+'        MskPcr2.Text = CboPcr2.BoundText
+'        Verifica_DataEmissao
+'        'inserido em 07/07/10 - Patrícia
+'        SubQOpenRecordset XLO_CHECAR, "SELECT cere_cd_Pcr FROM CR_CC where cere_cd_pcr = " & DatPcr.Recordset.Fields("cere_cd_pcr"), Estatico
+'        If Not (XLO_CHECAR.EOF) Then
+'            If CboPlanoContas2.Text = "" Then
+'                If EntSaida = "E" Then
+'                    subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' and (plco_tx_recdesp= 'R' or plco_tx_recdesp= 'G') AND plco_cd_Conta IN (SELECT plco_cd_Conta FROM CR_CC WHERE cere_cd_Pcr = " & DatPcr.Recordset.Fields("cere_cd_pcr") & ") AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
+'                ElseIf EntSaida = "S" Then
+'                    subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' and (plco_tx_recdesp= 'D' or plco_tx_recdesp= 'G') AND plco_cd_Conta IN (SELECT plco_cd_Conta FROM CR_CC WHERE cere_cd_Pcr = " & DatPcr.Recordset.Fields("cere_cd_pcr") & ") AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
+'                End If
+'            End If
+'            XLO_CHECAR.Close
+'            Set XLO_CHECAR = Nothing
+'        End If
+'
+'    End If
+'End Sub
+
+'
+' Subrotina para carregar/manipular o compbo de Centros de Custo (tela de Distribuição NF)
+' ----------------------------------------------------------------------------------------
 Private Sub CboPcr2_Change()
+
     Dim XLO_CHECAR As ADODB.Recordset
+    
     If CboPcr2.Text <> "" Then
+    
         DatPcr.Recordset.Bookmark = CboPcr2.SelectedItem
+        
         If DatPcr.Recordset.Fields("cere_tx_tipo") <> "A" Then
             MsgBox "Este item do Centro de Custo não é analítico, logo não pode ser atribuído a uma Nota.", vbCritical + vbOKOnly, "ATENÇÃO"
             CboPcr2.BoundText = MskPcr2.Text
             CboPcr2.SetFocus
             Exit Sub
         End If
+        
         MskPcr2.Text = CboPcr2.BoundText
         Verifica_DataEmissao
-        'inserido em 07/07/10 - Patrícia
-        SubQOpenRecordset XLO_CHECAR, "SELECT cere_cd_Pcr FROM CR_CC where cere_cd_pcr = " & DatPcr.Recordset.Fields("cere_cd_pcr"), Estatico
-        If Not (XLO_CHECAR.EOF) Then
-            If CboPlanoContas2.Text = "" Then
-                If EntSaida = "E" Then
-                    subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' and (plco_tx_recdesp= 'R' or plco_tx_recdesp= 'G') AND plco_cd_Conta IN (SELECT plco_cd_Conta FROM CR_CC WHERE cere_cd_Pcr = " & DatPcr.Recordset.Fields("cere_cd_pcr") & ") AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
-                ElseIf EntSaida = "S" Then
-                    subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' and (plco_tx_recdesp= 'D' or plco_tx_recdesp= 'G') AND plco_cd_Conta IN (SELECT plco_cd_Conta FROM CR_CC WHERE cere_cd_Pcr = " & DatPcr.Recordset.Fields("cere_cd_pcr") & ") AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
+        
+       ' Se informação de vinculação a nível de empresa for verdadeira
+'       If pVinculaCrCc = True Then
+        
+            ' Alterado em 21/03/22 - Paulo Garcia
+            ' Força a (re)carga do CboPlanoContas sempre que haja mudança na opção do centro de custo,
+            ' pelo usuário, obrigando a escolha de nova conta que esteja associada ao centro de custo
+            ' escolhido.
+            ' Testa se o formulário está carregado (visivel e habilitado), única garantia de que a
+            ' execução desta subrotina será em função da opção do usuário
+            ' ----------------------------------------------------------------------------------------
+            If (CboPcr2.Visible = True And CboPcr2.Enabled = True) Then
+            
+                'inserido em 07/07/10 - Patrícia
+                SubQOpenRecordset XLO_CHECAR, "SELECT cere_cd_Pcr FROM CR_CC where cere_cd_pcr = " & DatPcr.Recordset.Fields("cere_cd_pcr"), Estatico
+               
+                ' Recarrega DatConta (dataset para o combo de contas) com as contas vinculadas ao C/C
+                If Not (XLO_CHECAR.EOF) Then
+        
+                    If EntSaida = "E" Then
+                        subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' and (plco_tx_recdesp= 'R' or plco_tx_recdesp= 'G') AND plco_cd_Conta IN (SELECT plco_cd_Conta FROM CR_CC WHERE cere_cd_Pcr = " & DatPcr.Recordset.Fields("cere_cd_pcr") & ") AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
+                    ElseIf EntSaida = "S" Then
+                        subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' and (plco_tx_recdesp= 'D' or plco_tx_recdesp= 'G') AND plco_cd_Conta IN (SELECT plco_cd_Conta FROM CR_CC WHERE cere_cd_Pcr = " & DatPcr.Recordset.Fields("cere_cd_pcr") & ") AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
+                    End If
+        
                 End If
+                                    
+                XLO_CHECAR.Close
+                Set XLO_CHECAR = Nothing
+                
+                ' Limpa o combo de Contas Contábeis se código CR selecionado difere do anterior
+                If (XFT_CR <> MskPcr2.Text) Then
+                
+                    MskConta2.Text = ""
+                    CboPlanoContas2.Text = ""
+                    CboPlanoContas2.BoundText = 0
+                        
+                End If
+                    
+                XFT_CR = MskPcr2.Text
+                
             End If
-            XLO_CHECAR.Close
-            Set XLO_CHECAR = Nothing
-        End If
-
+                    
+        ' End If
+                    
     End If
+    
 End Sub
+
+'Private Sub cboPlanoContas_Change()
+'    Dim XLO_CHECAR As ADODB.Recordset
+'
+'    If CboPlanoContas.Text <> "" Then
+'
+'        DatConta.Recordset.Bookmark = CboPlanoContas.SelectedItem
+'
+'        If DatConta.Recordset.Fields("plco_tx_tipo") <> "A" Then
+'            MsgBox "Este item do Plano de Contas não é analítico, logo não pode ser atribuído a uma Nota.", vbCritical + vbOKOnly, "ATENÇÃO"
+'            CboPlanoContas.BoundText = Mskconta.Text
+'            CboPlanoContas.SetFocus
+'            Exit Sub
+'        End If
+'        XLT_VALORDIFFNOTA = CreditoDebitoCC()
+'
+'        '******* Comentado para resolver problema de limpar o CR na tela *****
+'       '*** 02-12-2021 | Dino                                           *****
+'       '*** Solicitação de Marco Antônio, Cooddenador financeiro        *****
+'       '*********************************************************************
+'        'inserido em 07/07/10 - Patrícia
+''        If CboPcr.Text <> "" Then
+''            SubQOpenRecordset XLO_CHECAR, "SELECT plco_cd_Conta FROM CR_CC where plco_cd_Conta = " & DatConta.Recordset.Fields("plco_cd_Conta") & " and cere_cd_pcr= " & DatPcr.Recordset.Fields("cere_cd_pcr"), Estatico
+''            If Not (XLO_CHECAR.EOF) Then
+''                subConectarControleDadosNV DatPcr, "SELECT * FROM ConsGENCRcombo WHERE empr_cd_empresa = " & PCodEmpresa & " AND cere_cd_Pcr IN (SELECT cere_cd_Pcr FROM CR_CC WHERE plco_cd_Conta = " & DatConta.Recordset.Fields("plco_cd_Conta") & ")" & " ORDER BY cere_cd_estruturado", Estatico
+''
+''                If (CboPcr.BoundText <> "") Then
+''                        'DatPcr.Recordset.Find ("cere_tx_descricao = '" & CboPcr.BoundText & "'")
+''                        'Cássio 19/02/2013
+''                        DatPcr.Recordset.Find ("DESCCOMBO = '" & CboPcr.BoundText & "'")
+''                        If (DatPcr.Recordset.EOF) Then
+''                            CboPcr.Text = ""
+''                        End If
+''                End If
+''            End If
+''            XLO_CHECAR.Close
+''            Set XLO_CHECAR = Nothing
+''        Else
+''            SubQOpenRecordset XLO_CHECAR, "SELECT plco_cd_Conta FROM CR_CC where plco_cd_Conta = " & DatConta.Recordset.Fields("plco_cd_Conta"), Estatico
+''            If Not (XLO_CHECAR.EOF) Then
+''                subConectarControleDadosNV DatPcr, "SELECT * FROM ConsGENCRcombo WHERE empr_cd_empresa = " & PCodEmpresa & " AND cere_cd_Pcr IN (SELECT cere_cd_Pcr FROM CR_CC WHERE plco_cd_Conta = " & DatConta.Recordset.Fields("plco_cd_Conta") & ")" & " ORDER BY cere_cd_estruturado", Estatico
+''            End If
+''            XLO_CHECAR.Close
+''            Set XLO_CHECAR = Nothing
+''
+''        End If
+'        Mskconta.Text = CboPlanoContas.BoundText
+'    End If
+'End Sub
+
 Private Sub cboPlanoContas_Change()
+
     Dim XLO_CHECAR As ADODB.Recordset
     
     If CboPlanoContas.Text <> "" Then
+    
         DatConta.Recordset.Bookmark = CboPlanoContas.SelectedItem
+        
         If DatConta.Recordset.Fields("plco_tx_tipo") <> "A" Then
             MsgBox "Este item do Plano de Contas não é analítico, logo não pode ser atribuído a uma Nota.", vbCritical + vbOKOnly, "ATENÇÃO"
             CboPlanoContas.BoundText = Mskconta.Text
             CboPlanoContas.SetFocus
             Exit Sub
         End If
+        
         XLT_VALORDIFFNOTA = CreditoDebitoCC()
         
-        '******* Comentado para resolver problema de limpar o CR na tela *****
-       '*** 02-12-2021 | Dino                                           *****
-       '*** Solicitação de Marco Antônio, Cooddenador financeiro        *****
-       '*********************************************************************
-        'inserido em 07/07/10 - Patrícia
-'        If CboPcr.Text <> "" Then
-'            SubQOpenRecordset XLO_CHECAR, "SELECT plco_cd_Conta FROM CR_CC where plco_cd_Conta = " & DatConta.Recordset.Fields("plco_cd_Conta") & " and cere_cd_pcr= " & DatPcr.Recordset.Fields("cere_cd_pcr"), Estatico
-'            If Not (XLO_CHECAR.EOF) Then
-'                subConectarControleDadosNV DatPcr, "SELECT * FROM ConsGENCRcombo WHERE empr_cd_empresa = " & PCodEmpresa & " AND cere_cd_Pcr IN (SELECT cere_cd_Pcr FROM CR_CC WHERE plco_cd_Conta = " & DatConta.Recordset.Fields("plco_cd_Conta") & ")" & " ORDER BY cere_cd_estruturado", Estatico
-'
-'                If (CboPcr.BoundText <> "") Then
-'                        'DatPcr.Recordset.Find ("cere_tx_descricao = '" & CboPcr.BoundText & "'")
-'                        'Cássio 19/02/2013
-'                        DatPcr.Recordset.Find ("DESCCOMBO = '" & CboPcr.BoundText & "'")
-'                        If (DatPcr.Recordset.EOF) Then
-'                            CboPcr.Text = ""
-'                        End If
-'                End If
-'            End If
-'            XLO_CHECAR.Close
-'            Set XLO_CHECAR = Nothing
-'        Else
-'            SubQOpenRecordset XLO_CHECAR, "SELECT plco_cd_Conta FROM CR_CC where plco_cd_Conta = " & DatConta.Recordset.Fields("plco_cd_Conta"), Estatico
-'            If Not (XLO_CHECAR.EOF) Then
-'                subConectarControleDadosNV DatPcr, "SELECT * FROM ConsGENCRcombo WHERE empr_cd_empresa = " & PCodEmpresa & " AND cere_cd_Pcr IN (SELECT cere_cd_Pcr FROM CR_CC WHERE plco_cd_Conta = " & DatConta.Recordset.Fields("plco_cd_Conta") & ")" & " ORDER BY cere_cd_estruturado", Estatico
-'            End If
-'            XLO_CHECAR.Close
-'            Set XLO_CHECAR = Nothing
-'
-'        End If
         Mskconta.Text = CboPlanoContas.BoundText
+        
     End If
+    
 End Sub
 
 Function CreditoDebitoCC() As Double
@@ -6400,6 +6592,7 @@ Function CreditoDebitoCC() As Double
             " inner join planocontas on planocontas.plco_cd_Conta = distribuicao.plco_cd_Conta" & _
             " WHERE notasfiscais.nofi_tx_TipoMov = 'E' AND notasfiscais.nofi_tx_status = 'R' AND YEAR(notasfiscais.nofi_dt_emissao) = YEAR(GETDATE()) " & _
             " AND planocontas.plco_cd_Estruturado = " & CREstruturado & ""
+            
     SubQOpenRecordset XLO_VALORENTRADA, XLT_SQL, Estatico
     
     If Not XLO_VALORENTRADA.EOF Then
@@ -6415,6 +6608,7 @@ Function CreditoDebitoCC() As Double
             " inner join planocontas on planocontas.plco_cd_Conta = distribuicao.plco_cd_Conta" & _
             " WHERE  notasfiscais.nofi_tx_TipoMov = 'S' AND notasfiscais.nofi_tx_status = 'R' AND YEAR(notasfiscais.nofi_dt_emissao) = YEAR(GETDATE()) " & _
             " AND planocontas.plco_cd_Estruturado = " & CREstruturado & ""
+            
     SubQOpenRecordset XLO_VALORSAIDA, XLT_SQL, Estatico
     
     If Not XLO_VALORSAIDA.EOF Then
@@ -6426,6 +6620,7 @@ Function CreditoDebitoCC() As Double
     End If
     
     CreditoDebitoCC = ValorEntrada - ValorSaida
+    
 End Function
 
 Private Sub CboPlanoContas_DblClick(Area As Integer)
@@ -6445,7 +6640,6 @@ Private Sub CboPlanoContas2_DblClick(Area As Integer)
     MskConta2_LostFocus
                 
 End Sub
-
 
 Private Sub CboPlanoContas2_Change()
     Dim XLO_CHECAR As ADODB.Recordset
@@ -6489,6 +6683,7 @@ Private Sub cboPlanoContasCredito_Change()
     Dim XLO_CHECAR As ADODB.Recordset
     
     If cboPlanoContasCredito.Text <> "" Then
+    
         DatContaContabilCredito.Recordset.Bookmark = cboPlanoContasCredito.SelectedItem
         If DatContaContabilCredito.Recordset.Fields("plco_tx_tipo") <> "A" Then
             MsgBox "Este item do Plano de Contas não é analítico, logo não pode ser atribuído a uma Nota.", vbCritical + vbOKOnly, "ATENÇÃO"
@@ -6529,7 +6724,9 @@ Private Sub cboPlanoContasCredito_Change()
     '        Set XLO_CHECAR = Nothing
 
     '    End If
-    '    MskcontaCredito.Text = cboPlanoContasCredito.BoundText
+    
+        MskcontaCredito.Text = cboPlanoContasCredito.BoundText
+        
     End If
 End Sub
 
@@ -6714,7 +6911,6 @@ Private Sub ChkDistribuicao_Click()
     XDistribuido = "N"
 End Sub
 
-
 Private Sub CmdAlteraDesconto_Click()
     If TabNotasFiscais.Tab = 2 Then
         
@@ -6781,7 +6977,7 @@ Private Sub CmdAlteraDistribuicao_Click()
         CboIdentificador.Text = TDBGrid3.Columns(9).Text
         
         DesabilitaBotoes
-        cmdGravar.Enabled = False
+        CmdGravar.Enabled = False
         
         If MskPcr2.Enabled = True Then MskPcr2.SetFocus
         
@@ -7095,11 +7291,10 @@ TrataErro:
     PanEntMultiplas.Enabled = False
     PanEntMultiplas.Visible = False
     TabNotasFiscais.Enabled = True
-    cmdGravar.Enabled = True
+    CmdGravar.Enabled = True
     CmdDesistir.Enabled = True
     
 End Sub
-
 
 Private Sub CmdConfirmaDesconto_Click()
     Dim XLT_SQL As String
@@ -7132,7 +7327,6 @@ Private Sub CmdConfirmaDesconto_Click()
     End If
     XLO_DESCONTO.Close
     '*************************************************************************
-    
     
     '******************REGISTRA LOG DA OPERAÇÃO - PARTE 1**************************
     If XDesconto = "I" Then
@@ -7425,9 +7619,7 @@ Private Sub botao_conf_Click()
            XDistribuido = "N"
         End If
     End If
-    
-
-    
+        
     '----------------------------------------------------------.
     
     MskPcr2.Mask = ""
@@ -7437,7 +7629,7 @@ Private Sub botao_conf_Click()
     MskConta2.Mask = ""
     MskConta2.Text = ""
     CboPlanoContas2.Text = ""
-    cmdGravar.Enabled = True
+    CmdGravar.Enabled = True
     
 End Sub
 
@@ -7604,8 +7796,7 @@ Private Sub CmdConfirmaduplicata_Click()
         If (CboBancoForn2.Enabled = True) Then XGM_MATRIZLOG(7, 0) = "Banco Fornecedor"
         
         '*****************************FIM LOG - PARTE 1********************************
-        
-        
+                
         If XDuplicata = "I" Then
             If CboStatusduplicata.Text = "Realizado" Then
                 'Checar se o nº do doc. pagto. já não está associado a um pagto nesta data e para esta conta
@@ -7858,7 +8049,7 @@ Private Sub CmdConfirmar_Click()
     PainelCriterios.Visible = False
         
     CmdInsereDistribuicao.Enabled = False
-    cmdGravar.Enabled = True
+    CmdGravar.Enabled = True
 
 End Sub
 
@@ -7876,7 +8067,7 @@ Private Sub CmdDesiste_Click()
     PanEntMultiplas.Enabled = False
     PanEntMultiplas.Visible = False
     TabNotasFiscais.Enabled = True
-    cmdGravar.Enabled = True
+    CmdGravar.Enabled = True
     CmdDesistir.Enabled = True
     If XFT_NOTADUPLICATA = "N" Then
         XFT_INSPARCMULTIPLA = "I"
@@ -7935,7 +8126,7 @@ Private Sub CmdEntMultiplas_Click()
         CmdDesiste.Visible = True
     End If
     TabNotasFiscais.Enabled = False
-    cmdGravar.Enabled = False
+    CmdGravar.Enabled = False
     CmdDesistir.Enabled = False
     XFT_NOTADUPLICATA = "N" ' Gerar várias notas fiscais
     
@@ -8002,6 +8193,7 @@ RotuloErro:
     funTrataErros (ComMensagem)
     Resume Next
 End Sub
+
 Private Sub CmdExcluirTodos_Click()
 
 Dim Houve_Erro As Integer
@@ -8152,8 +8344,6 @@ Public Sub Grava()
         Exit Sub
     End If
     
-    
-    
     If XInserir = "A" And Tipo = "0" Then
     SubQOpenRecordset ResVencDuplicatas, "SELECT * FROM ConsFINCompDuplicata WHERE dupl_nr_fatura = " & NFatura & "order by dupl_dt_vencimento", Dinamico
     'Pega a data de vencimento da primeira duplicata
@@ -8171,7 +8361,6 @@ Public Sub Grava()
         MsgBox "É necessário cadastrar a distribuição da nota!", vbInformation, "ATENCAO"
         Exit Sub
     End If
-    
     
     'Inserido em 09/06/08 - Patrícia
     ' Verifica a Classificação "Empreendimento\Obra" dos Centros de Custos e Contas Contábeis da Distribuição
@@ -8205,14 +8394,14 @@ Public Sub Grava()
     
     Reload = True
     
-    cmdGravar.Enabled = False
+    CmdGravar.Enabled = False
     
     Me.MousePointer = vbHourglass
     
     TabNotasFiscais.Tab = 0
     If ChecarCamposOrelhaPrincipal Then
         Me.MousePointer = vbDefault
-        cmdGravar.Enabled = True
+        CmdGravar.Enabled = True
         Exit Sub
     End If
     
@@ -8220,7 +8409,7 @@ Public Sub Grava()
     If FunVerificaDuplicataCancelada = False Then
         MsgBox "Notas Fiscais com duplicatas canceladas não podem ser alteradas!", vbCritical, "AVISO"
         Me.MousePointer = vbDefault
-        cmdGravar.Enabled = True
+        CmdGravar.Enabled = True
         Exit Sub
     End If
     
@@ -8244,10 +8433,11 @@ Public Sub Grava()
                                 " WHERE nofi_cd_NotaFiscal = " & Chave & "")
         End If
         Me.MousePointer = vbDefault
-        cmdGravar.Enabled = True
+        CmdGravar.Enabled = True
         Unload Me
         Exit Sub
     End If
+    
     '//////////////////////////////////////////////////////////////////////////////////
     '***************CONTABILIDADE - COMPOSIÇÃO DE DUPLICATA - QUANDO DA ALTERAÇÃO ***********
     'Se o usuário abrisse esse form para consultar a nota e gravasse sem confirma as duplicatas
@@ -8269,7 +8459,7 @@ Public Sub Grava()
                                             MsgBox "Não é possível cadastrar/alterar a Nota nessa data, pois o mês contábil já foi fechado. " _
                                                 + Chr(13) + "Entre em contato com a Contabilidade.", vbCritical, "ATENÇÃO"
                                             Me.MousePointer = vbDefault
-                                            cmdGravar.Enabled = True
+                                            CmdGravar.Enabled = True
                                             Exit Sub
                                         End If
                                     End If
@@ -8282,7 +8472,7 @@ Public Sub Grava()
                                         MsgBox "Não é possível cadastrar/alterar a Nota nessa data, pois o mês contábil já foi fechado. " _
                                             + Chr(13) + "Entre em contato com a Contabilidade.", vbCritical, "ATENÇÃO"
                                         Me.MousePointer = vbDefault
-                                        cmdGravar.Enabled = True
+                                        CmdGravar.Enabled = True
                                         Exit Sub
                                     End If
                                 End If
@@ -8310,6 +8500,7 @@ Public Sub Grava()
             Next
         End If
     End If
+    
     '****************************************************************************************
     'Em vista do que foi acordado para a realização da manutenção permanente do sistema,informo que a maneira pela qual o sistema
     '***************CONTABILIDADE - REALIZADO*******************
@@ -8321,11 +8512,12 @@ Public Sub Grava()
                 MsgBox "Não é possível cadastrar/alterar a Nota nessa data, pois o mês contábil já foi fechado. " _
                     + Chr(13) + "Entre em contato com a Contabilidade.", vbCritical, "ATENÇÃO"
                 Me.MousePointer = vbDefault
-                cmdGravar.Enabled = True
+                CmdGravar.Enabled = True
                 Exit Sub
             End If
         End If
     End If
+    
     '**********************************************************
     If Tipo = "1" Or CboStatus.Text = "Previsto" Then 'Gera duplicata automaticamente
         XCodDupl = "U" 'Parcela única
@@ -8342,7 +8534,7 @@ Public Sub Grava()
                     MsgBox "Não é possível cadastrar/alterar a Nota nessa data, pois o mês contábil já foi fechado. " _
                         + Chr(13) + "Entre em contato com a Contabilidade.", vbCritical, "ATENÇÃO"
                     Me.MousePointer = vbDefault
-                    cmdGravar.Enabled = True
+                    CmdGravar.Enabled = True
                     Exit Sub
                 Else
                     If Tipo = 1 Then ' Se gera duplicata automaticamente entao Tipo =1
@@ -8362,14 +8554,14 @@ Public Sub Grava()
                                         If MsgBox("O fornecedor não possui Conta Contábil para provisão." _
                                             + Chr(13) + "Clique em 'Sim' para cadastrá-la ou 'Não' para sair do cadastro da nota.", vbQuestion + vbYesNo, "ATENÇÃO") = vbNo Then
                                             Me.MousePointer = vbDefault
-                                            cmdGravar.Enabled = True
+                                            CmdGravar.Enabled = True
                                             GoTo FimGrava
                                         End If
                                     Else
                                         If MsgBox("O Cliente não possui Conta Contábil para provisão." _
                                             + Chr(13) + "Clique em 'Sim' para cadastrá-la ou 'Não' para sair do cadastro da nota.", vbQuestion + vbYesNo, "ATENÇÃO") = vbNo Then
                                             Me.MousePointer = vbDefault
-                                            cmdGravar.Enabled = True
+                                            CmdGravar.Enabled = True
                                             Exit Sub
                                         End If
                                     End If
@@ -8415,14 +8607,14 @@ Public Sub Grava()
                 If MsgBox("O fornecedor não possui Conta Contábil para Adiantamento." _
                     + Chr(13) + "Clique em 'Sim' para cadastrá-la ou 'Não' para sair do cadastro do Adiantamento.", vbQuestion + vbYesNo, "ATENÇÃO") = vbNo Then
                     Me.MousePointer = vbDefault
-                    cmdGravar.Enabled = True
+                    CmdGravar.Enabled = True
                     Exit Sub
                 End If
             Else
                 If MsgBox("O Cliente não possui Conta Contábil para Adiantamento." _
                     + Chr(13) + "Clique em 'Sim' para cadastrá-la ou 'Não' para sair do cadastro do Adiantamento.", vbQuestion + vbYesNo, "ATENÇÃO") = vbNo Then
                     Me.MousePointer = vbDefault
-                    cmdGravar.Enabled = True
+                    CmdGravar.Enabled = True
                     Exit Sub
                 End If
             End If
@@ -8447,20 +8639,20 @@ Public Sub Grava()
     If XDistribuido = "N" And (Trim(MskPcr.Text) = "" And Mskconta.Text = "") Then 'Alterado em 31/07/08 - Larissa
         MsgBox "É necessário realizar Distribuição", vbCritical, "ATENÇÃO"
         Me.MousePointer = vbDefault
-        cmdGravar.Enabled = True
+        CmdGravar.Enabled = True
         Exit Sub
     ElseIf ChkDistribuicao.Value = 1 Then
         If Vetor3(0, 0) <> Empty Then
             If TxtValor.Text <> funSomaColuna(Vetor3, 4) Then
                 MsgBox "A soma das distribuições é diferente do valor bruto da Nota!", vbCritical, "ATENÇÃO"
                 Me.MousePointer = vbDefault
-                cmdGravar.Enabled = True
+                CmdGravar.Enabled = True
                 Exit Sub
             End If
         Else
             MsgBox "É necessário realizar Distribuição", vbCritical, "ATENÇÃO"
             Me.MousePointer = vbDefault
-            cmdGravar.Enabled = True
+            CmdGravar.Enabled = True
             Exit Sub
         End If
     End If
@@ -8469,7 +8661,7 @@ Public Sub Grava()
         'Verifica se o total da nota é igual a soma das duplicatas com os descontos ou se alterou o valor da nota
         If VerificaValores Then
             Me.MousePointer = vbDefault
-            cmdGravar.Enabled = True
+            CmdGravar.Enabled = True
             Exit Sub
         End If
     End If
@@ -8478,7 +8670,7 @@ Public Sub Grava()
     
     If Not ConsistenciaStatus Then
         Me.MousePointer = vbDefault
-        cmdGravar.Enabled = True
+        CmdGravar.Enabled = True
         Exit Sub
     End If
     
@@ -8494,10 +8686,11 @@ Public Sub Grava()
             MsgBox "Não é possível alterar o status da Nota de compromissado para previsto, pois o mês contábil da provisão já foi fechado. " _
                     + Chr(13) + "Entre em contato com a Contabilidade.", vbCritical, "ATENÇÃO"
             Me.MousePointer = vbDefault
-            cmdGravar.Enabled = True
+            CmdGravar.Enabled = True
             Exit Sub
         End If
     End If
+    
     '**********************************************************
       
     If EntSaida = "E" Then
@@ -8520,36 +8713,37 @@ Public Sub Grava()
         XLT_DOCPAGREC = TxtDocPagto1.Text
     End If
         
-'-------------------------------------------------------------------
+    '-------------------------------------------------------------------
+    
     'Definição de XTipoFatura
     If XTipoFatura <> "3" Then
         If IsNull(DtpVencParcelaUnica.Value) Then
             If EntrouDupl Then
                 If Vetor2.UpperBound(1) > 0 Then
-                    XTipoFatura = 2    '2 - Uma nota para várias duplicatas
+                    XTipoFatura = 2                     '2 - Uma nota para várias duplicatas
                 Else
                     If Vetor2(0, 0) = Empty Then
                        If EntrouDesc Then
                             If Vetor1(0, 0) <> Empty Then
-                                XTipoFatura = 1        '1 - Não compôs duplicata porque o total de descontos é igual ao valor total da nota fiscal
+                                XTipoFatura = 1         '1 - Não compôs duplicata porque o total de descontos é igual ao valor total da nota fiscal
                                 XFB_PROVISIONA = True
                             Else
-                                XTipoFatura = 4        '4 - Falta compor a fatura
+                                XTipoFatura = 4         '4 - Falta compor a fatura
                             End If
                         Else
-                            XTipoFatura = 4        '4 - Falta compor a fatura
+                            XTipoFatura = 4             '4 - Falta compor a fatura
                         End If
                     Else
-                        XTipoFatura = 1    '1 - Uma nota para uma duplicata
+                        XTipoFatura = 1                 '1 - Uma nota para uma duplicata
                     End If
                 End If
             Else
                 If EntrouDesc Then
                     If Vetor1(0, 0) <> Empty Then
-                        XTipoFatura = 1        '1 - Não compôs duplicata porque o total de descontos é igual ao valor total da nota fiscal
+                        XTipoFatura = 1                 '1 - Não compôs duplicata porque o total de descontos é igual ao valor total da nota fiscal
                         XFB_PROVISIONA = True
                     Else
-                        XTipoFatura = 4        '4 - Falta compor a fatura
+                        XTipoFatura = 4                 '4 - Falta compor a fatura
                     End If
                 Else
                     If XInserir = "I" Then
@@ -8608,16 +8802,13 @@ Public Sub Grava()
             Else
                 XNumDoc = MskNumdocumento.Text
             End If
-            
-            
-            
+                        
             If (chkPendente.Value = 1) Then
                 ResFormulario!nofi_tx_pendestoque = "P"
             Else
                 ResFormulario!nofi_tx_pendestoque = Null
             End If
         
-            
             ResFormulario!nofi_tx_tipomov = Xtipomov
             ResFormulario!nofi_tx_status = XStatus
             ResFormulario!nofi_nr_documento = XNumDoc
@@ -8633,11 +8824,11 @@ Public Sub Grava()
             ResFormulario!empr_cd_empresa = PCodEmpresa
             ResFormulario!nofi_nr_chamado = FunNulo(TxtChamado.Text)
             
-             If chkSigiloso.Value = Checked Then
-            ResFormulario!nofi_bl_Sigiloso = 1
-        Else
-            ResFormulario!nofi_bl_Sigiloso = 0
-        End If
+            If chkSigiloso.Value = Checked Then
+                ResFormulario!nofi_bl_Sigiloso = 1
+            Else
+                ResFormulario!nofi_bl_Sigiloso = 0
+            End If
             
             ResFormulario.Update
 
@@ -8682,6 +8873,7 @@ Public Sub Grava()
             Else
                 xNumFat = 0
             End If
+            
             If Tipo <> "1" Then
                 If xNumFat = 0 And Vetor2(0, 0) <> Empty Then
                     'A nota alterada não foi cadastrada com composição de duplicatas, logo não possuia NumFat
@@ -8689,6 +8881,7 @@ Public Sub Grava()
                 End If
             End If
         End If
+        
         'Gera Novo nº documento
         If MskNumdocumento.Text = "" Then
             XNumDoc = Format(FunPegaGuardaUltimo("D"), "A000000000")
@@ -8702,7 +8895,6 @@ Public Sub Grava()
           ResFormulario!nofi_dt_emissao = Format$(DtpEmissao.Value, "DD/MM/YY")
         End If
         
-
         If (chkPendente.Value = 1) Then
             ResFormulario!nofi_tx_pendestoque = "P"
         Else
@@ -8724,7 +8916,7 @@ Public Sub Grava()
         ResFormulario!empr_cd_empresa = PCodEmpresa
         ResFormulario!nofi_nr_chamado = FunNuloVal(TxtChamado.Text)
         
-         If chkSigiloso.Value = Checked Then
+        If chkSigiloso.Value = Checked Then
             ResFormulario!nofi_bl_Sigiloso = 1
         Else
             ResFormulario!nofi_bl_Sigiloso = 0
@@ -8739,9 +8931,11 @@ Public Sub Grava()
         If XInserir = "I" Then
             Chave = ResFormulario!nofi_cd_notafiscal
         End If
+        
     End If
         
     '******************REGISTRA LOG DA OPERAÇÃO - PARTE 2 ***********************
+    
     'Gera descrição de log da operação
     If XInserir = "I" Then
         'Nº de Doc e Nº de Fatura que foi gerado pelo sistema:
@@ -8783,15 +8977,15 @@ Public Sub Grava()
     XFV_VETORLOG(XFT_CONTADORLOG) = XFT_LOG
     XFT_CONTADORLOG = XFT_CONTADORLOG + 1
     '**********************FIM REGISTRA LOG - PARTE 2 ***************************
-        
+
     ResFormulario.Close
-                
-                
+    
     'Descontos
     If EntrouDesc And XStatus <> "P" And Tipo = "0" Then
         If XInserir = "A" Then
               Conexao.Execute "DELETE from DescontosNF WHERE deen_nr_fatura = " & xNumFat
         End If
+        
         If Vetor1(0, 0) <> Empty Then
             subGravaVetor "DescontosNF", "deen_dt_prevrecolhimento,deen_vl_valor,desc_cd_desconto, deen_dt_recolhimento, deen_nr_DarfDam, deen_nr_fatura", Array("D", "N", "N", "D", "T", "N"), 5, Array(1, 2, 3, 5, 6), "" & xNumFat & "", Vetor1, TDBGrid1
         End If
@@ -8806,13 +9000,13 @@ Public Sub Grava()
         If ResFormulario!dupl_tx_status = "R" And (IsNull(ResFormulario!dupl_tx_Estorno) Or ResFormulario!dupl_tx_Estorno = "N" Or ResFormulario!dupl_tx_Estorno = "") Then
             'Como o código da duplicata será apagado qdo da gravacao da duplicata, foi necessário apagar os registros na tabela de lançamento para gravar novos no futuro
             
-        'Início - Larissa Moura 02/06/2008
+            'Início - Larissa Moura 02/06/2008
             
             'Verifica se a nota é uma Prestação de Contas, pois ela não possui conta corrente.
             SubQOpenRecordset XLT_TIPODOC, "SELECT tido_tx_PrestContas FROM TipoDocumentos WHERE tido_cd_TipoDoc = " & CboTipoDoc.BoundText, Estatico
             If XLT_TIPODOC!tido_tx_PrestContas <> "1" Then
             
-        'Fim - Larissa Moura 02/06/2008
+            'Fim - Larissa Moura 02/06/2008
                     XLT_SQL = "SELECT duplicatas.dupl_cd_Duplicata FROM (tipodocumentos " & _
                                        " RIGHT JOIN notasfiscais ON tipodocumentos.tido_cd_tipodoc = notasfiscais.tido_cd_tipodoc) " & _
                                        " RIGHT JOIN (duplicatas LEFT JOIN consfinrelfinanceirodescacresc ON " & _
@@ -8846,6 +9040,7 @@ Public Sub Grava()
         ResFormulario.MoveNext
     Wend
     ResFormulario.Close
+    
     '***********************************************
     
     'Duplicatas
@@ -8864,6 +9059,7 @@ Public Sub Grava()
                     subGravaVetorDupl "Duplicatas", "dupl_nr_duplicata,dupl_dt_vencimento,dupl_vl_GlosaDevolucao,dupl_vl_valor,dupl_tx_status,dupl_tx_tipopagrec,dupl_tx_docpagrec,dupl_dt_pagrec,coco_cd_codigo,bafo_cd_codigo,dupl_tx_estorno,dupl_tx_Consolidado,dupl_dt_concilia,dupl_dt_ProcPagamento,dupl_nr_fatura,dupl_tx_debcred", Array("T", "D", "N", "N", "T", "T", "T", "D", "N", "N", "TN", "T", "D", "D", "N", "T"), 15, Array(0, 1, 3, 4, 5, 7, 9, 10, 11, 13, 16, 17, 18, 19), Str(xNumFat) & ",'" & Xdebcred & "'", Vetor2, TDBGrid2
                 End If
             End If
+            
             If XInserir = "I" Then
                 If Vetor2(0, 0) <> Empty Then
                     subGravaVetorDupl "Duplicatas", "dupl_nr_duplicata,dupl_dt_vencimento,dupl_vl_GlosaDevolucao,dupl_vl_valor,dupl_tx_status,dupl_tx_tipopagrec,dupl_tx_docpagrec,dupl_dt_pagrec,coco_cd_codigo,bafo_cd_codigo,dupl_tx_estorno,dupl_tx_Consolidado,dupl_dt_concilia,dupl_dt_ProcPagamento,dupl_nr_fatura,dupl_tx_debcred", Array("T", "D", "N", "N", "T", "T", "T", "D", "N", "N", "TN", "T", "D", "D", "N", "T"), 15, Array(0, 1, 3, 4, 5, 7, 9, 10, 11, 13, 16, 17, 18, 19), Str(xNumFat) & ",'" & Xdebcred & "'", Vetor2, TDBGrid2
@@ -8923,6 +9119,7 @@ Public Sub Grava()
             End If
             
             '******************REGISTRA LOG DA OPERAÇÃO - PARTE 2 ***********************
+            
             'Gera descrição de log da operação
             If XInserir = "I" Then
                 If EntSaida = "S" Then XFT_LOG = funCriaDescricaoLog(XFM_MATRIZPAGAMENTO, CADASTRAR_DUPLICATA, NOTAFISCAL_PAGAR)
@@ -8962,6 +9159,7 @@ Public Sub Grava()
         If XInserir = "A" Then
               Conexao.Execute "DELETE from Distribuicao WHERE nofi_cd_notafiscal = " & Chave
         End If
+        
         If Vetor3(0, 0) <> Empty Then
             subGravaVetor "Distribuicao", "cere_cd_pcr,plco_cd_conta,dist_vl_GlosaDevolucao,dist_vl_valor,iden_cd_Projeto,nofi_cd_notafiscal", Array("T", "T", "N", "N", "N", "N"), 5, Array(0, 2, 5, 6, 8), "" & Chave & "", Vetor3, TDBGrid3
         Else
@@ -8975,6 +9173,7 @@ Public Sub Grava()
             If XInserir = "A" Then
                 Conexao.Execute "DELETE from Distribuicao WHERE nofi_cd_notafiscal = " & Chave
             End If
+            
             If ChkDistribuicao Then
                 If Vetor3(0, 0) <> Empty Then
                     subGravaVetor "Distribuicao", "cere_cd_pcr,plco_cd_conta,dist_vl_GlosaDevolucao,dist_vl_valor,iden_cd_Projeto,nofi_cd_notafiscal", Array("T", "T", "N", "N", "N", "N"), 5, Array(0, 2, 5, 6, 8), "" & Chave & "", Vetor3, TDBGrid3
@@ -9054,6 +9253,7 @@ Public Sub Grava()
                                     " (lanc_tx_Origem = 'FN') AND " & _
                                     "empr_cd_empresa = " & PCodEmpresa
             End If
+            
             While Not ResFormulario.EOF
                 'Em se tratando de parcela, só contabiliza qdo. realizado
                 'E quando for estorno só considerar o valor > 0
@@ -9105,6 +9305,7 @@ Public Sub Grava()
                                 " and dupl_tx_docpagrec= '" & ResFormulario!dupl_tx_docpagrec & "' and tido_tx_nec='0' and dupl_dt_PagRec = " & FunNuloData(ResFormulario!dupl_dt_pagrec, NomeSgbd) & ""
 
                     SubQOpenRecordset ResFat, XLT_SQL, Estatico
+                    
                     If ResFat!ContReg > 1 Then
                         'SE ESTÁ ALTERANDO UM CONSOLIDADO NÃO DEVE APAGAR NEM RECADASTRAR
                         'A PARTE DO VALOR CONSOLIDADO
@@ -9121,8 +9322,7 @@ Public Sub Grava()
     
     '***********************************************
     Conexao.CommitTrans
-    
-    
+        
     '***************************** GRAVA LOG NO BANCO **********************************
     Dim aux As Integer
     Dim inicioLog As String
@@ -9148,15 +9348,14 @@ Public Sub Grava()
     
     '************************** FIM GRAVA LOG NO BANCO **********************************
     
-    
     If XInserir = "A" Then
         If cmdNovo.Enabled = False Then
             Me.MousePointer = vbDefault
-            cmdGravar.Enabled = True
+            CmdGravar.Enabled = True
             
         Else
             Me.MousePointer = vbDefault
-            cmdGravar.Enabled = False '26/11/09 - Patrícia
+            CmdGravar.Enabled = False '26/11/09 - Patrícia
         End If
     Else
         XInserir = "A"
@@ -9171,7 +9370,7 @@ Public Sub Grava()
         CarregaVetorDescAcresc Sql, Array("dupl_cd_duplicata", "deac_cd_descacresc", "dude_vl_descacresc"), Vetor4, 3
             
         Me.MousePointer = vbDefault
-        cmdGravar.Enabled = False 'Daniel Coelho 09/02/2012
+        CmdGravar.Enabled = False 'Daniel Coelho 09/02/2012
     End If
         
     XFT_NOVO = 0 '13/11/09 - Patrícia
@@ -9180,8 +9379,7 @@ FimGrava:
 
 End Sub
 
-
-Private Sub cmdGravar_Click()
+Private Sub CmdGravar_Click()
     
     Dim Sql As String
     Dim XStatus As String
@@ -9221,7 +9419,6 @@ Private Sub cmdGravar_Click()
         End If
     End If
     
-    
     If EntSaida = "S" Then
         If (CboStatus.Text = "Realizado") Then
             If Not FunVerifica_Permissao_SemMsg("TelaNotasFiscais", "3") Then
@@ -9231,8 +9428,7 @@ Private Sub cmdGravar_Click()
             End If
         End If
     End If
-    
-    
+        
     XLB_TIPODOCINATIVO = False
     
     SubQOpenRecordset XLO_RS, "SELECT * FROM Tipodocumentos WHERE tido_bl_ativo = 0 AND tido_cd_TipoDoc = " & DatTipoDoc.Recordset("tido_cd_TipoDoc").Value, Estatico
@@ -9248,8 +9444,6 @@ Private Sub cmdGravar_Click()
         Exit Sub
     End If
      
-    
-    
     If XInserir = "A" And Tipo = "0" Then
     SubQOpenRecordset ResVencDuplicatas, "SELECT * FROM ConsFINCompDuplicata WHERE dupl_nr_fatura = " & NFatura & "order by dupl_dt_vencimento", Dinamico
     'Pega a data de vencimento da primeira duplicata
@@ -9267,8 +9461,7 @@ Private Sub cmdGravar_Click()
         MsgBox "É necessário cadastrar a distribuição da nota!", vbInformation, "ATENCAO"
         Exit Sub
     End If
-    
-    
+        
     'Inserido em 09/06/08 - Patrícia
     ' Verifica a Classificação "Empreendimento\Obra" dos Centros de Custos e Contas Contábeis da Distribuição
     If (DtpEmissao) >= CDate(Data_EmpObr) Then
@@ -9301,14 +9494,14 @@ Private Sub cmdGravar_Click()
     
     Reload = True
     
-    cmdGravar.Enabled = False
+    CmdGravar.Enabled = False
     
     Me.MousePointer = vbHourglass
     
     TabNotasFiscais.Tab = 0
     If ChecarCamposOrelhaPrincipal Then
         Me.MousePointer = vbDefault
-        cmdGravar.Enabled = True
+        CmdGravar.Enabled = True
         Exit Sub
     End If
     
@@ -9316,11 +9509,10 @@ Private Sub cmdGravar_Click()
     If FunVerificaDuplicataCancelada = False Then
         MsgBox "Notas Fiscais com duplicatas canceladas não podem ser alteradas!", vbCritical, "AVISO"
         Me.MousePointer = vbDefault
-        cmdGravar.Enabled = True
+        CmdGravar.Enabled = True
         Exit Sub
     End If
-    
-    
+        
     '/////////////////////////////////////////////////////////////////////////////////
     'SE A NOTA É DO ESTOQUE O QUALIFIN SÓ PODE ALTERAR O IDENTIFICADOR E SAI DA ROTINA
     SubQOpenRecordset ResEstoque, "SELECT empr_tx_AltNotasEstoque FROM Empresas WHERE empr_cd_empresa = " & PCodEmpresa, Estatico
@@ -9340,11 +9532,12 @@ Private Sub cmdGravar_Click()
                                 " WHERE nofi_cd_NotaFiscal = " & Chave & "")
         End If
         Me.MousePointer = vbDefault
-        cmdGravar.Enabled = True
+        CmdGravar.Enabled = True
         Unload Me
         Exit Sub
     End If
     '//////////////////////////////////////////////////////////////////////////////////
+    
     '***************CONTABILIDADE - COMPOSIÇÃO DE DUPLICATA - QUANDO DA ALTERAÇÃO ***********
     'Se o usuário abrisse esse form para consultar a nota e gravasse sem confirma as duplicatas
     'o valor da parcela era lançado na contabilidade. Deve-se então, varrer o vertor para confirmar a contabilização
@@ -9365,7 +9558,7 @@ Private Sub cmdGravar_Click()
                                             MsgBox "Não é possível cadastrar/alterar a Nota nessa data, pois o mês contábil já foi fechado. " _
                                                 + Chr(13) + "Entre em contato com a Contabilidade.", vbCritical, "ATENÇÃO"
                                             Me.MousePointer = vbDefault
-                                            cmdGravar.Enabled = True
+                                            CmdGravar.Enabled = True
                                             Exit Sub
                                         End If
                                     End If
@@ -9378,7 +9571,7 @@ Private Sub cmdGravar_Click()
                                         MsgBox "Não é possível cadastrar/alterar a Nota nessa data, pois o mês contábil já foi fechado. " _
                                             + Chr(13) + "Entre em contato com a Contabilidade.", vbCritical, "ATENÇÃO"
                                         Me.MousePointer = vbDefault
-                                        cmdGravar.Enabled = True
+                                        CmdGravar.Enabled = True
                                         Exit Sub
                                     End If
                                 End If
@@ -9391,7 +9584,7 @@ Private Sub cmdGravar_Click()
                             If XGI_QTDDIASPROVISAO >= 0 And CboStatus.Text <> "Previsto" And XGT_TIPOEXPORTACAO = "PC" Then  '13/04/10
                                 If ((CDate(Vetor2(X, 1)) - DtpEntrada.Value) >= XGI_QTDDIASPROVISAO) Then
                                     XFB_PROVISIONA = True
-                                Else
+                                'Else
                                 End If
                             Else
                                 XFB_PROVISIONA = False
@@ -9406,6 +9599,7 @@ Private Sub cmdGravar_Click()
             Next
         End If
     End If
+    
     '****************************************************************************************
     'Em vista do que foi acordado para a realização da manutenção permanente do sistema,informo que a maneira pela qual o sistema
     '***************CONTABILIDADE - REALIZADO*******************
@@ -9417,11 +9611,12 @@ Private Sub cmdGravar_Click()
                 MsgBox "Não é possível cadastrar/alterar a Nota nessa data, pois o mês contábil já foi fechado. " _
                     + Chr(13) + "Entre em contato com a Contabilidade.", vbCritical, "ATENÇÃO"
                 Me.MousePointer = vbDefault
-                cmdGravar.Enabled = True
+                CmdGravar.Enabled = True
                 Exit Sub
             End If
         End If
     End If
+    
     '**********************************************************
     If Tipo = "1" Or CboStatus.Text = "Previsto" Then 'Gera duplicata automaticamente
         XCodDupl = "U" 'Parcela única
@@ -9438,7 +9633,7 @@ Private Sub cmdGravar_Click()
                     MsgBox "Não é possível cadastrar/alterar a Nota nessa data, pois o mês contábil já foi fechado. " _
                         + Chr(13) + "Entre em contato com a Contabilidade.", vbCritical, "ATENÇÃO"
                     Me.MousePointer = vbDefault
-                    cmdGravar.Enabled = True
+                    CmdGravar.Enabled = True
                     Exit Sub
                 Else
                     If Tipo = 1 Then ' Se gera duplicata automaticamente entao Tipo =1
@@ -9458,14 +9653,14 @@ Private Sub cmdGravar_Click()
                                         If MsgBox("O fornecedor não possui Conta Contábil para provisão." _
                                             + Chr(13) + "Clique em 'Sim' para cadastrá-la ou 'Não' para sair do cadastro da nota.", vbQuestion + vbYesNo, "ATENÇÃO") = vbNo Then
                                             Me.MousePointer = vbDefault
-                                            cmdGravar.Enabled = True
+                                            CmdGravar.Enabled = True
                                             Exit Sub
                                         End If
                                     Else
                                         If MsgBox("O Cliente não possui Conta Contábil para provisão." _
                                             + Chr(13) + "Clique em 'Sim' para cadastrá-la ou 'Não' para sair do cadastro da nota.", vbQuestion + vbYesNo, "ATENÇÃO") = vbNo Then
                                             Me.MousePointer = vbDefault
-                                            cmdGravar.Enabled = True
+                                            CmdGravar.Enabled = True
                                             Exit Sub
                                         End If
                                     End If
@@ -9486,7 +9681,6 @@ Private Sub cmdGravar_Click()
                                 Wend
                             End If
                     End If
-                    
                 End If
             End If
         End If
@@ -9511,14 +9705,14 @@ Private Sub cmdGravar_Click()
                 If MsgBox("O fornecedor não possui Conta Contábil para Adiantamento." _
                     + Chr(13) + "Clique em 'Sim' para cadastrá-la ou 'Não' para sair do cadastro do Adiantamento.", vbQuestion + vbYesNo, "ATENÇÃO") = vbNo Then
                     Me.MousePointer = vbDefault
-                    cmdGravar.Enabled = True
+                    CmdGravar.Enabled = True
                     Exit Sub
                 End If
             Else
                 If MsgBox("O Cliente não possui Conta Contábil para Adiantamento." _
                     + Chr(13) + "Clique em 'Sim' para cadastrá-la ou 'Não' para sair do cadastro do Adiantamento.", vbQuestion + vbYesNo, "ATENÇÃO") = vbNo Then
                     Me.MousePointer = vbDefault
-                    cmdGravar.Enabled = True
+                    CmdGravar.Enabled = True
                     Exit Sub
                 End If
             End If
@@ -9538,25 +9732,26 @@ Private Sub cmdGravar_Click()
             DatFornecedor.Recordset.Bookmark = CboFornecedor.SelectedItem
         Wend
     End If
+    
     '***********************************************
             
     If XDistribuido = "N" And (Trim(MskPcr.Text) = "" And Mskconta.Text = "") Then 'Alterado em 31/07/08 - Larissa
         MsgBox "É necessário realizar Distribuição", vbCritical, "ATENÇÃO"
         Me.MousePointer = vbDefault
-        cmdGravar.Enabled = True
+        CmdGravar.Enabled = True
         Exit Sub
     ElseIf ChkDistribuicao.Value = 1 Then
         If Vetor3(0, 0) <> Empty Then
             If TxtValor.Text <> funSomaColuna(Vetor3, 4) Then
                 MsgBox "A soma das distribuições é diferente do valor bruto da Nota!", vbCritical, "ATENÇÃO"
                 Me.MousePointer = vbDefault
-                cmdGravar.Enabled = True
+                CmdGravar.Enabled = True
                 Exit Sub
             End If
         Else
             MsgBox "É necessário realizar Distribuição", vbCritical, "ATENÇÃO"
             Me.MousePointer = vbDefault
-            cmdGravar.Enabled = True
+            CmdGravar.Enabled = True
             Exit Sub
         End If
     End If
@@ -9565,7 +9760,7 @@ Private Sub cmdGravar_Click()
         'Verifica se o total da nota é igual a soma das duplicatas com os descontos ou se alterou o valor da nota
         If VerificaValores Then
             Me.MousePointer = vbDefault
-            cmdGravar.Enabled = True
+            CmdGravar.Enabled = True
             Exit Sub
         End If
     End If
@@ -9574,7 +9769,7 @@ Private Sub cmdGravar_Click()
     
     If Not ConsistenciaStatus Then
         Me.MousePointer = vbDefault
-        cmdGravar.Enabled = True
+        CmdGravar.Enabled = True
         Exit Sub
     End If
     
@@ -9590,10 +9785,11 @@ Private Sub cmdGravar_Click()
             MsgBox "Não é possível alterar o status da Nota de compromissado para previsto, pois o mês contábil da provisão já foi fechado. " _
                     + Chr(13) + "Entre em contato com a Contabilidade.", vbCritical, "ATENÇÃO"
             Me.MousePointer = vbDefault
-            cmdGravar.Enabled = True
+            CmdGravar.Enabled = True
             Exit Sub
         End If
     End If
+    
     '**********************************************************
       
     If EntSaida = "E" Then
@@ -9616,7 +9812,8 @@ Private Sub cmdGravar_Click()
         XLT_DOCPAGREC = TxtDocPagto1.Text
     End If
         
-'-------------------------------------------------------------------
+    '-------------------------------------------------------------------
+    
     'Definição de XTipoFatura
     If XTipoFatura <> "3" Then
         If IsNull(DtpVencParcelaUnica.Value) Then
@@ -9702,24 +9899,23 @@ Private Sub cmdGravar_Click()
             Else
                 xNumFat = 0
             End If
+            
             If X > 1 Then
                 ResFormulario.AddNew
             End If
+            
             If MskNumdocumento.Text = "" Or X > 1 Then
                 XNumDoc = Format(FunPegaGuardaUltimo("D"), "A000000000")
             Else
                 XNumDoc = MskNumdocumento.Text
             End If
-            
-            
-            
+                        
             If (chkPendente.Value = 1) Then
                 ResFormulario!nofi_tx_pendestoque = "P"
             Else
                 ResFormulario!nofi_tx_pendestoque = Null
             End If
-        
-            
+                    
             ResFormulario!nofi_tx_tipomov = Xtipomov
             ResFormulario!nofi_tx_status = XStatus
             ResFormulario!nofi_nr_documento = XNumDoc
@@ -9734,18 +9930,18 @@ Private Sub cmdGravar_Click()
             ResFormulario!nofi_tx_tipofatura = XTipoFatura
             ResFormulario!empr_cd_empresa = PCodEmpresa
             ResFormulario!nofi_nr_chamado = FunNuloVal(TxtChamado.Text)
+            
             If (EntSaida = "S") And (PCliente = "QUALIDADOS") Then
                 ResFormulario!plco_cd_contacredito = DatContaContabilCredito.Recordset.Fields("plco_cd_conta")
             End If
             
-             If chkSigiloso.Value = Checked Then
-            ResFormulario!nofi_bl_Sigiloso = 1
-        Else
-            ResFormulario!nofi_bl_Sigiloso = 0
-        End If
+            If chkSigiloso.Value = Checked Then
+                ResFormulario!nofi_bl_Sigiloso = 1
+            Else
+                ResFormulario!nofi_bl_Sigiloso = 0
+            End If
             
             ResFormulario.Update
-
 
             Chave = ResFormulario!nofi_cd_notafiscal
                 
@@ -9758,12 +9954,15 @@ Private Sub cmdGravar_Click()
             'Grava distribuição p/ parcelas múltiplas
             Sql = "INSERT INTO Distribuicao(cere_cd_pcr,plco_cd_conta,dist_vl_valor,dist_vl_GlosaDevolucao,nofi_cd_notafiscal, iden_cd_Projeto)" & _
             " VALUES ('" & DatPcr.Recordset.Fields("cere_cd_pcr") & "','" & DatConta.Recordset.Fields("plco_cd_conta") & "'," & FunNuloVal(FunTrataFloat((TxtValor.Text - CDbl(TxtDevolucao.Text)))) & "," & FunNuloVal(FunTrataFloat(TxtDevolucao.Text)) & "," & Chave & ", " & FunNuloBancoVal(CboIdentificador2.BoundText) & ")"
+            
             Conexao.Execute Sql
             
             'Grava Duplicata da Nota de Parcelas Múltiplas
             Sql = "INSERT INTO Duplicatas(dupl_nr_duplicata,dupl_dt_vencimento,dupl_vl_GlosaDevolucao,dupl_vl_valor,dupl_tx_status,dupl_tx_tipopagrec,dupl_tx_docpagrec,coco_cd_codigo,bafo_cd_codigo,dupl_tx_debcred,dupl_nr_fatura,dupl_dt_pagrec)" & _
                   " VALUES ('U'," & FunNuloData(DataVencimento, NomeSgbd) & "," & FunNuloVal(FunTrataFloat(TxtDevolucao.Text)) & "," & FunNuloVal(FunTrataFloat(LblValorLiquido1.Caption)) & ",'" & XStatus & "','" & CStr(CboTipoPagto1.ItemData(CboTipoPagto1.ListIndex)) & "','" & FunNulo(XLT_DOCPAGREC) & "'," & FunNuloValor(CboCCorrente) & "," & FunNuloValor(CboBancoForn1) & ",'" & Xdebcred & "'," & xNumFat & "," & FunNuloData(DtpPagtoParcelaUnica.Value, NomeSgbd) & ")"
+            
             Conexao.Execute Sql
+            
             If OptMes.Value Then
                 DataVencimento = DateAdd("m", CInt(TxtPeriodicidade.Text), DataVencimento)
             ElseIf OptDia.Value Then
@@ -9788,6 +9987,7 @@ Private Sub cmdGravar_Click()
             Else
                 xNumFat = 0
             End If
+            
             If Tipo <> "1" Then
                 If xNumFat = 0 And Vetor2(0, 0) <> Empty Then
                     'A nota alterada não foi cadastrada com composição de duplicatas, logo não possuia NumFat
@@ -9795,6 +9995,7 @@ Private Sub cmdGravar_Click()
                 End If
             End If
         End If
+        
         'Gera Novo nº documento
         If MskNumdocumento.Text = "" Then
             XNumDoc = Format(FunPegaGuardaUltimo("D"), "A000000000")
@@ -9808,7 +10009,6 @@ Private Sub cmdGravar_Click()
           ResFormulario!nofi_dt_emissao = Format$(DtpEmissao.Value, "DD/MM/YY")
         End If
         
-
         If (chkPendente.Value = 1) Then
             ResFormulario!nofi_tx_pendestoque = "P"
         Else
@@ -9829,6 +10029,7 @@ Private Sub cmdGravar_Click()
         ResFormulario!nofi_tx_tipofatura = XTipoFatura
         ResFormulario!empr_cd_empresa = PCodEmpresa
         ResFormulario!nofi_nr_chamado = FunNuloVal(TxtChamado.Text)
+        
         If (EntSaida = "S") And (PCliente = "QUALIDADOS") Then
             ResFormulario!plco_cd_contacredito = DatContaContabilCredito.Recordset.Fields("plco_cd_conta")
         End If
@@ -9838,7 +10039,6 @@ Private Sub cmdGravar_Click()
         Else
             ResFormulario!nofi_bl_Sigiloso = 0
         End If
-    
         
         ResFormulario.Update
 
@@ -9852,6 +10052,7 @@ Private Sub cmdGravar_Click()
     End If
         
     '******************REGISTRA LOG DA OPERAÇÃO - PARTE 2 ***********************
+    
     'Gera descrição de log da operação
     If XInserir = "I" Then
         'Nº de Doc e Nº de Fatura que foi gerado pelo sistema:
@@ -9892,16 +10093,17 @@ Private Sub cmdGravar_Click()
     'Guarda o log no vetor XFV_VETORLOG para que ele seja gravado na tabela de Log quando o usuário clicar em Gravar
     XFV_VETORLOG(XFT_CONTADORLOG) = XFT_LOG
     XFT_CONTADORLOG = XFT_CONTADORLOG + 1
+    
     '**********************FIM REGISTRA LOG - PARTE 2 ***************************
         
     ResFormulario.Close
-                
                 
     'Descontos
     If EntrouDesc And XStatus <> "P" And Tipo = "0" Then
         If XInserir = "A" Then
               Conexao.Execute "DELETE from DescontosNF WHERE deen_nr_fatura = " & xNumFat
         End If
+        
         If Vetor1(0, 0) <> Empty Then
             subGravaVetor "DescontosNF", "deen_dt_prevrecolhimento,deen_vl_valor,desc_cd_desconto, deen_dt_recolhimento, deen_nr_DarfDam, deen_nr_fatura", Array("D", "N", "N", "D", "T", "N"), 5, Array(1, 2, 3, 5, 6), "" & xNumFat & "", Vetor1, TDBGrid1
         End If
@@ -9916,13 +10118,13 @@ Private Sub cmdGravar_Click()
         If ResFormulario!dupl_tx_status = "R" And (IsNull(ResFormulario!dupl_tx_Estorno) Or ResFormulario!dupl_tx_Estorno = "N" Or ResFormulario!dupl_tx_Estorno = "") Then
             'Como o código da duplicata será apagado qdo da gravacao da duplicata, foi necessário apagar os registros na tabela de lançamento para gravar novos no futuro
             
-        'Início - Larissa Moura 02/06/2008
+            'Início - Larissa Moura 02/06/2008
             
             'Verifica se a nota é uma Prestação de Contas, pois ela não possui conta corrente.
             SubQOpenRecordset XLT_TIPODOC, "SELECT tido_tx_PrestContas FROM TipoDocumentos WHERE tido_cd_TipoDoc = " & CboTipoDoc.BoundText, Estatico
             If XLT_TIPODOC!tido_tx_PrestContas <> "1" Then
             
-        'Fim - Larissa Moura 02/06/2008
+            'Fim - Larissa Moura 02/06/2008
                     XLT_SQL = "SELECT duplicatas.dupl_cd_Duplicata FROM (tipodocumentos " & _
                                        " RIGHT JOIN notasfiscais ON tipodocumentos.tido_cd_tipodoc = notasfiscais.tido_cd_tipodoc) " & _
                                        " RIGHT JOIN (duplicatas LEFT JOIN consfinrelfinanceirodescacresc ON " & _
@@ -9942,8 +10144,10 @@ Private Sub cmdGravar_Click()
                                       " AND (dupl_tx_estorno is null or dupl_tx_estorno = 'N' or dupl_tx_estorno = '')"
 
             End If
+            
             XLT_TIPODOC.Close
             SubQOpenRecordset RESFAT2, XLT_SQL, Estatico
+            
             While Not RESFAT2.EOF
                     Sql = "DELETE FROM Lancamentos " & _
                         "WHERE lanc_cd_OrigemFin = " & RESFAT2!dupl_cd_Duplicata & " AND " & _
@@ -9956,6 +10160,7 @@ Private Sub cmdGravar_Click()
         ResFormulario.MoveNext
     Wend
     ResFormulario.Close
+    
     '***********************************************
     
     'Duplicatas
@@ -9965,7 +10170,6 @@ Private Sub cmdGravar_Click()
                 If Vetor4(0, 0) <> Empty Then
                     GravaVetorDuplDescAcresc
                 Else
-                
                     Conexao.Execute "DELETE from Duplicatas WHERE dupl_nr_fatura = " & xNumFat & " and (dupl_tx_estorno <> 'S' or dupl_tx_estorno is null)" 'Não excluir os lançamentos de estorno
                     
                     'Exclui os versos de cheques que existem associados a este cheque
@@ -10073,6 +10277,7 @@ Private Sub cmdGravar_Click()
         If XInserir = "A" Then
               Conexao.Execute "DELETE from Distribuicao WHERE nofi_cd_notafiscal = " & Chave
         End If
+        
         If Vetor3(0, 0) <> Empty Then
             subGravaVetor "Distribuicao", "cere_cd_pcr,plco_cd_conta,dist_vl_GlosaDevolucao,dist_vl_valor,iden_cd_Projeto,nofi_cd_notafiscal", Array("T", "T", "N", "N", "N", "N"), 5, Array(0, 2, 5, 6, 8), "" & Chave & "", Vetor3, TDBGrid3
         Else
@@ -10086,6 +10291,7 @@ Private Sub cmdGravar_Click()
             If XInserir = "A" Then
                 Conexao.Execute "DELETE from Distribuicao WHERE nofi_cd_notafiscal = " & Chave
             End If
+            
             If ChkDistribuicao Then
                 If Vetor3(0, 0) <> Empty Then
                     subGravaVetor "Distribuicao", "cere_cd_pcr,plco_cd_conta,dist_vl_GlosaDevolucao,dist_vl_valor,iden_cd_Projeto,nofi_cd_notafiscal", Array("T", "T", "N", "N", "N", "N"), 5, Array(0, 2, 5, 6, 8), "" & Chave & "", Vetor3, TDBGrid3
@@ -10105,6 +10311,7 @@ Private Sub cmdGravar_Click()
                 XFM_MATRIZAPROPRIACAO(5, 1) = CboIdentificador2.Text
                 
                 '******************REGISTRA LOG DA OPERAÇÃO - PARTE 2 ***********************
+                
                 'Gera descrição de log da operação
                 If XInserir = "I" Then
                     If EntSaida = "S" Then XFT_LOG = funCriaDescricaoLog(XFM_MATRIZAPROPRIACAO, CADASTRAR_DISTRIBUICAO, NOTAFISCAL_PAGAR)
@@ -10125,7 +10332,9 @@ Private Sub cmdGravar_Click()
                 'Guarda o log no vetor XFV_VETORLOG para que ele seja gravado na tabela de Log quando o usuário clicar em Gravar
                 XFV_VETORLOG(XFT_CONTADORLOG) = XFT_LOG
                 XFT_CONTADORLOG = XFT_CONTADORLOG + 1
+                
                 '******************FIM REGISTRA LOG DA OPERAÇÃO - PARTE 2 *******************
+                
             End If
         End If
     End If
@@ -10141,6 +10350,7 @@ Private Sub cmdGravar_Click()
     End If
     
     '***************CONTABILIDADE*******************
+    
     If DatTipoDoc.Recordset.Fields("tido_tx_NEC") = "0" Then
         If XGT_TIPOEXPORTACAO = "PC" And _
             (CboStatus.Text <> "Previsto" And _
@@ -10165,6 +10375,7 @@ Private Sub cmdGravar_Click()
                                     " (lanc_tx_Origem = 'FN') AND " & _
                                     "empr_cd_empresa = " & PCodEmpresa
             End If
+            
             While Not ResFormulario.EOF
                 'Em se tratando de parcela, só contabiliza qdo. realizado
                 'E quando for estorno só considerar o valor > 0
@@ -10186,6 +10397,7 @@ Private Sub cmdGravar_Click()
                                     " AND (dupl_tx_estorno is null or dupl_tx_estorno = 'N'  or dupl_tx_estorno = '')"
     
                         SubQOpenRecordset ResFat, XLT_SQL, Estatico
+                        
                         If ResFat!ContReg > 1 Then
                             'SE ESTÁ ALTERANDO UM CONSOLIDADO NÃO DEVE APAGAR NEM RECADASTRAR A PARTE DO VALOR CONSOLIDADO
                             SubContabilizarParcela ResFormulario!dupl_cd_Duplicata, ResFormulario!dupl_dt_pagrec, True, False
@@ -10231,9 +10443,9 @@ Private Sub cmdGravar_Click()
     End If
     
     '***********************************************
+    
     Conexao.CommitTrans
-    
-    
+        
     '***************************** GRAVA LOG NO BANCO **********************************
     Dim aux As Integer
     Dim inicioLog As String
@@ -10258,8 +10470,7 @@ Private Sub cmdGravar_Click()
     Next
     
     '************************** FIM GRAVA LOG NO BANCO **********************************
-        
-        
+    
     '////Imprime processo de pagamento/////
     If XInserir = "I" And XTipoFatura <> "4" And EntSaida = "S" Then
         If XGT_IMPRIMEPP = "S" Then
@@ -10272,11 +10483,11 @@ Private Sub cmdGravar_Click()
     If XInserir = "A" Then
         If cmdNovo.Enabled = False Then
             Me.MousePointer = vbDefault
-            cmdGravar.Enabled = True
+            CmdGravar.Enabled = True
             Call CmdDesistir_Click
         Else
             Me.MousePointer = vbDefault
-            cmdGravar.Enabled = False '26/11/09 - Patrícia
+            CmdGravar.Enabled = False '26/11/09 - Patrícia
             Call CmdDesistir_Click
         End If
     Else
@@ -10288,11 +10499,12 @@ Private Sub cmdGravar_Click()
             Sql = "SELECT DescontosNF.*,DescontosImpostos.desc_tx_descricao FROM DescontosNF LEFT JOIN DescontosImpostos ON DescontosNF.desc_cd_desconto = DescontosImpostos.desc_cd_desconto WHERE DescontosNF.deen_nr_fatura = " & NFatura
             subCarregaVetor Sql, Array("desc_tx_descricao", "deen_dt_prevrecolhimento", "deen_vl_valor", "desc_cd_desconto", "deen_nr_fatura", "deen_dt_recolhimento", "deen_nr_DarfDam"), Vetor1, TDBGrid1
         End If
+        
         Sql = "SELECT DuplDescAcresc.* from DuplDescAcresc LEFT JOIN Duplicatas ON Duplicatas.dupl_cd_duplicata = DuplDescAcresc.dupl_cd_duplicata Where Duplicatas.dupl_nr_fatura = " & NFatura
         CarregaVetorDescAcresc Sql, Array("dupl_cd_duplicata", "deac_cd_descacresc", "dude_vl_descacresc"), Vetor4, 3
             
         Me.MousePointer = vbDefault
-        cmdGravar.Enabled = False 'Daniel Coelho 09/02/2012
+        CmdGravar.Enabled = False 'Daniel Coelho 09/02/2012
     End If
         
     XFT_NOVO = 0 '13/11/09 - Patrícia
@@ -10308,6 +10520,7 @@ Private Sub cmdGravar_Click()
 TrataErro:
     'MsgBox Err.Description, vbCritical, "Erro"
 End Sub
+
 Sub GravaVetorDuplDescAcresc()
     Dim ResFormulario As Object
     Dim X As Integer, Y As Integer
@@ -10327,9 +10540,11 @@ Sub GravaVetorDuplDescAcresc()
                 End If
             End If
         Next
+        
         If AchouDupl = False Then
             Conexao.Execute "DELETE from Duplicatas WHERE dupl_cd_duplicata = " & ResFormulario!dupl_cd_Duplicata
         End If
+        
         ResFormulario.MoveNext
     Wend
     ResFormulario.Close
@@ -10345,20 +10560,24 @@ Sub GravaVetorDuplDescAcresc()
     
          ResFormulario!dupl_nr_duplicata = Vetor2(X, 0)
          ResFormulario!dupl_dt_vencimento = Vetor2(X, 1)
+         
          If Vetor2(X, 3) <> Empty Then
             ResFormulario!dupl_vl_GlosaDevolucao = Vetor2(X, 3)
          Else
             ResFormulario!dupl_vl_GlosaDevolucao = 0
          End If
+         
          ResFormulario!dupl_vl_valor = Vetor2(X, 4)
          ResFormulario!dupl_tx_status = Vetor2(X, 5)
          ResFormulario!dupl_tx_tipopagrec = Vetor2(X, 7)
          ResFormulario!dupl_tx_docpagrec = Vetor2(X, 9)
+         
          If Not IsDate(Vetor2(X, 10)) Then
              ResFormulario!dupl_dt_pagrec = Null
          Else
              ResFormulario!dupl_dt_pagrec = Format$(Vetor2(X, 10), "DD/MM/YY")
          End If
+         
          ResFormulario!coco_cd_codigo = Vetor2(X, 11)
          ResFormulario!bafo_cd_codigo = funNull(Vetor2(X, 13))
          ResFormulario!dupl_nr_fatura = xNumFat
@@ -10369,7 +10588,6 @@ Sub GravaVetorDuplDescAcresc()
     ResFormulario.Close
     
 End Sub
-
 
 Function ConsistenciaDatas() As Boolean
 'Verifica se as datas seguem a ordem de preenchimento
@@ -10408,14 +10626,15 @@ Function ConsistenciaDatas() As Boolean
                     Exit Function
                 End If
            End If
+           
            If CboStatus.ListIndex = 2 Then
-           If Not IsNull(DtpPagamento.Value) Then
-                If DateDiff("d", DtpEmissao.Value, DtpPagamento.Value) < 0 Then
-                    MsgBox "A data de pagamento é anterior a data de emissão !", vbCritical, "ATENÇÃO"
-                    If DtpPagamento.Enabled = True Then DtpPagamento.SetFocus
-                    Exit Function
+                If Not IsNull(DtpPagamento.Value) Then
+                    If DateDiff("d", DtpEmissao.Value, DtpPagamento.Value) < 0 Then
+                        MsgBox "A data de pagamento é anterior a data de emissão !", vbCritical, "ATENÇÃO"
+                        If DtpPagamento.Enabled = True Then DtpPagamento.SetFocus
+                        Exit Function
+                    End If
                 End If
-            End If
            End If
         End If
     ElseIf CboStatus.ListIndex = 0 Then
@@ -10455,7 +10674,6 @@ On Error GoTo TrataErro
     Dim XLB_FLAGIMPORTAR As Boolean
     Dim XLI_REGISTROSIMPORTADOS As Integer
 
-    
     Me.MousePointer = vbHourglass
     
     XLB_FLAGIMPORTAR = True
@@ -10463,8 +10681,7 @@ On Error GoTo TrataErro
     XLI_REGISTROSIMPORTADOS = 0
     
     TOTAL_DISTRIBUICAO = 0
-    
-        
+            
     With CommonDialog1
         .FileName = ""
         .Filter = "Arquivo Microsoft Excel (*.xls) |*.xls|" 'Sets the filter
@@ -10474,50 +10691,48 @@ On Error GoTo TrataErro
     XLT_CAMINHOARQUIVOEXCEL = CommonDialog1.FileName
     
     If XLT_CAMINHOARQUIVOEXCEL <> "" Then
-        
-        
+                
         Set XLO_EXCEL = New Excel.Application
         
-       Set XLO_WB = XLO_EXCEL.Workbooks.Open(XLT_CAMINHOARQUIVOEXCEL)
-        
-     
-         If Not XLO_EXCEL.Worksheets(1) Is Nothing Then
+        Set XLO_WB = XLO_EXCEL.Workbooks.Open(XLT_CAMINHOARQUIVOEXCEL)
+             
+        If Not XLO_EXCEL.Worksheets(1) Is Nothing Then
                     
             XLO_WB.Sheets(1).Select
             XLI_LINHAARQUIVOEXCEL = 1
             
             
-              'Percorre as linhas da planilha para capturar os valores
-              'A soma destes valores (TOTAL_DISTRIBUICAO) será utilizado para realizar os testes das operações seguintes.
-              While XLO_WB.Application.Cells(XLI_LINHAARQUIVOEXCEL, 3) <> ""
+            'Percorre as linhas da planilha para capturar os valores
+            'A soma destes valores (TOTAL_DISTRIBUICAO) será utilizado para realizar os testes das operações seguintes.
+            While XLO_WB.Application.Cells(XLI_LINHAARQUIVOEXCEL, 3) <> ""
             
-                    VALOR_DISTRIBUICAO = XLO_WB.Application.Cells(XLI_LINHAARQUIVOEXCEL, 3)
-                    TOTAL_DISTRIBUICAO = TOTAL_DISTRIBUICAO + VALOR_DISTRIBUICAO
-                    
-                    XLI_LINHAARQUIVOEXCEL = XLI_LINHAARQUIVOEXCEL + 1
-                    
-              Wend
+                  VALOR_DISTRIBUICAO = XLO_WB.Application.Cells(XLI_LINHAARQUIVOEXCEL, 3)
+                  TOTAL_DISTRIBUICAO = TOTAL_DISTRIBUICAO + VALOR_DISTRIBUICAO
+                  
+                  XLI_LINHAARQUIVOEXCEL = XLI_LINHAARQUIVOEXCEL + 1
+                  
+            Wend
             
-               'Verifica se a soma das distribuições NÃO é maior do que o valor da nota
-               'Se for maior, ele encerra a operação e informa ao usuário
-               If TOTAL_DISTRIBUICAO > CDbl(TxtValor.Text) Then
-         
-                    MsgBox "A soma das distribuições é maior que o total da nota.", vbInformation, "ATENÇÃO"
-                    Me.MousePointer = vbDefault
-                    Exit Sub
+            'Verifica se a soma das distribuições NÃO é maior do que o valor da nota
+            'Se for maior, ele encerra a operação e informa ao usuário
+            If TOTAL_DISTRIBUICAO > CDbl(TxtValor.Text) Then
+            
+                 MsgBox "A soma das distribuições é maior que o total da nota.", vbInformation, "ATENÇÃO"
+                 Me.MousePointer = vbDefault
+                 Exit Sub
+                 
+            End If
+            
+            'Verifica se a soma das distribuições é maior que zero
+            'Se não houver valor, ele encerra a operação e informa ao usuário
+            If TOTAL_DISTRIBUICAO = 0 Then
+            
+                 MsgBox "Não foram definidos valores para as distribuições.", vbInformation, "ATENÇÃO"
+                 Me.MousePointer = vbDefault
+                 Exit Sub
+                 
+            End If
                     
-              End If
-              
-              'Verifica se a soma das distribuições é maior que zero
-              'Se não houver valor, ele encerra a operação e informa ao usuário
-              If TOTAL_DISTRIBUICAO = 0 Then
-         
-                    MsgBox "Não foram definidos valores para as distribuições.", vbInformation, "ATENÇÃO"
-                    Me.MousePointer = vbDefault
-                    Exit Sub
-                    
-              End If
-                       
             XLI_LINHAARQUIVOEXCEL = 1
         
             'Percorre as linhas da planilha para capturar as informações
@@ -10630,7 +10845,6 @@ Private Sub CmdInsereDesconto_Click()
         FrmNotasFiscais.MousePointer = vbDefault
     End If
 End Sub
-
 
 Private Sub CmdInsereDistribuicao_Click()
     If TabNotasFiscais.Tab = 3 Then
@@ -10769,111 +10983,114 @@ Private Sub CmdLimparIdentif_Click()
 End Sub
 
 Private Sub cmdNovo_Click()
-If XFT_NOVO <> 1 Then
-    cmdGravar.Enabled = True
-    XFT_NOVO = 1
-    Chave = -1
-    XInserir = "I"
-    XDistribuido = "N"
-    NumDocAnt = ""
+    If XFT_NOVO <> 1 Then
+        CmdGravar.Enabled = True
+        XFT_NOVO = 1
+        Chave = -1
+        XInserir = "I"
+        XDistribuido = "N"
+        NumDocAnt = ""
+        
+        TabNotasFiscais.Tab = 0
+        TabAuxiliar.Tab = 0
     
-    TabNotasFiscais.Tab = 0
-    TabAuxiliar.Tab = 0
-
-    PrepararInsercao
-    CboStatus.ListIndex = -1
-    If EntrouDesc Then
-       subLimpaVetor Vetor1, TDBGrid1
+        PrepararInsercao
+        CboStatus.ListIndex = -1
+        
+        If EntrouDesc Then
+           subLimpaVetor Vetor1, TDBGrid1
+        End If
+        
+        If EntrouDupl Then
+           subLimpaVetor Vetor2, TDBGrid2
+        End If
+        
+        If EntrouDist Then
+           subLimpaVetor Vetor3, TDBGrid3
+        End If
+        
+        CboTipoDoc.Enabled = False
+        TxtCodTipoDoc.Enabled = False
+        ParcelasMultiplas = False
+        XFB_ESTOQUE = False
+        XFB_QUALIFAT = False
+        XFT_INSPARCMULTIPLA = "I"
+        CboFornecedor.Enabled = False
+        MskNumdocumento.Enabled = False
+        CmdEntMultiplas.Enabled = True
+        DtpEntrada.Enabled = False
+        DtpEmissao.Enabled = False
+        TxtValor.Enabled = False
+        CboHistorico.Enabled = False
+        TxtHistorico.Enabled = False
+        CmdLimparHistorico.Enabled = False
+        LblValorLiquido1.Enabled = False
+        ChkDistribuicao.Value = 0
+    
+        TabAuxiliar.Enabled = False
+        
+        chkPendente.Value = False
+        ValorTotalDuplicata = 0
+        ValorTotalDistribuicao = 0
+        
+        TabNotasFiscais.TabEnabled(1) = False
+        TabNotasFiscais.TabEnabled(2) = False
+        TabNotasFiscais.TabEnabled(3) = False
+    
+        EntrouDesc = False
+        EntrouDupl = False
+        EntrouDist = False
+    
+        cmdNovo.Enabled = False
+        CboStatus.SetFocus
+            
+        '******************REGISTRA LOG DA OPERAÇÃO - PARTE 1**************************
+        'Modificado Por Daniel Coelho - 18/06/2012 -  antes XFV_VETORLOG(50)
+        ReDim XFV_VETORLOG(100) As Variant 'Linha de código alterada em 29/01/09 - Patrícia. Anterior:ReDim XFV_VETORLOG(50) As Variant
+        XFT_CONTADORLOG = 0
+        
+        'NOTA FISCAL
+        ReDim XFM_MATRIZNOTAFISCAL(10, 2) As Variant
+        
+        XFM_MATRIZNOTAFISCAL(0, 0) = "Nº Doc"
+        XFM_MATRIZNOTAFISCAL(1, 0) = "Num Fatura"
+        XFM_MATRIZNOTAFISCAL(2, 0) = "Valor"
+        XFM_MATRIZNOTAFISCAL(3, 0) = "Serie"
+        XFM_MATRIZNOTAFISCAL(4, 0) = "Status"
+        If EntSaida = "E" Then XFM_MATRIZNOTAFISCAL(5, 0) = "Cliente"
+        If EntSaida = "S" Then XFM_MATRIZNOTAFISCAL(5, 0) = "Fornecedor"
+        XFM_MATRIZNOTAFISCAL(6, 0) = "Tipo Doc."
+        XFM_MATRIZNOTAFISCAL(7, 0) = "Data Entrada"
+        XFM_MATRIZNOTAFISCAL(8, 0) = "Data Emissão"
+        XFM_MATRIZNOTAFISCAL(9, 0) = "Historico"
+        
+        'PAGAMENTO
+        ReDim XFM_MATRIZPAGAMENTO(10, 2) As Variant
+                    
+        XFM_MATRIZPAGAMENTO(0, 0) = "Num Fatura"
+        XFM_MATRIZPAGAMENTO(1, 0) = "Cod"
+        XFM_MATRIZPAGAMENTO(2, 0) = "Valor"
+        XFM_MATRIZPAGAMENTO(3, 0) = "Status"
+        XFM_MATRIZPAGAMENTO(4, 0) = "Data Venc"
+        XFM_MATRIZPAGAMENTO(5, 0) = "Tipo Pagto"
+        XFM_MATRIZPAGAMENTO(6, 0) = "Conta Corrente"
+        If (CboBancoForn1.Enabled = True) Then XFM_MATRIZPAGAMENTO(7, 0) = "Banco Fornecedor"
+        XFM_MATRIZPAGAMENTO(8, 0) = "Doc Pagto"
+        XFM_MATRIZPAGAMENTO(9, 0) = "Data Pagto"
+    
+        'APROPRIAÇÃO
+        ReDim XFM_MATRIZAPROPRIACAO(6, 2) As Variant
+             
+        XFM_MATRIZAPROPRIACAO(0, 0) = "Nota Fiscal"
+        XFM_MATRIZAPROPRIACAO(1, 0) = "Centro Custo"
+        XFM_MATRIZAPROPRIACAO(2, 0) = "Conta Contábil"
+        XFM_MATRIZAPROPRIACAO(3, 0) = "Percentual"
+        XFM_MATRIZAPROPRIACAO(4, 0) = "Valor"
+        XFM_MATRIZAPROPRIACAO(5, 0) = "Identificador"
+        
+        '******************FIM REGISTRA LOG DA OPERAÇÃO - PARTE 1***********************
     End If
-    If EntrouDupl Then
-       subLimpaVetor Vetor2, TDBGrid2
-    End If
-    If EntrouDist Then
-       subLimpaVetor Vetor3, TDBGrid3
-    End If
-    CboTipoDoc.Enabled = False
-    TxtCodTipoDoc.Enabled = False
-    ParcelasMultiplas = False
-    XFB_ESTOQUE = False
-    XFB_QUALIFAT = False
-    XFT_INSPARCMULTIPLA = "I"
-    CboFornecedor.Enabled = False
-    MskNumdocumento.Enabled = False
-    CmdEntMultiplas.Enabled = True
-    DtpEntrada.Enabled = False
-    DtpEmissao.Enabled = False
-    TxtValor.Enabled = False
-    CboHistorico.Enabled = False
-    txtHistorico.Enabled = False
-    CmdLimparHistorico.Enabled = False
-    LblValorLiquido1.Enabled = False
-    ChkDistribuicao.Value = 0
-
-    TabAuxiliar.Enabled = False
-    
-    chkPendente.Value = False
-    ValorTotalDuplicata = 0
-    ValorTotalDistribuicao = 0
-    
-    TabNotasFiscais.TabEnabled(1) = False
-    TabNotasFiscais.TabEnabled(2) = False
-    TabNotasFiscais.TabEnabled(3) = False
-
-    EntrouDesc = False
-    EntrouDupl = False
-    EntrouDist = False
-
-    cmdNovo.Enabled = False
-    CboStatus.SetFocus
-    
-    
-    '******************REGISTRA LOG DA OPERAÇÃO - PARTE 1**************************
-    'Modificado Por Daniel Coelho - 18/06/2012 -  antes XFV_VETORLOG(50)
-    ReDim XFV_VETORLOG(100) As Variant 'Linha de código alterada em 29/01/09 - Patrícia. Anterior:ReDim XFV_VETORLOG(50) As Variant
-    XFT_CONTADORLOG = 0
-    
-    'NOTA FISCAL
-    ReDim XFM_MATRIZNOTAFISCAL(10, 2) As Variant
-    
-    XFM_MATRIZNOTAFISCAL(0, 0) = "Nº Doc"
-    XFM_MATRIZNOTAFISCAL(1, 0) = "Num Fatura"
-    XFM_MATRIZNOTAFISCAL(2, 0) = "Valor"
-    XFM_MATRIZNOTAFISCAL(3, 0) = "Serie"
-    XFM_MATRIZNOTAFISCAL(4, 0) = "Status"
-    If EntSaida = "E" Then XFM_MATRIZNOTAFISCAL(5, 0) = "Cliente"
-    If EntSaida = "S" Then XFM_MATRIZNOTAFISCAL(5, 0) = "Fornecedor"
-    XFM_MATRIZNOTAFISCAL(6, 0) = "Tipo Doc."
-    XFM_MATRIZNOTAFISCAL(7, 0) = "Data Competencia"
-    XFM_MATRIZNOTAFISCAL(8, 0) = "Data Emissão"
-    XFM_MATRIZNOTAFISCAL(9, 0) = "Historico"
-    
-    'PAGAMENTO
-    ReDim XFM_MATRIZPAGAMENTO(10, 2) As Variant
-                
-    XFM_MATRIZPAGAMENTO(0, 0) = "Num Fatura"
-    XFM_MATRIZPAGAMENTO(1, 0) = "Cod"
-    XFM_MATRIZPAGAMENTO(2, 0) = "Valor"
-    XFM_MATRIZPAGAMENTO(3, 0) = "Status"
-    XFM_MATRIZPAGAMENTO(4, 0) = "Data Venc"
-    XFM_MATRIZPAGAMENTO(5, 0) = "Tipo Pagto"
-    XFM_MATRIZPAGAMENTO(6, 0) = "Conta Corrente"
-    If (CboBancoForn1.Enabled = True) Then XFM_MATRIZPAGAMENTO(7, 0) = "Banco Fornecedor"
-    XFM_MATRIZPAGAMENTO(8, 0) = "Doc Pagto"
-    XFM_MATRIZPAGAMENTO(9, 0) = "Data Pagto"
-
-    'APROPRIAÇÃO
-    ReDim XFM_MATRIZAPROPRIACAO(6, 2) As Variant
-         
-    XFM_MATRIZAPROPRIACAO(0, 0) = "Nota Fiscal"
-    XFM_MATRIZAPROPRIACAO(1, 0) = "Centro Custo"
-    XFM_MATRIZAPROPRIACAO(2, 0) = "Conta Contábil"
-    XFM_MATRIZAPROPRIACAO(3, 0) = "Percentual"
-    XFM_MATRIZAPROPRIACAO(4, 0) = "Valor"
-    XFM_MATRIZAPROPRIACAO(5, 0) = "Identificador"
-    
-    '******************FIM REGISTRA LOG DA OPERAÇÃO - PARTE 1***********************
-End If
-    
+        
 End Sub
 
 Private Sub CmdRemoverDistribuicao_Click()
@@ -10906,8 +11123,7 @@ Private Sub CmdRemoverDistribuicao_Click()
             '****************FIM LOG - PARTE 1********************
 
             subRemoveRegistroVetor Vetor3, TDBGrid3
-            
-            
+                        
             '******************REGISTRA LOG DA OPERAÇÃO - PARTE 2**************************
             'Gera descrição de log da operação
             If EntSaida = "S" Then XFT_LOG = funCriaDescricaoLog(XGM_MATRIZLOG, EXCLUIR_DISTRIBUICAO, NOTAFISCAL_PAGAR)
@@ -10975,7 +11191,7 @@ Private Sub CmdSairDistribuicao_Click()
     End If
     
     HabilitaBotoes
-    cmdGravar.Enabled = True
+    CmdGravar.Enabled = True
     
     MskPcr2.Mask = ""
     MskPcr2.Text = ""
@@ -11021,7 +11237,7 @@ Private Sub CmdSairEntMult_Click()
     PanEntMultiplas.Visible = False
     PanEntMultiplas.Enabled = False
     TabNotasFiscais.Enabled = True
-    cmdGravar.Enabled = True
+    CmdGravar.Enabled = True
     CmdDesistir.Enabled = True
 End Sub
 
@@ -11050,6 +11266,7 @@ Private Sub Command2_Click()
     ElseIf OptProdServ.Value = True Then
         Pessoa = "4" 'Produto e Serviço
     End If
+    
     'XFormForn = "FrmNotasFiscais"
     FrmFornecedores.Show 1
     Chave = ChaveTemp
@@ -11120,22 +11337,13 @@ Private Sub Command4_Click()
     CboCriterios.Text = ""
 End Sub
 
-
-
-
-
-
-
-
 Private Sub DtpEmissao_Click()
     Verifica_DataEmissao
 End Sub
 
-
 Private Sub Form_Activate()
     'Set Formulario = FrmNotasFiscais
-    
-  
+
     If (XGB_CONTABILIZA) Then
         Unload Me
     Else
@@ -11149,9 +11357,9 @@ Private Sub Form_Load()
     XFT_NOVO = 0 '13/11/09 - Patrícia
     
     If FunVerifica_Permissao_SemMsg("TelaNotasFiscais", "12") Then
-     chkSigiloso.Visible = True
-     Else
-     chkSigiloso.Visible = False
+        chkSigiloso.Visible = True
+    Else
+        chkSigiloso.Visible = False
     End If
         
     Reload = False
@@ -11193,14 +11401,15 @@ Private Sub Form_Load()
     Else
         subConectarControleDadosNV DatPcr, "SELECT * FROM ConsGENCRcombo WHERE empr_cd_empresa = " & PCodEmpresa & " AND cere_tx_status = 'A' ORDER BY cere_cd_estruturado", Estatico
     End If
-    
-    
+        
     'Cássio Medeiros 25/09/2013
     If XInserir = "A" Then
         Sql = "SELECT CentroResultados.cere_cd_Pcr, CentroResultados.cere_tx_status FROM Distribuicao INNER JOIN CentroResultados ON CentroResultados.cere_cd_Pcr = Distribuicao.cere_cd_Pcr" & _
               " INNER JOIN NotasFiscais ON NotasFiscais.nofi_cd_notafiscal = Distribuicao.nofi_cd_notafiscal" & _
               " WHERE NotasFiscais.nofi_cd_notafiscal = " & Chave & ""
+              
         SubQOpenRecordset ResCentroResultado, Sql, "Estatico"
+        
         If Not (ResCentroResultado.BOF And ResCentroResultado.EOF) And ResCentroResultado.RecordCount = 1 Then
             'Verifica se o CR vinculado à nota está inativo
             If ResCentroResultado!cere_tx_status = "I" And CboStatus.ListIndex = 2 Then
@@ -11215,13 +11424,52 @@ Private Sub Form_Load()
     MskcontaCredito.Visible = False
     lblContaCredito.Visible = False
     
+    '
+    ' Carga inicial de DatConta (combo Contas contábeis), conforme as opções de Inserção ou Alteração e Entrada ou Saida
+    ' Alterado em 21/03/2022 - Paulo Garcia
+    ' -------------------------------------------------------------------------------------------------------------------
+    XFT_CR = ""
+    XFT_CT = ""
+    
+    If XInserir = "A" Then
+                                
+'       ' Se informação de vinculação a nível de empresa for verdadeira
+'        If pVinculaCrCc = True Then
+        
+            If EntSaida = "E" Then
+                subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " AND plco_tx_tipo = 'A' AND plco_tx_status = 'A' AND (plco_tx_recdesp= 'R' OR plco_tx_recdesp= 'G') AND plco_cd_Conta IN (SELECT plco_cd_Conta FROM CR_CC WHERE cere_cd_Pcr = " & ResCentroResultado!cere_cd_Pcr & ") ORDER BY plco_tx_desccontabil", Estatico
+            ElseIf EntSaida = "S" Then
+                subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " AND plco_tx_tipo = 'A' AND plco_tx_status = 'A' AND (plco_tx_recdesp= 'D' OR plco_tx_recdesp= 'G') AND plco_cd_Conta IN (SELECT plco_cd_Conta FROM CR_CC WHERE cere_cd_Pcr = " & ResCentroResultado!cere_cd_Pcr & ") ORDER BY plco_tx_desccontabil", Estatico
+            End If
+        
+'        Else
+'
+'            If EntSaida = "E" Then
+'                subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " AND plco_tx_tipo = 'A' AND plco_tx_status = 'A' AND (plco_tx_recdesp= 'R' or plco_tx_recdesp= 'G') ORDER BY plco_tx_desccontabil", Estatico
+'            ElseIf EntSaida = "S" Then
+'                subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " AND plco_tx_tipo = 'A' AND plco_tx_status = 'A' AND (plco_tx_recdesp= 'D' or plco_tx_recdesp= 'G') ORDER BY plco_tx_desccontabil", Estatico
+'            End If
+'
+'        End If
+        
+    ElseIf XInserir = "I" Then
+    
+        If EntSaida = "E" Then
+            subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " AND plco_tx_tipo = 'A' AND plco_tx_status = 'A' AND (plco_tx_recdesp= 'R' or plco_tx_recdesp= 'G') ORDER BY plco_tx_desccontabil", Estatico
+        ElseIf EntSaida = "S" Then
+            subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " AND plco_tx_tipo = 'A' AND plco_tx_status = 'A' AND (plco_tx_recdesp= 'D' or plco_tx_recdesp= 'G') ORDER BY plco_tx_desccontabil", Estatico
+        End If
+        
+    End If
+
+    
     If EntSaida = "E" Then
         FrmNotasFiscais.Caption = "Cadastro de Contas a Receber"
         LblNomeFantasia.Caption = "Cliente:"
         LblValorNota2.Caption = "Valor a Receber:"
         subConectarControleDadosNV DatHistorico, "SELECT * FROM Historicos WHERE hist_tx_Tipo = 'R' ORDER BY hist_tx_descricao", Estatico
         subConectarControleDadosNV DatFornecedor, "SELECT * FROM ConsGENFornCli WHERE focl_tx_classe = 'C' and empr_cd_empresa = " & PCodEmpresa & " ORDER BY focl_tx_razaosocial ", Estatico
-        subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' and (plco_tx_recdesp= 'R' or plco_tx_recdesp= 'G') AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
+'        subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' and (plco_tx_recdesp= 'R' or plco_tx_recdesp= 'G') AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
         subConectarControleDadosNV DatContaContabilCredito, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' and (plco_tx_recdesp= 'R' or plco_tx_recdesp= 'G') AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
         
         cboPlanoContasCredito.Visible = False
@@ -11258,7 +11506,7 @@ Private Sub Form_Load()
         LblNomeFantasia.Caption = "Fornecedor:"
         LblValorNota2.Caption = "Valor a Pagar"
         subConectarControleDadosNV DatHistorico, "SELECT * FROM Historicos WHERE hist_tx_Tipo = 'D' ORDER BY hist_tx_descricao", Estatico
-        subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' and (plco_tx_recdesp= 'D' or plco_tx_recdesp= 'G') AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
+'        subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' and (plco_tx_recdesp= 'D' or plco_tx_recdesp= 'G') AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
         subConectarControleDadosNV DatFornecedor, "SELECT * FROM ConsGENFornCli WHERE focl_tx_classe = 'F' and empr_cd_empresa = " & PCodEmpresa & " ORDER BY focl_tx_razaosocial ", Estatico
         subConectarControleDadosNV DatContaContabilCredito, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' and (plco_tx_recdesp= 'D' or plco_tx_recdesp= 'G') AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
        If (EntSaida = "S") And (PCliente = "QUALIDADOS") Then
@@ -11294,11 +11542,8 @@ Private Sub Form_Load()
         
     ElseIf XInserir = "A" Then
         
-        
-
         PreencheCampos (XFormulario)
                
-        
         If XFormulario = "TelaDuplicatas" Then 'Foi chamado da tela de Duplicata
             If Status <> "0" And Tipo = "0" Then 'Não é previsto e o tipo Doc. não gera dupl. automaticamente
                 FrmNotasFiscais.TabNotasFiscais.Tab = 1
@@ -11316,7 +11561,7 @@ Private Sub Form_Load()
                 If (ResEstoque!empr_tx_AltNotasEstoque) = "S" Then
                     ChkDistribuicao.Enabled = True
                     'Habilita botão gravar - Cássio Medeiros 04/08/2014
-                    cmdGravar.Enabled = True
+                    CmdGravar.Enabled = True
                     
                     If ChkDistribuicao.Value = 0 Then
                         Mskconta.Enabled = True
@@ -11345,7 +11590,7 @@ Private Sub Form_Load()
             CmdAlteraDistribuicao.Enabled = False
             CmdAlteraDesconto.Enabled = False
             CmdInsereDesconto.Enabled = False
-            cmdGravar.Enabled = False
+            CmdGravar.Enabled = False
         Else
             If Status <> "2" Then
                 HabilitaControles
@@ -11366,6 +11611,7 @@ Private Sub Form_Load()
     
     
     '******************REGISTRA LOG DA OPERAÇÃO - PARTE 1**************************
+    
     'Daniel Coelho - 18/06/2012 antes XFV_VETORLOG(50)
     'Inicializa variáveis de log - Larissa 25/06/2008
     ReDim XFV_VETORLOG(100) As Variant 'linha de código alterada em 29/01/09 - Patrícia. Anterior:ReDim XFV_VETORLOG(31) As Variant
@@ -11384,7 +11630,7 @@ Private Sub Form_Load()
     If EntSaida = "E" Then XFM_MATRIZNOTAFISCAL(5, 0) = "Cliente"
     If EntSaida = "S" Then XFM_MATRIZNOTAFISCAL(5, 0) = "Fornecedor"
     XFM_MATRIZNOTAFISCAL(6, 0) = "Tipo Doc."
-    XFM_MATRIZNOTAFISCAL(7, 0) = "Data Competencia" 'Data de entrada da nota no sistema
+    XFM_MATRIZNOTAFISCAL(7, 0) = "Data Entrada" 'Data de entrada da nota no sistema
     XFM_MATRIZNOTAFISCAL(8, 0) = "Data Emissão"  'Data de emissão da nota
     XFM_MATRIZNOTAFISCAL(9, 0) = "Historico"
     
@@ -11398,7 +11644,6 @@ Private Sub Form_Load()
     XFM_MATRIZNOTAFISCAL(7, 1) = Format$(DtpEntrada.Value, "DD/MM/YY")
     XFM_MATRIZNOTAFISCAL(8, 1) = Format$(DtpEmissao.Value, "DD/MM/YY")
     XFM_MATRIZNOTAFISCAL(9, 1) = FunNulo(CboHistorico.Text)
-    
     
     'PAGAMENTO
     If XInserir = "I" Then ReDim XFM_MATRIZPAGAMENTO(10, 2) As Variant
@@ -11447,6 +11692,7 @@ Private Sub Form_Load()
     XFM_MATRIZAPROPRIACAO(5, 1) = CboIdentificador2.Text
     
     '*****************************FIM LOG - PARTE 1********************************
+    
     On Error Resume Next
     If XGB_CONTABILIZA Then
         Grava
@@ -11487,15 +11733,14 @@ Private Sub Form_Unload(Cancel As Integer)
     subManutencaoJanelasAtivas "R", "FrmNotasFiscais"
 End Sub
 
-
-
-Private Sub Label4_Click()
-
-End Sub
+'Private Sub Label4_Click()
+'
+'End Sub
 
 Private Sub MskConta_GotFocus()
     Call subSelecionaMSK(Mskconta)
 End Sub
+
 Private Sub mskConta_LostFocus()
     If Mskconta.Text <> "" Then
         If Mid(XGT_MSKCODREDUZIDO, 1, 1) = "0" Then
@@ -11503,7 +11748,7 @@ Private Sub mskConta_LostFocus()
         End If
         CboPlanoContas.BoundText = Mskconta.Text
         If CboPlanoContas.Text = "" Then
-            MsgBox "Não existe item do Plano de Contas com este código reduzido.", vbCritical + vbOKOnly, "ATENÇÃO"
+            MsgBox "Não existe item do Plano de Contas com este código reduzido, ou não está vinculado ao Centro de Custo.", vbCritical + vbOKOnly, "ATENÇÃO"
             Mskconta.SetFocus
         End If
     
@@ -11523,7 +11768,7 @@ Private Sub MskConta2_LostFocus()
     
         CboPlanoContas2.BoundText = MskConta2.Text
         If CboPlanoContas2.Text = "" Then
-            MsgBox "Não existe item do Plano de Contas com este código reduzido.", vbCritical + vbOKOnly, "ATENÇÃO"
+            MsgBox "Não existe item do Plano de Contas com este código reduzido, ou não está vinculado ao Centro de Custo.", vbCritical + vbOKOnly, "ATENÇÃO"
             MskConta2.SetFocus
         End If
     End If
@@ -11598,7 +11843,6 @@ Private Sub MskPcr_GotFocus()
     Call subSelecionaMSK(MskPcr)
 End Sub
 
-
 Private Sub MskPcr_LostFocus()
     MskPcr.PromptInclude = False
     If MskPcr.Text <> "" Then
@@ -11617,11 +11861,9 @@ Private Sub MskPcr_LostFocus()
     MskPcr.PromptInclude = True
 End Sub
 
-
 Private Sub MskPcr2_GotFocus()
     Call subSelecionaMSK(MskPcr2)
 End Sub
-
 
 Private Sub MskPcr2_LostFocus()
     MskPcr2.PromptInclude = False
@@ -11676,6 +11918,7 @@ Private Sub TabAuxiliar_GotFocus()
         If DtpVencParcelaUnica.Enabled Then DtpVencParcelaUnica.SetFocus
     End If
 End Sub
+
 Private Sub TabNotasFiscais_Click(PreviousTab As Integer)
     Dim Sql As String
     Dim ResForn As Object
@@ -11703,6 +11946,7 @@ Private Sub TabNotasFiscais_Click(PreviousTab As Integer)
     PnlDados1_1.Caption = (" DOC.: " & MskNumdocumento.Text & " / " & TxtSerie.Text)
     PnlDados2_2.Caption = (" DOC.: " & MskNumdocumento.Text & " / " & TxtSerie.Text)
     PnlDados3_3.Caption = (" DOC.: " & MskNumdocumento.Text & " / " & TxtSerie.Text)
+    
     If EntSaida = "S" Then
         PnlDados1.Caption = (" FORNECEDOR: " & CboFornecedor.Text)
         PnlDados2.Caption = (" FORNECEDOR: " & CboFornecedor.Text)
@@ -11712,6 +11956,7 @@ Private Sub TabNotasFiscais_Click(PreviousTab As Integer)
         PnlDados2.Caption = (" CLIENTE: " & CboFornecedor.Text)
         PnlDados3.Caption = (" CLIENTE: " & CboFornecedor.Text)
     End If
+    
     '*********************************************************
       
     'ORELHA DE DUPLICATAS
@@ -11725,6 +11970,7 @@ Private Sub TabNotasFiscais_Click(PreviousTab As Integer)
             LblPagamento.Caption = "Recebimento:"
             PanPagto2.Top = 375
         End If
+        
         Sql = "SELECT * FROM ConsFINCompDuplicata WHERE dupl_nr_fatura = " & NFatura
         subCarregaVetor Sql, Array("dupl_nr_duplicata", "dupl_dt_vencimento", "ValorDuplicata", "dupl_vl_GlosaDevolucao", "Valor", "dupl_tx_status", "status", "dupl_tx_tipopagrec", "tipoPagto", "dupl_tx_docpagrec", "dupl_dt_pagrec", "coco_cd_codigo", "BAEmpresa", "bafo_cd_codigo", "BAFornecedor", "dupl_cd_duplicata", "dupl_tx_estorno", "dupl_tx_Consolidado", "dupl_dt_concilia", "dupl_dt_ProcPagamento", "fopa_cd_codigo", "fopa_tx_descricao"), Vetor2, TDBGrid2
     
@@ -12135,17 +12381,13 @@ Private Sub TabNotasFiscais_Click(PreviousTab As Integer)
     End If
 End Sub
 
-
-
-
-Private Sub Text1_Change()
-
-End Sub
+'Private Sub Text1_Change()
+'
+'End Sub
 
 Private Sub TxtCCorrente_GotFocus()
     Call subSelecionaTXT(TxtCCorrente)
 End Sub
-
 
 Private Sub TxtCCorrente_LostFocus()
     If TxtCCorrente.Text <> "" Then
@@ -12161,7 +12403,6 @@ Private Sub TxtCCorrente2_GotFocus()
     Call subSelecionaTXT(TxtCCorrente2)
 End Sub
 
-
 Private Sub TxtCCorrente2_LostFocus()
     If TxtCCorrente2.Text <> "" Then
         CboCCorrente2.BoundText = TxtCCorrente2.Text
@@ -12171,6 +12412,7 @@ Private Sub TxtCCorrente2_LostFocus()
         End If
     End If
 End Sub
+
 Private Sub TxtCodTipoDoc_GotFocus()
     Call subSelecionaTXT(TxtCodTipoDoc)
 End Sub
@@ -12215,33 +12457,29 @@ Private Sub TxtDocPagto1_LostFocus()
     End If
 End Sub
 
-
 Private Sub TxtDocPagto2_LostFocus()
     If CboTipoPagto2.ListIndex = 0 Then
         TxtDocPagto2.Text = Format(TxtDocPagto2, "0000000")
     End If
 End Sub
 
-
 Private Sub TxtHistorico_GotFocus()
-    Call subSelecionaTXT(txtHistorico)
+    Call subSelecionaTXT(TxtHistorico)
 End Sub
 
 Private Sub TxtHistorico_LostFocus()
-    If txtHistorico.Text <> "" Then
-        CboHistorico.BoundText = txtHistorico.Text
+    If TxtHistorico.Text <> "" Then
+        CboHistorico.BoundText = TxtHistorico.Text
         If CboHistorico.Text = "" Then
             MsgBox "Não existe Histórico com este código.", vbCritical + vbOKOnly, "ATENÇÃO"
-            txtHistorico.SetFocus
+            TxtHistorico.SetFocus
         End If
     End If
 End Sub
 
-
 Private Sub TxtPercDistribuicao_GotFocus()
     Call subSelecionaTXT(TxtPercDistribuicao)
 End Sub
-
 
 Private Sub TxtPercDistribuicao_KeyPress(KeyAscii As Integer)
     'If (KeyAscii < 48 Or KeyAscii > 57) And KeyAscii <> 44 And KeyAscii <> 8 Then
@@ -12272,7 +12510,6 @@ Private Sub TxtPrazo_KeyPress(KeyAscii As Integer)
     End If
 End Sub
 
-
 Private Sub txtValor_KeyPress(KeyAscii As Integer)
     If KeyAscii = 46 Then KeyAscii = 44
     If (KeyAscii < 48 Or KeyAscii > 57) And KeyAscii <> 44 And KeyAscii <> 8 Then
@@ -12280,7 +12517,7 @@ Private Sub txtValor_KeyPress(KeyAscii As Integer)
     End If
 End Sub
 
-Private Sub txtValor_LostFocus()
+Private Sub TxtValor_LostFocus()
     If IsNumeric(TxtValor.Text) Then
         TxtValor.Text = Format$(TxtValor.Text, "##,##0.00")
         LblValorLiquido1.Caption = Format$(TxtValor.Text - CDbl(TxtDevolucao.Text), "##,##0.00")
@@ -12298,7 +12535,6 @@ Private Sub TxtValorDesconto_KeyPress(KeyAscii As Integer)
 
 End Sub
 
-
 Private Sub TxtValorDuplicata_KeyPress(KeyAscii As Integer)
     If KeyAscii = 46 Then KeyAscii = 44
     If (KeyAscii < 48 Or KeyAscii > 57) And KeyAscii <> 44 And KeyAscii <> 8 Then
@@ -12315,12 +12551,10 @@ Private Sub TxtValorDuplicata_LostFocus()
     End If
 End Sub
 
-
 Private Sub TxtVldistribuicao_GotFocus()
     Call subSelecionaTXT(TxtVldistribuicao)
 
 End Sub
-
 
 Private Sub TxtVldistribuicao_KeyPress(KeyAscii As Integer)
 '    If KeyAscii = 46 Then KeyAscii = 44
@@ -12337,6 +12571,7 @@ Private Sub TxtVldistribuicao_LostFocus()
     End If
 
 End Sub
+
 Function FunVerificaClassEmprObr_Combo(CentroCusto As String, CContabil As String, Empresa As Integer) As String
 'Criação da Função em 09/06/08 - Patrícia
 'Função que realiza a verificação da classificação "Empreendimento\Obra" dos Centros de Custos e Contas Contábeis

@@ -3,7 +3,7 @@ Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "MSMASK32.OCX"
 Object = "{0BA686C6-F7D3-101A-993E-0000C0EF6F5E}#1.0#0"; "THREED32.OCX"
 Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "MSADODC.OCX"
 Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "MSDATLST.OCX"
-Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "MSCOMCT2.OCX"
+Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "mscomct2.ocx"
 Begin VB.Form FrmRelPagtoRealizar 
    BorderStyle     =   3  'Fixed Dialog
    Caption         =   "Relatório de Pagamentos a Realizar"
@@ -235,7 +235,7 @@ Begin VB.Form FrmRelPagtoRealizar
          _Version        =   393216
          CheckBox        =   -1  'True
          DateIsNull      =   -1  'True
-         Format          =   103088129
+         Format          =   96534529
          CurrentDate     =   37459
       End
       Begin MSComCtl2.DTPicker dtpIniEmissao 
@@ -249,7 +249,7 @@ Begin VB.Form FrmRelPagtoRealizar
          _Version        =   393216
          CheckBox        =   -1  'True
          DateIsNull      =   -1  'True
-         Format          =   103088129
+         Format          =   96534529
          CurrentDate     =   37459
       End
       Begin VB.Label LblFimEmissao 
@@ -940,7 +940,7 @@ Begin VB.Form FrmRelPagtoRealizar
          _Version        =   393216
          CheckBox        =   -1  'True
          DateIsNull      =   -1  'True
-         Format          =   103088129
+         Format          =   96534529
          CurrentDate     =   37459
       End
       Begin MSComCtl2.DTPicker dtpFim 
@@ -954,7 +954,7 @@ Begin VB.Form FrmRelPagtoRealizar
          _Version        =   393216
          CheckBox        =   -1  'True
          DateIsNull      =   -1  'True
-         Format          =   103088129
+         Format          =   96534529
          CurrentDate     =   37459
       End
       Begin VB.Label LblInicio 
@@ -1128,19 +1128,19 @@ Private Sub CmdImprimir_Click()
                 "(ConsFINRelFinanceiros.nofi_dt_entrada >= " & FunNuloData(dtpInicio.Value, NomeSgbd) & _
                 " AND ConsFINRelFinanceiros.nofi_dt_entrada <= " & FunNuloData(dtpFim.Value, NomeSgbd) & " )"
             XGT_CONJUNCAO = " AND "
-            FiltroPeriodo = "Período (Data Competência): " & Format$(dtpInicio.Value, "dd/mm/yy") & " a " & Format$(dtpFim.Value, "dd/mm/yy")
+            FiltroPeriodo = "Período (Data Entrada): " & Format$(dtpInicio.Value, "dd/mm/yy") & " a " & Format$(dtpFim.Value, "dd/mm/yy")
         ElseIf (Not IsNull(dtpInicio.Value) And IsNull(dtpFim.Value)) Then
             XGT_SELECAO = XGT_SELECAO & XGT_CONJUNCAO & _
                 "(ConsFINRelFinanceiros.nofi_dt_entrada >= " & FunNuloData(dtpInicio.Value, NomeSgbd) & ")"
             XGT_CONJUNCAO = " AND "
-            FiltroPeriodo = "Período (Data Competência): A partir de " & Format$(dtpInicio.Value, "dd/mm/yy")
+            FiltroPeriodo = "Período (Data Entrada): A partir de " & Format$(dtpInicio.Value, "dd/mm/yy")
         ElseIf (IsNull(dtpInicio.Value)) And (Not IsNull(dtpFim.Value)) Then
             XGT_SELECAO = XGT_SELECAO & XGT_CONJUNCAO & _
                 "(ConsFINRelFinanceiros.nofi_dt_entrada <= " & FunNuloData(dtpFim.Value, NomeSgbd) & ")"
             XGT_CONJUNCAO = " AND "
-            FiltroPeriodo = "Período (Data Competência): Até " & Format$(dtpFim.Value, "dd/mm/yy")
+            FiltroPeriodo = "Período (Data Entrada): Até " & Format$(dtpFim.Value, "dd/mm/yy")
         Else
-            FiltroPeriodo = "Período (Data Competência): Geral"
+            FiltroPeriodo = "Período (Data Entrada): Geral"
         End If
     Else
         If (Not IsNull(dtpInicio.Value)) And (Not IsNull(dtpFim.Value)) Then
@@ -1502,7 +1502,7 @@ Private Sub CmdImprimir_Click()
     'Carrega os relatórios
     If XFormulario = "RelPagtoAnalitico" Or XFormulario = "RelPagtoAnaliticoCompetencia" Then
         If XFormulario = "RelPagtoAnaliticoCompetencia" Then
-            FrmVisRelatorios.Caption = "Relação de Pagamentos - Analítico (Por Data de Competência)"
+            FrmVisRelatorios.Caption = "Relação de Pagamentos - Analítico (Por Data de Entrada)"
         Else
             FrmVisRelatorios.Caption = "Relação de Pagamentos - Analítico"
         End If
@@ -1623,9 +1623,9 @@ Private Sub Form_Load()
     FraPeriodo.Caption = "Período (Vencimento/Pagamento)"
     chkDestacarDistribuicao.Visible = True
   ElseIf XFormulario = "RelPagtoAnaliticoCompetencia" Then
-    FrmRelPagtoRealizar.Caption = "Relação de Pagamentos - Analítico (Por Data de Competência)"
+    FrmRelPagtoRealizar.Caption = "Relação de Pagamentos - Analítico (Por Data de Entrada)"
     subConectarControleDadosNV DatFornecedor, "SELECT * FROM FornClientes WHERE focl_tx_classe = 'F' ORDER BY focl_tx_fantasia ", Estatico
-    FraPeriodo.Caption = "Período (Competência)"
+    FraPeriodo.Caption = "Período (Entrada)"
   ElseIf XFormulario = "RelPagtoSintetico" Then
     FrmRelPagtoRealizar.Caption = "Relação de Pagamentos - Sintético"
     subConectarControleDadosNV DatFornecedor, "SELECT * FROM FornClientes WHERE focl_tx_classe = 'F' ORDER BY focl_tx_fantasia ", Estatico

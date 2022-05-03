@@ -1,12 +1,12 @@
 VERSION 5.00
-Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "COMDLG32.OCX"
+Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "comdlg32.ocx"
 Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "MSMASK32.OCX"
 Object = "{0D623638-DBA2-11D1-B5DF-0060976089D0}#7.0#0"; "tdbg7.ocx"
 Object = "{0BA686C6-F7D3-101A-993E-0000C0EF6F5E}#1.0#0"; "THREED32.OCX"
 Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "MSADODC.OCX"
 Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "MSDATLST.OCX"
 Object = "{DEF7CADD-83C0-11D0-A0F1-00A024703500}#7.0#0"; "todg7.ocx"
-Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "MSCOMCT2.OCX"
+Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "mscomct2.ocx"
 Begin VB.Form TelaNotasFiscais 
    Caption         =   "Manutenção e Consulta de Contas a Pagar"
    ClientHeight    =   4800
@@ -19,97 +19,16 @@ Begin VB.Form TelaNotasFiscais
    ScaleWidth      =   9765
    Visible         =   0   'False
    WindowState     =   2  'Maximized
-   Begin MSComDlg.CommonDialog CommonDialog1 
-      Left            =   5040
-      Top             =   3240
-      _ExtentX        =   847
-      _ExtentY        =   847
-      _Version        =   393216
-   End
-   Begin Threed.SSPanel panCancelar 
-      Height          =   1290
-      Left            =   2640
-      TabIndex        =   65
-      Top             =   1800
-      Visible         =   0   'False
-      Width           =   3855
-      _Version        =   65536
-      _ExtentX        =   6800
-      _ExtentY        =   2275
-      _StockProps     =   15
-      Caption         =   " Cancelamento"
-      ForeColor       =   12582912
-      BackColor       =   14737632
-      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-         Name            =   "MS Sans Serif"
-         Size            =   9.75
-         Charset         =   0
-         Weight          =   700
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      BevelInner      =   1
-      Alignment       =   0
-      Begin VB.CommandButton cmdRetornarCancelamento 
-         Caption         =   "Retornar"
-         Height          =   255
-         Left            =   2880
-         TabIndex        =   66
-         Top             =   960
-         Width           =   870
-      End
-      Begin MSComCtl2.DTPicker dtpCancelamento 
-         Height          =   315
-         Left            =   2400
-         TabIndex        =   68
-         Top             =   480
-         Width           =   1335
-         _ExtentX        =   2355
-         _ExtentY        =   556
-         _Version        =   393216
-         DateIsNull      =   -1  'True
-         Format          =   84738049
-         CurrentDate     =   37460
-      End
-      Begin VB.CommandButton cmdConfirmarCancelamento 
-         Caption         =   "&Confirmar"
-         Height          =   255
-         Left            =   1920
-         TabIndex        =   67
-         Top             =   960
-         Width           =   825
-      End
-      Begin VB.Label lblCancelamento 
-         Alignment       =   1  'Right Justify
-         BackColor       =   &H00E0E0E0&
-         Caption         =   "Data de Cancelamento:"
-         BeginProperty Font 
-            Name            =   "MS Sans Serif"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         Height          =   255
-         Left            =   120
-         TabIndex        =   69
-         Top             =   540
-         Width           =   2175
-      End
-   End
    Begin Threed.SSPanel PanEstorno 
-      Height          =   2625
-      Left            =   120
+      Height          =   2745
+      Left            =   240
       TabIndex        =   45
-      Top             =   840
+      Top             =   1320
       Visible         =   0   'False
       Width           =   8640
       _Version        =   65536
       _ExtentX        =   15240
-      _ExtentY        =   4630
+      _ExtentY        =   4842
       _StockProps     =   15
       Caption         =   " Estorno Financeiro"
       ForeColor       =   128
@@ -127,7 +46,7 @@ Begin VB.Form TelaNotasFiscais
       Alignment       =   0
       Begin VB.TextBox TxtProcPagto 
          Height          =   330
-         Left            =   1530
+         Left            =   1545
          TabIndex        =   61
          Top             =   2115
          Width           =   1500
@@ -201,8 +120,8 @@ Begin VB.Form TelaNotasFiscais
       End
       Begin MSAdodcLib.Adodc DatHistorico 
          Height          =   330
-         Left            =   2445
-         Top             =   810
+         Left            =   3360
+         Top             =   2760
          Visible         =   0   'False
          Width           =   1815
          _ExtentX        =   3201
@@ -250,7 +169,7 @@ Begin VB.Form TelaNotasFiscais
          Height          =   315
          Left            =   1545
          TabIndex        =   51
-         Top             =   1305
+         Top             =   1740
          Width           =   855
          _ExtentX        =   1508
          _ExtentY        =   556
@@ -264,7 +183,7 @@ Begin VB.Form TelaNotasFiscais
          Height          =   330
          Left            =   2415
          TabIndex        =   52
-         Top             =   1305
+         Top             =   1740
          Width           =   6090
          _ExtentX        =   10742
          _ExtentY        =   582
@@ -286,8 +205,8 @@ Begin VB.Form TelaNotasFiscais
       End
       Begin MSAdodcLib.Adodc DatContaEstorno 
          Height          =   330
-         Left            =   2970
-         Top             =   1260
+         Left            =   600
+         Top             =   2760
          Visible         =   0   'False
          Width           =   2415
          _ExtentX        =   4260
@@ -341,13 +260,13 @@ Begin VB.Form TelaNotasFiscais
          _ExtentY        =   556
          _Version        =   393216
          DateIsNull      =   -1  'True
-         Format          =   84738049
+         Format          =   96534529
          CurrentDate     =   37460
       End
       Begin MSAdodcLib.Adodc DatTipoDoc 
          Height          =   330
-         Left            =   5820
-         Top             =   450
+         Left            =   3360
+         Top             =   3240
          Visible         =   0   'False
          Width           =   1815
          _ExtentX        =   3201
@@ -410,7 +329,7 @@ Begin VB.Form TelaNotasFiscais
          Height          =   330
          Left            =   1545
          TabIndex        =   62
-         Top             =   1710
+         Top             =   1305
          Width           =   855
          _ExtentX        =   1508
          _ExtentY        =   582
@@ -423,7 +342,7 @@ Begin VB.Form TelaNotasFiscais
          Height          =   330
          Left            =   2415
          TabIndex        =   63
-         Top             =   1710
+         Top             =   1305
          Width           =   6090
          _ExtentX        =   10742
          _ExtentY        =   582
@@ -445,8 +364,8 @@ Begin VB.Form TelaNotasFiscais
       End
       Begin MSAdodcLib.Adodc DatCREstorno 
          Height          =   330
-         Left            =   2970
-         Top             =   1665
+         Left            =   600
+         Top             =   3240
          Visible         =   0   'False
          Width           =   2415
          _ExtentX        =   4260
@@ -506,7 +425,7 @@ Begin VB.Form TelaNotasFiscais
          Height          =   315
          Left            =   180
          TabIndex        =   64
-         Top             =   1770
+         Top             =   1365
          Width           =   1335
       End
       Begin VB.Label Label6 
@@ -525,7 +444,7 @@ Begin VB.Form TelaNotasFiscais
          Height          =   195
          Left            =   135
          TabIndex        =   60
-         Top             =   2160
+         Top             =   2175
          Width           =   1380
       End
       Begin VB.Label LblTipoDoc 
@@ -543,13 +462,13 @@ Begin VB.Form TelaNotasFiscais
          Height          =   315
          Left            =   2925
          TabIndex        =   58
-         Top             =   540
+         Top             =   555
          Width           =   1515
       End
       Begin VB.Label LblEntrada 
          Alignment       =   1  'Right Justify
          BackColor       =   &H00E0E0E0&
-         Caption         =   "Competência:"
+         Caption         =   "Entrada:"
          BeginProperty Font 
             Name            =   "MS Sans Serif"
             Size            =   8.25
@@ -562,8 +481,8 @@ Begin VB.Form TelaNotasFiscais
          Height          =   300
          Left            =   330
          TabIndex        =   57
-         Top             =   525
-         Width           =   1185
+         Top             =   555
+         Width           =   1260
       End
       Begin VB.Label LblConta 
          Alignment       =   1  'Right Justify
@@ -581,7 +500,7 @@ Begin VB.Form TelaNotasFiscais
          Height          =   195
          Left            =   135
          TabIndex        =   56
-         Top             =   1350
+         Top             =   1800
          Width           =   1380
       End
       Begin VB.Label LblHistorico 
@@ -600,20 +519,20 @@ Begin VB.Form TelaNotasFiscais
          Height          =   315
          Left            =   570
          TabIndex        =   55
-         Top             =   930
+         Top             =   960
          Width           =   945
       End
    End
    Begin Threed.SSPanel PanAltDistribRecolhimento 
-      Height          =   2760
-      Left            =   0
+      Height          =   2865
+      Left            =   2280
       TabIndex        =   20
-      Top             =   360
+      Top             =   1080
       Visible         =   0   'False
       Width           =   9060
       _Version        =   65536
       _ExtentX        =   15981
-      _ExtentY        =   4868
+      _ExtentY        =   5054
       _StockProps     =   15
       Caption         =   "Alteração de Distribuição de Recolhimento"
       ForeColor       =   16711680
@@ -670,7 +589,7 @@ Begin VB.Form TelaNotasFiscais
          Height          =   1575
          Left            =   105
          TabIndex        =   25
-         Top             =   2700
+         Top             =   2800
          Width           =   8850
          _Version        =   65536
          _ExtentX        =   15610
@@ -967,9 +886,103 @@ Begin VB.Form TelaNotasFiscais
          Top             =   345
          Width           =   1080
       End
+      Begin MSAdodcLib.Adodc DatPcr 
+         Height          =   330
+         Left            =   240
+         Top             =   4680
+         Visible         =   0   'False
+         Width           =   2415
+         _ExtentX        =   4260
+         _ExtentY        =   582
+         ConnectMode     =   0
+         CursorLocation  =   3
+         IsolationLevel  =   -1
+         ConnectionTimeout=   15
+         CommandTimeout  =   30
+         CursorType      =   3
+         LockType        =   3
+         CommandType     =   8
+         CursorOptions   =   0
+         CacheSize       =   50
+         MaxRecords      =   0
+         BOFAction       =   0
+         EOFAction       =   0
+         ConnectStringType=   1
+         Appearance      =   1
+         BackColor       =   -2147483643
+         ForeColor       =   -2147483640
+         Orientation     =   0
+         Enabled         =   -1
+         Connect         =   ""
+         OLEDBString     =   ""
+         OLEDBFile       =   ""
+         DataSourceName  =   ""
+         OtherAttributes =   ""
+         UserName        =   ""
+         Password        =   ""
+         RecordSource    =   ""
+         Caption         =   "DatPcr"
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         _Version        =   393216
+      End
+      Begin MSAdodcLib.Adodc DatConta 
+         Height          =   405
+         Left            =   2760
+         Top             =   4680
+         Visible         =   0   'False
+         Width           =   2415
+         _ExtentX        =   4260
+         _ExtentY        =   714
+         ConnectMode     =   0
+         CursorLocation  =   3
+         IsolationLevel  =   -1
+         ConnectionTimeout=   15
+         CommandTimeout  =   30
+         CursorType      =   3
+         LockType        =   3
+         CommandType     =   8
+         CursorOptions   =   0
+         CacheSize       =   50
+         MaxRecords      =   0
+         BOFAction       =   0
+         EOFAction       =   0
+         ConnectStringType=   1
+         Appearance      =   1
+         BackColor       =   -2147483643
+         ForeColor       =   -2147483640
+         Orientation     =   0
+         Enabled         =   -1
+         Connect         =   ""
+         OLEDBString     =   ""
+         OLEDBFile       =   ""
+         DataSourceName  =   ""
+         OtherAttributes =   ""
+         UserName        =   ""
+         Password        =   ""
+         RecordSource    =   ""
+         Caption         =   "DatConta"
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         _Version        =   393216
+      End
       Begin TrueDBGrid70.TDBGrid TDBGrid3 
          Height          =   1830
-         Left            =   135
+         Left            =   120
          TabIndex        =   24
          Top             =   375
          Width           =   7650
@@ -1244,100 +1257,6 @@ Begin VB.Form TelaNotasFiscais
          _StyleDefs(95)  =   "Named:id=42:FilterBar"
          _StyleDefs(96)  =   ":id=42,.parent=33"
       End
-      Begin MSAdodcLib.Adodc DatPcr 
-         Height          =   330
-         Left            =   5280
-         Top             =   0
-         Visible         =   0   'False
-         Width           =   2415
-         _ExtentX        =   4260
-         _ExtentY        =   582
-         ConnectMode     =   0
-         CursorLocation  =   3
-         IsolationLevel  =   -1
-         ConnectionTimeout=   15
-         CommandTimeout  =   30
-         CursorType      =   3
-         LockType        =   3
-         CommandType     =   8
-         CursorOptions   =   0
-         CacheSize       =   50
-         MaxRecords      =   0
-         BOFAction       =   0
-         EOFAction       =   0
-         ConnectStringType=   1
-         Appearance      =   1
-         BackColor       =   -2147483643
-         ForeColor       =   -2147483640
-         Orientation     =   0
-         Enabled         =   -1
-         Connect         =   ""
-         OLEDBString     =   ""
-         OLEDBFile       =   ""
-         DataSourceName  =   ""
-         OtherAttributes =   ""
-         UserName        =   ""
-         Password        =   ""
-         RecordSource    =   ""
-         Caption         =   "DatPcr"
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "MS Sans Serif"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         _Version        =   393216
-      End
-      Begin MSAdodcLib.Adodc DatConta 
-         Height          =   405
-         Left            =   5040
-         Top             =   120
-         Visible         =   0   'False
-         Width           =   2415
-         _ExtentX        =   4260
-         _ExtentY        =   714
-         ConnectMode     =   0
-         CursorLocation  =   3
-         IsolationLevel  =   -1
-         ConnectionTimeout=   15
-         CommandTimeout  =   30
-         CursorType      =   3
-         LockType        =   3
-         CommandType     =   8
-         CursorOptions   =   0
-         CacheSize       =   50
-         MaxRecords      =   0
-         BOFAction       =   0
-         EOFAction       =   0
-         ConnectStringType=   1
-         Appearance      =   1
-         BackColor       =   -2147483643
-         ForeColor       =   -2147483640
-         Orientation     =   0
-         Enabled         =   -1
-         Connect         =   ""
-         OLEDBString     =   ""
-         OLEDBFile       =   ""
-         DataSourceName  =   ""
-         OtherAttributes =   ""
-         UserName        =   ""
-         Password        =   ""
-         RecordSource    =   ""
-         Caption         =   "DatConta"
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "MS Sans Serif"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         _Version        =   393216
-      End
       Begin VB.Label LblValorTotalDistrib 
          BackStyle       =   0  'Transparent
          BorderStyle     =   1  'Fixed Single
@@ -1348,11 +1267,92 @@ Begin VB.Form TelaNotasFiscais
          Width           =   1155
       End
    End
+   Begin MSComDlg.CommonDialog CommonDialog1 
+      Left            =   240
+      Top             =   5160
+      _ExtentX        =   847
+      _ExtentY        =   847
+      _Version        =   393216
+   End
+   Begin Threed.SSPanel panCancelar 
+      Height          =   1290
+      Left            =   2040
+      TabIndex        =   65
+      Top             =   1080
+      Visible         =   0   'False
+      Width           =   3855
+      _Version        =   65536
+      _ExtentX        =   6800
+      _ExtentY        =   2275
+      _StockProps     =   15
+      Caption         =   " Cancelamento"
+      ForeColor       =   12582912
+      BackColor       =   14737632
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         Name            =   "MS Sans Serif"
+         Size            =   9.75
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      BevelInner      =   1
+      Alignment       =   0
+      Begin VB.CommandButton cmdRetornarCancelamento 
+         Caption         =   "Retornar"
+         Height          =   255
+         Left            =   2880
+         TabIndex        =   66
+         Top             =   960
+         Width           =   870
+      End
+      Begin MSComCtl2.DTPicker dtpCancelamento 
+         Height          =   315
+         Left            =   2400
+         TabIndex        =   68
+         Top             =   480
+         Width           =   1335
+         _ExtentX        =   2355
+         _ExtentY        =   556
+         _Version        =   393216
+         DateIsNull      =   -1  'True
+         Format          =   96534529
+         CurrentDate     =   37460
+      End
+      Begin VB.CommandButton cmdConfirmarCancelamento 
+         Caption         =   "&Confirmar"
+         Height          =   255
+         Left            =   1920
+         TabIndex        =   67
+         Top             =   960
+         Width           =   825
+      End
+      Begin VB.Label lblCancelamento 
+         Alignment       =   1  'Right Justify
+         BackColor       =   &H00E0E0E0&
+         Caption         =   "Data de Cancelamento:"
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   255
+         Left            =   120
+         TabIndex        =   69
+         Top             =   540
+         Width           =   2175
+      End
+   End
    Begin Threed.SSPanel PanTextoRecibo 
       Height          =   2220
-      Left            =   1590
+      Left            =   480
       TabIndex        =   15
-      Top             =   1035
+      Top             =   600
       Visible         =   0   'False
       Width           =   6930
       _Version        =   65536
@@ -1434,7 +1434,7 @@ Begin VB.Form TelaNotasFiscais
       _WasPersistedAsPixels=   0
       Columns(0)._VlistStyle=   0
       Columns(0)._MaxComboItems=   5
-      Columns(0).Caption=   "Competência"
+      Columns(0).Caption=   "Entrada"
       Columns(0).DataField=   "nofi_dt_entrada"
       Columns(0).NumberFormat=   "dd/mm/yy"
       Columns(0)._PropDict=   "_MaxComboItems,516,2;_VlistStyle,514,3"
@@ -2189,7 +2189,7 @@ Begin VB.Form TelaNotasFiscais
    End
    Begin VB.Label lblLocalizar 
       Alignment       =   1  'Right Justify
-      Caption         =   "Localizar Competência:"
+      Caption         =   "Localizar Entrada:"
       ForeColor       =   &H00800000&
       Height          =   255
       Left            =   60
@@ -2239,6 +2239,10 @@ Dim FRM_VariasVezes As Boolean    'Indica se vai executar a insercao na TelaPadr
 Dim FRM_XInserir As String        'Flag para identificar se entrou na rotina para inserir ou alterar ('I'Inserir, 'A'Alterar, 'C'Consultar)
 Dim FRM_XOrigem As String         'Identifica a origem (que formulario) chamou o formulário ativo
 Dim FRM_SQLAtivo As String        'Atualizar o SQL Ativo após modificações de filtro e ordem
+
+'Variável utilizada para controle de Contas associadas a CRs (CboPcr e CboPlanoContas) - 18/03/2022 - Paulo Garcia
+Dim XFT_CR As String
+
 Function FunVerificaRecolhimento() As Boolean
     
     Dim XLT_SQL As String
@@ -2586,12 +2590,12 @@ Sub subContabilizaRecolhimento(XLL_FATURA As Long)
                         'Se for receita ou despesa, deve informar o Centro de custo
                         If XLO_DESCONTOS!natu_cd_natureza = 3 Or XLO_DESCONTOS!natu_cd_natureza = 4 Then
                             If XLO_DESCONTOS!deac_tx_tipo = "A" Then 'Acréscimo
-                                XLT_CONTADEBITO = XLO_DESCONTOS!plco_cd_conta
+                                XLT_CONTADEBITO = XLO_DESCONTOS!plco_cd_Conta
                                 XLT_PCRDEBITO = XLO_DESCONTOS!cere_cd_Pcr
                                 XLT_PCRCREDITO = ""
                                 XLT_CONTACREDITO = ""
                             Else 'Desconto
-                                XLT_CONTACREDITO = XLO_DESCONTOS!plco_cd_conta
+                                XLT_CONTACREDITO = XLO_DESCONTOS!plco_cd_Conta
                                 XLT_PCRCREDITO = XLO_DESCONTOS!cere_cd_Pcr
                                 XLT_PCRDEBITO = ""
                                 XLT_CONTADEBITO = ""
@@ -2623,12 +2627,12 @@ Sub subContabilizaRecolhimento(XLL_FATURA As Long)
                             End If
                         Else
                             If XLO_DESCONTOS!deac_tx_tipo = "A" Then 'Acréscimo
-                                XLT_CONTADEBITO = XLO_DESCONTOS!plco_cd_conta
+                                XLT_CONTADEBITO = XLO_DESCONTOS!plco_cd_Conta
                                 XLT_PCRDEBITO = ""
                                 XLT_PCRCREDITO = ""
                                 XLT_CONTACREDITO = ""
                             Else 'Desconto
-                                XLT_CONTACREDITO = XLO_DESCONTOS!plco_cd_conta
+                                XLT_CONTACREDITO = XLO_DESCONTOS!plco_cd_Conta
                                 XLT_PCRCREDITO = ""
                                 XLT_PCRDEBITO = ""
                                 XLT_CONTADEBITO = ""
@@ -2967,8 +2971,8 @@ Private Sub botao_conf_Click()
     If FunObrigatorioCBO(CboPcr2, "O preenchimento do campo Centro Custo é obrigatório.") Then Exit Sub
     If FunObrigatorioMSK(MskConta2, "O preenchimento do campo Centro Contábil é obrigatório.") Then Exit Sub
 
-    DatConta.Recordset.Bookmark = CboPlanoContas2.SelectedItem
     DatPcr.Recordset.Bookmark = CboPcr2.SelectedItem
+    DatConta.Recordset.Bookmark = CboPlanoContas2.SelectedItem
     
     If XDistribuicao = "A" Then
        ValorTotalDistribuicao = ValorTotalDistribuicao - CDbl(TxtVldistribuicao.Text)
@@ -3095,7 +3099,7 @@ End Sub
 Private Sub CboHistorico_Change()
     If CboHistorico.Text <> "" And Not IsNull(CboHistorico.SelectedItem) Then
         DatHistorico.Recordset.Bookmark = CboHistorico.SelectedItem
-        txtHistorico.Text = CboHistorico.BoundText
+        TxtHistorico.Text = CboHistorico.BoundText
     End If
 End Sub
 
@@ -3132,14 +3136,65 @@ Private Sub cboLocalizar_MouseUp(Button As Integer, Shift As Integer, X As Singl
 '    End If
 End Sub
 
-
+'
+' - Trata combo Centro de Custos da tela de Estorno
+' --------------------------------------------------------------
 Private Sub CboPcr_LostFocus()
+
+    Dim XLO_CHECAR As ADODB.Recordset
+
     If CboPcr.Text <> "" Then
-        DatContaEstorno.Recordset.Bookmark = CboPcr.SelectedItem
+        ' DatContaEstorno.Recordset.Bookmark = CboPcr.SelectedItem
+        DatCREstorno.Recordset.Bookmark = CboPcr.SelectedItem
         MskPcr.Text = CboPcr.BoundText
+        
+'        ' Se informação de vinculação a nível de empresa for verdadeira
+'        If pVinculaCrCc = True Then
+         
+            SubQOpenRecordset XLO_CHECAR, "SELECT cere_cd_Pcr FROM CR_CC where cere_cd_pcr = " & DatCREstorno.Recordset.Fields("cere_cd_pcr"), Estatico
+            
+            If Not (XLO_CHECAR.EOF) Then
+               
+                If EntSaida = "E" Then
+                    subConectarControleDadosNV DatContaEstorno, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' and (plco_tx_recdesp= 'R' or plco_tx_recdesp= 'G') AND plco_cd_Conta IN (SELECT plco_cd_Conta FROM CR_CC WHERE cere_cd_Pcr = " & DatCREstorno.Recordset.Fields("cere_cd_pcr") & ") AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
+                ElseIf EntSaida = "S" Then
+                    subConectarControleDadosNV DatContaEstorno, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' and (plco_tx_recdesp= 'D' or plco_tx_recdesp= 'G') AND plco_cd_Conta IN (SELECT plco_cd_Conta FROM CR_CC WHERE cere_cd_Pcr = " & DatCREstorno.Recordset.Fields("cere_cd_pcr") & ") AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
+                End If
+                                                    
+            End If
+            
+            XLO_CHECAR.Close
+            Set XLO_CHECAR = Nothing
+            
+            ' Alterado em 21/03/22 - Paulo Garcia
+            ' Força a (re)carga do CboPlanoContas sempre que haja mudança na opção do centro de custo,
+            ' obrigando a escolha de nova conta que esteja associada ao centro de custo escolhido.
+            ' Testa se o formulário está carregado, única garantia de que a execução desta subrotina
+            ' será em função da opção do usuários
+            ' ----------------------------------------------------------------------------------------
+            If (CboPcr.Visible = True And CboPcr.Enabled = True) Then
+            
+                If (XFT_CR <> DatCREstorno.Recordset.Fields("cere_cd_pcr")) Then
+                
+                    Mskconta.Text = ""
+                    CboPlanoContas.Text = ""
+                    CboPlanoContas.BoundText = 0
+                        
+                End If
+                    
+                XFT_CR = DatCREstorno.Recordset.Fields("cere_cd_pcr")
+                
+            End If
+                    
+        ' End If
+                    
     End If
+                
 End Sub
 
+'
+' - Trata combo Plano de Contas da tela de Estorno
+' --------------------------------------------------------------
 Private Sub CboPlanoContas_LostFocus()
     If CboPlanoContas.Text <> "" Then
         DatContaEstorno.Recordset.Bookmark = CboPlanoContas.SelectedItem
@@ -3159,8 +3214,6 @@ Private Sub CboTipoDoc_Change()
         TxtCodTipoDoc.Text = CboTipoDoc.BoundText
     End If
 End Sub
-
-
 
 Private Sub chkTotalFiltro_Click()
  Dim total As Double
@@ -3183,6 +3236,7 @@ Private Sub chkTotalFiltro_Click()
 End Sub
 
 Private Sub CmdAlterar_Click()
+
     Dim XLO_RS As ADODB.Recordset
     Dim RESDUPL As Object
     Dim ResDesc As Object
@@ -3193,12 +3247,15 @@ Private Sub CmdAlterar_Click()
     XGB_AlteraTransfCusto = True
     Chave = Adodc1.Recordset.Fields("nofi_cd_notafiscal")
     NFatura = Adodc1.Recordset.Fields("nofi_nr_fatura")
+    
     If Not IsNull(Adodc1.Recordset.Fields("nofi_tx_controle")) Then
         XControleTransf = Adodc1.Recordset.Fields("nofi_tx_controle")
     End If
+    
     xChave = Adodc1.Recordset.Bookmark
     
     XLI_PROVISAO = 0
+    
     If Not IsNull(Adodc1.Recordset.Fields("Provisao")) Then
         XLI_PROVISAO = Adodc1.Recordset.Fields("Provisao")
     End If
@@ -3207,15 +3264,16 @@ Private Sub CmdAlterar_Click()
         If Not FunVerifica_Permissao("TelaNotasFiscais", "5") Then
             Exit Sub
         End If
-    
     Else
         If Not FunVerifica_Permissao("TelaNotasFiscais", "8") Then
            Exit Sub
         End If
     End If
     
-    If IsNull(Adodc1.Recordset.Fields("focl_cd_forncli")) Then
+    
     'Se não existe fornecedor o registro é uma transferencia bancária ou recolhimentos
+    If IsNull(Adodc1.Recordset.Fields("focl_cd_forncli")) Then
+        
         SubQOpenRecordset ResTipoDoc, "SELECT TipoDocumentos.tido_tx_sigla FROM TipoDocumentos WHERE tipodocumentos.tido_cd_tipodoc =" & Adodc1.Recordset.Fields("tido_cd_tipodoc"), "Estatico"
         
         If IsNull(ResTipoDoc!tido_tx_sigla) Then
@@ -3225,6 +3283,7 @@ Private Sub CmdAlterar_Click()
         End If
         
         ResTipoDoc.Close
+        
         If xsigla = "TB" Then
             XFormulario = "TelaNotasFiscais"
             FrmTransfBancaria.Show 1
@@ -3236,19 +3295,19 @@ Private Sub CmdAlterar_Click()
                 xChave = XLI_PROVISAO
                 XFormulario = "TelaNotasFiscais"
                 
-                   XGT_SQL = _
-                   "select distinct planocontas.plco_tx_DescContabil  from notasfiscais " & _
-                    "inner join distribuicao on distribuicao.nofi_cd_notafiscal = notasfiscais.nofi_cd_notafiscal " & _
-                    "inner join PlanoContas on planocontas.plco_cd_Conta = distribuicao.plco_cd_Conta " & _
-                    "where " & _
-                    "notasfiscais.empr_cd_empresa = " & CStr(PCodEmpresa) & " AND " & _
-                    "nofi_nr_provisao = " & CStr(XLI_PROVISAO) & " AND " & _
-                    "( " & _
-                    "    plco_tx_DescContabil  = '13. Salário' OR " & _
-                    "    plco_tx_DescContabil  = 'Férias' OR " & _
-                    "    plco_tx_DescContabil  = 'FGTS' OR " & _
-                    "    plco_tx_DescContabil  = 'INSS' " & _
-                    ") "
+                XGT_SQL = _
+                "select distinct planocontas.plco_tx_DescContabil  from notasfiscais " & _
+                 "inner join distribuicao on distribuicao.nofi_cd_notafiscal = notasfiscais.nofi_cd_notafiscal " & _
+                 "inner join PlanoContas on planocontas.plco_cd_Conta = distribuicao.plco_cd_Conta " & _
+                 "where " & _
+                 "notasfiscais.empr_cd_empresa = " & CStr(PCodEmpresa) & " AND " & _
+                 "nofi_nr_provisao = " & CStr(XLI_PROVISAO) & " AND " & _
+                 "( " & _
+                 "    plco_tx_DescContabil  = '13. Salário' OR " & _
+                 "    plco_tx_DescContabil  = 'Férias' OR " & _
+                 "    plco_tx_DescContabil  = 'FGTS' OR " & _
+                 "    plco_tx_DescContabil  = 'INSS' " & _
+                 ") "
                     
                 SubQOpenRecordset XLO_RS, XGT_SQL, "Estatico"
     
@@ -3266,10 +3325,11 @@ Private Sub CmdAlterar_Click()
                 frmTransferenciaComCusto.Show 1
                 Set Formulario = TelaNotasFiscais
             End If
-            
-            
+                        
             Exit Sub
+            
         ElseIf xsigla = "TRCC" Then
+        
             If MsgBox("Não é permitido alterar uma Transferência de Custo. Deseja visualizá-la ?", vbYesNo + vbCritical, "ATENÇÃO") = vbYes Then
                 XFormulario = "TelaNotasFiscais"
                 FrmTransfCusto.Show 1
@@ -3278,6 +3338,7 @@ Private Sub CmdAlterar_Click()
             Else
                 Exit Sub
             End If
+            
         ElseIf xsigla = "DAM" Or xsigla = "DARF" Or xsigla = "INSS" Or xsigla = "OUTR" Then
             
             '****Alterado para permitir alterar a distribuição de um recolhimento*******
@@ -3712,7 +3773,7 @@ Private Sub CmdConfEstornoANTIGO_Click()
     While Not XLO_CHECK.EOF
         Sql = "INSERT INTO Distribuicao(cere_cd_pcr,plco_cd_conta,dist_vl_valor," & _
                     "dist_vl_GlosaDevolucao,nofi_cd_notafiscal, iden_cd_Projeto)" & _
-              " VALUES ('" & XLO_CHECK!cere_cd_Pcr & "','" & XLO_CHECK!plco_cd_conta & "'," & FunNuloVal(FunTrataFloat(XLO_CHECK!dist_vl_valor)) & "," & _
+              " VALUES ('" & XLO_CHECK!cere_cd_Pcr & "','" & XLO_CHECK!plco_cd_Conta & "'," & FunNuloVal(FunTrataFloat(XLO_CHECK!dist_vl_valor)) & "," & _
               "" & FunNuloVal(FunTrataFloat(XLO_CHECK!dist_vl_GlosaDevolucao)) & "," & Chave & ", " & FunNuloBancoVal(XLO_CHECK!iden_cd_Projeto) & ")"
         Conexao.Execute Sql
 
@@ -4109,14 +4170,16 @@ Private Sub CmdDuplicata_Click()
 End Sub
 
 Private Sub CmdEstorno_Click()
+
     If Left(Adodc1.Recordset.Fields("nofi_nr_documento"), 1) = "E" Then
+    
         If MsgBox("Deseja cancelar o estorno financeiro?", vbCritical + vbYesNo, "CUIDADO") = vbYes Then
             
             XLT_ESTORNO = "C" 'Cancelar
 
             TxtCodTipoDoc.Text = Adodc1.Recordset.Fields("tido_cd_tipodoc")
             CboTipoDoc.BoundText = Adodc1.Recordset.Fields("tido_cd_tipodoc")
-            txtHistorico.Text = ""
+            TxtHistorico.Text = ""
             CboHistorico.Text = Adodc1.Recordset.Fields("nofi_tx_historico")
             
             subConectarControleDadosNV DatTipoDoc, "SELECT * FROM Tipodocumentos WHERE ((tido_tx_sigla IS NULL) or tido_tx_sigla='RA' or tido_tx_sigla='NF' or tido_tx_sigla='NFCF' or tido_tx_sigla='NFF' or tido_tx_sigla='NFS'  or tido_tx_sigla='NFFS') ORDER BY tido_tx_descricao", Estatico
@@ -4126,7 +4189,7 @@ Private Sub CmdEstorno_Click()
                 subConectarControleDadosNV DatHistorico, "SELECT * FROM Historicos WHERE hist_tx_Tipo = 'D' ORDER BY hist_tx_descricao", Estatico
             End If
                         
-            txtHistorico.Enabled = False
+            TxtHistorico.Enabled = False
             CboHistorico.Enabled = False
             Mskconta.Enabled = False
             CboPlanoContas.Enabled = False
@@ -4141,12 +4204,15 @@ Private Sub CmdEstorno_Click()
             PanEstorno.Visible = True
             
             Exit Sub
+            
         End If
+        
     Else
+    
         'PREPARA INSERÇÃO DO ESTORNO FINANCEIRO
         XLT_ESTORNO = "I" 'Inserir
         
-        txtHistorico.Enabled = True
+        TxtHistorico.Enabled = True
         CboHistorico.Enabled = True
         Mskconta.Enabled = True
         CboPlanoContas.Enabled = True
@@ -4155,13 +4221,14 @@ Private Sub CmdEstorno_Click()
             
         TxtCodTipoDoc.Text = ""
         CboTipoDoc.Text = ""
-        txtHistorico.Text = ""
+        TxtHistorico.Text = ""
         CboHistorico.Text = "ESTORNO DOC: " & Adodc1.Recordset.Fields("NOFI_NR_DOCUMENTO") & " - " & Adodc1.Recordset.Fields("FOCL_TX_FANTASIA")
         Mskconta.Text = ""
         CboPlanoContas.Text = ""
     
         subConectarControleDadosNV DatTipoDoc, "SELECT * FROM Tipodocumentos WHERE ((tido_tx_sigla IS NULL) or tido_tx_sigla='RA' or tido_tx_sigla='NF' or tido_tx_sigla='NFCF' or tido_tx_sigla='NFF' or tido_tx_sigla='NFS'  or tido_tx_sigla='NFFS') ORDER BY tido_tx_descricao", Estatico
         subConectarControleDadosNV DatCREstorno, "SELECT * FROM ConsGENCRcombo WHERE empr_cd_empresa = " & PCodEmpresa & " ORDER BY cere_cd_estruturado", Estatico
+        
         If EntSaida = "E" Then
             subConectarControleDadosNV DatHistorico, "SELECT * FROM Historicos WHERE hist_tx_Tipo = 'R' ORDER BY hist_tx_descricao", Estatico
             subConectarControleDadosNV DatContaEstorno, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' and (plco_tx_recdesp= 'R' or plco_tx_recdesp= 'G') ORDER BY plco_tx_desccontabil", Estatico
@@ -4169,14 +4236,18 @@ Private Sub CmdEstorno_Click()
             subConectarControleDadosNV DatHistorico, "SELECT * FROM Historicos WHERE hist_tx_Tipo = 'D' ORDER BY hist_tx_descricao", Estatico
             subConectarControleDadosNV DatContaEstorno, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' and (plco_tx_recdesp= 'D' or plco_tx_recdesp= 'G') ORDER BY plco_tx_desccontabil", Estatico
         End If
+        
         DtpEntrada.Value = Format(Now, "dd/MM/yyyy")
         
         PanEstorno.Left = (TDBGrid1.Width - PanEstorno.Width) / 2
         PanEstorno.Top = (TDBGrid1.Height - PanEstorno.Height) / 2
         PanEstorno.Enabled = True
         PanEstorno.Visible = True
+        
         Exit Sub
+        
     End If
+    
 End Sub
 
 
@@ -4231,7 +4302,7 @@ Private Sub CmdEstornoANTIGO_Click()
         'PREPARA INSERÇÃO DO ESTORNO FINANCEIRO
         TxtCodTipoDoc.Text = ""
         CboTipoDoc.Text = ""
-        txtHistorico.Text = ""
+        TxtHistorico.Text = ""
         CboHistorico.Text = "ESTORNO DOC: " & Adodc1.Recordset.Fields("NOFI_NR_DOCUMENTO") & " - " & Adodc1.Recordset.Fields("FOCL_TX_FANTASIA")
         Mskconta.Text = ""
         CboPlanoContas.Text = ""
@@ -4648,7 +4719,7 @@ Private Sub cmdExport_Click()
     Dim sLine As String
     Dim tmpFile As String
     Dim outFile As String
-    Dim i As Integer
+    Dim I As Integer
     
     ' Sets the Dialog Title to Save File
     CommonDialog1.DialogTitle = "Salvar arquivo"
@@ -4687,11 +4758,11 @@ Private Sub cmdExport_Click()
     Open outFile For Output As #2
  
     'Write Headers
-    For i = 0 To TDBGrid1.Columns.Count - 1
-         If i = 0 And TDBGrid1.Columns(i).Visible Then
-             sLine = Chr(34) & TDBGrid1.Columns(i).Caption & Chr(34)
-         ElseIf TDBGrid1.Columns(i).Visible Then
-             sLine = sLine & ";" & Chr(34) & TDBGrid1.Columns(i).Caption & Chr(34)
+    For I = 0 To TDBGrid1.Columns.Count - 1
+         If I = 0 And TDBGrid1.Columns(I).Visible Then
+             sLine = Chr(34) & TDBGrid1.Columns(I).Caption & Chr(34)
+         ElseIf TDBGrid1.Columns(I).Visible Then
+             sLine = sLine & ";" & Chr(34) & TDBGrid1.Columns(I).Caption & Chr(34)
          End If
     Next
  
@@ -5276,9 +5347,12 @@ End Sub
 
 
 Private Sub CmdAlteraDistribuicao_Click()
+
     CmdInsereDistribuicao.Enabled = False
     CmdRemoverDistribuicao.Enabled = False
     CmdAlteraDistribuicao.Enabled = False
+    
+    XFT_CR = TDBGrid3.Columns(1).Text
     
     TDBGrid3.Enabled = False
     
@@ -5308,8 +5382,11 @@ End Sub
 
 
 Private Sub CmdInsereDistribuicao_Click()
+
     TelaNotasFiscais.MousePointer = vbHourglass
     XDistribuicao = "I"
+    
+    XFT_CR = ""
     
     If Adodc1.Recordset.Fields("nofi_vl_Valor") = LblValorTotalDistrib Then
        MsgBox "As distribuições já atingiram o valor total da Nota Fiscal", vbCritical, "ATENÇÃO"
@@ -5330,17 +5407,20 @@ Private Sub CmdInsereDistribuicao_Click()
         CmdDesisteDistribuicao.Visible = False
         
         MskPcr2.SetFocus
+        
         CmdInsereDistribuicao.Enabled = False
         CmdRemoverDistribuicao.Enabled = False
         CmdAlteraDistribuicao.Enabled = False
+        
     End If
     
     TelaNotasFiscais.MousePointer = vbDefault
+    
 End Sub
 
 
-
 Private Sub CmdSairDistribuicao_Click()
+
     PanDistribuicao.Visible = False
     PanDistribuicao.Enabled = False
     CmdGravaDistribuicao.Visible = True
@@ -5355,23 +5435,76 @@ Private Sub CmdSairDistribuicao_Click()
         CmdRemoverDistribuicao.Enabled = True
         CmdAlteraDistribuicao.Enabled = True
     End If
+    
 End Sub
 
-
-
+'
+' - Trata combo Centro de Custos da tela de Distribuição Recolhimento
+' -------------------------------------------------------------------
 Private Sub CboPcr2_Change()
+
+    Dim XLO_CHECAR As ADODB.Recordset
+
     If CboPcr2.Text <> "" Then
+    
         DatPcr.Recordset.Bookmark = CboPcr2.SelectedItem
+        
         If DatPcr.Recordset.Fields("cere_tx_tipo") <> "A" Then
             MsgBox "Este item do Centro de Custo não é analítico, logo não pode ser atribuído a uma Nota.", vbCritical + vbOKOnly, "ATENÇÃO"
             CboPcr2.BoundText = MskPcr2.Text
             CboPcr2.SetFocus
             Exit Sub
         End If
+        
         MskPcr2.Text = CboPcr2.BoundText
+        
+'        ' Se informação de vinculação a nível de empresa for verdadeira
+'        If pVinculaCrCc = True Then
+        
+            SubQOpenRecordset XLO_CHECAR, "SELECT cere_cd_Pcr FROM CR_CC where cere_cd_pcr = " & DatPcr.Recordset.Fields("cere_cd_pcr"), Estatico
+            
+            If Not (XLO_CHECAR.EOF) Then
+               
+                If EntSaida = "E" Then
+                    subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' and (plco_tx_recdesp= 'R' or plco_tx_recdesp= 'G') AND plco_cd_Conta IN (SELECT plco_cd_Conta FROM CR_CC WHERE cere_cd_Pcr = " & DatPcr.Recordset.Fields("cere_cd_pcr") & ") AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
+                ElseIf EntSaida = "S" Then
+                    subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' and (plco_tx_recdesp= 'D' or plco_tx_recdesp= 'G') AND plco_cd_Conta IN (SELECT plco_cd_Conta FROM CR_CC WHERE cere_cd_Pcr = " & DatPcr.Recordset.Fields("cere_cd_pcr") & ") AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
+                End If
+                                                    
+            End If
+            
+            XLO_CHECAR.Close
+            Set XLO_CHECAR = Nothing
+            
+            ' Alterado em 21/03/22 - Paulo Garcia
+            ' Força a (re)carga do CboPlanoContas sempre que haja mudança na opção do centro de custo,
+            ' obrigando a escolha de nova conta que esteja associada ao centro de custo escolhido.
+            ' Testa se o formulário está carregado, única garantia de que a execução desta subrotina
+            ' será em função da opção do usuários
+            ' ----------------------------------------------------------------------------------------
+            If (CboPcr2.Visible = True And CboPcr2.Enabled = True) Then
+            
+                If (XFT_CR <> DatPcr.Recordset.Fields("cere_cd_pcr")) Then
+                
+                    MskConta2.Text = ""
+                    CboPlanoContas2.Text = ""
+                    CboPlanoContas2.BoundText = 0
+                        
+                End If
+                    
+                XFT_CR = DatPcr.Recordset.Fields("cere_cd_pcr")
+                
+            End If
+        
+        ' End If
+                    
     End If
+
 End Sub
 
+'
+' - Trata combo Plano de Contas da tela de Distribuição Recolhimento
+' ------------------------------------------------------------------
 Private Sub CboPlanoContas2_Change()
     If CboPlanoContas2.Text <> "" Then
         DatConta.Recordset.Bookmark = CboPlanoContas2.SelectedItem
@@ -5385,11 +5518,10 @@ Private Sub CboPlanoContas2_Change()
     End If
 End Sub
 
-
-
 Private Sub MskConta_GotFocus()
     Call subSelecionaMSK(Mskconta)
 End Sub
+
 Private Sub mskConta_LostFocus()
     If Mskconta.Text <> "" Then
         If Mid(XGT_MSKCODREDUZIDO, 1, 1) = "0" Then
@@ -5407,7 +5539,6 @@ End Sub
 Private Sub MskConta2_GotFocus()
     Call subSelecionaMSK(MskConta2)
 End Sub
-
 
 Private Sub MskConta2_LostFocus()
     If MskConta2.Text <> "" Then
@@ -5456,8 +5587,6 @@ Private Sub MskPcr2_LostFocus()
     End If
     MskPcr2.PromptInclude = True
 End Sub
-
-
 
 Private Sub TDBGrid1_DblClick()
 CmdAlterar_Click
@@ -5544,20 +5673,20 @@ Private Sub Form_Activate()
     End If
     
     MdiPrincipal.BarraStatus.Panels(3).Text = CStr(Adodc1.Recordset.RecordCount) + "/" + CStr(Adodc1.Recordset.RecordCount)
+    
 End Sub
 
 Private Sub Form_Load()
+
     Dim XLD_DATAENTRADA     As Date
     Dim XLI_QTDDIASFILTRO   As Integer
     Dim XLB_SIGILOSO As Boolean
-    
-    
+        
     If FunVerifica_Permissao_SemMsg("TelaNotasFiscais", "12") Then
      XLB_SIGILOSO = True
      Else
      XLB_SIGILOSO = False
     End If
-    
  
     Set Formulario = TelaNotasFiscais
     Call subAjustaTelaLoc
@@ -5574,6 +5703,7 @@ Private Sub Form_Load()
 
     'Associa um banco de dados à tabela Notas Fiscais
     If XLI_QTDDIASFILTRO > 0 Then
+    
         If Not XGB_INCLUICANCELADOS Then 'Indica que não deve-se incluir os lancamentos cancelados
             subCarregaDadosNV Adodc1, "", "nofi_dt_entrada", _
                                     "", "SELECT * FROM ConsFINNotasFiscais " & _
@@ -5596,7 +5726,9 @@ Private Sub Form_Load()
                                     " AND empr_cd_empresa= " & PCodEmpresa & "" & _
                                     "" & IIf(Not XLB_SIGILOSO, " AND (nofi_bl_Sigiloso <> 1 OR nofi_bl_Sigiloso IS NULL)", "") & ""
         End If
+        
     Else
+    
         If Not XGB_INCLUICANCELADOS Then 'Indica que não deve-se incluir os lancamentos cancelados
             subCarregaDadosNV Adodc1, "", "nofi_dt_entrada", _
                                     "", "SELECT * FROM ConsFINNotasFiscais " & _
@@ -5617,9 +5749,11 @@ Private Sub Form_Load()
                                     " AND empr_cd_empresa= " & PCodEmpresa & "" & _
                                     "" & IIf(Not XLB_SIGILOSO, " AND (nofi_bl_Sigiloso <> 1 OR nofi_bl_Sigiloso IS NULL)", "") & ""
         End If
+        
     End If
     
     If EntSaida = "E" Then
+    
         TelaNotasFiscais.Caption = "Manutenção e Consulta de Contas a Receber"
         'TDBGrid1.Columns(8).Caption = "Nº Proc. Rec."
         TDBGrid1.Columns(9).Caption = "Nº Proc. Rec."
@@ -5635,20 +5769,22 @@ Private Sub Form_Load()
         CmdDevGlosa.Left = CmdProcPagto.Left
         CmdProcPagto.Visible = False
         CmdPPSequencia.Visible = False
+        
     Else
     
         If (PEmpresa = "QUALIDADOS C. E SISTEMAS LTDA SALVADOR" Or PEmpresa = "QUALINFO S. DE INFORMATICA LTDA - EPP SALVADOR") Then
-        
             TDBGrid1.Columns(14).Caption = "Pendente?"
-            
         End If
         
     End If
+    
     subHabilitaBotoes
     filtra_especial = True
     subTelaValoresGlobais "G"
     PrimeiraVez = True
+    
     If FunTabelaVazia(Adodc1) Then
+    
        CmdAlterar.Enabled = False
        CmdExcluir.Enabled = False
        CmdDuplicata.Enabled = False
@@ -5656,11 +5792,15 @@ Private Sub Form_Load()
        CmdProcPagto.Enabled = False
        CmdImprimir.Enabled = False
        CmdOrdem.Enabled = False
+       
     Else
+    
         If Adodc1.Recordset.EOF Then
             Adodc1.Recordset.MoveLast
         End If
+        
     End If
+    
 End Sub
 
 Private Sub Form_Unload(Cancel As Integer)
@@ -5674,19 +5814,19 @@ Private Sub TDBGrid1_SelChange(Cancel As Integer)
 'Rotina para somar um conjunto de campos selecionados de uma coluna
 
 Dim XLD_TOTALSELECAO As Variant
-    Dim i As Integer
+    Dim I As Integer
 
-    i = 0
+    I = 0
     
     XLD_TOTALSELECAO = 0
        
     If TDBGrid1.SelRange Then
         If TDBGrid1.SelStartCol = TDBGrid1.SelEndCol And (TDBGrid1.SelEndCol = 7) Then
         
-            For i = 0 To TDBGrid1.SelBookmarks.Count - 1 Step 1
+            For I = 0 To TDBGrid1.SelBookmarks.Count - 1 Step 1
             
-                If (TDBGrid1.Columns(TDBGrid1.SelEndCol).CellValue(TDBGrid1.SelBookmarks(i))) <> "" Then
-                    XLD_TOTALSELECAO = XLD_TOTALSELECAO + (TDBGrid1.Columns(TDBGrid1.SelEndCol).CellValue(TDBGrid1.SelBookmarks(i)))
+                If (TDBGrid1.Columns(TDBGrid1.SelEndCol).CellValue(TDBGrid1.SelBookmarks(I))) <> "" Then
+                    XLD_TOTALSELECAO = XLD_TOTALSELECAO + (TDBGrid1.Columns(TDBGrid1.SelEndCol).CellValue(TDBGrid1.SelBookmarks(I)))
                 End If
             Next
             
@@ -5713,15 +5853,15 @@ Private Sub TxtCodTipoDoc_LostFocus()
 End Sub
 
 Private Sub TxtHistorico_GotFocus()
-    Call subSelecionaTXT(txtHistorico)
+    Call subSelecionaTXT(TxtHistorico)
 End Sub
 
 Private Sub TxtHistorico_LostFocus()
-    If txtHistorico.Text <> "" Then
-        CboHistorico.BoundText = txtHistorico.Text
+    If TxtHistorico.Text <> "" Then
+        CboHistorico.BoundText = TxtHistorico.Text
         If CboHistorico.Text = "" Then
             MsgBox "Não existe Histórico com este código.", vbCritical + vbOKOnly, "ATENÇÃO"
-            txtHistorico.SetFocus
+            TxtHistorico.SetFocus
         End If
     End If
 End Sub

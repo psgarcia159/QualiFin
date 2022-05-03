@@ -251,7 +251,7 @@ Begin VB.Form FrmRelImpostosRetidosFaturamento
          End
       End
       Begin VB.Frame FrmPeriodo 
-         Caption         =   "Competência"
+         Caption         =   "Entrada"
          BeginProperty Font 
             Name            =   "MS Sans Serif"
             Size            =   8.25
@@ -277,7 +277,7 @@ Begin VB.Form FrmRelImpostosRetidosFaturamento
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   88014849
+            Format          =   82116609
             CurrentDate     =   37459
          End
          Begin MSComCtl2.DTPicker dtPInicio 
@@ -291,7 +291,7 @@ Begin VB.Form FrmRelImpostosRetidosFaturamento
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   88014849
+            Format          =   82116609
             CurrentDate     =   37459
          End
          Begin VB.Label LblDtFim 
@@ -380,7 +380,7 @@ Private Sub CmdImprimir_Click()
     Dim XLT_FILTRO As String
     Dim XLT_STATUS As String
     Dim XLT_EMPRESASSELECIONADAS As String
-    Dim XLO_SUBRELATORIO As adodb.Recordset
+    Dim XLO_SUBRELATORIO As ADODB.Recordset
 
     FrmRelImpostosRetidosFaturamento.MousePointer = vbHourglass
     XGT_CONJUNCAO = ""
@@ -388,73 +388,73 @@ Private Sub CmdImprimir_Click()
     XGT_SELECAO = "focl_tx_Classe = 'C' AND ConsFATSFaturamento.tido_tx_sigla = 'NFFS' "
           
     'Período
-    If OptCompetencia.Value = True Then
-        If (Not IsNull(dtPInicio.Value)) And (Not IsNull(dtPFim.Value)) Then
+    If optCompetencia.Value = True Then
+        If (Not IsNull(dtpInicio.Value)) And (Not IsNull(dtpFim.Value)) Then
             XGT_CONJUNCAO = " AND "
             XGT_SELECAO = XGT_SELECAO & XGT_CONJUNCAO & _
-             "ConsFATSFaturamento.nofi_dt_entrada >= " & FunNuloData(dtPInicio.Value, NomeSgbd) & _
-             " AND ConsFATSFaturamento.nofi_dt_entrada <= " & FunNuloData(dtPFim.Value, NomeSgbd)
+             "ConsFATSFaturamento.nofi_dt_entrada >= " & FunNuloData(dtpInicio.Value, NomeSgbd) & _
+             " AND ConsFATSFaturamento.nofi_dt_entrada <= " & FunNuloData(dtpFim.Value, NomeSgbd)
             XGT_CONJUNCAO = " AND "
-            FiltroPeriodo = "Comp.: " & Format$(dtPInicio.Value, "dd/mm/yy") & " a " & Format$(dtPFim.Value, "dd/mm/yy")
-        ElseIf (Not IsNull(dtPInicio.Value) And IsNull(dtPFim.Value)) Then
-            XGT_CONJUNCAO = " AND "
-            XGT_SELECAO = XGT_SELECAO & XGT_CONJUNCAO & _
-             "ConsFATSFaturamento.nofi_dt_entrada >= " & FunNuloData(dtPInicio.Value, NomeSgbd)
-            XGT_CONJUNCAO = " AND "
-            FiltroPeriodo = "Comp.: A partir de " & Format$(dtPInicio.Value, "dd/mm/yy")
-        ElseIf (IsNull(dtPInicio.Value)) And (Not IsNull(dtPFim.Value)) Then
+            FiltroPeriodo = "Entrada: " & Format$(dtpInicio.Value, "dd/mm/yy") & " a " & Format$(dtpFim.Value, "dd/mm/yy")
+        ElseIf (Not IsNull(dtpInicio.Value) And IsNull(dtpFim.Value)) Then
             XGT_CONJUNCAO = " AND "
             XGT_SELECAO = XGT_SELECAO & XGT_CONJUNCAO & _
-             "ConsFATSFaturamento.nofi_dt_entrada <= " & FunNuloData(dtPFim.Value, NomeSgbd)
+             "ConsFATSFaturamento.nofi_dt_entrada >= " & FunNuloData(dtpInicio.Value, NomeSgbd)
             XGT_CONJUNCAO = " AND "
-            FiltroPeriodo = "Comp.: Até " & Format$(dtPFim.Value, "dd/mm/yy")
+            FiltroPeriodo = "Entrada: A partir de " & Format$(dtpInicio.Value, "dd/mm/yy")
+        ElseIf (IsNull(dtpInicio.Value)) And (Not IsNull(dtpFim.Value)) Then
+            XGT_CONJUNCAO = " AND "
+            XGT_SELECAO = XGT_SELECAO & XGT_CONJUNCAO & _
+             "ConsFATSFaturamento.nofi_dt_entrada <= " & FunNuloData(dtpFim.Value, NomeSgbd)
+            XGT_CONJUNCAO = " AND "
+            FiltroPeriodo = "Entrada: Até " & Format$(dtpFim.Value, "dd/mm/yy")
         Else
-            FiltroPeriodo = "Comp.: Geral"
+            FiltroPeriodo = "Entrada: Geral"
         End If
     
-    ElseIf OptCaixa.Value = True Then
-        If (Not IsNull(dtPInicio.Value)) And (Not IsNull(dtPFim.Value)) Then
+    ElseIf optCaixa.Value = True Then
+        If (Not IsNull(dtpInicio.Value)) And (Not IsNull(dtpFim.Value)) Then
             XGT_CONJUNCAO = " AND "
             XGT_SELECAO = XGT_SELECAO & XGT_CONJUNCAO & _
-             "ConsFATSFaturamento.dupl_dt_PagRec >= " & FunNuloData(dtPInicio.Value, NomeSgbd) & _
-             " AND ConsFATSFaturamento.dupl_dt_PagRec <= " & FunNuloData(dtPFim.Value, NomeSgbd)
+             "ConsFATSFaturamento.dupl_dt_PagRec >= " & FunNuloData(dtpInicio.Value, NomeSgbd) & _
+             " AND ConsFATSFaturamento.dupl_dt_PagRec <= " & FunNuloData(dtpFim.Value, NomeSgbd)
             XGT_CONJUNCAO = " AND "
-            FiltroPeriodo = "Pagto.: " & Format$(dtPInicio.Value, "dd/mm/yy") & " a " & Format$(dtPFim.Value, "dd/mm/yy")
-        ElseIf (Not IsNull(dtPInicio.Value) And IsNull(dtPFim.Value)) Then
-            XGT_CONJUNCAO = " AND "
-            XGT_SELECAO = XGT_SELECAO & XGT_CONJUNCAO & _
-             "ConsFATSFaturamento.dupl_dt_PagRec >= " & FunNuloData(dtPInicio.Value, NomeSgbd)
-            XGT_CONJUNCAO = " AND "
-            FiltroPeriodo = "Pagto.: A partir de " & Format$(dtPInicio.Value, "dd/mm/yy")
-        ElseIf (IsNull(dtPInicio.Value)) And (Not IsNull(dtPFim.Value)) Then
+            FiltroPeriodo = "Pagto.: " & Format$(dtpInicio.Value, "dd/mm/yy") & " a " & Format$(dtpFim.Value, "dd/mm/yy")
+        ElseIf (Not IsNull(dtpInicio.Value) And IsNull(dtpFim.Value)) Then
             XGT_CONJUNCAO = " AND "
             XGT_SELECAO = XGT_SELECAO & XGT_CONJUNCAO & _
-             "ConsFATSFaturamento.dupl_dt_PagRec <= " & FunNuloData(dtPFim.Value, NomeSgbd)
+             "ConsFATSFaturamento.dupl_dt_PagRec >= " & FunNuloData(dtpInicio.Value, NomeSgbd)
             XGT_CONJUNCAO = " AND "
-            FiltroPeriodo = "Pagto.: Até " & Format$(dtPFim.Value, "dd/mm/yy")
+            FiltroPeriodo = "Pagto.: A partir de " & Format$(dtpInicio.Value, "dd/mm/yy")
+        ElseIf (IsNull(dtpInicio.Value)) And (Not IsNull(dtpFim.Value)) Then
+            XGT_CONJUNCAO = " AND "
+            XGT_SELECAO = XGT_SELECAO & XGT_CONJUNCAO & _
+             "ConsFATSFaturamento.dupl_dt_PagRec <= " & FunNuloData(dtpFim.Value, NomeSgbd)
+            XGT_CONJUNCAO = " AND "
+            FiltroPeriodo = "Pagto.: Até " & Format$(dtpFim.Value, "dd/mm/yy")
         Else
             FiltroPeriodo = "Pagto.: Geral"
         End If
     Else
-        If (Not IsNull(dtPInicio.Value)) And (Not IsNull(dtPFim.Value)) Then
+        If (Not IsNull(dtpInicio.Value)) And (Not IsNull(dtpFim.Value)) Then
             XGT_CONJUNCAO = " AND "
             XGT_SELECAO = XGT_SELECAO & XGT_CONJUNCAO & _
-             "ConsFATSFaturamento.nofi_dt_emissao >= " & FunNuloData(dtPInicio.Value, NomeSgbd) & _
-             " AND ConsFATSFaturamento.nofi_dt_emissao <= " & FunNuloData(dtPFim.Value, NomeSgbd)
+             "ConsFATSFaturamento.nofi_dt_emissao >= " & FunNuloData(dtpInicio.Value, NomeSgbd) & _
+             " AND ConsFATSFaturamento.nofi_dt_emissao <= " & FunNuloData(dtpFim.Value, NomeSgbd)
             XGT_CONJUNCAO = " AND "
-            FiltroPeriodo = "Emissão: " & Format$(dtPInicio.Value, "dd/mm/yy") & " a " & Format$(dtPFim.Value, "dd/mm/yy")
-        ElseIf (Not IsNull(dtPInicio.Value) And IsNull(dtPFim.Value)) Then
+            FiltroPeriodo = "Emissão: " & Format$(dtpInicio.Value, "dd/mm/yy") & " a " & Format$(dtpFim.Value, "dd/mm/yy")
+        ElseIf (Not IsNull(dtpInicio.Value) And IsNull(dtpFim.Value)) Then
             XGT_CONJUNCAO = " AND "
             XGT_SELECAO = XGT_SELECAO & XGT_CONJUNCAO & _
-             "ConsFATSFaturamento.nofi_dt_emissao >= " & FunNuloData(dtPInicio.Value, NomeSgbd)
+             "ConsFATSFaturamento.nofi_dt_emissao >= " & FunNuloData(dtpInicio.Value, NomeSgbd)
             XGT_CONJUNCAO = " AND "
-            FiltroPeriodo = "Emissão.: A partir de " & Format$(dtPInicio.Value, "dd/mm/yy")
-        ElseIf (IsNull(dtPInicio.Value)) And (Not IsNull(dtPFim.Value)) Then
+            FiltroPeriodo = "Emissão.: A partir de " & Format$(dtpInicio.Value, "dd/mm/yy")
+        ElseIf (IsNull(dtpInicio.Value)) And (Not IsNull(dtpFim.Value)) Then
              XGT_CONJUNCAO = " AND "
              XGT_SELECAO = XGT_SELECAO & XGT_CONJUNCAO & _
-              "ConsFATSFaturamento.nofi_dt_emissao <= " & FunNuloData(dtPFim.Value, NomeSgbd)
+              "ConsFATSFaturamento.nofi_dt_emissao <= " & FunNuloData(dtpFim.Value, NomeSgbd)
              XGT_CONJUNCAO = " AND "
-             FiltroPeriodo = "Emissão: Até " & Format$(dtPFim.Value, "dd/mm/yy")
+             FiltroPeriodo = "Emissão: Até " & Format$(dtpFim.Value, "dd/mm/yy")
         Else
              FiltroPeriodo = "Emissão: Geral"
         End If
@@ -529,9 +529,9 @@ Private Sub CmdImprimir_Click()
     Set XLO_SUBRELATORIO = ConexaoRelatorio.Execute("SELECT * FROM ConsFATSFaturamentoObservacoes WHERE nofi_cd_notafiscal IN (SELECT nofi_cd_notafiscal FROM ConsFATSFaturamento WHERE " & XGT_SELECAO & ") ORDER BY nofi_nr_documento")
 
     'Ordenação
-    If OptCompetencia.Value = True Then
+    If optCompetencia.Value = True Then
         XGT_SELECAO = XGT_SELECAO + " ORDER BY nofi_dt_entrada, nofi_nr_documento, focl_tx_CgcCpf"
-    ElseIf OptCaixa.Value = True Then
+    ElseIf optCaixa.Value = True Then
         XGT_SELECAO = XGT_SELECAO + " ORDER BY dupl_dt_PagRec, nofi_nr_documento, focl_tx_CgcCpf"
     Else
         XGT_SELECAO = XGT_SELECAO + " ORDER BY nofi_dt_emissao, nofi_nr_documento, focl_tx_CgcCpf"
@@ -548,7 +548,7 @@ Private Sub CmdImprimir_Click()
     'Carrega os relatórios
     FrmVisRelatorios.Caption = "Impostos Retidos sobre o Faturamento"
 
-    Set XGR_RELATORIO = XGR_APLICACAO.OpenReport(App.Path + "\Relatorios\RelImpostosRetidosFaturamento.rpt")
+    Set XGR_RELATORIO = XGR_APLICACAO.OpenReport(App.path + "\Relatorios\RelImpostosRetidosFaturamento.rpt")
 
     'Passa o recordset para o relatório
     XGR_RELATORIO.Database.SetDataSource XGO_RSRELATORIO, 3, 1
@@ -561,9 +561,9 @@ Private Sub CmdImprimir_Click()
       .GetItemByName("FiltroCNPJ").Text = Chr(34) + XLT_FILTROCNPJ + Chr(34)
       .GetItemByName("FiltroPeriodo").Text = Chr(34) & FiltroPeriodo & Chr(34)
     
-    If OptCompetencia.Value = True Then
+    If optCompetencia.Value = True Then
         .GetItemByName("TipoRelatorio").Text = Chr(34) & "1" & Chr(34)
-    ElseIf OptCaixa.Value = True Then
+    ElseIf optCaixa.Value = True Then
         .GetItemByName("TipoRelatorio").Text = Chr(34) & "0" & Chr(34)
     Else
         .GetItemByName("TipoRelatorio").Text = Chr(34) & "2" & Chr(34)
@@ -602,14 +602,14 @@ Private Sub CmdLimparFilial_Click()
 End Sub
 
 Private Sub optCaixa_Click()
-    If OptCaixa.Value = True Then
+    If optCaixa.Value = True Then
         FrmPeriodo.Caption = "Pagamento"
     End If
 End Sub
 
-Private Sub OptCompetencia_Click()
-    If OptCompetencia.Value = True Then
-        FrmPeriodo.Caption = "Competência"
+Private Sub optCompetencia_Click()
+    If optCompetencia.Value = True Then
+        FrmPeriodo.Caption = "Entrada"
     End If
 End Sub
 
@@ -620,7 +620,7 @@ Private Sub OptEmissao_Click()
 End Sub
 
 Private Sub CarregaListaEmpresas()
-    Dim XLO_EMPRESA As adodb.Recordset
+    Dim XLO_EMPRESA As ADODB.Recordset
     Dim XLT_SQL As String
     Dim XLI_INDICEEMPRESAATUAL As Integer
     Dim XLI_I As Integer

@@ -45,7 +45,7 @@ Begin VB.Form FrmRelPagtoBaseCompetencia
          _Version        =   393216
          CheckBox        =   -1  'True
          DateIsNull      =   -1  'True
-         Format          =   95682561
+         Format          =   82116609
          CurrentDate     =   37459
       End
       Begin MSComCtl2.DTPicker dtpFimVencimento 
@@ -59,7 +59,7 @@ Begin VB.Form FrmRelPagtoBaseCompetencia
          _Version        =   393216
          CheckBox        =   -1  'True
          DateIsNull      =   -1  'True
-         Format          =   95682561
+         Format          =   82116609
          CurrentDate     =   37459
       End
       Begin VB.Label Label4 
@@ -126,7 +126,7 @@ Begin VB.Form FrmRelPagtoBaseCompetencia
          _Version        =   393216
          CheckBox        =   -1  'True
          DateIsNull      =   -1  'True
-         Format          =   95682561
+         Format          =   82116609
          CurrentDate     =   37459
       End
       Begin MSComCtl2.DTPicker dtpIniEmissao 
@@ -140,7 +140,7 @@ Begin VB.Form FrmRelPagtoBaseCompetencia
          _Version        =   393216
          CheckBox        =   -1  'True
          DateIsNull      =   -1  'True
-         Format          =   95682561
+         Format          =   82116609
          CurrentDate     =   37459
       End
       Begin VB.Label Label2 
@@ -264,7 +264,7 @@ Begin VB.Form FrmRelPagtoBaseCompetencia
       Width           =   1035
    End
    Begin VB.Frame FraCompetencia 
-      Caption         =   "Competência"
+      Caption         =   "Entrada"
       BeginProperty Font 
          Name            =   "Tahoma"
          Size            =   8.25
@@ -290,7 +290,7 @@ Begin VB.Form FrmRelPagtoBaseCompetencia
          _Version        =   393216
          CheckBox        =   -1  'True
          DateIsNull      =   -1  'True
-         Format          =   95682561
+         Format          =   82116609
          CurrentDate     =   37459
       End
       Begin MSComCtl2.DTPicker dtpInicioCompetencia 
@@ -304,7 +304,7 @@ Begin VB.Form FrmRelPagtoBaseCompetencia
          _Version        =   393216
          CheckBox        =   -1  'True
          DateIsNull      =   -1  'True
-         Format          =   95682561
+         Format          =   82116609
          CurrentDate     =   37459
       End
       Begin VB.Label LblFimEmissao 
@@ -933,7 +933,7 @@ Begin VB.Form FrmRelPagtoBaseCompetencia
          _Version        =   393216
          CheckBox        =   -1  'True
          DateIsNull      =   -1  'True
-         Format          =   95682561
+         Format          =   82116609
          CurrentDate     =   37459
       End
       Begin MSComCtl2.DTPicker dtpFim 
@@ -947,7 +947,7 @@ Begin VB.Form FrmRelPagtoBaseCompetencia
          _Version        =   393216
          CheckBox        =   -1  'True
          DateIsNull      =   -1  'True
-         Format          =   95682561
+         Format          =   82116609
          CurrentDate     =   37459
       End
       Begin VB.Label LblInicio 
@@ -998,27 +998,27 @@ Dim XLT_FILTROEMPRESA As String 'Armazena o nome das empresas selecionadas
 
 Private Sub CboCCorrente_Change()
     If CboCCorrente.Text <> "" Then
-        DatBanco.Recordset.bookmark = CboCCorrente.SelectedItem
+        DatBanco.Recordset.Bookmark = CboCCorrente.SelectedItem
         TxtCCorrente.Text = CboCCorrente.BoundText
     End If
 End Sub
 
 Private Sub CboConta_Change()
   If CboConta.Text <> "" Then
-    DatConta.Recordset.bookmark = CboConta.SelectedItem
+    DatConta.Recordset.Bookmark = CboConta.SelectedItem
     If DatConta.Recordset.Fields("plco_tx_tipo") <> "A" Then
       MsgBox "Este item do Plano de Contas não é analítico, logo não pode ser atribuído a uma Nota.", vbCritical + vbOKOnly, "ATENÇÃO"
-      CboConta.BoundText = MskConta.Text
+      CboConta.BoundText = Mskconta.Text
       CboConta.SetFocus
       Exit Sub
     End If
-    MskConta.Text = CboConta.BoundText
+    Mskconta.Text = CboConta.BoundText
   End If
 End Sub
 
 Private Sub CboPcr_Change()
     If CboPcr.Text <> "" Then
-        DatPcr.Recordset.bookmark = CboPcr.SelectedItem
+        DatPcr.Recordset.Bookmark = CboPcr.SelectedItem
         If DatPcr.Recordset.Fields("cere_tx_tipo") <> "A" Then
             MsgBox "Este item do Centro de Custo não é analítico, logo não pode ser atribuído a uma Nota.", vbCritical + vbOKOnly, "ATENÇÃO"
             CboPcr.BoundText = MskPcr.Text
@@ -1033,7 +1033,7 @@ Private Sub CmdCancelar_Click()
     Unload Me
 End Sub
 
-Private Sub cmdImprimir_Click()
+Private Sub CmdImprimir_Click()
     Dim FiltroStatus As String          'Filtro do Status que será apresentado no Relatório
     Dim FiltroCompetencia As String     'Filtro da Competência que será apresentado no Relatório
     Dim FiltroBanco As String           'Filtro do Banco que será apresentado no Relatório
@@ -1061,19 +1061,19 @@ Private Sub cmdImprimir_Click()
             "(ConsFINRelFinanceiros.nofi_dt_entrada >= " & FunNuloData(dtpInicioCompetencia.Value, NomeSgbd) & _
             " AND ConsFINRelFinanceiros.nofi_dt_entrada <= " & FunNuloData(dtpFimCompetencia.Value, NomeSgbd) & " )"
         XGT_CONJUNCAO = " AND "
-        FiltroCompetencia = "Competência: " & Format$(dtpInicioCompetencia.Value, "dd/mm/yy") & " a " & Format$(dtpFimCompetencia.Value, "dd/mm/yy")
+        FiltroCompetencia = "Entrada: " & Format$(dtpInicioCompetencia.Value, "dd/mm/yy") & " a " & Format$(dtpFimCompetencia.Value, "dd/mm/yy")
     ElseIf (Not IsNull(dtpInicioCompetencia.Value) And IsNull(dtpFimCompetencia.Value)) Then
         XGT_SELECAO = XGT_SELECAO & XGT_CONJUNCAO & _
             "(ConsFINRelFinanceiros.nofi_dt_entrada >= " & FunNuloData(dtpInicioCompetencia.Value, NomeSgbd) & ")"
         XGT_CONJUNCAO = " AND "
-        FiltroCompetencia = "Competência: A partir de " & Format$(dtpInicioCompetencia.Value, "dd/mm/yy")
+        FiltroCompetencia = "Entrada: A partir de " & Format$(dtpInicioCompetencia.Value, "dd/mm/yy")
     ElseIf (IsNull(dtpInicioCompetencia.Value)) And (Not IsNull(dtpFimCompetencia.Value)) Then
         XGT_SELECAO = XGT_SELECAO & XGT_CONJUNCAO & _
             "(ConsFINRelFinanceiros.nofi_dt_entrada <= " & FunNuloData(dtpFimCompetencia.Value, NomeSgbd) & ")"
         XGT_CONJUNCAO = " AND "
-        FiltroCompetencia = "Competência: Até " & Format$(dtpFimCompetencia.Value, "dd/mm/yy")
+        FiltroCompetencia = "Entrada: Até " & Format$(dtpFimCompetencia.Value, "dd/mm/yy")
     Else
-        FiltroCompetencia = "Competência: Geral"
+        FiltroCompetencia = "Entrada: Geral"
     End If
 
     'PAGAMENTO
@@ -1281,7 +1281,7 @@ Private Sub cmdImprimir_Click()
             
     'Banco
     If Trim$(CboCCorrente.Text) <> "" Then
-        DatBanco.Recordset.bookmark = CboCCorrente.SelectedItem
+        DatBanco.Recordset.Bookmark = CboCCorrente.SelectedItem
         XGT_SELECAO = XGT_SELECAO & XGT_CONJUNCAO & _
             "ConsFINRelFinanceiros.coco_cd_codigo = " + CStr(CboCCorrente.BoundText)
         FiltroBanco = "Banco Início: " & Trim$(DatBanco.Recordset.Fields("banc_tx_descricao")) & _
@@ -1295,7 +1295,7 @@ Private Sub cmdImprimir_Click()
     
     'Centro de Custo
     If Trim$(CboPcr.Text) <> "" Then
-        DatPcr.Recordset.bookmark = CboPcr.SelectedItem
+        DatPcr.Recordset.Bookmark = CboPcr.SelectedItem
         XGT_SELECAO = XGT_SELECAO & XGT_CONJUNCAO & _
             "ConsFINRelFinanceiros.cere_cd_pcr = '" & DatPcr.Recordset.Fields("cere_cd_pcr") & "'"
         FiltroCentroCusto = "Centro de Custo: " + DatPcr.Recordset.Fields("cere_cd_estruturado") + _
@@ -1306,7 +1306,7 @@ Private Sub cmdImprimir_Click()
     
     'Conta Contábil
     If Trim$(CboConta.Text) <> "" Then
-        DatConta.Recordset.bookmark = CboConta.SelectedItem
+        DatConta.Recordset.Bookmark = CboConta.SelectedItem
         XGT_SELECAO = XGT_SELECAO & XGT_CONJUNCAO & _
             "ConsFINRelFinanceiros.plco_cd_conta = '" & DatConta.Recordset.Fields("plco_cd_conta") & "'"
         FiltroContaContabil = "Conta Contábil: " + DatConta.Recordset.Fields("plco_tx_desccontabil").Value
@@ -1372,7 +1372,7 @@ End Sub
 Private Sub CmdLimpaConta_Click()
   CboConta.BoundText = 0
   CboConta.Text = ""
-  MskConta = ""
+  Mskconta = ""
 End Sub
 
 Private Sub CmdLimpaPcr_Click()
@@ -1401,18 +1401,18 @@ Private Sub Form_Load()
 End Sub
 
 Private Sub MskConta_KeyPress(KeyAscii As Integer)
-  If KeyAscii = 13 Then MskConta_LostFocus
+  If KeyAscii = 13 Then mskConta_LostFocus
 End Sub
 
-Private Sub MskConta_LostFocus()
-  If MskConta.Text <> "" Then
+Private Sub mskConta_LostFocus()
+  If Mskconta.Text <> "" Then
     If Mid(XGT_MSKCODREDUZIDO, 1, 1) = "0" Then
-        MskConta.Text = Format(MskConta.Text, XGT_MSKCODREDUZIDO)
+        Mskconta.Text = Format(Mskconta.Text, XGT_MSKCODREDUZIDO)
     End If
-    CboConta.BoundText = MskConta.Text
+    CboConta.BoundText = Mskconta.Text
     If CboConta.Text = "" Then
       MsgBox "Não existe item do Plano de Contas com este código reduzido.", vbCritical + vbOKOnly, "ATENÇÃO"
-      MskConta.SetFocus
+      Mskconta.SetFocus
     End If
   End If
 End Sub
@@ -1533,7 +1533,7 @@ Private Sub ChkMarcarTodos_Click()
     CboCCorrente.Enabled = False
     CboConta.Enabled = False
     CboPcr.Enabled = False
-    MskConta.Enabled = False
+    Mskconta.Enabled = False
     MskPcr.Enabled = False
     TxtCCorrente.Enabled = False
 End Sub
@@ -1558,7 +1558,7 @@ Private Sub CarregaFiltros(XLT_EMPRESAS As String)
         CboCCorrente.Enabled = True
         CboConta.Enabled = True
         CboPcr.Enabled = True
-        MskConta.Enabled = True
+        Mskconta.Enabled = True
         MskPcr.Enabled = True
         TxtCCorrente.Enabled = True
         'Alteração filtrar por CGC Raiz - Samuel 27/09/18
@@ -1573,7 +1573,7 @@ Private Sub CarregaFiltros(XLT_EMPRESAS As String)
         CboCCorrente.Enabled = False
         CboConta.Enabled = False
         CboPcr.Enabled = False
-        MskConta.Enabled = False
+        Mskconta.Enabled = False
         MskPcr.Enabled = False
         TxtCCorrente.Enabled = False
     End If

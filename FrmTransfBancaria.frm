@@ -5,7 +5,7 @@ Object = "{0D623638-DBA2-11D1-B5DF-0060976089D0}#7.0#0"; "tdbg7.ocx"
 Object = "{0BA686C6-F7D3-101A-993E-0000C0EF6F5E}#1.0#0"; "THREED32.OCX"
 Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "MSADODC.OCX"
 Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "MSDATLST.OCX"
-Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "MSCOMCT2.OCX"
+Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "mscomct2.ocx"
 Begin VB.Form FrmTransfBancaria 
    Caption         =   "Transferência Bancária"
    ClientHeight    =   6705
@@ -13,6 +13,7 @@ Begin VB.Form FrmTransfBancaria
    ClientTop       =   2295
    ClientWidth     =   9465
    LinkTopic       =   "Form1"
+   LockControls    =   -1  'True
    MaxButton       =   0   'False
    MinButton       =   0   'False
    ScaleHeight     =   6705
@@ -887,7 +888,7 @@ Begin VB.Form FrmTransfBancaria
                Height          =   330
                Left            =   1680
                TabIndex        =   12
-               Top             =   930
+               Top             =   570
                Width           =   855
                _ExtentX        =   1508
                _ExtentY        =   582
@@ -901,7 +902,7 @@ Begin VB.Form FrmTransfBancaria
                Height          =   330
                Left            =   2610
                TabIndex        =   13
-               Top             =   930
+               Top             =   570
                Width           =   5955
                _ExtentX        =   10504
                _ExtentY        =   582
@@ -924,7 +925,7 @@ Begin VB.Form FrmTransfBancaria
                Height          =   330
                Left            =   1680
                TabIndex        =   10
-               Top             =   570
+               Top             =   930
                Width           =   855
                _ExtentX        =   1508
                _ExtentY        =   582
@@ -937,7 +938,7 @@ Begin VB.Form FrmTransfBancaria
                Height          =   330
                Left            =   2610
                TabIndex        =   11
-               Top             =   570
+               Top             =   930
                Width           =   5955
                _ExtentX        =   10504
                _ExtentY        =   582
@@ -972,7 +973,7 @@ Begin VB.Form FrmTransfBancaria
                Height          =   210
                Left            =   75
                TabIndex        =   34
-               Top             =   615
+               Top             =   975
                Width           =   1560
             End
             Begin VB.Label Label8 
@@ -990,7 +991,7 @@ Begin VB.Form FrmTransfBancaria
                Height          =   210
                Left            =   150
                TabIndex        =   33
-               Top             =   975
+               Top             =   615
                Width           =   1485
             End
             Begin VB.Label Label5 
@@ -1159,7 +1160,7 @@ Begin VB.Form FrmTransfBancaria
                Height          =   330
                Left            =   1680
                TabIndex        =   18
-               Top             =   930
+               Top             =   570
                Width           =   855
                _ExtentX        =   1508
                _ExtentY        =   582
@@ -1173,7 +1174,7 @@ Begin VB.Form FrmTransfBancaria
                Height          =   330
                Left            =   2610
                TabIndex        =   19
-               Top             =   930
+               Top             =   570
                Width           =   5955
                _ExtentX        =   10504
                _ExtentY        =   582
@@ -1196,7 +1197,7 @@ Begin VB.Form FrmTransfBancaria
                Height          =   330
                Left            =   1680
                TabIndex        =   16
-               Top             =   570
+               Top             =   930
                Width           =   855
                _ExtentX        =   1508
                _ExtentY        =   582
@@ -1209,7 +1210,7 @@ Begin VB.Form FrmTransfBancaria
                Height          =   330
                Left            =   2610
                TabIndex        =   17
-               Top             =   570
+               Top             =   930
                Width           =   5955
                _ExtentX        =   10504
                _ExtentY        =   582
@@ -1287,7 +1288,7 @@ Begin VB.Form FrmTransfBancaria
                Height          =   210
                Left            =   150
                TabIndex        =   37
-               Top             =   975
+               Top             =   615
                Width           =   1485
             End
             Begin VB.Label Label10 
@@ -1305,7 +1306,7 @@ Begin VB.Form FrmTransfBancaria
                Height          =   210
                Left            =   75
                TabIndex        =   36
-               Top             =   615
+               Top             =   975
                Width           =   1560
             End
          End
@@ -1319,7 +1320,7 @@ Begin VB.Form FrmTransfBancaria
             _ExtentY        =   556
             _Version        =   393216
             DateIsNull      =   -1  'True
-            Format          =   84082689
+            Format          =   97910785
             CurrentDate     =   37460
          End
          Begin VB.Label LblCarta 

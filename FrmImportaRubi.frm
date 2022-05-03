@@ -1244,7 +1244,7 @@ Begin VB.Form FrmImportaRubi
       _ExtentY        =   556
       _Version        =   393216
       CustomFormat    =   "MM/yyyy"
-      Format          =   84738051
+      Format          =   82116611
       CurrentDate     =   37460
    End
    Begin MSAdodcLib.Adodc adoFolhaRubi 
