@@ -13,6 +13,7 @@ Begin VB.Form FrmTransfBancaria
    ClientTop       =   2295
    ClientWidth     =   9465
    LinkTopic       =   "Form1"
+   LockControls    =   -1  'True
    MaxButton       =   0   'False
    MinButton       =   0   'False
    ScaleHeight     =   6705
@@ -85,21 +86,13 @@ Begin VB.Form FrmTransfBancaria
       TabPicture(1)   =   "FrmTransfBancaria.frx":001C
       Tab(1).ControlEnabled=   0   'False
       Tab(1).Control(0)=   "LblTotalComplemento2"
-      Tab(1).Control(0).Enabled=   0   'False
       Tab(1).Control(1)=   "LblTotalComplemento"
-      Tab(1).Control(1).Enabled=   0   'False
       Tab(1).Control(2)=   "Frame2"
-      Tab(1).Control(2).Enabled=   0   'False
       Tab(1).Control(3)=   "CmdAlteraComp"
-      Tab(1).Control(3).Enabled=   0   'False
       Tab(1).Control(4)=   "CmdRemoverComp"
-      Tab(1).Control(4).Enabled=   0   'False
       Tab(1).Control(5)=   "CmdInsereComp"
-      Tab(1).Control(5).Enabled=   0   'False
       Tab(1).Control(6)=   "TDBGrid3"
-      Tab(1).Control(6).Enabled=   0   'False
       Tab(1).Control(7)=   "PanDistribuicao"
-      Tab(1).Control(7).Enabled=   0   'False
       Tab(1).ControlCount=   8
       Begin Threed.SSPanel PanDistribuicao 
          Height          =   2850
@@ -895,7 +888,7 @@ Begin VB.Form FrmTransfBancaria
                Height          =   330
                Left            =   1680
                TabIndex        =   12
-               Top             =   930
+               Top             =   570
                Width           =   855
                _ExtentX        =   1508
                _ExtentY        =   582
@@ -909,7 +902,7 @@ Begin VB.Form FrmTransfBancaria
                Height          =   330
                Left            =   2610
                TabIndex        =   13
-               Top             =   930
+               Top             =   570
                Width           =   5955
                _ExtentX        =   10504
                _ExtentY        =   582
@@ -932,7 +925,7 @@ Begin VB.Form FrmTransfBancaria
                Height          =   330
                Left            =   1680
                TabIndex        =   10
-               Top             =   570
+               Top             =   930
                Width           =   855
                _ExtentX        =   1508
                _ExtentY        =   582
@@ -945,7 +938,7 @@ Begin VB.Form FrmTransfBancaria
                Height          =   330
                Left            =   2610
                TabIndex        =   11
-               Top             =   570
+               Top             =   930
                Width           =   5955
                _ExtentX        =   10504
                _ExtentY        =   582
@@ -980,7 +973,7 @@ Begin VB.Form FrmTransfBancaria
                Height          =   210
                Left            =   75
                TabIndex        =   34
-               Top             =   615
+               Top             =   975
                Width           =   1560
             End
             Begin VB.Label Label8 
@@ -998,7 +991,7 @@ Begin VB.Form FrmTransfBancaria
                Height          =   210
                Left            =   150
                TabIndex        =   33
-               Top             =   975
+               Top             =   615
                Width           =   1485
             End
             Begin VB.Label Label5 
@@ -1167,7 +1160,7 @@ Begin VB.Form FrmTransfBancaria
                Height          =   330
                Left            =   1680
                TabIndex        =   18
-               Top             =   930
+               Top             =   570
                Width           =   855
                _ExtentX        =   1508
                _ExtentY        =   582
@@ -1181,7 +1174,7 @@ Begin VB.Form FrmTransfBancaria
                Height          =   330
                Left            =   2610
                TabIndex        =   19
-               Top             =   930
+               Top             =   570
                Width           =   5955
                _ExtentX        =   10504
                _ExtentY        =   582
@@ -1204,7 +1197,7 @@ Begin VB.Form FrmTransfBancaria
                Height          =   330
                Left            =   1680
                TabIndex        =   16
-               Top             =   570
+               Top             =   930
                Width           =   855
                _ExtentX        =   1508
                _ExtentY        =   582
@@ -1217,7 +1210,7 @@ Begin VB.Form FrmTransfBancaria
                Height          =   330
                Left            =   2610
                TabIndex        =   17
-               Top             =   570
+               Top             =   930
                Width           =   5955
                _ExtentX        =   10504
                _ExtentY        =   582
@@ -1295,7 +1288,7 @@ Begin VB.Form FrmTransfBancaria
                Height          =   210
                Left            =   150
                TabIndex        =   37
-               Top             =   975
+               Top             =   615
                Width           =   1485
             End
             Begin VB.Label Label10 
@@ -1313,7 +1306,7 @@ Begin VB.Form FrmTransfBancaria
                Height          =   210
                Left            =   75
                TabIndex        =   36
-               Top             =   615
+               Top             =   975
                Width           =   1560
             End
          End
@@ -1327,7 +1320,7 @@ Begin VB.Form FrmTransfBancaria
             _ExtentY        =   556
             _Version        =   393216
             DateIsNull      =   -1  'True
-            Format          =   94437377
+            Format          =   97910785
             CurrentDate     =   37460
          End
          Begin VB.Label LblCarta 
@@ -1781,10 +1774,6 @@ Dim XTipoDoc As Integer
 Dim XControle As Long
 Dim XFL_CODDUPL As Long     'Armazena o código de pelo 1 das partes da duplicata para utilizar na exp. para contabilidade
 Dim XLT_NAOSAIRELFINANCEIRO As String  'Indica se a transferencia sairá ou não nos relatórios financeiros
-
-'Variável utilizada para controle de Contas associadas a CRs (CboPcr/2 e CboPlanoContas/2) - 21/03/2022 - Paulo Garcia
-Dim XFT_CR As String
-
 
 Sub subPreencheCampos()
     Dim Sql As String
@@ -2330,26 +2319,6 @@ Private Sub CboPcr_Change()
         End If
         MskPcr.Text = CboPcr.BoundText
         XPcrOrigem = DatPcr.Recordset.Fields("cere_cd_pcr")
-        
-        Dim XLO_CHECAR As ADODB.Recordset
-
-        SubQOpenRecordset XLO_CHECAR, "SELECT cere_cd_Pcr FROM CR_CC where cere_cd_pcr = " & DatPcr.Recordset.Fields("cere_cd_pcr"), Estatico
-        
-        If Not (XLO_CHECAR.EOF) Then
-           
-'            ' Se informação de vinculação a nível de empresa for verdadeira
-'            If pVinculaCrCc = True Then
-                subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' AND plco_cd_Conta IN (SELECT plco_cd_Conta FROM CR_CC WHERE cere_cd_Pcr = " & DatPcr.Recordset.Fields("cere_cd_pcr") & ") AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
-'            Else
-'                subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
-'            End If
-
-        End If
-        
-        XLO_CHECAR.Close
-        Set XLO_CHECAR = Nothing
-                    
-        
     End If
 End Sub
 
@@ -2364,25 +2333,6 @@ Private Sub CboPcr2_Change()
         End If
         MskPcr2.Text = CboPcr2.BoundText
         XPcrCompl = DatPcr.Recordset.Fields("cere_cd_pcr")
-        
-        Dim XLO_CHECAR As ADODB.Recordset
-
-        SubQOpenRecordset XLO_CHECAR, "SELECT cere_cd_Pcr FROM CR_CC where cere_cd_pcr = " & DatPcr.Recordset.Fields("cere_cd_pcr"), Estatico
-        
-        If Not (XLO_CHECAR.EOF) Then
-           
-'            ' Se informação de vinculação a nível de empresa for verdadeira
-'            If pVinculaCrCc = True Then
-                subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' AND plco_cd_Conta IN (SELECT plco_cd_Conta FROM CR_CC WHERE cere_cd_Pcr = " & DatPcr.Recordset.Fields("cere_cd_pcr") & ") AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
-'            Else
-'                subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
-'            End If
-
-        End If
-        
-        XLO_CHECAR.Close
-        Set XLO_CHECAR = Nothing
-                    
     End If
 End Sub
 
@@ -2397,25 +2347,6 @@ Private Sub CboPcr3_Change()
         End If
         MskPcr3.Text = CboPcr3.BoundText
         XPcrDestino = DatPcr.Recordset.Fields("cere_cd_pcr")
-        
-        Dim XLO_CHECAR As ADODB.Recordset
-
-        SubQOpenRecordset XLO_CHECAR, "SELECT cere_cd_Pcr FROM CR_CC where cere_cd_pcr = " & DatPcr.Recordset.Fields("cere_cd_pcr"), Estatico
-        
-        If Not (XLO_CHECAR.EOF) Then
-           
-'            ' Se informação de vinculação a nível de empresa for verdadeira
-'            If pVinculaCrCc = True Then
-                subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' AND plco_cd_Conta IN (SELECT plco_cd_Conta FROM CR_CC WHERE cere_cd_Pcr = " & DatPcr.Recordset.Fields("cere_cd_pcr") & ") AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
-'            Else
-'                subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
-'            End If
-
-        End If
-        
-        XLO_CHECAR.Close
-        Set XLO_CHECAR = Nothing
-                    
     End If
 End Sub
 
@@ -2718,17 +2649,14 @@ Private Sub Form_Load()
     Dim XLO_RSEMPRESA As ADODB.Recordset ' Declaração em 20/10/08 - Patrícia
     
     subManutencaoJanelasAtivas "I", "FrmTransfBancaria"
-    
     'Pesquisa por CGC Raiz - Samuel 26/09/18
     subConectarControleDadosNV DatHistorico, "SELECT * FROM Historicos ORDER BY hist_tx_descricao", Estatico
     subConectarControleDadosNV DatPcr, "SELECT * FROM ConsGENCRcombo WHERE empr_cd_empresa = " & PCodEmpresa & " ORDER BY cere_cd_estruturado", Estatico
-    
     If Mid(PEmpresa, 1, 10) = "QUALIDADOS" Or Mid(PEmpresa, 1, 8) = "QUALINFO" Then
         subConectarControleDadosNV DatContaCorrente, "SELECT * FROM ConsGENCCcombo WHERE coco_tx_CGCRaiz = '" & Mid(XGT_CGC, 1, 10) & "' AND coco_tx_status = 'A' ORDER BY coco_tx_Descricao", Estatico
     Else
         subConectarControleDadosNV DatContaCorrente, "SELECT * FROM ConsGENCCcombo where empr_cd_empresa=" & PCodEmpresa & " AND coco_tx_status = 'A' ORDER BY coco_tx_Descricao", Estatico
     End If
-    
     subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_Tipo = 'A' ORDER BY plco_tx_desccontabil", Estatico
     subConectarControleDadosNV DatBanco, "SELECT * FROM Bancos", Estatico
     

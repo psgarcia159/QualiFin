@@ -3,7 +3,7 @@ Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "MSMASK32.OCX"
 Object = "{0BA686C6-F7D3-101A-993E-0000C0EF6F5E}#1.0#0"; "THREED32.OCX"
 Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "MSADODC.OCX"
 Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "MSDATLST.OCX"
-Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "MSCOMCT2.OCX"
+Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "mscomct2.ocx"
 Begin VB.Form FrmRelPagtoRealizar 
    BorderStyle     =   3  'Fixed Dialog
    Caption         =   "Relatório de Pagamentos a Realizar"
@@ -235,7 +235,7 @@ Begin VB.Form FrmRelPagtoRealizar
          _Version        =   393216
          CheckBox        =   -1  'True
          DateIsNull      =   -1  'True
-         Format          =   82116609
+         Format          =   96534529
          CurrentDate     =   37459
       End
       Begin MSComCtl2.DTPicker dtpIniEmissao 
@@ -249,7 +249,7 @@ Begin VB.Form FrmRelPagtoRealizar
          _Version        =   393216
          CheckBox        =   -1  'True
          DateIsNull      =   -1  'True
-         Format          =   82116609
+         Format          =   96534529
          CurrentDate     =   37459
       End
       Begin VB.Label LblFimEmissao 
@@ -940,7 +940,7 @@ Begin VB.Form FrmRelPagtoRealizar
          _Version        =   393216
          CheckBox        =   -1  'True
          DateIsNull      =   -1  'True
-         Format          =   82116609
+         Format          =   96534529
          CurrentDate     =   37459
       End
       Begin MSComCtl2.DTPicker dtpFim 
@@ -954,7 +954,7 @@ Begin VB.Form FrmRelPagtoRealizar
          _Version        =   393216
          CheckBox        =   -1  'True
          DateIsNull      =   -1  'True
-         Format          =   82116609
+         Format          =   96534529
          CurrentDate     =   37459
       End
       Begin VB.Label LblInicio 
@@ -1589,18 +1589,6 @@ Private Sub CmdLimparIdentif_Click()
   CboIdentificador.Text = ""
 End Sub
 
-Private Sub dtpFim_CallbackKeyDown(ByVal KeyCode As Integer, ByVal Shift As Integer, ByVal CallbackField As String, CallbackDate As Date)
-
-End Sub
-
-Private Sub dtpFimEmissao_CallbackKeyDown(ByVal KeyCode As Integer, ByVal Shift As Integer, ByVal CallbackField As String, CallbackDate As Date)
-
-End Sub
-
-Private Sub dtpIniEmissao_CallbackKeyDown(ByVal KeyCode As Integer, ByVal Shift As Integer, ByVal CallbackField As String, CallbackDate As Date)
-
-End Sub
-
 Private Sub Form_Load()
   Dim Diferencial As Integer
 
@@ -1651,8 +1639,8 @@ Private Sub Form_Load()
     FraEmissao.Visible = True
     FraPeriodo.Left = FraEmissao.Left + FraEmissao.Width + 90
     FraPeriodo.Width = FraEmissao.Width
-    LblInicio.Left = Lbliniemissao.Left
-    LblFim.Left = Lblfimemissao.Left
+    Lblinicio.Left = Lbliniemissao.Left
+    lblfim.Left = Lblfimemissao.Left
     dtpInicio.Left = dtpIniEmissao.Left
     dtpFim.Left = dtpFimEmissao.Left
     chkExibirColunaIdentificador.Visible = True
@@ -1664,8 +1652,8 @@ Private Sub Form_Load()
     FraEmissao.Visible = True
     FraPeriodo.Left = FraEmissao.Left + FraEmissao.Width + 90
     FraPeriodo.Width = FraEmissao.Width
-    LblInicio.Left = Lbliniemissao.Left
-    LblFim.Left = Lblfimemissao.Left
+    Lblinicio.Left = Lbliniemissao.Left
+    lblfim.Left = Lblfimemissao.Left
     dtpInicio.Left = dtpIniEmissao.Left
     dtpFim.Left = dtpFimEmissao.Left
   End If
@@ -1715,10 +1703,6 @@ Private Sub Form_Load()
    'Adiciona as empresas cadastradas à lista
    CarregaListaEmpresas
   
-End Sub
-
-Private Sub FraEmissao_DragDrop(Source As Control, X As Single, Y As Single)
-
 End Sub
 
 Private Sub MskConta_GotFocus()

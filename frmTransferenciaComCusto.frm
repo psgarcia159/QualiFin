@@ -79,15 +79,15 @@ Begin VB.Form frmTransferenciaComCusto
       TabCaption(1)   =   "Distribuição"
       TabPicture(1)   =   "frmTransferenciaComCusto.frx":001C
       Tab(1).ControlEnabled=   0   'False
-      Tab(1).Control(0)=   "Label13"
-      Tab(1).Control(1)=   "LblValorNota"
-      Tab(1).Control(2)=   "Label9"
-      Tab(1).Control(3)=   "LblValorTotalDistrib"
+      Tab(1).Control(0)=   "pnlDistribuicao"
+      Tab(1).Control(1)=   "cmdExcluirContaCorrenteDestino"
+      Tab(1).Control(2)=   "cmdAlterarContaCorrenteDestino"
+      Tab(1).Control(3)=   "cmdInserirContaCorrenteDestino"
       Tab(1).Control(4)=   "tdbDistribuicao"
-      Tab(1).Control(5)=   "cmdInserirContaCorrenteDestino"
-      Tab(1).Control(6)=   "cmdAlterarContaCorrenteDestino"
-      Tab(1).Control(7)=   "cmdExcluirContaCorrenteDestino"
-      Tab(1).Control(8)=   "pnlDistribuicao"
+      Tab(1).Control(5)=   "LblValorTotalDistrib"
+      Tab(1).Control(6)=   "Label9"
+      Tab(1).Control(7)=   "LblValorNota"
+      Tab(1).Control(8)=   "Label13"
       Tab(1).ControlCount=   9
       Begin Threed.SSFrame FraBcDestino 
          Height          =   1035
@@ -466,7 +466,7 @@ Begin VB.Form frmTransferenciaComCusto
          _ExtentY        =   556
          _Version        =   393216
          DateIsNull      =   -1  'True
-         Format          =   94437377
+         Format          =   96927745
          CurrentDate     =   37460
       End
       Begin Threed.SSFrame FraBcOrigem 

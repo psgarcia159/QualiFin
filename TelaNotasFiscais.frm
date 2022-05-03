@@ -260,7 +260,7 @@ Begin VB.Form TelaNotasFiscais
          _ExtentY        =   556
          _Version        =   393216
          DateIsNull      =   -1  'True
-         Format          =   47644673
+         Format          =   96534529
          CurrentDate     =   37460
       End
       Begin MSAdodcLib.Adodc DatTipoDoc 
@@ -1317,7 +1317,7 @@ Begin VB.Form TelaNotasFiscais
          _ExtentY        =   556
          _Version        =   393216
          DateIsNull      =   -1  'True
-         Format          =   47644673
+         Format          =   96534529
          CurrentDate     =   37460
       End
       Begin VB.CommandButton cmdConfirmarCancelamento 
@@ -2590,12 +2590,12 @@ Sub subContabilizaRecolhimento(XLL_FATURA As Long)
                         'Se for receita ou despesa, deve informar o Centro de custo
                         If XLO_DESCONTOS!natu_cd_natureza = 3 Or XLO_DESCONTOS!natu_cd_natureza = 4 Then
                             If XLO_DESCONTOS!deac_tx_tipo = "A" Then 'Acréscimo
-                                XLT_CONTADEBITO = XLO_DESCONTOS!plco_cd_conta
+                                XLT_CONTADEBITO = XLO_DESCONTOS!plco_cd_Conta
                                 XLT_PCRDEBITO = XLO_DESCONTOS!cere_cd_Pcr
                                 XLT_PCRCREDITO = ""
                                 XLT_CONTACREDITO = ""
                             Else 'Desconto
-                                XLT_CONTACREDITO = XLO_DESCONTOS!plco_cd_conta
+                                XLT_CONTACREDITO = XLO_DESCONTOS!plco_cd_Conta
                                 XLT_PCRCREDITO = XLO_DESCONTOS!cere_cd_Pcr
                                 XLT_PCRDEBITO = ""
                                 XLT_CONTADEBITO = ""
@@ -2627,12 +2627,12 @@ Sub subContabilizaRecolhimento(XLL_FATURA As Long)
                             End If
                         Else
                             If XLO_DESCONTOS!deac_tx_tipo = "A" Then 'Acréscimo
-                                XLT_CONTADEBITO = XLO_DESCONTOS!plco_cd_conta
+                                XLT_CONTADEBITO = XLO_DESCONTOS!plco_cd_Conta
                                 XLT_PCRDEBITO = ""
                                 XLT_PCRCREDITO = ""
                                 XLT_CONTACREDITO = ""
                             Else 'Desconto
-                                XLT_CONTACREDITO = XLO_DESCONTOS!plco_cd_conta
+                                XLT_CONTACREDITO = XLO_DESCONTOS!plco_cd_Conta
                                 XLT_PCRCREDITO = ""
                                 XLT_PCRDEBITO = ""
                                 XLT_CONTADEBITO = ""
@@ -3099,7 +3099,7 @@ End Sub
 Private Sub CboHistorico_Change()
     If CboHistorico.Text <> "" And Not IsNull(CboHistorico.SelectedItem) Then
         DatHistorico.Recordset.Bookmark = CboHistorico.SelectedItem
-        txtHistorico.Text = CboHistorico.BoundText
+        TxtHistorico.Text = CboHistorico.BoundText
     End If
 End Sub
 
@@ -3773,7 +3773,7 @@ Private Sub CmdConfEstornoANTIGO_Click()
     While Not XLO_CHECK.EOF
         Sql = "INSERT INTO Distribuicao(cere_cd_pcr,plco_cd_conta,dist_vl_valor," & _
                     "dist_vl_GlosaDevolucao,nofi_cd_notafiscal, iden_cd_Projeto)" & _
-              " VALUES ('" & XLO_CHECK!cere_cd_Pcr & "','" & XLO_CHECK!plco_cd_conta & "'," & FunNuloVal(FunTrataFloat(XLO_CHECK!dist_vl_valor)) & "," & _
+              " VALUES ('" & XLO_CHECK!cere_cd_Pcr & "','" & XLO_CHECK!plco_cd_Conta & "'," & FunNuloVal(FunTrataFloat(XLO_CHECK!dist_vl_valor)) & "," & _
               "" & FunNuloVal(FunTrataFloat(XLO_CHECK!dist_vl_GlosaDevolucao)) & "," & Chave & ", " & FunNuloBancoVal(XLO_CHECK!iden_cd_Projeto) & ")"
         Conexao.Execute Sql
 
@@ -4179,7 +4179,7 @@ Private Sub CmdEstorno_Click()
 
             TxtCodTipoDoc.Text = Adodc1.Recordset.Fields("tido_cd_tipodoc")
             CboTipoDoc.BoundText = Adodc1.Recordset.Fields("tido_cd_tipodoc")
-            txtHistorico.Text = ""
+            TxtHistorico.Text = ""
             CboHistorico.Text = Adodc1.Recordset.Fields("nofi_tx_historico")
             
             subConectarControleDadosNV DatTipoDoc, "SELECT * FROM Tipodocumentos WHERE ((tido_tx_sigla IS NULL) or tido_tx_sigla='RA' or tido_tx_sigla='NF' or tido_tx_sigla='NFCF' or tido_tx_sigla='NFF' or tido_tx_sigla='NFS'  or tido_tx_sigla='NFFS') ORDER BY tido_tx_descricao", Estatico
@@ -4189,7 +4189,7 @@ Private Sub CmdEstorno_Click()
                 subConectarControleDadosNV DatHistorico, "SELECT * FROM Historicos WHERE hist_tx_Tipo = 'D' ORDER BY hist_tx_descricao", Estatico
             End If
                         
-            txtHistorico.Enabled = False
+            TxtHistorico.Enabled = False
             CboHistorico.Enabled = False
             Mskconta.Enabled = False
             CboPlanoContas.Enabled = False
@@ -4212,7 +4212,7 @@ Private Sub CmdEstorno_Click()
         'PREPARA INSERÇÃO DO ESTORNO FINANCEIRO
         XLT_ESTORNO = "I" 'Inserir
         
-        txtHistorico.Enabled = True
+        TxtHistorico.Enabled = True
         CboHistorico.Enabled = True
         Mskconta.Enabled = True
         CboPlanoContas.Enabled = True
@@ -4221,7 +4221,7 @@ Private Sub CmdEstorno_Click()
             
         TxtCodTipoDoc.Text = ""
         CboTipoDoc.Text = ""
-        txtHistorico.Text = ""
+        TxtHistorico.Text = ""
         CboHistorico.Text = "ESTORNO DOC: " & Adodc1.Recordset.Fields("NOFI_NR_DOCUMENTO") & " - " & Adodc1.Recordset.Fields("FOCL_TX_FANTASIA")
         Mskconta.Text = ""
         CboPlanoContas.Text = ""
@@ -4302,7 +4302,7 @@ Private Sub CmdEstornoANTIGO_Click()
         'PREPARA INSERÇÃO DO ESTORNO FINANCEIRO
         TxtCodTipoDoc.Text = ""
         CboTipoDoc.Text = ""
-        txtHistorico.Text = ""
+        TxtHistorico.Text = ""
         CboHistorico.Text = "ESTORNO DOC: " & Adodc1.Recordset.Fields("NOFI_NR_DOCUMENTO") & " - " & Adodc1.Recordset.Fields("FOCL_TX_FANTASIA")
         Mskconta.Text = ""
         CboPlanoContas.Text = ""
@@ -4719,7 +4719,7 @@ Private Sub cmdExport_Click()
     Dim sLine As String
     Dim tmpFile As String
     Dim outFile As String
-    Dim i As Integer
+    Dim I As Integer
     
     ' Sets the Dialog Title to Save File
     CommonDialog1.DialogTitle = "Salvar arquivo"
@@ -4758,11 +4758,11 @@ Private Sub cmdExport_Click()
     Open outFile For Output As #2
  
     'Write Headers
-    For i = 0 To TDBGrid1.Columns.Count - 1
-         If i = 0 And TDBGrid1.Columns(i).Visible Then
-             sLine = Chr(34) & TDBGrid1.Columns(i).Caption & Chr(34)
-         ElseIf TDBGrid1.Columns(i).Visible Then
-             sLine = sLine & ";" & Chr(34) & TDBGrid1.Columns(i).Caption & Chr(34)
+    For I = 0 To TDBGrid1.Columns.Count - 1
+         If I = 0 And TDBGrid1.Columns(I).Visible Then
+             sLine = Chr(34) & TDBGrid1.Columns(I).Caption & Chr(34)
+         ElseIf TDBGrid1.Columns(I).Visible Then
+             sLine = sLine & ";" & Chr(34) & TDBGrid1.Columns(I).Caption & Chr(34)
          End If
     Next
  
@@ -5814,19 +5814,19 @@ Private Sub TDBGrid1_SelChange(Cancel As Integer)
 'Rotina para somar um conjunto de campos selecionados de uma coluna
 
 Dim XLD_TOTALSELECAO As Variant
-    Dim i As Integer
+    Dim I As Integer
 
-    i = 0
+    I = 0
     
     XLD_TOTALSELECAO = 0
        
     If TDBGrid1.SelRange Then
         If TDBGrid1.SelStartCol = TDBGrid1.SelEndCol And (TDBGrid1.SelEndCol = 7) Then
         
-            For i = 0 To TDBGrid1.SelBookmarks.Count - 1 Step 1
+            For I = 0 To TDBGrid1.SelBookmarks.Count - 1 Step 1
             
-                If (TDBGrid1.Columns(TDBGrid1.SelEndCol).CellValue(TDBGrid1.SelBookmarks(i))) <> "" Then
-                    XLD_TOTALSELECAO = XLD_TOTALSELECAO + (TDBGrid1.Columns(TDBGrid1.SelEndCol).CellValue(TDBGrid1.SelBookmarks(i)))
+                If (TDBGrid1.Columns(TDBGrid1.SelEndCol).CellValue(TDBGrid1.SelBookmarks(I))) <> "" Then
+                    XLD_TOTALSELECAO = XLD_TOTALSELECAO + (TDBGrid1.Columns(TDBGrid1.SelEndCol).CellValue(TDBGrid1.SelBookmarks(I)))
                 End If
             Next
             
@@ -5853,15 +5853,15 @@ Private Sub TxtCodTipoDoc_LostFocus()
 End Sub
 
 Private Sub TxtHistorico_GotFocus()
-    Call subSelecionaTXT(txtHistorico)
+    Call subSelecionaTXT(TxtHistorico)
 End Sub
 
 Private Sub TxtHistorico_LostFocus()
-    If txtHistorico.Text <> "" Then
-        CboHistorico.BoundText = txtHistorico.Text
+    If TxtHistorico.Text <> "" Then
+        CboHistorico.BoundText = TxtHistorico.Text
         If CboHistorico.Text = "" Then
             MsgBox "Não existe Histórico com este código.", vbCritical + vbOKOnly, "ATENÇÃO"
-            txtHistorico.SetFocus
+            TxtHistorico.SetFocus
         End If
     End If
 End Sub

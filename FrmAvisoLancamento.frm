@@ -3,7 +3,7 @@ Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "MSMASK32.OCX"
 Object = "{0BA686C6-F7D3-101A-993E-0000C0EF6F5E}#1.0#0"; "THREED32.OCX"
 Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "MSADODC.OCX"
 Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "MSDATLST.OCX"
-Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "mscomct2.ocx"
+Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "MSCOMCT2.OCX"
 Begin VB.Form FrmTransfCusto 
    Caption         =   "Transferência de Custo"
    ClientHeight    =   5385
@@ -420,7 +420,7 @@ Begin VB.Form FrmTransfCusto
                _ExtentY        =   556
                _Version        =   393216
                DateIsNull      =   -1  'True
-               Format          =   94437377
+               Format          =   84082689
                CurrentDate     =   37460
             End
             Begin VB.Label Label1 
@@ -706,11 +706,6 @@ Dim XLL_FATURA As Long
 
 Dim XLT_CCUSTOORIGEM As String, XLT_CCUSTODESTINO As String
 Dim XLT_CONTABILORIGEM As String, XLT_CONTABILDESTINO As String
-
-'Variável utilizada para controle de Contas associadas a CRs (CboPcr/2 e CboPlanoContas/2) - 21/03/2022 - Paulo Garcia
-Dim XFT_CR As String
-
-
 Function funChecarCampos() As Boolean
     funChecarCampos = True
     
@@ -795,9 +790,6 @@ Private Sub CboHistorico_KeyPress(KeyAscii As Integer)
 End Sub
 
 Private Sub CboPcr_Change()
-
-    Dim XLO_CHECAR As ADODB.Recordset
-    
     If CboPcr.Text <> "" Then
         DatPcr.Recordset.Bookmark = CboPcr.SelectedItem
         
@@ -811,64 +803,23 @@ Private Sub CboPcr_Change()
         MskPcr.Text = CboPcr.BoundText
         XPcrOrigem = DatPcr.Recordset.Fields("cere_cd_pcr")
         
-'        'Inserido em 31/07/08 - Larissa
-'        If pVinculaCrCc = True Then
-'            If (DtpDtTransf) >= CDate(Data_VinculoCRCC) Then
-'                subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCVinculadaCombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_Tipo = 'A' and cere_cd_Pcr = " & DatPCR.Recordset.Fields("cere_cd_Pcr") & " ORDER BY plco_tx_desccontabil", Estatico
-'                MskConta.Text = ""
-'                CboPlanoContas.Text = ""
-'            Else
-'                subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_Tipo = 'A' ORDER BY plco_tx_desccontabil", Estatico
-'            End If
-'
-'            CboPlanoContas.Enabled = True
-'            CboPlanoContas3.Enabled = True
-'        End If
-        
-        
-'        ' Se informação de vinculação a nível de empresa for verdadeira
-'       If pVinculaCrCc = True Then
-        
-            ' inserido em 07/07/10 - Patrícia
-            SubQOpenRecordset XLO_CHECAR, "SELECT cere_cd_Pcr FROM CR_CC where cere_cd_pcr = " & DatPcr.Recordset.Fields("cere_cd_pcr"), Estatico
-            
-            If Not (XLO_CHECAR.EOF) Then
-                subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' AND plco_cd_Conta IN (SELECT plco_cd_Conta FROM CR_CC WHERE cere_cd_Pcr = " & DatPcr.Recordset.Fields("cere_cd_pcr") & ") AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
+        'Inserido em 31/07/08 - Larissa
+        If pVinculaCrCc = True Then
+            If (DtpDtTransf) >= CDate(Data_VinculoCRCC) Then
+                subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCVinculadaCombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_Tipo = 'A' and cere_cd_Pcr = " & DatPcr.Recordset.Fields("cere_cd_Pcr") & " ORDER BY plco_tx_desccontabil", Estatico
+                Mskconta.Text = ""
+                CboPlanoContas.Text = ""
+            Else
+                subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_Tipo = 'A' ORDER BY plco_tx_desccontabil", Estatico
             End If
             
-            XLO_CHECAR.Close
-            Set XLO_CHECAR = Nothing
-                
-            ' Alterado em 21/03/22 - Paulo Garcia
-            ' Força a (re)carga do CboPlanoContas sempre que haja mudança na opção do centro de custo,
-            ' obrigando a escolha de nova conta que esteja associada ao centro de custo escolhido.
-            ' Testa se o formulário está carregado, única garantia de que a execução desta subrotina
-            ' será em função da opção do usuários
-            ' ----------------------------------------------------------------------------------------
-            If (CboPcr.Visible = True And CboPcr.Enabled = True) Then
-            
-                If (XFT_CR <> DatPcr.Recordset.Fields("cere_cd_pcr")) Then
-                
-                    Mskconta.Text = ""
-                    CboPlanoContas.Text = ""
-                    CboPlanoContas.BoundText = 0
-                        
-                End If
-                    
-                XFT_CR = DatPcr.Recordset.Fields("cere_cd_pcr")
-                
-            End If
-            
-        ' End If
-                          
+            CboPlanoContas.Enabled = True
+            CboPlanoContas3.Enabled = True
+        End If
     End If
-    
 End Sub
 
 Private Sub CboPcr3_Change()
-
-    Dim XLO_CHECAR As ADODB.Recordset
-    
     If CboPcr3.Text <> "" Then
         DatPcr.Recordset.Bookmark = CboPcr3.SelectedItem
         
@@ -882,58 +833,20 @@ Private Sub CboPcr3_Change()
         MskPcr3.Text = CboPcr3.BoundText
         XPcrDestino = DatPcr.Recordset.Fields("cere_cd_pcr")
         
-'        'Inserido em 31/07/08 - Larissa verifica_DataTransferencia
-'        If pVinculaCrCc = True Then
-'            If (DtpDtTransf) >= CDate(Data_VinculoCRCC) Then
-'                subConectarControleDadosNV DatConta3, "SELECT * FROM ConsGENPCVinculadaCombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_Tipo = 'A' and cere_cd_Pcr = " & DatPCR.Recordset.Fields("cere_cd_Pcr") & " ORDER BY plco_tx_desccontabil", Estatico
-'                MskConta3.Text = ""
-'                CboPlanoContas3.Text = ""
-'            Else
-'                subConectarControleDadosNV DatConta3, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_Tipo = 'A' ORDER BY plco_tx_desccontabil", Estatico
-'            End If
-'
-'            CboPlanoContas.Enabled = True
-'            CboPlanoContas3.Enabled = True
-'        End If
-
-
-'        ' Se informação de vinculação a nível de empresa for verdadeira
-'       If pVinculaCrCc = True Then
-        
-            ' inserido em 07/07/10 - Patrícia
-            SubQOpenRecordset XLO_CHECAR, "SELECT cere_cd_Pcr FROM CR_CC where cere_cd_pcr = " & DatPcr.Recordset.Fields("cere_cd_pcr"), Estatico
-            
-            If Not (XLO_CHECAR.EOF) Then
-                subConectarControleDadosNV DatConta, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_tipo = 'A' AND plco_cd_Conta IN (SELECT plco_cd_Conta FROM CR_CC WHERE cere_cd_Pcr = " & DatPcr.Recordset.Fields("cere_cd_pcr") & ") AND plco_tx_status = 'A' ORDER BY plco_tx_desccontabil", Estatico
+        'Inserido em 31/07/08 - Larissa verifica_DataTransferencia
+        If pVinculaCrCc = True Then
+            If (DtpDtTransf) >= CDate(Data_VinculoCRCC) Then
+                subConectarControleDadosNV DatConta3, "SELECT * FROM ConsGENPCVinculadaCombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_Tipo = 'A' and cere_cd_Pcr = " & DatPcr.Recordset.Fields("cere_cd_Pcr") & " ORDER BY plco_tx_desccontabil", Estatico
+                MskConta3.Text = ""
+                CboPlanoContas3.Text = ""
+            Else
+                subConectarControleDadosNV DatConta3, "SELECT * FROM ConsGENPCcombo WHERE empr_cd_empresa = " & PCodEmpresa & " and plco_tx_Tipo = 'A' ORDER BY plco_tx_desccontabil", Estatico
             End If
             
-            XLO_CHECAR.Close
-            Set XLO_CHECAR = Nothing
-                
-            ' Alterado em 21/03/22 - Paulo Garcia
-            ' Força a (re)carga do CboPlanoContas sempre que haja mudança na opção do centro de custo,
-            ' obrigando a escolha de nova conta que esteja associada ao centro de custo escolhido.
-            ' Testa se o formulário está carregado, única garantia de que a execução desta subrotina
-            ' será em função da opção do usuários
-            ' ----------------------------------------------------------------------------------------
-            If (CboPcr3.Visible = True And CboPcr3.Enabled = True) Then
-            
-                If (XFT_CR <> DatPcr.Recordset.Fields("cere_cd_pcr")) Then
-                
-                    MskConta3.Text = ""
-                    CboPlanoContas3.Text = ""
-                    CboPlanoContas3.BoundText = 0
-                        
-                End If
-                    
-                XFT_CR = DatPcr.Recordset.Fields("cere_cd_pcr")
-                
-            End If
-            
-        ' End If
-                          
+            CboPlanoContas.Enabled = True
+            CboPlanoContas3.Enabled = True
+        End If
     End If
-    
 End Sub
 
 Private Sub cboPlanoContas_Change()
@@ -1291,9 +1204,7 @@ Private Sub Form_Load()
         MskPcr3.Text = ""
         MskPcr3.Mask = pPCRmascara
     End If
-    
 End Sub
-
 Sub subPreencheCampos()
     Dim Sql As String
     Dim ResTransf As Object
