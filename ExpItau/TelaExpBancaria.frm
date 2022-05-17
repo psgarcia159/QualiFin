@@ -1,10 +1,10 @@
 VERSION 5.00
-Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "COMDLG32.OCX"
+Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "comdlg32.ocx"
 Object = "{0D623638-DBA2-11D1-B5DF-0060976089D0}#7.0#0"; "tdbg7.ocx"
 Object = "{0BA686C6-F7D3-101A-993E-0000C0EF6F5E}#1.0#0"; "THREED32.OCX"
 Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "MSADODC.OCX"
 Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "MSDATLST.OCX"
-Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "MSCOMCT2.OCX"
+Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "mscomct2.ocx"
 Begin VB.Form TelaExpBancaria 
    Caption         =   "Exportação Bancária - ITAÚ"
    ClientHeight    =   9075
@@ -982,7 +982,7 @@ Begin VB.Form TelaExpBancaria
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   103677953
+            Format          =   92667905
             CurrentDate     =   37455
          End
          Begin MSComCtl2.DTPicker dtpFim 
@@ -996,7 +996,7 @@ Begin VB.Form TelaExpBancaria
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   103677953
+            Format          =   92667905
             CurrentDate     =   37455
          End
          Begin VB.Label Lblinicio 
@@ -3372,7 +3372,13 @@ Private Sub CmdExportacao_Click()
                             Mid(XLT_CHAVE_PIX, 1, 100) & Space(100 - Len(Mid(XLT_CHAVE_PIX, 1, 100))) & _
                             Space(3) & _
                             Space(10)
-                            Print #1, funTiraAcento(XLT_TEXTO, True)
+                            
+                            ' Alterado em 17/05/2022 p/Paulo Garcia
+                            ' Removida a função funTiraAcento - estava substituindo caracteres especiais (@, +, ...) nas chaves PIX
+                            'Print #1, funTiraAcento(XLT_TEXTO, True)
+                            
+                            Print #1, XLT_TEXTO
+                            
                         End If
                         '********************************************************************************************************************
                         

@@ -1,6 +1,6 @@
 VERSION 5.00
-Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "COMDLG32.OCX"
-Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "MSCOMCT2.OCX"
+Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "comdlg32.ocx"
+Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "mscomct2.ocx"
 Begin VB.Form FrmExpDominio 
    BorderStyle     =   3  'Fixed Dialog
    Caption         =   "Exportação para o Domínio"
@@ -90,7 +90,7 @@ Begin VB.Form FrmExpDominio
          _ExtentY        =   556
          _Version        =   393216
          CustomFormat    =   "dd/MM/yyyy"
-         Format          =   84738049
+         Format          =   55246849
          CurrentDate     =   43101
       End
       Begin MSComCtl2.DTPicker dtpFim 
@@ -103,7 +103,7 @@ Begin VB.Form FrmExpDominio
          _ExtentY        =   556
          _Version        =   393216
          CustomFormat    =   "dd/MM/yyyy"
-         Format          =   84738049
+         Format          =   55246849
          CurrentDate     =   43101
       End
       Begin VB.Label Label2 
@@ -174,6 +174,7 @@ Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 Option Explicit
+
 Public Function REGISTRO3300(XLO_EXPORTACAO As ADODB.Recordset)
 
     Dim XLT_TEXTO As String
@@ -472,7 +473,7 @@ Public Function REGISTRO6100(XLO_LANCAMENTO As ADODB.Recordset) As String
         "" & "|" & _
         IIf(FunNulo(XLO_LANCAMENTO!Historico) = "", "", (XLO_LANCAMENTO!Historico)) & "|" & _
         "" & "|" & _
-        txtEmpresa.Text & "|" & _
+        TxtEmpresa.Text & "|" & _
         "" & "|"
         
     REGISTRO6100 = XLT_TEXTO
@@ -496,11 +497,6 @@ End Function
 Private Sub CmdExportar_Click()
     On Error GoTo TrataErro
     
-    ' ================================================================================== '
-    ' Alterado em 08/03/2022 para atualização/merge do repositórioGit no branch master   '
-    ' versão 7.79 (remover este comentário em publicação de nova versão)                 '                                                                      '
-    ' ================================================================================== '
-
     Dim XLT_CGCEMP          As String               'CGC da empresa sem m?scara
     Dim DOCUMENTO           As String
     Dim VAL_CONTABIL        As String
@@ -537,7 +533,7 @@ Private Sub CmdExportar_Click()
     '    2.5 Casas Decimais: Tipo de dado Numérico.
     '        2.5.1 Exemplo: Decimal (3) 150,895.
 
-    If txtEmpresa.Text = "" Then
+    If TxtEmpresa.Text = "" Then
         MsgBox "A empresa é um campo obrigatório.", vbInformation + vbOKOnly, "ATENÇÃO"
         Exit Sub
     End If
@@ -638,7 +634,8 @@ Private Sub CmdExportar_Click()
                     ' Cria as linhas 1000, 1020, ... e 3000, 3020, ...
                     ' -------------------------------------------------------------------------------------------------------------
                     
-                    If XLO_EXPORTACAO!NUM_DOCUMENTO <> DOCUMENTO And XLO_EXPORTACAO!VAL_CONTABIL <> VAL_CONTABIL Then
+                    'If XLO_EXPORTACAO!NUM_DOCUMENTO <> DOCUMENTO And XLO_EXPORTACAO!VAL_CONTABIL <> VAL_CONTABIL Then
+                    If XLO_EXPORTACAO!NUM_DOCUMENTO <> DOCUMENTO Then
                     
                         COD_EFDREINF = ""
                         CLAS_EFDREINF = ""
@@ -828,5 +825,5 @@ Private Sub txtEmpresa_KeyPress(KeyAscii As Integer)
 End Sub
 
 Private Sub txtEmpresa_LostFocus()
-    txtEmpresa.Text = Format(txtEmpresa.Text, "000")
+    TxtEmpresa.Text = Format(TxtEmpresa.Text, "000")
 End Sub
