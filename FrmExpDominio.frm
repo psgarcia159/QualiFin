@@ -1,13 +1,15 @@
 VERSION 5.00
 Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "comdlg32.ocx"
+Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "MSADODC.OCX"
+Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "MSDATLST.OCX"
 Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "mscomct2.ocx"
 Begin VB.Form FrmExpDominio 
    BorderStyle     =   3  'Fixed Dialog
    Caption         =   "Exportação para o Domínio"
-   ClientHeight    =   2115
+   ClientHeight    =   3720
    ClientLeft      =   2520
    ClientTop       =   3435
-   ClientWidth     =   5295
+   ClientWidth     =   7290
    BeginProperty Font 
       Name            =   "Tahoma"
       Size            =   8.25
@@ -21,47 +23,51 @@ Begin VB.Form FrmExpDominio
    LinkTopic       =   "Form1"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   ScaleHeight     =   2115
-   ScaleWidth      =   5295
+   ScaleHeight     =   3720
+   ScaleWidth      =   7290
    StartUpPosition =   1  'CenterOwner
+   Begin VB.OptionButton optNFS 
+      Caption         =   "NF's de Serviço"
+      Enabled         =   0   'False
+      Height          =   495
+      Left            =   3360
+      TabIndex        =   12
+      Top             =   1680
+      Width           =   1575
+   End
    Begin VB.OptionButton optLancamento 
       Caption         =   "Lançamentos Contábeis"
+      Enabled         =   0   'False
       Height          =   495
-      Left            =   3480
-      TabIndex        =   11
-      Top             =   960
-      Width           =   1575
+      Left            =   5040
+      TabIndex        =   10
+      Top             =   1680
+      Width           =   2055
    End
-   Begin VB.OptionButton optNF 
-      Caption         =   "NF's Entradas e Saídas"
+   Begin VB.OptionButton optNFE 
+      Caption         =   "NF's de Entrada"
+      Enabled         =   0   'False
       Height          =   495
       Left            =   1680
-      TabIndex        =   10
-      Top             =   960
-      Width           =   1575
-   End
-   Begin VB.TextBox txtEmpresa 
-      Height          =   315
-      Left            =   1080
-      MaxLength       =   3
-      TabIndex        =   7
+      TabIndex        =   9
       Top             =   1680
-      Width           =   1140
+      Width           =   1575
    End
    Begin VB.CommandButton CmdExportar 
       Caption         =   "&Exportar"
+      Enabled         =   0   'False
       Height          =   345
-      Left            =   2880
+      Left            =   2280
       TabIndex        =   2
-      Top             =   1680
+      Top             =   2400
       Width           =   1020
    End
    Begin VB.CommandButton CmdCancelar 
       Caption         =   "Cancelar"
       Height          =   345
-      Left            =   3960
+      Left            =   3360
       TabIndex        =   3
-      Top             =   1680
+      Top             =   2400
       Width           =   1020
    End
    Begin VB.Frame FraPeriodo 
@@ -76,13 +82,13 @@ Begin VB.Form FrmExpDominio
          Strikethrough   =   0   'False
       EndProperty
       Height          =   735
-      Left            =   75
+      Left            =   120
       TabIndex        =   4
-      Top             =   0
-      Width           =   5160
+      Top             =   120
+      Width           =   6960
       Begin MSComCtl2.DTPicker dtpInicio 
          Height          =   315
-         Left            =   765
+         Left            =   1290
          TabIndex        =   0
          Top             =   285
          Width           =   1515
@@ -90,12 +96,12 @@ Begin VB.Form FrmExpDominio
          _ExtentY        =   556
          _Version        =   393216
          CustomFormat    =   "dd/MM/yyyy"
-         Format          =   55246849
+         Format          =   10027009
          CurrentDate     =   43101
       End
       Begin MSComCtl2.DTPicker dtpFim 
          Height          =   315
-         Left            =   3120
+         Left            =   4320
          TabIndex        =   1
          Top             =   285
          Width           =   1515
@@ -103,14 +109,14 @@ Begin VB.Form FrmExpDominio
          _ExtentY        =   556
          _Version        =   393216
          CustomFormat    =   "dd/MM/yyyy"
-         Format          =   55246849
+         Format          =   10027009
          CurrentDate     =   43101
       End
       Begin VB.Label Label2 
          Alignment       =   2  'Center
          Caption         =   "Fim:"
          Height          =   255
-         Left            =   2640
+         Left            =   3840
          TabIndex        =   6
          Top             =   330
          Width           =   375
@@ -119,18 +125,99 @@ Begin VB.Form FrmExpDominio
          Alignment       =   2  'Center
          Caption         =   "Início:"
          Height          =   255
-         Left            =   105
+         Left            =   630
          TabIndex        =   5
          Top             =   330
          Width           =   735
       End
    End
    Begin MSComDlg.CommonDialog DlgSalvar 
-      Left            =   2280
-      Top             =   1680
+      Left            =   6600
+      Top             =   2880
       _ExtentX        =   847
       _ExtentY        =   847
       _Version        =   393216
+   End
+   Begin MSDataListLib.DataCombo CboEmpresas 
+      Bindings        =   "FrmExpDominio.frx":000C
+      Height          =   315
+      Left            =   1080
+      TabIndex        =   13
+      Top             =   1080
+      Width           =   6015
+      _ExtentX        =   10610
+      _ExtentY        =   556
+      _Version        =   393216
+      MatchEntry      =   -1  'True
+      Style           =   2
+      ListField       =   "DESCCOMBO"
+      BoundColumn     =   "empr_cd_empresa"
+      Text            =   "CboEmpresas"
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         Name            =   "Tahoma"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+   End
+   Begin MSAdodcLib.Adodc DatEmpresas 
+      Height          =   330
+      Left            =   5880
+      Top             =   3480
+      Visible         =   0   'False
+      Width           =   2295
+      _ExtentX        =   4048
+      _ExtentY        =   582
+      ConnectMode     =   0
+      CursorLocation  =   3
+      IsolationLevel  =   -1
+      ConnectionTimeout=   15
+      CommandTimeout  =   30
+      CursorType      =   3
+      LockType        =   3
+      CommandType     =   1
+      CursorOptions   =   0
+      CacheSize       =   50
+      MaxRecords      =   0
+      BOFAction       =   0
+      EOFAction       =   0
+      ConnectStringType=   1
+      Appearance      =   1
+      BackColor       =   -2147483643
+      ForeColor       =   -2147483640
+      Orientation     =   0
+      Enabled         =   -1
+      Connect         =   ""
+      OLEDBString     =   ""
+      OLEDBFile       =   ""
+      DataSourceName  =   ""
+      OtherAttributes =   ""
+      UserName        =   ""
+      Password        =   ""
+      RecordSource    =   ""
+      Caption         =   "DatEmpresas"
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         Name            =   "MS Sans Serif"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      _Version        =   393216
+   End
+   Begin VB.Label Label1 
+      Alignment       =   2  'Center
+      Caption         =   "(*)  Para exportação de NF's de  Entrada ou NF's de Serviço, serão consideradas as datas de entrada das notas."
+      Height          =   615
+      Left            =   1200
+      TabIndex        =   11
+      Top             =   3000
+      Width           =   4455
    End
    Begin VB.Label lblEscolhaImportacao 
       Caption         =   "Tipo de Arquivo:"
@@ -145,8 +232,8 @@ Begin VB.Form FrmExpDominio
       EndProperty
       Height          =   225
       Left            =   120
-      TabIndex        =   9
-      Top             =   1080
+      TabIndex        =   8
+      Top             =   1800
       Width           =   1455
    End
    Begin VB.Label lblEmpresa 
@@ -163,8 +250,8 @@ Begin VB.Form FrmExpDominio
       EndProperty
       Height          =   225
       Left            =   120
-      TabIndex        =   8
-      Top             =   1680
+      TabIndex        =   7
+      Top             =   1080
       Width           =   855
    End
 End
@@ -174,6 +261,8 @@ Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 Option Explicit
+
+Dim XLT_DOMEMP          As String               'Código da empresa no Dominio (800, ...)
 
 Public Function REGISTRO3300(XLO_EXPORTACAO As ADODB.Recordset)
 
@@ -473,7 +562,7 @@ Public Function REGISTRO6100(XLO_LANCAMENTO As ADODB.Recordset) As String
         "" & "|" & _
         IIf(FunNulo(XLO_LANCAMENTO!Historico) = "", "", (XLO_LANCAMENTO!Historico)) & "|" & _
         "" & "|" & _
-        TxtEmpresa.Text & "|" & _
+        XLT_DOMEMP & "|" & _
         "" & "|"
         
     REGISTRO6100 = XLT_TEXTO
@@ -494,10 +583,41 @@ Public Function REGISTRO6110(XLO_LANCAMENTO As ADODB.Recordset) As String
     
 End Function
 
+Private Sub CboEmpresas_Click(Area As Integer)
+
+    If CboEmpresas.Text <> "" Then
+    
+        DatEmpresas.Recordset.Bookmark = CboEmpresas.SelectedItem
+    
+        If DatEmpresas.Recordset.Fields("domn_tx_ExpNFE") = "S" Then
+            optNFE.Enabled = True
+        Else
+            optNFE.Enabled = False
+        End If
+        
+        If DatEmpresas.Recordset.Fields("domn_tx_ExpNFS") = "S" Then
+            optNFS.Enabled = True
+        Else
+            optNFS.Enabled = False
+        End If
+        
+        If DatEmpresas.Recordset.Fields("domn_tx_ExpLanctos") = "S" Then
+            optLancamento.Enabled = True
+        Else
+            optLancamento.Enabled = False
+        End If
+            
+        CmdExportar.Enabled = True
+        optNFS.Value = True
+
+    End If
+
+End Sub
+
 Private Sub CmdExportar_Click()
     On Error GoTo TrataErro
     
-    Dim XLT_CGCEMP          As String               'CGC da empresa sem m?scara
+    Dim XLT_CGCEMP          As String               'CGC da empresa sem áscara
     Dim DOCUMENTO           As String
     Dim VAL_CONTABIL        As String
     Dim XLT_CONTA           As String               'CONTA_DB para NF Entrada ou CONT_CR para NF Serviço
@@ -513,9 +633,7 @@ Private Sub CmdExportar_Click()
     Dim COD_EFDREINF        As String
     Dim CLAS_EFDREINF       As String
     Dim XLO_VL_DIFERENCA    As Double
-    
-    XLB_EXPORTACAO = False
-    XLB_ARQUIVOABERTO = False
+    Dim XLT_AUX             As String               'String auxiliar
     
     '1.  No arquivo deve ser informado os dados conforme abaixo:
     '    1.1 Na coluna Campo, é informado o campo a ser alimentado no sistema;
@@ -533,21 +651,33 @@ Private Sub CmdExportar_Click()
     '    2.5 Casas Decimais: Tipo de dado Numérico.
     '        2.5.1 Exemplo: Decimal (3) 150,895.
 
-    If TxtEmpresa.Text = "" Then
+    XLB_EXPORTACAO = False
+    XLB_ARQUIVOABERTO = False
+    
+    If CboEmpresas.Text = "" Then
         MsgBox "A empresa é um campo obrigatório.", vbInformation + vbOKOnly, "ATENÇÃO"
         Exit Sub
     End If
     
-    If optNF.Value = True Then
-        XLT_TIPO_EXPORTACAO = "ENTRADA - SAIDA"
+    If optNFS.Value = True Then
+        XLT_TIPO_EXPORTACAO = "SAIDA"
+    ElseIf optNFE.Value = True Then
+        XLT_TIPO_EXPORTACAO = "ENTRADA"
     Else
         XLT_TIPO_EXPORTACAO = "LANCAMENTO"
     End If
     
-    SubQOpenRecordset XLO_VERIFICADATA, "SELECT COUNT(expf_cd_codigo) EXISTE FROM ExpFinDominio " & _
-    " WHERE expf_dt_inicio >= " & FunNuloData(dtpInicio.Value, NomeSgbd) & "" & _
-    " AND expf_dt_fim <= " & FunNuloData(dtpFim.Value, NomeSgbd) & "" & _
-    " AND expf_tx_tipo = '" & XLT_TIPO_EXPORTACAO & "'", Estatico
+    XLT_AUX = DatEmpresas.Recordset.Fields("empr_tx_CGC")
+    XLT_CGCEMP = Mid(XLT_AUX, 1, 2) + Mid(XLT_AUX, 4, 3) + Mid(XLT_AUX, 8, 3) + Mid(XLT_AUX, 12, 4) + Mid(XLT_AUX, 17, 2)
+    XLT_DOMEMP = Format(DatEmpresas.Recordset.Fields("domn_cd_Dominio"), "000")
+    
+    XLT_SQL = "SELECT COUNT(expf_cd_codigo) EXISTE FROM ExpFinDominio " & _
+              " WHERE expf_dt_inicio >= " & FunNuloData(dtpInicio.Value, NomeSgbd) & _
+              "   AND expf_dt_fim    <= " & FunNuloData(dtpFim.Value, NomeSgbd) & _
+              "   AND expf_cd_Dominio = " & DatEmpresas.Recordset.Fields("domn_cd_Dominio") & _
+              "   AND expf_tx_tipo = '" & XLT_TIPO_EXPORTACAO & "'"
+    
+    SubQOpenRecordset XLO_VERIFICADATA, XLT_SQL, Estatico
     
     If XLO_VERIFICADATA!EXISTE > 0 Then
         If MsgBox("As datas já foram exportadas, deseja realmente continuar?", vbQuestion + vbYesNo, "ATENÇÃO") = vbYes Then
@@ -561,63 +691,77 @@ Private Sub CmdExportar_Click()
     
     XLO_VERIFICADATA.Close
     
-    
     If XLB_EXPORTACAO Then
     
-        If optNF.Value = True Then
-            'CONTAS A PAGAR E RECEBER
-            XLT_SQL = "SELECT * FROM ConsFINExpFinDominio2 " & _
-                    " WHERE DAT_EMISSAO >= " & FunNuloData(dtpInicio.Value, NomeSgbd) & "" & _
-                    " AND DAT_EMISSAO <= " & FunNuloData(dtpFim.Value, NomeSgbd) & "" & _
-                    " AND COD_EMPRESA = " & PCodEmpresa & "" & _
-                    " ORDER BY NF, NUM_DOCUMENTO"
-        ElseIf optLancamento.Value = True Then
-           'LANÇAMENTOS
-'            XLT_SQL = "SELECT * FROM ConsFINExpFinDominioLancamento " & _
-'                    "  WHERE DAT_LANCAMENTO >= " & FunNuloData(dtpInicio.Value, NomeSgbd) & "" & _
-'                    "  AND DAT_LANCAMENTO <= " & FunNuloData(dtpFim.Value, NomeSgbd) & "" & _
-'                    "  AND COD_EMPRESA = " & PCodEmpresa & "" & _
-'                    "  ORDER BY DAT_LANCAMENTO"
+        If optNFS.Value = True Then
         
-            XLT_SQL = "pr_sel_FINExpFinDominioLancamento " & Format(FunNuloData(dtpInicio.Value, NomeSgbd), "MM/dd/yyyy") & ", " & Format(FunNuloData(dtpFim.Value, NomeSgbd), "MM/dd/yyy") & ", " & PCodEmpresa & ""
+            'CONTAS A RECEBER - NFs SAIDA / SERVIÇO
+            XLT_SQL = "SELECT * FROM ConsFINExpFinDominio2 " & _
+                      " WHERE NF = 'SERVICO' " & _
+                      "   AND DAT_ENTRADA >= " & FunNuloData(dtpInicio.Value, NomeSgbd) & "" & _
+                      "   AND DAT_ENTRADA <= " & FunNuloData(dtpFim.Value, NomeSgbd) & "" & _
+                      "   AND COD_EMPRESA = " & DatEmpresas.Recordset.Fields("empr_cd_Empresa") & "" & _
+                      " ORDER BY NF, NUM_DOCUMENTO"
+                    
+        ElseIf optNFE.Value = True Then
+        
+            'CONTAS A PAGAR - NFs ENTRADA
+            XLT_SQL = "SELECT * FROM ConsFINExpFinDominio2 " & _
+                      " WHERE NF = 'ENTRADA' " & _
+                      "   AND DAT_ENTRADA >= " & FunNuloData(dtpInicio.Value, NomeSgbd) & "" & _
+                      "   AND DAT_ENTRADA <= " & FunNuloData(dtpFim.Value, NomeSgbd) & "" & _
+                      "   AND COD_EMPRESA = " & DatEmpresas.Recordset.Fields("empr_cd_Empresa") & "" & _
+                      " ORDER BY NF, NUM_DOCUMENTO"
+                    
+        ElseIf optLancamento.Value = True Then
+        
+           'LANÇAMENTOS
+            XLT_SQL = "pr_sel_FINExpFinDominioLancamento " & Format(FunNuloData(dtpInicio.Value, NomeSgbd), "MM/dd/yyyy") & ", " & Format(FunNuloData(dtpFim.Value, NomeSgbd), "MM/dd/yyy") & ", " & DatEmpresas.Recordset.Fields("empr_cd_Empresa") & ""
+        
         End If
         
         SubQOpenRecordset XLO_EXPORTACAO, XLT_SQL, Estatico
-        'Set XLO_EXPORTACAO = Conexao.Execute(XLT_SQL)
         
         If (XLO_EXPORTACAO.EOF) Then
             XLO_EXPORTACAO.Close
             MsgBox "Não há registros para serem exportador no período escolhido", vbInformation, "Período sem dados"
         Else
-            DlgSalvar.Filter = "Text (*.txt)|*.txt"
-            If optNF.Value = True Then
-                DlgSalvar.FileName = "Exportação Domínio Notas Fiscais_" + Replace(dtpInicio.Value, "/", "-") + " à " + Replace(dtpFim.Value, "/", "-")
-            Else
-                DlgSalvar.FileName = "Exportação Domínio Lancamentos_" + Replace(dtpInicio.Value, "/", "-") + " à " + Replace(dtpFim.Value, "/", "-")
-            End If
             
+'            If (optNFS.Value = True) Or (optNFE.Value = True) Then
+'                DlgSalvar.FileName = "Exportação Domínio Notas Fiscais " + XLT_TIPO_EXPORTACAO + "_" + Replace(dtpInicio.Value, "/", "-") + " à " + Replace(dtpFim.Value, "/", "-")
+'            Else
+'                DlgSalvar.FileName = "Exportação Domínio Lancamentos_" + Replace(dtpInicio.Value, "/", "-") + " à " + Replace(dtpFim.Value, "/", "-")
+'            End If
+
+            XLT_AUX = "Exportação_Domínio_" + XLT_DOMEMP + "_" + XLT_TIPO_EXPORTACAO + "_" + Replace(dtpInicio.Value, "/", "-") + "_a_" + Replace(dtpFim.Value, "/", "-")
+            DlgSalvar.Filter = "Text (*.txt)|*.txt"
+            DlgSalvar.FileName = XLT_AUX
             DlgSalvar.DialogTitle = "Arquivo de Exportação para o Domínio"
             DlgSalvar.InitDir = XGT_LOCALARQ
             DlgSalvar.CancelError = True
             DlgSalvar.ShowSave
                         
+'            If DlgSalvar.FileName <> "" Then
+'                XGT_LOCALARQ = DlgSalvar.FileName
+'            Else
+'                If (optNFS.Value = True) Or (optNFE.Value = True) Then
+'                    XGT_LOCALARQ = "Exportação Domínio Notas Fiscais " + XLT_TIPO_EXPORTACAO + "_" + Replace(dtpInicio.Value, "/", "-") + " à " + Replace(dtpFim.Value, "/", "-")
+'                Else
+'                    XGT_LOCALARQ = "Exportação Domínio Lancamentos_" + Replace(dtpInicio.Value, "/", "-") + " à " + Replace(dtpFim.Value, "/", "-")
+'                End If
+'            End If
+            
             If DlgSalvar.FileName <> "" Then
                 XGT_LOCALARQ = DlgSalvar.FileName
             Else
-                If optNF.Value = True Then
-                    XGT_LOCALARQ = "Exportação Domínio Notas Fiscais_" + Replace(dtpInicio.Value, "/", "-") + " à " + Replace(dtpFim.Value, "/", "-")
-                Else
-                    XGT_LOCALARQ = "Exportação Domínio Lancamentos_" + Replace(dtpInicio.Value, "/", "-") + " à " + Replace(dtpFim.Value, "/", "-")
-                End If
+                XGT_LOCALARQ = XLT_AUX
             End If
-            
+                        
             XGT_ARQUIVO = DlgSalvar.FileTitle
             
             Open XGT_LOCALARQ For Output As #1
             XLB_ARQUIVOABERTO = True
                     
-            XLT_CGCEMP = Mid(XGT_CGC, 1, 2) + Mid(XGT_CGC, 4, 3) + Mid(XGT_CGC, 8, 3) + Mid(XGT_CGC, 12, 4) + Mid(XGT_CGC, 17, 2)
-            
             
             '********** IDENTIFICADOR DA EMPRESA **********
             Print #1, "0000" & "|" & IIf(XLT_CGCEMP = "", Space(14), Right(XLT_CGCEMP, 14) & Space(14 - Len(Right(XLT_CGCEMP, 14)))) & "|"
@@ -625,7 +769,7 @@ Private Sub CmdExportar_Click()
             
             XLO_EXPORTACAO.MoveFirst
             
-            If optNF.Value = True Then
+            If (optNFS.Value = True) Or (optNFE.Value = True) Then
             
                 While Not XLO_EXPORTACAO.EOF
                                  
@@ -717,9 +861,6 @@ Private Sub CmdExportar_Click()
                             Print #1, REGISTRO3300(XLO_EXPORTACAO)
                         End If
                         
-                        ' SubQOpenRecordset XLO_RATEIO, "SELECT * FROM ConsFINExpFinDominioRateio WHERE COD_NF = " & XLO_EXPORTACAO!COD_NF, Estatico
-                        ' XLT_SQL = "pr_sel_FINExpFinDominioRateio " & XLO_EXPORTACAO!COD_NF & ""
-                        ' XLT_SQL = "pr_sel_FINExpFinDominioRateio2 " & XLO_EXPORTACAO!COD_NF & ", '" & XLO_EXPORTACAO!CONTA_DEBITO & "'"
                         XLT_SQL = "pr_sel_FINExpFinDominioRateio2 " & XLO_EXPORTACAO!COD_NF & ", '" & XLT_CONTA & "'"
                         
                         SubQOpenRecordset XLO_RATEIO, XLT_SQL, Dinamico
@@ -777,10 +918,19 @@ Private Sub CmdExportar_Click()
                 XLB_ARQUIVOABERTO = False
                 
             End If
+            
+            XLT_SQL = "INSERT INTO ExpFinDominio (" & _
+                      "expf_tx_descricao, expf_dt_inicio, expf_dt_fim, expf_tx_tipo, expf_dt_operacao, expf_cd_Dominio" & _
+                      ") VALUES (" & _
+                      "'Exportacao Dominio - " & dtpInicio.Value & " - " & dtpFim.Value & "', " & _
+                      "'" & Format(dtpInicio.Value, "MM-dd-yyyy") & "', " & _
+                      "'" & Format(dtpFim.Value, "MM-dd-yyyy") & "', " & _
+                      "'" & XLT_TIPO_EXPORTACAO & "', " & _
+                      "'" & Format$(Now, "yyyy/MM/dd HH:mm:ss") & "', " & _
+                      " " & DatEmpresas.Recordset.Fields("domn_cd_Dominio") & ")"
 
-            Conexao.Execute ("INSERT INTO ExpFinDominio(expf_tx_descricao, expf_dt_inicio, expf_dt_fim, expf_tx_tipo, expf_dt_operacao)" & _
-            " VALUES('Exportacao Dominio - " & dtpInicio.Value & " - " & dtpFim.Value & "'" & _
-            ", '" & Format(dtpInicio.Value, "MM-dd-yyyy") & "' , '" & Format(dtpFim.Value, "MM-dd-yyyy") & "' , '" & XLT_TIPO_EXPORTACAO & "', '" & Format$(Now, "yyyy/MM/dd HH:mm:ss") & "')")
+
+            Conexao.Execute (XLT_SQL)
             
             MsgBox "Exportação realizada com sucesso!", vbInformation + vbOKOnly, "ATENÇÃO"
             
@@ -805,25 +955,20 @@ TrataErro:
 End Sub
 
 Private Sub Form_Load()
+
+    Dim XLT_SQL As String
+    
     subManutencaoJanelasAtivas "I", "FrmExpDominio"
+    
+    XLT_SQL = "SELECT * FROM ConsGENEmpresaDominioCombo ORDER BY empr_cd_Empresa"
+    subConectarControleDadosNV DatEmpresas, XLT_SQL, Estatico
     
     dtpInicio.Value = Date
     dtpFim.Value = Date
-    optNF.Value = True
+    
 End Sub
 
 Private Sub CmdCancelar_Click()
     Unload Me
 End Sub
 
-Private Sub txtEmpresa_KeyPress(KeyAscii As Integer)
-    If (KeyAscii >= 48 And KeyAscii <= 57) Or (KeyAscii = 8) Then
-        'do nothing
-    Else
-        KeyAscii = 0
-    End If
-End Sub
-
-Private Sub txtEmpresa_LostFocus()
-    TxtEmpresa.Text = Format(TxtEmpresa.Text, "000")
-End Sub

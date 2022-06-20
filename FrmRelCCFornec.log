@@ -1,2 +1,6 @@
 Line 29: Class Threed.SSPanel of control PanResumido was not a loaded control class.
+Line 89: Class MSComCtl2.DTPicker of control dtpInicio was not a loaded control class.
+Line 112: Class MSComCtl2.DTPicker of control dtpFim was not a loaded control class.
+Line 154: Class MSAdodcLib.Adodc of control DatFornecedor was not a loaded control class.
+Line 201: Class MSDataListLib.DataCombo of control CboFornecedor was not a loaded control class.
 Line 226: Class Threed.SSCommand of control CmdLimpar was not a loaded control class.
