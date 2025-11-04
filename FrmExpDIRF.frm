@@ -333,7 +333,7 @@ Begin VB.Form FrmExpDIRF
             _ExtentY        =   556
             _Version        =   393216
             CustomFormat    =   "yyyy"
-            Format          =   82771971
+            Format          =   85065731
             CurrentDate     =   38393.4142476852
          End
          Begin VB.Label LblAno 
@@ -367,7 +367,7 @@ Begin VB.Form FrmExpDIRF
          _Version        =   393216
          Enabled         =   0   'False
          DateIsNull      =   -1  'True
-         Format          =   82771969
+         Format          =   85065729
          CurrentDate     =   37460
       End
       Begin VB.Label lblNaturezaDeclarante 
@@ -521,30 +521,35 @@ Private Sub CmdExportar_Click()
     End If
     '***************************************
     
-    
+    '3.1  Registro de identificação da declaração (identificador Dirf) (2024)
     '24.1 Registro de informação da declaração (identificador Dirf) - INICIO
     Dim XLT_RECIBOORIGINAL As String
     If OptOriginal.Value = True Then
-        XLT_TIPODECLARACAO = "N" ' Declaração Original
+        XLT_TIPODECLARACAO = "N"    ' Declaração Original
         XLT_RECIBOORIGINAL = ""
     Else
-        XLT_TIPODECLARACAO = "S" 'Declaração Retificadora
+        XLT_TIPODECLARACAO = "S"    'Declaração Retificadora
         XLT_RECIBOORIGINAL = Format(txtRecibo.Text, "000000000000")
     End If
+    
     '"Q84FV63" & "|" Layout 2018
     '"T17BS45" & "|" Layout 2019
     '"AT65HD8" & "|" Layout 2020
+    '"B3VH8RQ" & "|" Layout 2024
+    '"R6GP3ZA" & "|" Layout 2025
+    
     XLT_TEXTO = _
         "Dirf" & "|" & _
         Trim(Year(dtpInicio) + 1) & "|" & _
         Trim(Year(dtpInicio.Value)) & "|" & _
         XLT_TIPODECLARACAO & "|" & _
         XLT_RECIBOORIGINAL & "|" & _
-        "AT65HD8" & "|"
+        "R6GP3ZA" & "|"
+        
     Print #1, funTiraAcentoDirf(XLT_TEXTO, True)
     '24.1 Registro de informação da declaração (identificador Dirf) - FIM
     
-    
+    '3.2  Registro do Responsável pelo preenchimento da declaração (identificador RESPO) (2024)
     '24.2 Registro do Responsável pelo preenchimento (identificador RESPO) - INICIO
     'Format(Left(TxtTelefone.Text, 9), "000000000") & "|"
     XLT_TEXTO = _
@@ -560,7 +565,7 @@ Private Sub CmdExportar_Click()
     Print #1, funTiraAcentoDirf(XLT_TEXTO, True)
     '24.2 Registro do Responsável pelo preenchimento (identificador RESPO) - FIM
     
-    
+    '3.4  Registro de identificação do declarante pessoa jurídica (identificador DECPJ) (2024)
     '24.4 Registro de informação do declarante pessoa jurídica (identificador DECPJ) - INICIO
     If OptOstensivo.Value Then XLT_TIPOSOCIO = "S" Else XLT_TIPOSOCIO = "N"
     
@@ -594,6 +599,7 @@ Private Sub CmdExportar_Click()
         "N" & "|" & _
         XLT_SITUACAOESPECIAL & "|" & _
         XLT_DATASITUACAOESPECIAL & "|"
+        
     Print #1, funTiraAcentoDirf(XLT_TEXTO, True)
     '24.4 Registro de informação do declarante pessoa jurídica (identificador DECPJ) - FIM
     
@@ -614,23 +620,31 @@ Private Sub CmdExportar_Click()
         
         If (XLO_RSDIRF!TipoForn = "F" And FunConfereCPF(Trim(Replace(Replace(Replace(XLO_RSDIRF!CGCCPF, ".", ""), "-", ""), "/", "")))) Or (XLO_RSDIRF!TipoForn = "J" And FunConfereCGC(Trim(Replace(Replace(Replace(XLO_RSDIRF!CGCCPF, ".", ""), "-", ""), "/", "")))) Then
         
+          '3.5  Registro de identificação do código de receita (identificador IDREC) (2024)
           '24.5 Registro de identificação de código de receita (identificador IDREC) - FIM
             If (XLT_CODATIVIDADE <> XLO_RSDIRF!CodAtividade) Then
                 If (XLT_RTRT <> "") Then
+                
                     Print #1, funTiraAcentoDirf("RTRT" & "|" & XLT_RTRT, True)
+                    
                     If XLT_CODATIVIDADE <> "1708" And XLT_CODATIVIDADE <> "3280" And XLT_CODATIVIDADE <> "5960" And XLT_CODATIVIDADE <> "5979" And XLT_CODATIVIDADE <> "5987" Then
                         If XLD_RTPO > 0 Then
                             Print #1, funTiraAcentoDirf("RTPO" & "|" & XLT_RTPO, True)
                         End If
                     End If
+                    
                     Print #1, funTiraAcentoDirf("RTIRF" & "|" & XLT_RTIRF, True)
                     
                     XLT_RTRT = ""
                     XLT_RTPO = ""
                     XLT_RTIRF = ""
+                    
                 End If
+                
                 Print #1, "IDREC" & "|" & XLO_RSDIRF!CodAtividade & "|"
+                
             End If
+            
             XLT_CODATIVIDADE = XLO_RSDIRF!CodAtividade
             '24.5 Registro de identificação de código de receita (identificador IDREC) - FIM
         
@@ -650,6 +664,8 @@ Private Sub CmdExportar_Click()
                 End If
               
                 If XLO_RSDIRF!TipoForn = "F" Then
+                
+                    '3.6  Registro de beneficiário pessoa física do declarante (identificador BPFDEC) (2024)
                     '24.6 Registro de informação de beneficiário pessoa física do declarante (identificador BPFDEC) - INICIO
                     XLT_CGCCPF = Trim(Replace(Replace(Replace(XLO_RSDIRF!CGCCPF, ".", ""), "-", ""), "/", ""))
                   
@@ -657,9 +673,11 @@ Private Sub CmdExportar_Click()
                               XLT_CGCCPF & "|" & _
                               Trim(Left(Replace(XLO_RSDIRF!RazaoSocial, ".", " "), 60)) & "|" & _
                               "|N|N|"
+                              
                     Print #1, funTiraAcentoDirf(XLT_TEXTO, True)
                     '24.6 Registro de informação de beneficiário pessoa física do declarante (identificador BPFDEC) - FIM
                 Else
+                    '3.7  Registro de beneficiário pessoa jurídica do declarante (identificador BPJDEC) (2024)
                     '24.7 Registro de informação de beneficiário pessoa jurídica do declarante (identificador BPJDEC) - INICIO
                     XLT_CGCCPF = Trim(Replace(Replace(Replace(XLO_RSDIRF!CGCCPF, ".", ""), "-", ""), "/", ""))
                   
@@ -674,11 +692,11 @@ Private Sub CmdExportar_Click()
             XLT_CGCCPF = Trim(Replace(Replace(Replace(XLO_RSDIRF!CGCCPF, ".", ""), "-", ""), "/", ""))
             XLD_RTPO = 0
           
+            '3.19 Registro de valores mensais (identificadores RTRT, RTPO, RTPP, RTFA, RTS     P, RTEP, RTDP, RTPA, RTDS, RTIRF, CJAA, CJAC, ESRT, ESPO, ESPP, ESFA, ESSP,
+            '     ESEP, ESDP, ESPA, ESDS, ESIR, ESDJ, RIP65, RIDAC, RIIRP, RIAP, RIMOG, RIRPC, RIBMR, RICAP, RIJMRE, RISCP, RIMUN, RISEN e DAJUD) (2024)
             '24.14 Registro de valores mensais RTRT, RTPO, RTPP, RTDP, RTPA, RTIRF, CJAA, CJAC , ESRT, ESPO, ESPP, ESDP, ESPA, ESIR, ESDJ, RIP65, RIDAC, RIIRP, RIAP e RIMOG - INICIO
             'MANDAMOS APENAS RTRT, RTPO e RTIRF - INICIO
             For i = 1 To 13 Step 1
-          
-          
                 If i = XLO_RSDIRF!Mes And XLT_CODATIVIDADE = XLO_RSDIRF!CodAtividade And XLT_CGCCPF = Trim(Replace(Replace(Replace(XLO_RSDIRF!CGCCPF, ".", ""), "-", ""), "/", "")) Then
                     XLT_RTRT = XLT_RTRT & Format(XLO_RSDIRF!ValorNF, "Standard") * 100 & "|"
                     If XLT_CODATIVIDADE <> "1708" And XLT_CODATIVIDADE <> "3280" And XLT_CODATIVIDADE <> "5952" And XLT_CODATIVIDADE <> "5960" And XLT_CODATIVIDADE <> "5979" And XLT_CODATIVIDADE <> "5987" Then
@@ -722,7 +740,8 @@ End Sub
 
 
 Private Sub Form_Load()
-    subManutencaoJanelasAtivas "I", "FrmExpContabilidade"
+    'subManutencaoJanelasAtivas "I", "FrmExpContabilidade"
+    subManutencaoJanelasAtivas "I", "FrmExpDIRF"
   
     dtpInicio.Value = Day(Now) & "/" & Month(Now) & "/" & Year(Now) - 1
     
@@ -740,7 +759,8 @@ Private Sub Form_Load()
     'TxtFax.Text = "22239800"
     'TxtEmail.Text = "alexoliva1@aol.com"
     
-    Set Formulario = FrmExpContabilidade
+    'Set Formulario = FrmExpContabilidade
+    Set Formulario = FrmExpDIRF
     
 End Sub
 
@@ -875,3 +895,5 @@ Function funTiraAcentoDirf(XLT_TEXTO As String, XLT_UPCASE As Boolean) As String
   Wend
   funTiraAcentoDirf = XLT_Result
 End Function
+
+

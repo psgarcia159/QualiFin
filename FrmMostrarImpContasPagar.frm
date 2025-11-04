@@ -701,7 +701,7 @@ Function ValidarRegistros()
      End If
      
      CentroCusto = VFT_DATASOURCE(Cont, INDICE_CAMPOSARQUIVO.CODIDO_CENTROCUSTO)
-     Set XLO_REGISTRO = Conexao.Execute("SELECT cere_cd_Pcr FROM CentroResultados WHERE cere_cd_Estruturado = " + CentroCusto + " AND empr_cd_Empresa = " + CStr(PCodEmpresa))
+     Set XLO_REGISTRO = Conexao.Execute("SELECT cere_cd_Pcr FROM CentroResultados WHERE cere_cd_Estruturado = '" + CentroCusto + "' AND empr_cd_Empresa = " + CStr(PCodEmpresa))
      If XLO_REGISTRO.BOF = True And XLO_REGISTRO.EOF = True Then
         VFT_DATASOURCE(Cont, 0) = 0
         Inconsistencia = True
