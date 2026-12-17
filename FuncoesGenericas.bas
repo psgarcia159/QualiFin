@@ -1200,12 +1200,12 @@ Function FunConfereCPF(CPF As String) ' retorna True quando OK
 End Function
 
 ' Confere o digito verificador dod GCG
-Function FunConfereCGC(CGC As String)  ' retorna True quando OK
+Function FunConfereCGC01(CGC As String)  ' retorna True quando OK
     Dim Soma As Integer
     Dim Dígito1, Dígito2 As Integer
     Dim Resto As Integer
     
-    FunConfereCGC = False ' considera errado a priori
+    FunConfereCGC01 = False ' considera errado a priori
         
     If Len(Trim(CGC)) <> 14 Then
         Exit Function
@@ -1250,8 +1250,73 @@ Function FunConfereCGC(CGC As String)  ' retorna True quando OK
     Dígito2 = IIf(Resto = 0 Or Resto = 1, 0, 11 - Resto)
     
     If Dígito1 = Val(Mid(CGC, 13, 1)) And Dígito2 = Val(Mid(CGC, 14, 1)) Then
+        FunConfereCGC01 = True
+    End If
+End Function
+
+' Confere os digitos verificadores do CNPJ alfanumérico (retorna True se Ok)
+Function FunConfereCGC(CNPJ As String) As Boolean
+    Dim XLT_CNPJ  As String
+    Dim XLT_CHAR  As String
+    Dim XLV_PESO  As Variant
+    Dim XLI_SOMA  As Integer
+    Dim XLI_RESTO As Integer
+    Dim XLI_DIV1  As Integer
+    Dim XLI_DIV2  As Integer
+    Dim XLI_I     As Integer
+    Dim XLI_ASC   As Integer
+    
+    ' Inicializa variáveis
+    FunConfereCGC = False
+    XLV_PESO = Array(6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2)
+    
+    XLT_CNPJ = UCase(Trim(Replace(Replace(Replace(CNPJ, ".", ""), "/", ""), "-", ""))) ' 12.cde.678/IjKl-34   =>   12CDE678IJKL34
+
+    ' Retorna "False" se número informado é nulo ou não tem os 14 caracteres
+    If (IsNull(CNPJ) Or CNPJ = "" Or Len(XLT_CNPJ) <> 14) Then
+        Exit Function
+    End If
+    
+    ' Etapa 1: calcular o primeiro digito verificador
+    XLI_SOMA = 0
+    For XLI_I = 12 To 1 Step -1
+        XLT_CHAR = Mid(XLT_CNPJ, XLI_I, 1)
+        If (XLT_CHAR >= "0" And XLT_CHAR <= "9") Then
+            XLI_ASC = CInt(XLT_CHAR)
+        Else
+            XLI_ASC = Asc(XLT_CHAR) - 48
+        End If
+        XLI_SOMA = XLI_SOMA + (XLI_ASC * XLV_PESO(XLI_I))
+    Next XLI_I
+    
+    XLI_RESTO = XLI_SOMA Mod 11
+    XLI_DIV1 = IIf(XLI_RESTO < 2, 0, 11 - XLI_RESTO)
+    
+    ' Retorna "False" se DV #1 calculado difere do informado
+    If XLI_DIV1 <> Val(Mid(XLT_CNPJ, 13, 1)) Then
+        Exit Function
+    End If
+
+    ' Etapa 2: calcular o segundo digito verificador se DV #1 for igual ao informado
+    XLI_SOMA = 0
+    For XLI_I = 13 To 1 Step -1
+        XLT_CHAR = Mid(XLT_CNPJ, XLI_I, 1)
+        If (XLT_CHAR >= "0" And XLT_CHAR <= "9") Then
+            XLI_ASC = CInt(XLT_CHAR)
+        Else
+            XLI_ASC = Asc(XLT_CHAR) - 48
+        End If
+        XLI_SOMA = XLI_SOMA + (XLI_ASC * XLV_PESO(XLI_I - 1))
+    Next XLI_I
+    
+    XLI_RESTO = XLI_SOMA Mod 11
+    XLI_DIV2 = IIf(XLI_RESTO < 2, 0, 11 - XLI_RESTO)
+
+    ' Retorna "True" se DV #2 calculado for igual ao informado
+    If XLI_DIV2 = Val(Mid(XLT_CNPJ, 14, 1)) Then
         FunConfereCGC = True
     End If
+
 End Function
 
 'Transforma a vígula que separa as casas decimais em ponto

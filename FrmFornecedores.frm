@@ -31,7 +31,6 @@ Begin VB.Form FrmFornecedores
       _ExtentY        =   13044
       _Version        =   393216
       Tabs            =   5
-      Tab             =   1
       TabsPerRow      =   5
       TabHeight       =   420
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
@@ -45,16 +44,15 @@ Begin VB.Form FrmFornecedores
       EndProperty
       TabCaption(0)   =   "&Dados Gerais"
       TabPicture(0)   =   "FrmFornecedores.frx":0000
-      Tab(0).ControlEnabled=   0   'False
+      Tab(0).ControlEnabled=   -1  'True
       Tab(0).Control(0)=   "PanDadosGerais"
+      Tab(0).Control(0).Enabled=   0   'False
       Tab(0).ControlCount=   1
       TabCaption(1)   =   "&Financeiros/Contábeis"
       TabPicture(1)   =   "FrmFornecedores.frx":001C
-      Tab(1).ControlEnabled=   -1  'True
-      Tab(1).Control(0)=   "PanDadosFinanceiros"
-      Tab(1).Control(0).Enabled=   0   'False
-      Tab(1).Control(1)=   "PanCadBancoForn"
-      Tab(1).Control(1).Enabled=   0   'False
+      Tab(1).ControlEnabled=   0   'False
+      Tab(1).Control(0)=   "PanCadBancoForn"
+      Tab(1).Control(1)=   "PanDadosFinanceiros"
       Tab(1).ControlCount=   2
       TabCaption(2)   =   "Descontos/I&mpostos"
       TabPicture(2)   =   "FrmFornecedores.frx":0038
@@ -169,7 +167,7 @@ Begin VB.Form FrmFornecedores
             CheckBox        =   -1  'True
             CustomFormat    =   "dd/MM/yy"
             DateIsNull      =   -1  'True
-            Format          =   84279297
+            Format          =   38928385
             CurrentDate     =   37825.4625578704
          End
          Begin VB.Label lblDataPesquisaUltimaQualificacao 
@@ -183,7 +181,7 @@ Begin VB.Form FrmFornecedores
       End
       Begin Threed.SSPanel PanCadBancoForn 
          Height          =   1545
-         Left            =   1680
+         Left            =   -73320
          TabIndex        =   102
          Top             =   5760
          Visible         =   0   'False
@@ -554,7 +552,7 @@ Begin VB.Form FrmFornecedores
                _Version        =   393216
                CheckBox        =   -1  'True
                DateIsNull      =   -1  'True
-               Format          =   84279297
+               Format          =   38928385
                CurrentDate     =   39057
             End
             Begin VB.TextBox TxtRG 
@@ -609,7 +607,7 @@ Begin VB.Form FrmFornecedores
                _Version        =   393216
                CheckBox        =   -1  'True
                DateIsNull      =   -1  'True
-               Format          =   84279297
+               Format          =   38928385
                CurrentDate     =   37180
             End
             Begin MSDataListLib.DataCombo CboProfissao 
@@ -1098,7 +1096,7 @@ Begin VB.Form FrmFornecedores
                _Version        =   393216
                CheckBox        =   -1  'True
                DateIsNull      =   -1  'True
-               Format          =   84279297
+               Format          =   38928385
                CurrentDate     =   37180
             End
             Begin MSDataListLib.DataCombo CboProfConjuge 
@@ -1450,7 +1448,7 @@ Begin VB.Form FrmFornecedores
       End
       Begin Threed.SSPanel PanDadosGerais 
          Height          =   7020
-         Left            =   -74820
+         Left            =   180
          TabIndex        =   207
          Top             =   300
          Width           =   10230
@@ -1753,7 +1751,7 @@ Begin VB.Form FrmFornecedores
                Splits(0)._ColumnProps(2)=   "Column(0).DividerColor=0"
                Splits(0)._ColumnProps(3)=   "Column(0)._WidthInPix=6456"
                Splits(0)._ColumnProps(4)=   "Column(0)._EditAlways=0"
-               Splits(0)._ColumnProps(5)=   "Column(0)._ColStyle=74256"
+               Splits(0)._ColumnProps(5)=   "Column(0)._ColStyle=1057296"
                Splits(0)._ColumnProps(6)=   "Column(0).WrapText=1"
                Splits(0)._ColumnProps(7)=   "Column(0).FetchStyle=1"
                Splits(0)._ColumnProps(8)=   "Column(0).Order=1"
@@ -1761,7 +1759,7 @@ Begin VB.Form FrmFornecedores
                Splits(0)._ColumnProps(10)=   "Column(1).DividerColor=0"
                Splits(0)._ColumnProps(11)=   "Column(1)._WidthInPix=4524"
                Splits(0)._ColumnProps(12)=   "Column(1)._EditAlways=0"
-               Splits(0)._ColumnProps(13)=   "Column(1)._ColStyle=74000"
+               Splits(0)._ColumnProps(13)=   "Column(1)._ColStyle=1057040"
                Splits(0)._ColumnProps(14)=   "Column(1).WrapText=1"
                Splits(0)._ColumnProps(15)=   "Column(1).FetchStyle=1"
                Splits(0)._ColumnProps(16)=   "Column(1).Order=2"
@@ -1769,7 +1767,7 @@ Begin VB.Form FrmFornecedores
                Splits(0)._ColumnProps(18)=   "Column(2).DividerColor=0"
                Splits(0)._ColumnProps(19)=   "Column(2)._WidthInPix=2805"
                Splits(0)._ColumnProps(20)=   "Column(2)._EditAlways=0"
-               Splits(0)._ColumnProps(21)=   "Column(2)._ColStyle=74256"
+               Splits(0)._ColumnProps(21)=   "Column(2)._ColStyle=1057296"
                Splits(0)._ColumnProps(22)=   "Column(2).WrapText=1"
                Splits(0)._ColumnProps(23)=   "Column(2).FetchStyle=1"
                Splits(0)._ColumnProps(24)=   "Column(2).Order=3"
@@ -2952,7 +2950,7 @@ Begin VB.Form FrmFornecedores
       End
       Begin Threed.SSPanel PanDadosFinanceiros 
          Height          =   5355
-         Left            =   60
+         Left            =   -74940
          TabIndex        =   206
          Top             =   300
          Width           =   10230
@@ -3559,7 +3557,7 @@ Begin VB.Form FrmFornecedores
                Splits(0)._ColumnProps(2)=   "Column(0).DividerColor=0"
                Splits(0)._ColumnProps(3)=   "Column(0)._WidthInPix=953"
                Splits(0)._ColumnProps(4)=   "Column(0)._EditAlways=0"
-               Splits(0)._ColumnProps(5)=   "Column(0)._ColStyle=74256"
+               Splits(0)._ColumnProps(5)=   "Column(0)._ColStyle=1057296"
                Splits(0)._ColumnProps(6)=   "Column(0).WrapText=1"
                Splits(0)._ColumnProps(7)=   "Column(0).FetchStyle=1"
                Splits(0)._ColumnProps(8)=   "Column(0).AllowFocus=0"
@@ -3568,7 +3566,7 @@ Begin VB.Form FrmFornecedores
                Splits(0)._ColumnProps(11)=   "Column(1).DividerColor=0"
                Splits(0)._ColumnProps(12)=   "Column(1)._WidthInPix=3254"
                Splits(0)._ColumnProps(13)=   "Column(1)._EditAlways=0"
-               Splits(0)._ColumnProps(14)=   "Column(1)._ColStyle=74256"
+               Splits(0)._ColumnProps(14)=   "Column(1)._ColStyle=1057296"
                Splits(0)._ColumnProps(15)=   "Column(1).WrapText=1"
                Splits(0)._ColumnProps(16)=   "Column(1).FetchStyle=1"
                Splits(0)._ColumnProps(17)=   "Column(1).AllowFocus=0"
@@ -3577,7 +3575,7 @@ Begin VB.Form FrmFornecedores
                Splits(0)._ColumnProps(20)=   "Column(2).DividerColor=0"
                Splits(0)._ColumnProps(21)=   "Column(2)._WidthInPix=1588"
                Splits(0)._ColumnProps(22)=   "Column(2)._EditAlways=0"
-               Splits(0)._ColumnProps(23)=   "Column(2)._ColStyle=74256"
+               Splits(0)._ColumnProps(23)=   "Column(2)._ColStyle=1057296"
                Splits(0)._ColumnProps(24)=   "Column(2).WrapText=1"
                Splits(0)._ColumnProps(25)=   "Column(2).FetchStyle=1"
                Splits(0)._ColumnProps(26)=   "Column(2).AllowFocus=0"
@@ -3586,7 +3584,7 @@ Begin VB.Form FrmFornecedores
                Splits(0)._ColumnProps(29)=   "Column(3).DividerColor=0"
                Splits(0)._ColumnProps(30)=   "Column(3)._WidthInPix=635"
                Splits(0)._ColumnProps(31)=   "Column(3)._EditAlways=0"
-               Splits(0)._ColumnProps(32)=   "Column(3)._ColStyle=66065"
+               Splits(0)._ColumnProps(32)=   "Column(3)._ColStyle=1049105"
                Splits(0)._ColumnProps(33)=   "Column(3).WrapText=1"
                Splits(0)._ColumnProps(34)=   "Column(3).FetchStyle=1"
                Splits(0)._ColumnProps(35)=   "Column(3).Order=4"
@@ -3594,7 +3592,7 @@ Begin VB.Form FrmFornecedores
                Splits(0)._ColumnProps(37)=   "Column(4).DividerColor=0"
                Splits(0)._ColumnProps(38)=   "Column(4)._WidthInPix=2805"
                Splits(0)._ColumnProps(39)=   "Column(4)._EditAlways=0"
-               Splits(0)._ColumnProps(40)=   "Column(4)._ColStyle=74256"
+               Splits(0)._ColumnProps(40)=   "Column(4)._ColStyle=1057296"
                Splits(0)._ColumnProps(41)=   "Column(4).WrapText=1"
                Splits(0)._ColumnProps(42)=   "Column(4).FetchStyle=1"
                Splits(0)._ColumnProps(43)=   "Column(4).AllowFocus=0"
@@ -3603,7 +3601,7 @@ Begin VB.Form FrmFornecedores
                Splits(0)._ColumnProps(46)=   "Column(5).DividerColor=0"
                Splits(0)._ColumnProps(47)=   "Column(5)._WidthInPix=2514"
                Splits(0)._ColumnProps(48)=   "Column(5)._EditAlways=0"
-               Splits(0)._ColumnProps(49)=   "Column(5)._ColStyle=74256"
+               Splits(0)._ColumnProps(49)=   "Column(5)._ColStyle=1057296"
                Splits(0)._ColumnProps(50)=   "Column(5).WrapText=1"
                Splits(0)._ColumnProps(51)=   "Column(5).FetchStyle=1"
                Splits(0)._ColumnProps(52)=   "Column(5).AllowFocus=0"
@@ -3612,7 +3610,7 @@ Begin VB.Form FrmFornecedores
                Splits(0)._ColumnProps(55)=   "Column(6).DividerColor=0"
                Splits(0)._ColumnProps(56)=   "Column(6)._WidthInPix=582"
                Splits(0)._ColumnProps(57)=   "Column(6)._EditAlways=0"
-               Splits(0)._ColumnProps(58)=   "Column(6)._ColStyle=66065"
+               Splits(0)._ColumnProps(58)=   "Column(6)._ColStyle=1049105"
                Splits(0)._ColumnProps(59)=   "Column(6).WrapText=1"
                Splits(0)._ColumnProps(60)=   "Column(6).FetchStyle=1"
                Splits(0)._ColumnProps(61)=   "Column(6).Order=7"
@@ -3621,7 +3619,7 @@ Begin VB.Form FrmFornecedores
                Splits(0)._ColumnProps(64)=   "Column(7)._WidthInPix=582"
                Splits(0)._ColumnProps(65)=   "Column(7)._EditAlways=0"
                Splits(0)._ColumnProps(66)=   "Column(7).AllowSizing=0"
-               Splits(0)._ColumnProps(67)=   "Column(7)._ColStyle=74256"
+               Splits(0)._ColumnProps(67)=   "Column(7)._ColStyle=1057296"
                Splits(0)._ColumnProps(68)=   "Column(7).Visible=0"
                Splits(0)._ColumnProps(69)=   "Column(7).WrapText=1"
                Splits(0)._ColumnProps(70)=   "Column(7).FetchStyle=1"
@@ -3632,7 +3630,7 @@ Begin VB.Form FrmFornecedores
                Splits(0)._ColumnProps(75)=   "Column(8)._WidthInPix=2646"
                Splits(0)._ColumnProps(76)=   "Column(8)._EditAlways=0"
                Splits(0)._ColumnProps(77)=   "Column(8).AllowSizing=0"
-               Splits(0)._ColumnProps(78)=   "Column(8)._ColStyle=65808"
+               Splits(0)._ColumnProps(78)=   "Column(8)._ColStyle=1048848"
                Splits(0)._ColumnProps(79)=   "Column(8).Visible=0"
                Splits(0)._ColumnProps(80)=   "Column(8).WrapText=1"
                Splits(0)._ColumnProps(81)=   "Column(8).AllowFocus=0"
@@ -3643,7 +3641,7 @@ Begin VB.Form FrmFornecedores
                Splits(0)._ColumnProps(86)=   "Column(9)._WidthInPix=2646"
                Splits(0)._ColumnProps(87)=   "Column(9)._EditAlways=0"
                Splits(0)._ColumnProps(88)=   "Column(9).AllowSizing=0"
-               Splits(0)._ColumnProps(89)=   "Column(9)._ColStyle=65808"
+               Splits(0)._ColumnProps(89)=   "Column(9)._ColStyle=1048848"
                Splits(0)._ColumnProps(90)=   "Column(9).Visible=0"
                Splits(0)._ColumnProps(91)=   "Column(9).WrapText=1"
                Splits(0)._ColumnProps(92)=   "Column(9).AllowFocus=0"
@@ -3955,7 +3953,7 @@ Begin VB.Form FrmFornecedores
             Splits(0)._ColumnProps(2)=   "Column(0).DividerColor=0"
             Splits(0)._ColumnProps(3)=   "Column(0)._WidthInPix=10054"
             Splits(0)._ColumnProps(4)=   "Column(0)._EditAlways=0"
-            Splits(0)._ColumnProps(5)=   "Column(0)._ColStyle=74256"
+            Splits(0)._ColumnProps(5)=   "Column(0)._ColStyle=1057296"
             Splits(0)._ColumnProps(6)=   "Column(0).WrapText=1"
             Splits(0)._ColumnProps(7)=   "Column(0).AllowFocus=0"
             Splits(0)._ColumnProps(8)=   "Column(0).Order=1"
@@ -3963,13 +3961,13 @@ Begin VB.Form FrmFornecedores
             Splits(0)._ColumnProps(10)=   "Column(1).DividerColor=0"
             Splits(0)._ColumnProps(11)=   "Column(1)._WidthInPix=2090"
             Splits(0)._ColumnProps(12)=   "Column(1)._EditAlways=0"
-            Splits(0)._ColumnProps(13)=   "Column(1)._ColStyle=66322"
+            Splits(0)._ColumnProps(13)=   "Column(1)._ColStyle=1049362"
             Splits(0)._ColumnProps(14)=   "Column(1).Order=2"
             Splits(0)._ColumnProps(15)=   "Column(2).Width=2725"
             Splits(0)._ColumnProps(16)=   "Column(2).DividerColor=0"
             Splits(0)._ColumnProps(17)=   "Column(2)._WidthInPix=2646"
             Splits(0)._ColumnProps(18)=   "Column(2)._EditAlways=0"
-            Splits(0)._ColumnProps(19)=   "Column(2)._ColStyle=74000"
+            Splits(0)._ColumnProps(19)=   "Column(2)._ColStyle=1057040"
             Splits(0)._ColumnProps(20)=   "Column(2).Visible=0"
             Splits(0)._ColumnProps(21)=   "Column(2).Order=3"
             Splits.Count    =   1
@@ -4615,7 +4613,7 @@ Sub DesabHabCampos(XHab As Boolean)
     FraEndereco.Enabled = XHab
     FraContato.Enabled = XHab
     
-    cmdGravar.Enabled = XHab
+    CmdGravar.Enabled = XHab
     
     If FornClie = "C" Then
         LblPCR2.Enabled = XHab
@@ -4837,7 +4835,8 @@ Sub PreencheCampos()
         If Not IsNull(XLO_FORNCLI!focl_tx_CgcCpf) And (XLO_FORNCLI!focl_tx_CgcCpf <> "") Then
             TxtCgc.Mask = ""
             If Pessoa = "J" Then
-                TxtCgc.Text = Format$(XLO_FORNCLI!focl_tx_CgcCpf, "##.###.###/####-##")
+'                TxtCgc.Text = Format$(XLO_FORNCLI!focl_tx_CgcCpf, "##.###.###/####-##")
+                TxtCgc.Text = Format$(XLO_FORNCLI!focl_tx_CgcCpf, "AA.AAA.AAA/AAAA-##")
                 TxtInscricaoEstadual.Text = FunNulo(XLO_FORNCLI!focl_tx_iestadual)
                 TxtIMunicipal.Text = FunNulo(XLO_FORNCLI!focl_tx_imunicipal)
             Else
@@ -5187,7 +5186,8 @@ Sub PrepararInsercao()
     If Pessoa = "F" Then
         TxtCgc.Mask = "###.###.###-##"
     Else
-        TxtCgc.Mask = "##.###.###/####-##"
+'        TxtCgc.Mask = "##.###.###/####-##"
+        TxtCgc.Mask = ">AA.AAA.AAA/AAAA-##"
     End If
         
     TxtRazaoSocial.Text = ""
@@ -6486,7 +6486,7 @@ Private Sub Form_Load()
             PanDadosFinanceiros.Enabled = False
             FraDescontos.Enabled = False
             PanDadosPessoais.Enabled = True
-            cmdGravar.Visible = False
+            CmdGravar.Visible = False
         End If
     End If
     
@@ -6877,7 +6877,10 @@ Private Sub TabFornecedores_Click(PreviousTab As Integer)
 End Sub
 
 Private Sub TDBGrid1_KeyPress(KeyAscii As Integer)
-    If (KeyAscii < 48 Or KeyAscii > 57) And KeyAscii <> 13 And KeyAscii <> 27 And KeyAscii <> 8 And KeyAscii <> 44 Then
+'    If (KeyAscii < 48 Or KeyAscii > 57) And KeyAscii <> 13 And KeyAscii <> 27 And KeyAscii <> 8 And KeyAscii <> 44 Then
+'        KeyAscii = 0
+'    End If
+    If Not (KeyAscii >= 48 And KeyAscii <= 57) And Not (KeyAscii >= 65 And KeyAscii <= 90) And KeyAscii <> 8 And KeyAscii <> 13 And KeyAscii <> 27 And KeyAscii <> 44 Then
         KeyAscii = 0
     End If
 End Sub
@@ -6902,12 +6905,14 @@ Private Sub TDBGrid3_FetchCellStyle(ByVal Condition As Integer, ByVal Split As I
     End If
 End Sub
 
-
-
 Private Sub TxtCgc_KeyPress(KeyAscii As Integer)
-    If (KeyAscii < 48 Or KeyAscii > 57) And KeyAscii <> 8 Then
+'    If (KeyAscii < 48 Or KeyAscii > 57) And KeyAscii <> 8 Then
+'        KeyAscii = 13
+'    End If
+    If Not (KeyAscii >= 48 And KeyAscii <= 57) And Not (KeyAscii >= 65 And KeyAscii <= 90) And KeyAscii <> 8 Then
         KeyAscii = 13
     End If
+
 End Sub
 
 Private Sub TxtCgc_LostFocus()

@@ -242,12 +242,12 @@ End Sub
 '*************************
 
 Function funTamanhoTexto(Texto As String) As Single
-    Dim XSeguidas As Integer, x As Integer, ContLinhas As Integer
-    x = 1
+    Dim XSeguidas As Integer, X As Integer, ContLinhas As Integer
+    X = 1
     XSeguidas = 1
     ContLinhas = 1
-    While x <> Len(Texto)
-        If Mid$(Texto, x, 1) = Chr$(13) Then
+    While X <> Len(Texto)
+        If Mid$(Texto, X, 1) = Chr$(13) Then
             ContLinhas = ContLinhas + 1
             XSeguidas = 0
         End If
@@ -255,7 +255,7 @@ Function funTamanhoTexto(Texto As String) As Single
             ContLinhas = ContLinhas + 1
             XSeguidas = 0
         End If
-        x = x + 1
+        X = X + 1
         XSeguidas = XSeguidas + 1
     Wend
     funTamanhoTexto = ContLinhas * 0.4
@@ -370,10 +370,10 @@ Sub subImprimeLinha(XInicio As Single, XFim As Single, Espessura As Double)
     Printer.Line (XInicio, Printer.CurrentY)-(XFim, Printer.CurrentY), QBColor(0) ', BF
 End Sub
 
-Sub subImprimeTexto(cabecalho As String, ByVal x As Single, ByVal y As Single, Tamanho As Long, Font As String, Negrito As Boolean, Italico As Boolean)
+Sub subImprimeTexto(cabecalho As String, ByVal X As Single, ByVal Y As Single, Tamanho As Long, Font As String, Negrito As Boolean, Italico As Boolean)
     'Printer.ScaleMode = vbCentimeters
-    Printer.CurrentX = x
-    Printer.CurrentY = y
+    Printer.CurrentX = X
+    Printer.CurrentY = Y
     Printer.Font.Name = Font
     Printer.Font.Size = Tamanho
     Printer.Font.Bold = Negrito
@@ -383,10 +383,10 @@ Sub subImprimeTexto(cabecalho As String, ByVal x As Single, ByVal y As Single, T
     Printer.Print cabecalho
 End Sub
 
-Sub subImprimeTextoLaser(cabecalho As String, ByVal x As Single, ByVal y As Single, Tamanho As Long, Font As String, Negrito As Boolean, Italico As Boolean)
+Sub subImprimeTextoLaser(cabecalho As String, ByVal X As Single, ByVal Y As Single, Tamanho As Long, Font As String, Negrito As Boolean, Italico As Boolean)
     'Printer.ScaleMode = vbCentimeters
-    a.Left = x
-    a.Left = y
+    a.Left = X
+    a.Left = Y
     a.Font.Name = Font
     a.Font.Size = Tamanho
     a.Font.Bold = Negrito
@@ -401,7 +401,7 @@ Sub subCompletaCampo(RecebeCampo As String, XFim As Single, Negrito As Boolean)
 '      GuardaY = Printer.CurrentY
 
       'Dim XFim As Single,
-      Dim final As Integer, x As Integer
+      Dim final As Integer, X As Integer
       Dim linha1 As String
       Dim linha2 As String
   
@@ -788,8 +788,8 @@ Function subImprimeNFS(XLO_RSNOTA As ADODB.Recordset, XLO_RSCONFIG As ADODB.Reco
     Dim XLO_CRRELOBJ As CRAXDRT.ReportObjects
     Dim XLO_CRSUBOBJ As CRAXDRT.FieldObject
     Dim XLO_CRSUBREPORT As CRAXDRT.Report
-    Dim x As Integer
-    Dim y As Integer
+    Dim X As Integer
+    Dim Y As Integer
     Dim XLB_ACHOU As Boolean
 
     'Carrega os relatórios
@@ -808,23 +808,23 @@ Function subImprimeNFS(XLO_RSNOTA As ADODB.Recordset, XLO_RSCONFIG As ADODB.Reco
   'Set XGR_RELATORIO = ConexaoRelatorio.Execute("SELECT * from consfinnfservico")
   
   Set XLO_CRSECTIONS = XGR_RELATORIO.Sections
-  For x = 1 To XLO_CRSECTIONS.Count
-    Set XLO_CRSECTION = XLO_CRSECTIONS.Item(x)
+  For X = 1 To XLO_CRSECTIONS.Count
+    Set XLO_CRSECTION = XLO_CRSECTIONS.item(X)
     Set XLO_CRRELOBJ = XLO_CRSECTION.ReportObjects
 '    Laco dos objetos de cada seção
-    y = 1
+    Y = 1
     'Percorre o recordSer de objetos do cristal
-    While (y <= XLO_CRRELOBJ.Count)
+    While (Y <= XLO_CRRELOBJ.Count)
       XLB_ACHOU = False
       XLO_RSCONFIG.MoveFirst
       'Percorre o Recordset com as confiurações de posição dos campos
       While (Not XLO_RSCONFIG.EOF And Not XLB_ACHOU)
         'Testa se eh uma campo do relatorio a ser impresso
-        If XLO_CRRELOBJ.Item(y).Kind = crFieldObject Then
+        If XLO_CRRELOBJ.item(Y).Kind = crFieldObject Then
           'testa se o campo vai imprimir ou nao
           If XLO_RSCONFIG!form_nr_imprime = -1 Then
             'seta o objeto que esta esta sendo percorrido para um SubObj
-            Set XLO_CRSUBOBJ = XLO_CRRELOBJ.Item(y)
+            Set XLO_CRSUBOBJ = XLO_CRRELOBJ.item(Y)
             'Compara se o nome do Ojeto = nome do campo do relatorio
             XLS_Campo = funSubstituiCaracter(XLO_RSCONFIG!form_tx_nomecampo, "_", "")
             If UCase(XLO_CRSUBOBJ.Name) = UCase(XLS_Campo) Then
@@ -847,7 +847,7 @@ Function subImprimeNFS(XLO_RSNOTA As ADODB.Recordset, XLO_RSCONFIG As ADODB.Reco
           XLB_ACHOU = True
         End If
       Wend
-      y = y + 1 'so troca o obj depois de percorrer todo o RS de configuracoes
+      Y = Y + 1 'so troca o obj depois de percorrer todo o RS de configuracoes
     Wend
   Next
 
@@ -865,7 +865,7 @@ Dim S(4) As String
 Dim N(900) As String
 Dim Texto As String
 Dim xNumero, num1, num2, num3, num4 As String
-Dim x As Integer
+Dim X As Integer
 Dim Status, Primeiro As Boolean
 Texto = ""
 N(1) = "UM "
@@ -924,11 +924,11 @@ S(4) = Val(p(4) + "000000000.00")
 S(3) = Val(p(4) + p(3) + "000000.00")
 S(2) = Val(p(4) + p(3) + p(2) + "000.00")
 S(1) = Val(p(4) + p(3) + p(2) + p(1) + ".00")
-For x = 4 To 1 Step -1
-    If Val(p(x)) <> 0 Then
-       num1 = Trim(Mid(p(x), 1, 1))
-       num2 = Trim(Mid(p(x), 2, 1))
-       num3 = Trim(Mid(p(x), 3, 1))
+For X = 4 To 1 Step -1
+    If Val(p(X)) <> 0 Then
+       num1 = Trim(Mid(p(X), 1, 1))
+       num2 = Trim(Mid(p(X), 2, 1))
+       num3 = Trim(Mid(p(X), 3, 1))
        Status = IIf(num2 <> "1", True, False)
        Primeiro = True
        If num1 <> "" And num1 <> "0" Then
@@ -937,7 +937,7 @@ For x = 4 To 1 Step -1
           Else
              num1 = num1 + "00"
           End If
-          If XNum > S(x) Then
+          If XNum > S(X) Then
              Texto = IIf(Texto <> "", Trim(Texto) + ", " + N(Val(num1)), Texto + N(Val(num1)))
           Else
              Texto = IIf(Texto <> "", Texto + "E " + N(Val(num1)), Texto + N(Val(num1)))
@@ -946,7 +946,7 @@ For x = 4 To 1 Step -1
        End If
        If num2 <> "" And num2 <> "0" Then
           num2 = IIf(Status, num2 + "0", num2 + num3)
-          If Primeiro And XNum > S(x) Then
+          If Primeiro And XNum > S(X) Then
              Texto = IIf(Texto <> "", Trim(Texto) + ", " + N(Val(num2)), Texto + N(Val(num2)))
           Else
              Texto = IIf(Texto <> "", Texto + "E " + N(Val(num2)), Texto + N(Val(num2)))
@@ -954,13 +954,13 @@ For x = 4 To 1 Step -1
           Primeiro = False
        End If
        If num3 <> "" And num3 <> "0" And Status Then
-          If Primeiro And XNum > S(x) Then
+          If Primeiro And XNum > S(X) Then
              Texto = IIf(Texto <> "", Trim(Texto) + ", " + N(Val(num3)), Texto + N(Val(num3)))
           Else
              Texto = IIf(Texto <> "", Texto + "E " + N(Val(num3)), Texto + N(Val(num3)))
           End If
        End If
-       Texto = IIf(Val(p(x)) = 1, Texto + T(x), Texto + V(x))
+       Texto = IIf(Val(p(X)) = 1, Texto + T(X), Texto + V(X))
     End If
 Next
 If Val(xNumero) <> 0 Then
@@ -1004,7 +1004,7 @@ Dim S(4) As String
 Dim N(900) As String
 Dim Texto As String
 Dim xNumero, num1, num2, num3, num4 As String
-Dim x As Integer
+Dim X As Integer
 Dim Status, Primeiro As Boolean
 Texto = ""
 N(1) = "UM "
@@ -1041,11 +1041,11 @@ S(3) = Val(p(4) + p(3) + "000000.00")
 S(2) = Val(p(4) + p(3) + p(2) + "000.00")
 S(1) = Val(p(4) + p(3) + p(2) + p(1) + ".00")
 
-For x = 4 To 1 Step -1
-    If Val(p(x)) <> 0 Then
-       num1 = Trim(Mid(p(x), 1, 1))
-       num2 = Trim(Mid(p(x), 2, 1))
-       num3 = Trim(Mid(p(x), 3, 1))
+For X = 4 To 1 Step -1
+    If Val(p(X)) <> 0 Then
+       num1 = Trim(Mid(p(X), 1, 1))
+       num2 = Trim(Mid(p(X), 2, 1))
+       num3 = Trim(Mid(p(X), 3, 1))
        Status = IIf(num2 <> "1", True, False)
        Primeiro = True
        If num1 <> "" And num1 <> "0" Then
@@ -1054,7 +1054,7 @@ For x = 4 To 1 Step -1
           Else
              num1 = num1 + "00"
           End If
-          If XNum > S(x) Then
+          If XNum > S(X) Then
              Texto = IIf(Texto <> "", Trim(Texto) + ", " + N(Val(num1)), Texto + N(Val(num1)))
           Else
              Texto = IIf(Texto <> "", Texto + "E " + N(Val(num1)), Texto + N(Val(num1)))
@@ -1063,7 +1063,7 @@ For x = 4 To 1 Step -1
        End If
        If num2 <> "" And num2 <> "0" Then
           num2 = IIf(Status, num2 + "0", num2 + num3)
-          If Primeiro And XNum > S(x) Then
+          If Primeiro And XNum > S(X) Then
              Texto = IIf(Texto <> "", Trim(Texto) + ", " + N(Val(num2)), Texto + N(Val(num2)))
           Else
              Texto = IIf(Texto <> "", Texto + "E " + N(Val(num2)), Texto + N(Val(num2)))
@@ -1071,13 +1071,13 @@ For x = 4 To 1 Step -1
           Primeiro = False
        End If
        If num3 <> "" And num3 <> "0" And Status Then
-          If Primeiro And XNum > S(x) Then
+          If Primeiro And XNum > S(X) Then
              Texto = IIf(Texto <> "", Trim(Texto) + ", " + N(Val(num3)), Texto + N(Val(num3)))
           Else
              Texto = IIf(Texto <> "", Texto + "E " + N(Val(num3)), Texto + N(Val(num3)))
           End If
        End If
-       Texto = IIf(Val(p(x)) = 1, Texto + T(x), Texto + V(x))
+       Texto = IIf(Val(p(X)) = 1, Texto + T(X), Texto + V(X))
     End If
 Next
 

@@ -945,7 +945,7 @@ Begin VB.Form FrmPrestacaoContas
          _ExtentY        =   556
          _Version        =   393216
          DateIsNull      =   -1  'True
-         Format          =   81592321
+         Format          =   85000193
          CurrentDate     =   37460
       End
       Begin MSComCtl2.DTPicker DtpPagRestDev 
@@ -959,7 +959,7 @@ Begin VB.Form FrmPrestacaoContas
          _Version        =   393216
          CheckBox        =   -1  'True
          DateIsNull      =   -1  'True
-         Format          =   81592321
+         Format          =   85000193
          CurrentDate     =   37460
       End
       Begin VB.Label LblVencRestDev 
@@ -1731,7 +1731,7 @@ Begin VB.Form FrmPrestacaoContas
          _ExtentY        =   556
          _Version        =   393216
          DateIsNull      =   -1  'True
-         Format          =   81592321
+         Format          =   85000193
          CurrentDate     =   37460
       End
       Begin MSComCtl2.DTPicker DtpEmissao 
@@ -1744,7 +1744,7 @@ Begin VB.Form FrmPrestacaoContas
          _ExtentY        =   556
          _Version        =   393216
          DateIsNull      =   -1  'True
-         Format          =   81592321
+         Format          =   85000193
          CurrentDate     =   37460
       End
       Begin MSComCtl2.DTPicker DtpPagto 
@@ -1757,7 +1757,7 @@ Begin VB.Form FrmPrestacaoContas
          _ExtentY        =   556
          _Version        =   393216
          DateIsNull      =   -1  'True
-         Format          =   81592321
+         Format          =   85000193
          CurrentDate     =   37460
       End
       Begin MSAdodcLib.Adodc DatTipoDoc 
@@ -2149,7 +2149,7 @@ Begin VB.Form FrmPrestacaoContas
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   81592321
+            Format          =   85000193
             CurrentDate     =   37455
          End
          Begin MSComCtl2.DTPicker dtpFim 
@@ -2163,7 +2163,7 @@ Begin VB.Form FrmPrestacaoContas
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   81592321
+            Format          =   85000193
             CurrentDate     =   37455
          End
          Begin VB.Label Label3 
@@ -3012,7 +3012,7 @@ Private Sub botao_conf_Click()
   
   TDBGrid1.Enabled = True
   CmdRestDevolucao.Enabled = True
-  cmdGravar.Enabled = True
+  CmdGravar.Enabled = True
  
   
 ResumoDoErro:
@@ -3272,7 +3272,7 @@ Private Sub CmdAlteraDistribuicaoRest_Click()
     CboIdentificador.Text = TDBGrid3.Columns(9).Text
     
     DesabilitaBotoesDistribuicao
-    cmdGravar.Enabled = False
+    CmdGravar.Enabled = False
     
     If MskPcr.Enabled = True Then MskPcr.SetFocus
     
@@ -3420,7 +3420,7 @@ Private Sub CmdConfirmaDistribuicao_Click()
     Mskconta.Mask = ""
     Mskconta.Text = ""
     CboPlanoContas.Text = ""
-    cmdGravar.Enabled = True
+    CmdGravar.Enabled = True
     
 End Sub
 
@@ -4406,7 +4406,7 @@ Private Sub CmdSairDistribuicao_Click()
     XDistribuicao = ""
     TDBGrid2.Enabled = True
     HabilitaBotoesDistribuicao
-    cmdGravar.Enabled = True
+    CmdGravar.Enabled = True
     
     MskPcr.Mask = ""
     MskPcr.Text = ""
@@ -4901,7 +4901,7 @@ Private Sub CmdAlteraDistribuicao_Click()
     CboIdentificador.Text = TDBGrid2.Columns(9).Text
     
     DesabilitaBotoesDistribuicao
-    cmdGravar.Enabled = False
+    CmdGravar.Enabled = False
     
     If MskPcr.Enabled = True Then MskPcr.SetFocus
     

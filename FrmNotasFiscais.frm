@@ -1,13 +1,13 @@
 VERSION 5.00
 Object = "{BDC217C8-ED16-11CD-956C-0000C04E4C0A}#1.1#0"; "TABCTL32.OCX"
-Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "comdlg32.ocx"
+Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "COMDLG32.OCX"
 Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "MSMASK32.OCX"
 Object = "{0D623638-DBA2-11D1-B5DF-0060976089D0}#7.0#0"; "tdbg7.ocx"
 Object = "{0BA686C6-F7D3-101A-993E-0000C0EF6F5E}#1.0#0"; "THREED32.OCX"
 Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "MSADODC.OCX"
 Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "MSDATLST.OCX"
 Object = "{DEF7CADD-83C0-11D0-A0F1-00A024703500}#7.0#0"; "todg7.ocx"
-Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "mscomct2.ocx"
+Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "MSCOMCT2.OCX"
 Begin VB.Form FrmNotasFiscais 
    Caption         =   "Cadastro de Contas a Pagar"
    ClientHeight    =   7260
@@ -152,32 +152,32 @@ Begin VB.Form FrmNotasFiscais
       TabCaption(2)   =   "Descontos"
       TabPicture(2)   =   "FrmNotasFiscais.frx":0038
       Tab(2).ControlEnabled=   0   'False
-      Tab(2).Control(0)=   "CmdExcluirTodos"
-      Tab(2).Control(1)=   "CmdAlteraDesconto"
-      Tab(2).Control(2)=   "CmdExcluiDesconto"
-      Tab(2).Control(3)=   "CmdInsereDesconto"
-      Tab(2).Control(4)=   "pandescontos"
-      Tab(2).Control(5)=   "TDBGrid1"
-      Tab(2).Control(6)=   "PnlDados2"
-      Tab(2).Control(7)=   "PnlDados2_2"
+      Tab(2).Control(0)=   "PnlDados2_2"
+      Tab(2).Control(1)=   "PnlDados2"
+      Tab(2).Control(2)=   "TDBGrid1"
+      Tab(2).Control(3)=   "pandescontos"
+      Tab(2).Control(4)=   "CmdInsereDesconto"
+      Tab(2).Control(5)=   "CmdExcluiDesconto"
+      Tab(2).Control(6)=   "CmdAlteraDesconto"
+      Tab(2).Control(7)=   "CmdExcluirTodos"
       Tab(2).ControlCount=   8
       TabCaption(3)   =   "Distribuição"
       TabPicture(3)   =   "FrmNotasFiscais.frx":0054
       Tab(3).ControlEnabled=   0   'False
-      Tab(3).Control(0)=   "CmdImportarPlanilha"
-      Tab(3).Control(1)=   "PanDistribuicao"
-      Tab(3).Control(2)=   "PainelCriterios"
-      Tab(3).Control(3)=   "TDBGrid3"
-      Tab(3).Control(4)=   "CmdCriterio"
-      Tab(3).Control(5)=   "CmdAlteraDistribuicao"
-      Tab(3).Control(6)=   "CmdRemoverDistribuicao"
-      Tab(3).Control(7)=   "CmdInsereDistribuicao"
-      Tab(3).Control(8)=   "PnlDados3"
-      Tab(3).Control(9)=   "PnlDados3_3"
-      Tab(3).Control(10)=   "Label11"
-      Tab(3).Control(11)=   "LblValorTotalDistrib"
-      Tab(3).Control(12)=   "Label13"
-      Tab(3).Control(13)=   "LblValorNota"
+      Tab(3).Control(0)=   "LblValorNota"
+      Tab(3).Control(1)=   "Label13"
+      Tab(3).Control(2)=   "LblValorTotalDistrib"
+      Tab(3).Control(3)=   "Label11"
+      Tab(3).Control(4)=   "PnlDados3_3"
+      Tab(3).Control(5)=   "PnlDados3"
+      Tab(3).Control(6)=   "CmdInsereDistribuicao"
+      Tab(3).Control(7)=   "CmdRemoverDistribuicao"
+      Tab(3).Control(8)=   "CmdAlteraDistribuicao"
+      Tab(3).Control(9)=   "CmdCriterio"
+      Tab(3).Control(10)=   "TDBGrid3"
+      Tab(3).Control(11)=   "PainelCriterios"
+      Tab(3).Control(12)=   "PanDistribuicao"
+      Tab(3).Control(13)=   "CmdImportarPlanilha"
       Tab(3).ControlCount=   14
       Begin VB.CommandButton CmdExcluirTodos 
          Caption         =   "Excluir Todos"
@@ -998,7 +998,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(2)=   "Column(0).DividerColor=0"
          Splits(0)._ColumnProps(3)=   "Column(0)._WidthInPix=2646"
          Splits(0)._ColumnProps(4)=   "Column(0)._EditAlways=0"
-         Splits(0)._ColumnProps(5)=   "Column(0)._ColStyle=65808"
+         Splits(0)._ColumnProps(5)=   "Column(0)._ColStyle=1048848"
          Splits(0)._ColumnProps(6)=   "Column(0).Visible=0"
          Splits(0)._ColumnProps(7)=   "Column(0).WrapText=1"
          Splits(0)._ColumnProps(8)=   "Column(0).Order=1"
@@ -1006,7 +1006,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(10)=   "Column(1).DividerColor=0"
          Splits(0)._ColumnProps(11)=   "Column(1)._WidthInPix=2487"
          Splits(0)._ColumnProps(12)=   "Column(1)._EditAlways=0"
-         Splits(0)._ColumnProps(13)=   "Column(1)._ColStyle=66064"
+         Splits(0)._ColumnProps(13)=   "Column(1)._ColStyle=1049104"
          Splits(0)._ColumnProps(14)=   "Column(1).WrapText=1"
          Splits(0)._ColumnProps(15)=   "Column(1).AllowFocus=0"
          Splits(0)._ColumnProps(16)=   "Column(1).Order=2"
@@ -1015,7 +1015,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(19)=   "Column(2).DividerColor=0"
          Splits(0)._ColumnProps(20)=   "Column(2)._WidthInPix=2646"
          Splits(0)._ColumnProps(21)=   "Column(2)._EditAlways=0"
-         Splits(0)._ColumnProps(22)=   "Column(2)._ColStyle=65808"
+         Splits(0)._ColumnProps(22)=   "Column(2)._ColStyle=1048848"
          Splits(0)._ColumnProps(23)=   "Column(2).Visible=0"
          Splits(0)._ColumnProps(24)=   "Column(2).WrapText=1"
          Splits(0)._ColumnProps(25)=   "Column(2).Order=3"
@@ -1024,7 +1024,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(28)=   "Column(3).DividerColor=0"
          Splits(0)._ColumnProps(29)=   "Column(3)._WidthInPix=2540"
          Splits(0)._ColumnProps(30)=   "Column(3)._EditAlways=0"
-         Splits(0)._ColumnProps(31)=   "Column(3)._ColStyle=66064"
+         Splits(0)._ColumnProps(31)=   "Column(3)._ColStyle=1049104"
          Splits(0)._ColumnProps(32)=   "Column(3).WrapText=1"
          Splits(0)._ColumnProps(33)=   "Column(3).AllowFocus=0"
          Splits(0)._ColumnProps(34)=   "Column(3).Order=4"
@@ -1033,7 +1033,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(37)=   "Column(4).DividerColor=0"
          Splits(0)._ColumnProps(38)=   "Column(4)._WidthInPix=2487"
          Splits(0)._ColumnProps(39)=   "Column(4)._EditAlways=0"
-         Splits(0)._ColumnProps(40)=   "Column(4)._ColStyle=66322"
+         Splits(0)._ColumnProps(40)=   "Column(4)._ColStyle=1049362"
          Splits(0)._ColumnProps(41)=   "Column(4).WrapText=1"
          Splits(0)._ColumnProps(42)=   "Column(4).AllowFocus=0"
          Splits(0)._ColumnProps(43)=   "Column(4).Order=5"
@@ -1042,7 +1042,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(46)=   "Column(5).DividerColor=0"
          Splits(0)._ColumnProps(47)=   "Column(5)._WidthInPix=2646"
          Splits(0)._ColumnProps(48)=   "Column(5)._EditAlways=0"
-         Splits(0)._ColumnProps(49)=   "Column(5)._ColStyle=66322"
+         Splits(0)._ColumnProps(49)=   "Column(5)._ColStyle=1049362"
          Splits(0)._ColumnProps(50)=   "Column(5).Visible=0"
          Splits(0)._ColumnProps(51)=   "Column(5).WrapText=1"
          Splits(0)._ColumnProps(52)=   "Column(5).Order=6"
@@ -1050,7 +1050,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(54)=   "Column(6).DividerColor=0"
          Splits(0)._ColumnProps(55)=   "Column(6)._WidthInPix=2646"
          Splits(0)._ColumnProps(56)=   "Column(6)._EditAlways=0"
-         Splits(0)._ColumnProps(57)=   "Column(6)._ColStyle=66322"
+         Splits(0)._ColumnProps(57)=   "Column(6)._ColStyle=1049362"
          Splits(0)._ColumnProps(58)=   "Column(6).Visible=0"
          Splits(0)._ColumnProps(59)=   "Column(6).WrapText=1"
          Splits(0)._ColumnProps(60)=   "Column(6).Order=7"
@@ -1058,7 +1058,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(62)=   "Column(7).DividerColor=0"
          Splits(0)._ColumnProps(63)=   "Column(7)._WidthInPix=1667"
          Splits(0)._ColumnProps(64)=   "Column(7)._EditAlways=0"
-         Splits(0)._ColumnProps(65)=   "Column(7)._ColStyle=66066"
+         Splits(0)._ColumnProps(65)=   "Column(7)._ColStyle=1049106"
          Splits(0)._ColumnProps(66)=   "Column(7).WrapText=1"
          Splits(0)._ColumnProps(67)=   "Column(7).AllowFocus=0"
          Splits(0)._ColumnProps(68)=   "Column(7).Order=8"
@@ -1067,7 +1067,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(71)=   "Column(8)._WidthInPix=2646"
          Splits(0)._ColumnProps(72)=   "Column(8)._EditAlways=0"
          Splits(0)._ColumnProps(73)=   "Column(8).AllowSizing=0"
-         Splits(0)._ColumnProps(74)=   "Column(8)._ColStyle=66064"
+         Splits(0)._ColumnProps(74)=   "Column(8)._ColStyle=1049104"
          Splits(0)._ColumnProps(75)=   "Column(8).Visible=0"
          Splits(0)._ColumnProps(76)=   "Column(8).WrapText=1"
          Splits(0)._ColumnProps(77)=   "Column(8).Order=9"
@@ -1075,7 +1075,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(79)=   "Column(9).DividerColor=0"
          Splits(0)._ColumnProps(80)=   "Column(9)._WidthInPix=2646"
          Splits(0)._ColumnProps(81)=   "Column(9)._EditAlways=0"
-         Splits(0)._ColumnProps(82)=   "Column(9)._ColStyle=66064"
+         Splits(0)._ColumnProps(82)=   "Column(9)._ColStyle=1049104"
          Splits(0)._ColumnProps(83)=   "Column(9).WrapText=1"
          Splits(0)._ColumnProps(84)=   "Column(9).Order=10"
          Splits.Count    =   1
@@ -1574,7 +1574,7 @@ Begin VB.Form FrmNotasFiscais
                _ExtentY        =   556
                _Version        =   393216
                DateIsNull      =   -1  'True
-               Format          =   96010241
+               Format          =   84606977
                CurrentDate     =   36494
             End
             Begin MSComCtl2.DTPicker DtpPagamento 
@@ -1587,7 +1587,7 @@ Begin VB.Form FrmNotasFiscais
                _ExtentY        =   556
                _Version        =   393216
                CheckBox        =   -1  'True
-               Format          =   96010241
+               Format          =   84606977
                CurrentDate     =   37603
             End
             Begin VB.Label LblVencimento2 
@@ -1922,7 +1922,7 @@ Begin VB.Form FrmNotasFiscais
             _Version        =   393216
             CheckBox        =   -1  'True
             DateIsNull      =   -1  'True
-            Format          =   96010241
+            Format          =   84606977
             CurrentDate     =   37460
          End
          Begin MSDataListLib.DataCombo CboFornecedor 
@@ -1989,7 +1989,7 @@ Begin VB.Form FrmNotasFiscais
             _ExtentX        =   2249
             _ExtentY        =   556
             _Version        =   393216
-            Format          =   96010241
+            Format          =   84606977
             CurrentDate     =   37460
          End
          Begin VB.Label LblNumChamado 
@@ -2492,7 +2492,7 @@ Begin VB.Form FrmNotasFiscais
                _Version        =   393216
                CheckBox        =   -1  'True
                DateIsNull      =   -1  'True
-               Format          =   96010241
+               Format          =   84606977
                CurrentDate     =   37460
             End
             Begin MSComCtl2.DTPicker DtpPagtoParcelaUnica 
@@ -2506,7 +2506,7 @@ Begin VB.Form FrmNotasFiscais
                _Version        =   393216
                CheckBox        =   -1  'True
                DateIsNull      =   -1  'True
-               Format          =   96010241
+               Format          =   84606977
                CurrentDate     =   37460
             End
             Begin Threed.SSCommand CmdEntMultiplas 
@@ -3099,7 +3099,7 @@ Begin VB.Form FrmNotasFiscais
             _ExtentY        =   556
             _Version        =   393216
             DateIsNull      =   -1  'True
-            Format          =   96010241
+            Format          =   84606977
             CurrentDate     =   37460
          End
          Begin VB.Label LblVlDesc 
@@ -3234,7 +3234,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(2)=   "Column(0).DividerColor=0"
          Splits(0)._ColumnProps(3)=   "Column(0)._WidthInPix=6033"
          Splits(0)._ColumnProps(4)=   "Column(0)._EditAlways=0"
-         Splits(0)._ColumnProps(5)=   "Column(0)._ColStyle=74256"
+         Splits(0)._ColumnProps(5)=   "Column(0)._ColStyle=1057296"
          Splits(0)._ColumnProps(6)=   "Column(0).WrapText=1"
          Splits(0)._ColumnProps(7)=   "Column(0).AllowFocus=0"
          Splits(0)._ColumnProps(8)=   "Column(0).Order=1"
@@ -3243,7 +3243,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(11)=   "Column(1).DividerColor=0"
          Splits(0)._ColumnProps(12)=   "Column(1)._WidthInPix=2540"
          Splits(0)._ColumnProps(13)=   "Column(1)._EditAlways=0"
-         Splits(0)._ColumnProps(14)=   "Column(1)._ColStyle=66065"
+         Splits(0)._ColumnProps(14)=   "Column(1)._ColStyle=1049105"
          Splits(0)._ColumnProps(15)=   "Column(1).WrapText=1"
          Splits(0)._ColumnProps(16)=   "Column(1).AllowFocus=0"
          Splits(0)._ColumnProps(17)=   "Column(1).Order=2"
@@ -3251,7 +3251,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(19)=   "Column(2).DividerColor=0"
          Splits(0)._ColumnProps(20)=   "Column(2)._WidthInPix=2646"
          Splits(0)._ColumnProps(21)=   "Column(2)._EditAlways=0"
-         Splits(0)._ColumnProps(22)=   "Column(2)._ColStyle=66322"
+         Splits(0)._ColumnProps(22)=   "Column(2)._ColStyle=1049362"
          Splits(0)._ColumnProps(23)=   "Column(2).WrapText=1"
          Splits(0)._ColumnProps(24)=   "Column(2).AllowFocus=0"
          Splits(0)._ColumnProps(25)=   "Column(2).Order=3"
@@ -3260,7 +3260,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(28)=   "Column(3).DividerColor=0"
          Splits(0)._ColumnProps(29)=   "Column(3)._WidthInPix=1984"
          Splits(0)._ColumnProps(30)=   "Column(3)._EditAlways=0"
-         Splits(0)._ColumnProps(31)=   "Column(3)._ColStyle=65808"
+         Splits(0)._ColumnProps(31)=   "Column(3)._ColStyle=1048848"
          Splits(0)._ColumnProps(32)=   "Column(3).Visible=0"
          Splits(0)._ColumnProps(33)=   "Column(3).WrapText=1"
          Splits(0)._ColumnProps(34)=   "Column(3).Order=4"
@@ -3268,7 +3268,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(36)=   "Column(4).DividerColor=0"
          Splits(0)._ColumnProps(37)=   "Column(4)._WidthInPix=2646"
          Splits(0)._ColumnProps(38)=   "Column(4)._EditAlways=0"
-         Splits(0)._ColumnProps(39)=   "Column(4)._ColStyle=65808"
+         Splits(0)._ColumnProps(39)=   "Column(4)._ColStyle=1048848"
          Splits(0)._ColumnProps(40)=   "Column(4).Visible=0"
          Splits(0)._ColumnProps(41)=   "Column(4).WrapText=1"
          Splits(0)._ColumnProps(42)=   "Column(4).Order=5"
@@ -3277,7 +3277,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(45)=   "Column(5)._WidthInPix=2646"
          Splits(0)._ColumnProps(46)=   "Column(5)._EditAlways=0"
          Splits(0)._ColumnProps(47)=   "Column(5).AllowSizing=0"
-         Splits(0)._ColumnProps(48)=   "Column(5)._ColStyle=74000"
+         Splits(0)._ColumnProps(48)=   "Column(5)._ColStyle=1057040"
          Splits(0)._ColumnProps(49)=   "Column(5).Visible=0"
          Splits(0)._ColumnProps(50)=   "Column(5).WrapText=1"
          Splits(0)._ColumnProps(51)=   "Column(5).AllowFocus=0"
@@ -3287,7 +3287,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(55)=   "Column(6)._WidthInPix=2646"
          Splits(0)._ColumnProps(56)=   "Column(6)._EditAlways=0"
          Splits(0)._ColumnProps(57)=   "Column(6).AllowSizing=0"
-         Splits(0)._ColumnProps(58)=   "Column(6)._ColStyle=74000"
+         Splits(0)._ColumnProps(58)=   "Column(6)._ColStyle=1057040"
          Splits(0)._ColumnProps(59)=   "Column(6).Visible=0"
          Splits(0)._ColumnProps(60)=   "Column(6).WrapText=1"
          Splits(0)._ColumnProps(61)=   "Column(6).AllowFocus=0"
@@ -3539,7 +3539,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(2)=   "Column(0).DividerColor=0"
          Splits(0)._ColumnProps(3)=   "Column(0)._WidthInPix=979"
          Splits(0)._ColumnProps(4)=   "Column(0)._EditAlways=0"
-         Splits(0)._ColumnProps(5)=   "Column(0)._ColStyle=74256"
+         Splits(0)._ColumnProps(5)=   "Column(0)._ColStyle=1057296"
          Splits(0)._ColumnProps(6)=   "Column(0).WrapText=1"
          Splits(0)._ColumnProps(7)=   "Column(0).AllowFocus=0"
          Splits(0)._ColumnProps(8)=   "Column(0).Order=1"
@@ -3547,7 +3547,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(10)=   "Column(1).DividerColor=0"
          Splits(0)._ColumnProps(11)=   "Column(1)._WidthInPix=1614"
          Splits(0)._ColumnProps(12)=   "Column(1)._EditAlways=0"
-         Splits(0)._ColumnProps(13)=   "Column(1)._ColStyle=74257"
+         Splits(0)._ColumnProps(13)=   "Column(1)._ColStyle=1057297"
          Splits(0)._ColumnProps(14)=   "Column(1).WrapText=1"
          Splits(0)._ColumnProps(15)=   "Column(1).AllowFocus=0"
          Splits(0)._ColumnProps(16)=   "Column(1).Order=2"
@@ -3555,7 +3555,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(18)=   "Column(2).DividerColor=0"
          Splits(0)._ColumnProps(19)=   "Column(2)._WidthInPix=2196"
          Splits(0)._ColumnProps(20)=   "Column(2)._EditAlways=0"
-         Splits(0)._ColumnProps(21)=   "Column(2)._ColStyle=74514"
+         Splits(0)._ColumnProps(21)=   "Column(2)._ColStyle=1057554"
          Splits(0)._ColumnProps(22)=   "Column(2).WrapText=1"
          Splits(0)._ColumnProps(23)=   "Column(2).AllowFocus=0"
          Splits(0)._ColumnProps(24)=   "Column(2).Order=3"
@@ -3564,7 +3564,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(27)=   "Column(3).DividerColor=0"
          Splits(0)._ColumnProps(28)=   "Column(3)._WidthInPix=2646"
          Splits(0)._ColumnProps(29)=   "Column(3)._EditAlways=0"
-         Splits(0)._ColumnProps(30)=   "Column(3)._ColStyle=74514"
+         Splits(0)._ColumnProps(30)=   "Column(3)._ColStyle=1057554"
          Splits(0)._ColumnProps(31)=   "Column(3).Visible=0"
          Splits(0)._ColumnProps(32)=   "Column(3).WrapText=1"
          Splits(0)._ColumnProps(33)=   "Column(3).Order=4"
@@ -3572,7 +3572,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(35)=   "Column(4).DividerColor=0"
          Splits(0)._ColumnProps(36)=   "Column(4)._WidthInPix=2646"
          Splits(0)._ColumnProps(37)=   "Column(4)._EditAlways=0"
-         Splits(0)._ColumnProps(38)=   "Column(4)._ColStyle=74514"
+         Splits(0)._ColumnProps(38)=   "Column(4)._ColStyle=1057554"
          Splits(0)._ColumnProps(39)=   "Column(4).Visible=0"
          Splits(0)._ColumnProps(40)=   "Column(4).WrapText=1"
          Splits(0)._ColumnProps(41)=   "Column(4).Order=5"
@@ -3580,7 +3580,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(43)=   "Column(5).DividerColor=0"
          Splits(0)._ColumnProps(44)=   "Column(5)._WidthInPix=1984"
          Splits(0)._ColumnProps(45)=   "Column(5)._EditAlways=0"
-         Splits(0)._ColumnProps(46)=   "Column(5)._ColStyle=66322"
+         Splits(0)._ColumnProps(46)=   "Column(5)._ColStyle=1049362"
          Splits(0)._ColumnProps(47)=   "Column(5).Visible=0"
          Splits(0)._ColumnProps(48)=   "Column(5).WrapText=1"
          Splits(0)._ColumnProps(49)=   "Column(5).AllowFocus=0"
@@ -3589,7 +3589,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(52)=   "Column(6).DividerColor=0"
          Splits(0)._ColumnProps(53)=   "Column(6)._WidthInPix=2064"
          Splits(0)._ColumnProps(54)=   "Column(6)._EditAlways=0"
-         Splits(0)._ColumnProps(55)=   "Column(6)._ColStyle=74256"
+         Splits(0)._ColumnProps(55)=   "Column(6)._ColStyle=1057296"
          Splits(0)._ColumnProps(56)=   "Column(6).WrapText=1"
          Splits(0)._ColumnProps(57)=   "Column(6).AllowFocus=0"
          Splits(0)._ColumnProps(58)=   "Column(6).Order=7"
@@ -3597,7 +3597,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(60)=   "Column(7).DividerColor=0"
          Splits(0)._ColumnProps(61)=   "Column(7)._WidthInPix=2646"
          Splits(0)._ColumnProps(62)=   "Column(7)._EditAlways=0"
-         Splits(0)._ColumnProps(63)=   "Column(7)._ColStyle=65808"
+         Splits(0)._ColumnProps(63)=   "Column(7)._ColStyle=1048848"
          Splits(0)._ColumnProps(64)=   "Column(7).Visible=0"
          Splits(0)._ColumnProps(65)=   "Column(7).WrapText=1"
          Splits(0)._ColumnProps(66)=   "Column(7).Order=8"
@@ -3605,7 +3605,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(68)=   "Column(8).DividerColor=0"
          Splits(0)._ColumnProps(69)=   "Column(8)._WidthInPix=1905"
          Splits(0)._ColumnProps(70)=   "Column(8)._EditAlways=0"
-         Splits(0)._ColumnProps(71)=   "Column(8)._ColStyle=74256"
+         Splits(0)._ColumnProps(71)=   "Column(8)._ColStyle=1057296"
          Splits(0)._ColumnProps(72)=   "Column(8).WrapText=1"
          Splits(0)._ColumnProps(73)=   "Column(8).AllowFocus=0"
          Splits(0)._ColumnProps(74)=   "Column(8).Order=9"
@@ -3613,7 +3613,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(76)=   "Column(9).DividerColor=0"
          Splits(0)._ColumnProps(77)=   "Column(9)._WidthInPix=1640"
          Splits(0)._ColumnProps(78)=   "Column(9)._EditAlways=0"
-         Splits(0)._ColumnProps(79)=   "Column(9)._ColStyle=74256"
+         Splits(0)._ColumnProps(79)=   "Column(9)._ColStyle=1057296"
          Splits(0)._ColumnProps(80)=   "Column(9).WrapText=1"
          Splits(0)._ColumnProps(81)=   "Column(9).AllowFocus=0"
          Splits(0)._ColumnProps(82)=   "Column(9).Order=10"
@@ -3621,7 +3621,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(84)=   "Column(10).DividerColor=0"
          Splits(0)._ColumnProps(85)=   "Column(10)._WidthInPix=1455"
          Splits(0)._ColumnProps(86)=   "Column(10)._EditAlways=0"
-         Splits(0)._ColumnProps(87)=   "Column(10)._ColStyle=74257"
+         Splits(0)._ColumnProps(87)=   "Column(10)._ColStyle=1057297"
          Splits(0)._ColumnProps(88)=   "Column(10).WrapText=1"
          Splits(0)._ColumnProps(89)=   "Column(10).AllowFocus=0"
          Splits(0)._ColumnProps(90)=   "Column(10).Order=11"
@@ -3629,7 +3629,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(92)=   "Column(11).DividerColor=0"
          Splits(0)._ColumnProps(93)=   "Column(11)._WidthInPix=2646"
          Splits(0)._ColumnProps(94)=   "Column(11)._EditAlways=0"
-         Splits(0)._ColumnProps(95)=   "Column(11)._ColStyle=65808"
+         Splits(0)._ColumnProps(95)=   "Column(11)._ColStyle=1048848"
          Splits(0)._ColumnProps(96)=   "Column(11).Visible=0"
          Splits(0)._ColumnProps(97)=   "Column(11).WrapText=1"
          Splits(0)._ColumnProps(98)=   "Column(11).Order=12"
@@ -3637,7 +3637,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(100)=   "Column(12).DividerColor=0"
          Splits(0)._ColumnProps(101)=   "Column(12)._WidthInPix=3784"
          Splits(0)._ColumnProps(102)=   "Column(12)._EditAlways=0"
-         Splits(0)._ColumnProps(103)=   "Column(12)._ColStyle=74256"
+         Splits(0)._ColumnProps(103)=   "Column(12)._ColStyle=1057296"
          Splits(0)._ColumnProps(104)=   "Column(12).WrapText=1"
          Splits(0)._ColumnProps(105)=   "Column(12).AllowFocus=0"
          Splits(0)._ColumnProps(106)=   "Column(12).Order=13"
@@ -3645,7 +3645,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(108)=   "Column(13).DividerColor=0"
          Splits(0)._ColumnProps(109)=   "Column(13)._WidthInPix=1191"
          Splits(0)._ColumnProps(110)=   "Column(13)._EditAlways=0"
-         Splits(0)._ColumnProps(111)=   "Column(13)._ColStyle=65808"
+         Splits(0)._ColumnProps(111)=   "Column(13)._ColStyle=1048848"
          Splits(0)._ColumnProps(112)=   "Column(13).Visible=0"
          Splits(0)._ColumnProps(113)=   "Column(13).WrapText=1"
          Splits(0)._ColumnProps(114)=   "Column(13).Order=14"
@@ -3653,7 +3653,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(116)=   "Column(14).DividerColor=0"
          Splits(0)._ColumnProps(117)=   "Column(14)._WidthInPix=3836"
          Splits(0)._ColumnProps(118)=   "Column(14)._EditAlways=0"
-         Splits(0)._ColumnProps(119)=   "Column(14)._ColStyle=74256"
+         Splits(0)._ColumnProps(119)=   "Column(14)._ColStyle=1057296"
          Splits(0)._ColumnProps(120)=   "Column(14).WrapText=1"
          Splits(0)._ColumnProps(121)=   "Column(14).AllowFocus=0"
          Splits(0)._ColumnProps(122)=   "Column(14).Order=15"
@@ -3661,7 +3661,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(124)=   "Column(15).DividerColor=0"
          Splits(0)._ColumnProps(125)=   "Column(15)._WidthInPix=2646"
          Splits(0)._ColumnProps(126)=   "Column(15)._EditAlways=0"
-         Splits(0)._ColumnProps(127)=   "Column(15)._ColStyle=65808"
+         Splits(0)._ColumnProps(127)=   "Column(15)._ColStyle=1048848"
          Splits(0)._ColumnProps(128)=   "Column(15).Visible=0"
          Splits(0)._ColumnProps(129)=   "Column(15).WrapText=1"
          Splits(0)._ColumnProps(130)=   "Column(15).Order=16"
@@ -3669,14 +3669,14 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(132)=   "Column(16).DividerColor=0"
          Splits(0)._ColumnProps(133)=   "Column(16)._WidthInPix=2646"
          Splits(0)._ColumnProps(134)=   "Column(16)._EditAlways=0"
-         Splits(0)._ColumnProps(135)=   "Column(16)._ColStyle=65808"
+         Splits(0)._ColumnProps(135)=   "Column(16)._ColStyle=1048848"
          Splits(0)._ColumnProps(136)=   "Column(16).WrapText=1"
          Splits(0)._ColumnProps(137)=   "Column(16).Order=17"
          Splits(0)._ColumnProps(138)=   "Column(17).Width=2725"
          Splits(0)._ColumnProps(139)=   "Column(17).DividerColor=0"
          Splits(0)._ColumnProps(140)=   "Column(17)._WidthInPix=2646"
          Splits(0)._ColumnProps(141)=   "Column(17)._EditAlways=0"
-         Splits(0)._ColumnProps(142)=   "Column(17)._ColStyle=65808"
+         Splits(0)._ColumnProps(142)=   "Column(17)._ColStyle=1048848"
          Splits(0)._ColumnProps(143)=   "Column(17).Visible=0"
          Splits(0)._ColumnProps(144)=   "Column(17).WrapText=1"
          Splits(0)._ColumnProps(145)=   "Column(17).Order=18"
@@ -3684,7 +3684,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(147)=   "Column(18).DividerColor=0"
          Splits(0)._ColumnProps(148)=   "Column(18)._WidthInPix=2646"
          Splits(0)._ColumnProps(149)=   "Column(18)._EditAlways=0"
-         Splits(0)._ColumnProps(150)=   "Column(18)._ColStyle=65808"
+         Splits(0)._ColumnProps(150)=   "Column(18)._ColStyle=1048848"
          Splits(0)._ColumnProps(151)=   "Column(18).Visible=0"
          Splits(0)._ColumnProps(152)=   "Column(18).WrapText=1"
          Splits(0)._ColumnProps(153)=   "Column(18).Order=19"
@@ -3692,7 +3692,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(155)=   "Column(19).DividerColor=0"
          Splits(0)._ColumnProps(156)=   "Column(19)._WidthInPix=2646"
          Splits(0)._ColumnProps(157)=   "Column(19)._EditAlways=0"
-         Splits(0)._ColumnProps(158)=   "Column(19)._ColStyle=65808"
+         Splits(0)._ColumnProps(158)=   "Column(19)._ColStyle=1048848"
          Splits(0)._ColumnProps(159)=   "Column(19).Visible=0"
          Splits(0)._ColumnProps(160)=   "Column(19).WrapText=1"
          Splits(0)._ColumnProps(161)=   "Column(19).Order=20"
@@ -3701,7 +3701,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(164)=   "Column(20).DividerColor=0"
          Splits(0)._ColumnProps(165)=   "Column(20)._WidthInPix=2646"
          Splits(0)._ColumnProps(166)=   "Column(20)._EditAlways=0"
-         Splits(0)._ColumnProps(167)=   "Column(20)._ColStyle=65808"
+         Splits(0)._ColumnProps(167)=   "Column(20)._ColStyle=1048848"
          Splits(0)._ColumnProps(168)=   "Column(20).Visible=0"
          Splits(0)._ColumnProps(169)=   "Column(20).WrapText=1"
          Splits(0)._ColumnProps(170)=   "Column(20).Order=21"
@@ -3709,7 +3709,7 @@ Begin VB.Form FrmNotasFiscais
          Splits(0)._ColumnProps(172)=   "Column(21).DividerColor=0"
          Splits(0)._ColumnProps(173)=   "Column(21)._WidthInPix=2646"
          Splits(0)._ColumnProps(174)=   "Column(21)._EditAlways=0"
-         Splits(0)._ColumnProps(175)=   "Column(21)._ColStyle=65808"
+         Splits(0)._ColumnProps(175)=   "Column(21)._ColStyle=1048848"
          Splits(0)._ColumnProps(176)=   "Column(21).WrapText=1"
          Splits(0)._ColumnProps(177)=   "Column(21).Order=22"
          Splits.Count    =   1
@@ -4018,6 +4018,7 @@ Begin VB.Form FrmNotasFiscais
          Left            =   -70860
          TabIndex        =   136
          Top             =   4785
+         Visible         =   0   'False
          Width           =   1470
          _Version        =   65536
          _ExtentX        =   2593
@@ -4025,7 +4026,6 @@ Begin VB.Form FrmNotasFiscais
          _StockProps     =   78
          Caption         =   "&Parcelas Múltiplas"
          ForeColor       =   16711680
-         Enabled         =   0   'False
          BevelWidth      =   1
          Outline         =   0   'False
       End
@@ -5125,7 +5125,7 @@ Sub InsereRegistroVetorDupl(VetorCampos As Variant, Vetor As XArray, Grid As TDB
     End With
 End Sub
 
-Function ExisteDistribuicao(Numchaves As Byte, Coluna As Variant, VALOR As Variant, Vetor As XArray, Grid As TDBGrid) As Boolean
+Function ExisteDistribuicao(Numchaves As Byte, coluna As Variant, VALOR As Variant, Vetor As XArray, Grid As TDBGrid) As Boolean
     Dim Cont As Integer, Achou As Boolean
     Dim X As Integer, Y As Integer
     
@@ -5134,7 +5134,7 @@ Function ExisteDistribuicao(Numchaves As Byte, Coluna As Variant, VALOR As Varia
     ExisteDistribuicao = False
     
     While X <= Vetor.UpperBound(1)
-        If Vetor(X, Coluna(0)) = CStr(VALOR(0)) Then
+        If Vetor(X, coluna(0)) = CStr(VALOR(0)) Then
             If Numchaves = 1 Then
                 ExisteDistribuicao = True
                 X = Vetor.UpperBound(1)
@@ -5143,7 +5143,7 @@ Function ExisteDistribuicao(Numchaves As Byte, Coluna As Variant, VALOR As Varia
                 Y = 1
                 While Achou And Y <= Numchaves - 1
                     'If coluna(Y) <> Valor(Y) Then
-                    If Vetor(X, Coluna(Y)) <> CStr(VALOR(Y)) Then
+                    If Vetor(X, coluna(Y)) <> CStr(VALOR(Y)) Then
                         Achou = False
                     End If
                     Y = Y + 1
@@ -5660,7 +5660,7 @@ Sub PreencheCampos(XForm As String)
                 MskPcr.Text = ResDist!cere_cd_estruturado
             Else
                 MskPcr.Mask = pPCRmascara
-                MskPcr.Text = ""
+'                MskPcr.Text = ""
                 CboPcr.BoundText = 0
                 CboPcr.Text = ""
             End If
@@ -5878,7 +5878,7 @@ Sub PrepararInsercao()
         
         'TabAuxiliar (0)
         MskPcr.Mask = ""
-        MskPcr.Text = ""
+'        MskPcr.Text = ""
         MskPcr.Mask = pPCRmascara
         CboPcr.Text = ""
         Mskconta.Mask = ""
@@ -6343,7 +6343,7 @@ Private Sub CboPcr_Change()
             
             If DatPcr.Recordset.Fields("cere_tx_tipo") <> "A" Then
                 MskPcr.Mask = pPCRmascara
-                MskPcr.Text = ""
+'                MskPcr.Text = ""
                 CboPcr.Text = ""
             End If
             
@@ -6874,7 +6874,7 @@ End Sub
 Private Sub ChkDistribuicao_Click()
     If ChkDistribuicao.Value = 1 Then
        MskPcr.Mask = ""
-       MskPcr.Text = ""
+'       MskPcr.Text = ""
        MskPcr.Mask = pPCRmascara
        Mskconta.Text = ""
        CboPlanoContas.Text = ""
@@ -7317,7 +7317,7 @@ Private Sub CmdConfirmaDesconto_Click()
             " AND empr_cd_empresa = " & PCodEmpresa & ""
     SubQOpenRecordset XLO_DESCONTO, XLT_SQL, Estatico
     If Not XLO_DESCONTO.EOF Then
-        If IsNull(XLO_DESCONTO!plco_cd_conta) Or XLO_DESCONTO!plco_cd_conta = "" Then
+        If IsNull(XLO_DESCONTO!plco_cd_Conta) Or XLO_DESCONTO!plco_cd_Conta = "" Then
             MsgBox "O Desconto/Imposto não possui conta contábil.", vbCritical, "ATENÇÃO!"
             Exit Sub
         End If
@@ -9379,7 +9379,7 @@ FimGrava:
 
 End Sub
 
-Private Sub CmdGravar_Click()
+Private Sub cmdGravar_Click()
     
     Dim Sql As String
     Dim XStatus As String
@@ -10918,8 +10918,8 @@ End Sub
 
 Private Sub CmdLimparCR_Click()
 Dim XLO_CHECAR As ADODB.Recordset
-MskPcr.Mask = ""
-    MskPcr.Text = ""
+    MskPcr.Mask = ""
+'    MskPcr.Text = ""
     CboPcr.BoundText = 0
     CboPcr.Text = ""
     MskPcr.Mask = pPCRmascara
@@ -12517,7 +12517,7 @@ Private Sub txtValor_KeyPress(KeyAscii As Integer)
     End If
 End Sub
 
-Private Sub TxtValor_LostFocus()
+Private Sub txtValor_LostFocus()
     If IsNumeric(TxtValor.Text) Then
         TxtValor.Text = Format$(TxtValor.Text, "##,##0.00")
         LblValorLiquido1.Caption = Format$(TxtValor.Text - CDbl(TxtDevolucao.Text), "##,##0.00")

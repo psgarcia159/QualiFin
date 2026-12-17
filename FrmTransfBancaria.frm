@@ -5,7 +5,7 @@ Object = "{0D623638-DBA2-11D1-B5DF-0060976089D0}#7.0#0"; "tdbg7.ocx"
 Object = "{0BA686C6-F7D3-101A-993E-0000C0EF6F5E}#1.0#0"; "THREED32.OCX"
 Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "MSADODC.OCX"
 Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "MSDATLST.OCX"
-Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "mscomct2.ocx"
+Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "MSCOMCT2.OCX"
 Begin VB.Form FrmTransfBancaria 
    Caption         =   "Transferência Bancária"
    ClientHeight    =   6705
@@ -85,14 +85,14 @@ Begin VB.Form FrmTransfBancaria
       TabCaption(1)   =   "&Complemento"
       TabPicture(1)   =   "FrmTransfBancaria.frx":001C
       Tab(1).ControlEnabled=   0   'False
-      Tab(1).Control(0)=   "LblTotalComplemento2"
-      Tab(1).Control(1)=   "LblTotalComplemento"
-      Tab(1).Control(2)=   "Frame2"
-      Tab(1).Control(3)=   "CmdAlteraComp"
-      Tab(1).Control(4)=   "CmdRemoverComp"
-      Tab(1).Control(5)=   "CmdInsereComp"
-      Tab(1).Control(6)=   "TDBGrid3"
-      Tab(1).Control(7)=   "PanDistribuicao"
+      Tab(1).Control(0)=   "PanDistribuicao"
+      Tab(1).Control(1)=   "TDBGrid3"
+      Tab(1).Control(2)=   "CmdInsereComp"
+      Tab(1).Control(3)=   "CmdRemoverComp"
+      Tab(1).Control(4)=   "CmdAlteraComp"
+      Tab(1).Control(5)=   "Frame2"
+      Tab(1).Control(6)=   "LblTotalComplemento"
+      Tab(1).Control(7)=   "LblTotalComplemento2"
       Tab(1).ControlCount=   8
       Begin Threed.SSPanel PanDistribuicao 
          Height          =   2850
@@ -558,7 +558,7 @@ Begin VB.Form FrmTransfBancaria
          Splits(0)._ColumnProps(2)=   "Column(0).DividerColor=0"
          Splits(0)._ColumnProps(3)=   "Column(0)._WidthInPix=2646"
          Splits(0)._ColumnProps(4)=   "Column(0)._EditAlways=0"
-         Splits(0)._ColumnProps(5)=   "Column(0)._ColStyle=65808"
+         Splits(0)._ColumnProps(5)=   "Column(0)._ColStyle=1048848"
          Splits(0)._ColumnProps(6)=   "Column(0).Visible=0"
          Splits(0)._ColumnProps(7)=   "Column(0).WrapText=1"
          Splits(0)._ColumnProps(8)=   "Column(0).AllowFocus=0"
@@ -567,14 +567,14 @@ Begin VB.Form FrmTransfBancaria
          Splits(0)._ColumnProps(11)=   "Column(1).DividerColor=0"
          Splits(0)._ColumnProps(12)=   "Column(1)._WidthInPix=2223"
          Splits(0)._ColumnProps(13)=   "Column(1)._EditAlways=0"
-         Splits(0)._ColumnProps(14)=   "Column(1)._ColStyle=65808"
+         Splits(0)._ColumnProps(14)=   "Column(1)._ColStyle=1048848"
          Splits(0)._ColumnProps(15)=   "Column(1).WrapText=1"
          Splits(0)._ColumnProps(16)=   "Column(1).Order=2"
          Splits(0)._ColumnProps(17)=   "Column(2).Width=2170"
          Splits(0)._ColumnProps(18)=   "Column(2).DividerColor=0"
          Splits(0)._ColumnProps(19)=   "Column(2)._WidthInPix=2090"
          Splits(0)._ColumnProps(20)=   "Column(2)._EditAlways=0"
-         Splits(0)._ColumnProps(21)=   "Column(2)._ColStyle=66064"
+         Splits(0)._ColumnProps(21)=   "Column(2)._ColStyle=1049104"
          Splits(0)._ColumnProps(22)=   "Column(2).Visible=0"
          Splits(0)._ColumnProps(23)=   "Column(2).WrapText=1"
          Splits(0)._ColumnProps(24)=   "Column(2).AllowFocus=0"
@@ -583,21 +583,21 @@ Begin VB.Form FrmTransfBancaria
          Splits(0)._ColumnProps(27)=   "Column(3).DividerColor=0"
          Splits(0)._ColumnProps(28)=   "Column(3)._WidthInPix=2249"
          Splits(0)._ColumnProps(29)=   "Column(3)._EditAlways=0"
-         Splits(0)._ColumnProps(30)=   "Column(3)._ColStyle=74000"
+         Splits(0)._ColumnProps(30)=   "Column(3)._ColStyle=1057040"
          Splits(0)._ColumnProps(31)=   "Column(3).WrapText=1"
          Splits(0)._ColumnProps(32)=   "Column(3).Order=4"
          Splits(0)._ColumnProps(33)=   "Column(4).Width=3281"
          Splits(0)._ColumnProps(34)=   "Column(4).DividerColor=0"
          Splits(0)._ColumnProps(35)=   "Column(4)._WidthInPix=3201"
          Splits(0)._ColumnProps(36)=   "Column(4)._EditAlways=0"
-         Splits(0)._ColumnProps(37)=   "Column(4)._ColStyle=74256"
+         Splits(0)._ColumnProps(37)=   "Column(4)._ColStyle=1057296"
          Splits(0)._ColumnProps(38)=   "Column(4).WrapText=1"
          Splits(0)._ColumnProps(39)=   "Column(4).Order=5"
          Splits(0)._ColumnProps(40)=   "Column(5).Width=1852"
          Splits(0)._ColumnProps(41)=   "Column(5).DividerColor=0"
          Splits(0)._ColumnProps(42)=   "Column(5)._WidthInPix=1773"
          Splits(0)._ColumnProps(43)=   "Column(5)._EditAlways=0"
-         Splits(0)._ColumnProps(44)=   "Column(5)._ColStyle=74256"
+         Splits(0)._ColumnProps(44)=   "Column(5)._ColStyle=1057296"
          Splits(0)._ColumnProps(45)=   "Column(5).WrapText=1"
          Splits(0)._ColumnProps(46)=   "Column(5).Order=6"
          Splits(0)._ColumnProps(47)=   "Column(5)._MinWidth=33"
@@ -605,7 +605,7 @@ Begin VB.Form FrmTransfBancaria
          Splits(0)._ColumnProps(49)=   "Column(6).DividerColor=0"
          Splits(0)._ColumnProps(50)=   "Column(6)._WidthInPix=1720"
          Splits(0)._ColumnProps(51)=   "Column(6)._EditAlways=0"
-         Splits(0)._ColumnProps(52)=   "Column(6)._ColStyle=74256"
+         Splits(0)._ColumnProps(52)=   "Column(6)._ColStyle=1057296"
          Splits(0)._ColumnProps(53)=   "Column(6).WrapText=1"
          Splits(0)._ColumnProps(54)=   "Column(6).Order=7"
          Splits(0)._ColumnProps(55)=   "Column(6)._MinWidth=86574240"
@@ -613,7 +613,7 @@ Begin VB.Form FrmTransfBancaria
          Splits(0)._ColumnProps(57)=   "Column(7).DividerColor=0"
          Splits(0)._ColumnProps(58)=   "Column(7)._WidthInPix=1667"
          Splits(0)._ColumnProps(59)=   "Column(7)._EditAlways=0"
-         Splits(0)._ColumnProps(60)=   "Column(7)._ColStyle=74256"
+         Splits(0)._ColumnProps(60)=   "Column(7)._ColStyle=1057296"
          Splits(0)._ColumnProps(61)=   "Column(7).WrapText=1"
          Splits(0)._ColumnProps(62)=   "Column(7).Order=8"
          Splits(0)._ColumnProps(63)=   "Column(7)._MinWidth=86574240"
@@ -621,7 +621,7 @@ Begin VB.Form FrmTransfBancaria
          Splits(0)._ColumnProps(65)=   "Column(8).DividerColor=0"
          Splits(0)._ColumnProps(66)=   "Column(8)._WidthInPix=1799"
          Splits(0)._ColumnProps(67)=   "Column(8)._EditAlways=0"
-         Splits(0)._ColumnProps(68)=   "Column(8)._ColStyle=74258"
+         Splits(0)._ColumnProps(68)=   "Column(8)._ColStyle=1057298"
          Splits(0)._ColumnProps(69)=   "Column(8).WrapText=1"
          Splits(0)._ColumnProps(70)=   "Column(8).Order=9"
          Splits.Count    =   1
@@ -1320,7 +1320,7 @@ Begin VB.Form FrmTransfBancaria
             _ExtentY        =   556
             _Version        =   393216
             DateIsNull      =   -1  'True
-            Format          =   97910785
+            Format          =   84475905
             CurrentDate     =   37460
          End
          Begin VB.Label LblCarta 
@@ -1830,7 +1830,12 @@ Sub subPreencheCampos()
                 Mskconta.Text = ResTransf!plco_cd_CodReduzido
                 CboPlanoContas.BoundText = ResTransf!plco_cd_CodReduzido
             Else
-                CboCCorrente2.BoundText = ResTransf!coco_cd_codigo
+                If IsNull(ResTransf!coco_cd_codigo) Then
+                    CboCCorrente2.BoundText = ""
+                Else
+                    CboCCorrente2.BoundText = ResTransf!coco_cd_codigo
+                End If
+                
                 'Dados de Distribuicao
                 MskPcr3.Text = ResTransf!cere_cd_estruturado
                 CboPcr3.BoundText = ResTransf!cere_cd_estruturado
@@ -2555,7 +2560,7 @@ Private Sub cmdGravar_Click()
     'Cássio Medeiros 16/12/2013
     'Formulário mantem ativo para permitir novos registros após a gravação ao clicar em novo
     MsgBox "Operação realizada com sucesso.", vbInformation + vbOKOnly, "Informação"
-    cmdGravar.Enabled = False
+    CmdGravar.Enabled = False
     'Unload Me
     
 'Exit Sub
@@ -2661,10 +2666,11 @@ Private Sub Form_Load()
     subConectarControleDadosNV DatBanco, "SELECT * FROM Bancos", Estatico
     
     ChkComplemento.Value = 0
-    cmdGravar.Caption = "&Gravar"
+    CmdGravar.Caption = "&Gravar"
 
     'Combo do tipo de pagto/rec
     'Tab 0
+    CboTipoPag.ListIndex = 0
     CboTipoPag.RemoveItem (1)
     CboTipoPag.RemoveItem (1)
     CboTipoPag.RemoveItem (1)
@@ -2695,7 +2701,7 @@ Private Sub Form_Load()
         If ResTransfBanc.RecordCount > 1 Then
         
             MsgBox "Esta transferência pertence a um cheque consolidado e não poderá ser alterada! Cancele o cheque para efetuar a operação.", vbCritical + vbOKOnly, "ATENÇÃO"
-            cmdGravar.Enabled = False
+            CmdGravar.Enabled = False
             
         End If
         ResTransfBanc.Close
@@ -2715,7 +2721,7 @@ Private Sub Form_Load()
             FraGeral.Height = 5805
             TabTransfBancaria.Height = 6420
             ChkComplemento.Top = 6840
-            cmdGravar.Top = 6840
+            CmdGravar.Top = 6840
             CmdDesistir.Top = 6840
             cmdNovo.Top = 6840
             ChkNaoSaiRelFinanceiro.Top = 6840
@@ -2730,14 +2736,14 @@ Private Sub Form_Load()
             FraGeral.Height = 5205
             TabTransfBancaria.Height = 5820
             ChkComplemento.Top = 6240
-            cmdGravar.Top = 6240
+            CmdGravar.Top = 6240
             CmdDesistir.Top = 6240
             ChkNaoSaiRelFinanceiro.Top = 6240
             FrmTransfBancaria.Height = 7215
          End If
     End If
     XLO_RSEMPRESA.Close
-    cmdGravar.Enabled = True
+    CmdGravar.Enabled = True
 
 End Sub
 
@@ -2980,5 +2986,5 @@ Private Sub LimpaCampos()
     TxtDocPagtoCompl.Text = ""
     ChkNaoSaiRelFinanceiro.Value = Unchecked
     XControleTransf = -1
-    cmdGravar.Enabled = True
+    CmdGravar.Enabled = True
 End Sub

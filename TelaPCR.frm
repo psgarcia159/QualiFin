@@ -35,7 +35,7 @@ Begin VB.Form TelaPCR
       BackColor       =   14737632
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "MS Sans Serif"
-         Size            =   9.75
+         Size            =   9.76
          Charset         =   0
          Weight          =   700
          Underline       =   0   'False
@@ -805,7 +805,7 @@ Begin VB.Form TelaPCR
          _Version        =   393216
          CheckBox        =   -1  'True
          CustomFormat    =   "dd/MM/yy"
-         Format          =   84082689
+         Format          =   38928385
          CurrentDate     =   40827
       End
       Begin MSAdodcLib.Adodc DatGestor 
@@ -1891,7 +1891,7 @@ Begin VB.Form TelaPCR
       Splits(0)._ColumnProps(119)=   "Column(15).DividerColor=0"
       Splits(0)._ColumnProps(120)=   "Column(15)._WidthInPix=2646"
       Splits(0)._ColumnProps(121)=   "Column(15)._EditAlways=0"
-      Splits(0)._ColumnProps(122)=   "Column(15)._ColStyle=131601"
+      Splits(0)._ColumnProps(122)=   "Column(15)._ColStyle=2097681"
       Splits(0)._ColumnProps(123)=   "Column(15).WrapText=1"
       Splits(0)._ColumnProps(124)=   "Column(15).Order=16"
       Splits(0)._ColumnProps(125)=   "Column(16).Width=2725"
@@ -3333,7 +3333,7 @@ Private Sub cmdExport_Click()
     Dim sLine As String
     Dim tmpFile As String
     Dim outFile As String
-    Dim i As Integer
+    Dim I As Integer
     
     ' Sets the Dialog Title to Save File
     CommonDialog1.DialogTitle = "Salvar arquivo"
@@ -3372,11 +3372,11 @@ Private Sub cmdExport_Click()
     Open outFile For Output As #2
  
     'Write Headers
-    For i = 0 To TDBGrid1.Columns.Count - 1
-         If i = 0 And TDBGrid1.Columns(i).Visible Then
-             sLine = Chr(34) & TDBGrid1.Columns(i).Caption & Chr(34)
-         ElseIf TDBGrid1.Columns(i).Visible Then
-             sLine = sLine & ";" & Chr(34) & TDBGrid1.Columns(i).Caption & Chr(34)
+    For I = 0 To TDBGrid1.Columns.Count - 1
+         If I = 0 And TDBGrid1.Columns(I).Visible Then
+             sLine = Chr(34) & TDBGrid1.Columns(I).Caption & Chr(34)
+         ElseIf TDBGrid1.Columns(I).Visible Then
+             sLine = sLine & ";" & Chr(34) & TDBGrid1.Columns(I).Caption & Chr(34)
          End If
     Next
  
@@ -3509,7 +3509,7 @@ Private Sub CmdImprimir_MouseMove(Button As Integer, Shift As Integer, X As Sing
 End Sub
 
 Private Sub CmdIncluiCC_Click()
-    Dim primeiroSelecionado, selecionados, i As Integer
+    Dim primeiroSelecionado, selecionados, I As Integer
     primeiroSelecionado = 0
     
     selecionados = LstCCNaoVinculadas.SelCount
@@ -3518,12 +3518,12 @@ Private Sub CmdIncluiCC_Click()
         primeiroSelecionado = primeiroSelecionado + 1
     Wend
 
-    For i = primeiroSelecionado To primeiroSelecionado + selecionados - 1
-        LstCCVinculadas.AddItem LstCCNaoVinculadas.List(i)
+    For I = primeiroSelecionado To primeiroSelecionado + selecionados - 1
+        LstCCVinculadas.AddItem LstCCNaoVinculadas.List(I)
     Next
     
-    For i = primeiroSelecionado + selecionados - 1 To primeiroSelecionado Step -1
-        LstCCNaoVinculadas.RemoveItem i
+    For I = primeiroSelecionado + selecionados - 1 To primeiroSelecionado Step -1
+        LstCCNaoVinculadas.RemoveItem I
     Next
     
     If LstCCNaoVinculadas.ListCount = 0 Then

@@ -280,9 +280,9 @@ Begin VB.Form TelaFornecedores
       TabIndex        =   12
       Top             =   720
       Visible         =   0   'False
-      Width           =   3510
+      Width           =   4095
       _Version        =   65536
-      _ExtentX        =   6191
+      _ExtentX        =   7223
       _ExtentY        =   3334
       _StockProps     =   15
       Caption         =   "Alteração de CNPJ"
@@ -340,8 +340,8 @@ Begin VB.Form TelaFornecedores
          Left            =   1560
          TabIndex        =   15
          Top             =   960
-         Width           =   1635
-         _ExtentX        =   2884
+         Width           =   2115
+         _ExtentX        =   3731
          _ExtentY        =   556
          _Version        =   393216
          PromptChar      =   " "
@@ -381,8 +381,8 @@ Begin VB.Form TelaFornecedores
          Height          =   255
          Left            =   1620
          TabIndex        =   17
-         Top             =   540
-         Width           =   1755
+         Top             =   480
+         Width           =   2235
       End
       Begin VB.Label LblNovo 
          Alignment       =   1  'Right Justify
@@ -657,7 +657,7 @@ Begin VB.Form TelaFornecedores
       Splits(0)._ColumnProps(10)=   "Column(1).DividerColor=0"
       Splits(0)._ColumnProps(11)=   "Column(1)._WidthInPix=1085"
       Splits(0)._ColumnProps(12)=   "Column(1)._EditAlways=0"
-      Splits(0)._ColumnProps(13)=   "Column(1)._ColStyle=139793"
+      Splits(0)._ColumnProps(13)=   "Column(1)._ColStyle=2105873"
       Splits(0)._ColumnProps(14)=   "Column(1).Visible=0"
       Splits(0)._ColumnProps(15)=   "Column(1).WrapText=1"
       Splits(0)._ColumnProps(16)=   "Column(1).Order=2"
@@ -666,7 +666,7 @@ Begin VB.Form TelaFornecedores
       Splits(0)._ColumnProps(19)=   "Column(2).DividerColor=0"
       Splits(0)._ColumnProps(20)=   "Column(2)._WidthInPix=4710"
       Splits(0)._ColumnProps(21)=   "Column(2)._EditAlways=0"
-      Splits(0)._ColumnProps(22)=   "Column(2)._ColStyle=139792"
+      Splits(0)._ColumnProps(22)=   "Column(2)._ColStyle=2105872"
       Splits(0)._ColumnProps(23)=   "Column(2).WrapText=1"
       Splits(0)._ColumnProps(24)=   "Column(2).Order=3"
       Splits(0)._ColumnProps(25)=   "Column(2)._MinWidth=-1"
@@ -674,21 +674,21 @@ Begin VB.Form TelaFornecedores
       Splits(0)._ColumnProps(27)=   "Column(3).DividerColor=0"
       Splits(0)._ColumnProps(28)=   "Column(3)._WidthInPix=2831"
       Splits(0)._ColumnProps(29)=   "Column(3)._EditAlways=0"
-      Splits(0)._ColumnProps(30)=   "Column(3)._ColStyle=139792"
+      Splits(0)._ColumnProps(30)=   "Column(3)._ColStyle=2105872"
       Splits(0)._ColumnProps(31)=   "Column(3).WrapText=1"
       Splits(0)._ColumnProps(32)=   "Column(3).Order=4"
       Splits(0)._ColumnProps(33)=   "Column(4).Width=2355"
       Splits(0)._ColumnProps(34)=   "Column(4).DividerColor=0"
       Splits(0)._ColumnProps(35)=   "Column(4)._WidthInPix=2275"
       Splits(0)._ColumnProps(36)=   "Column(4)._EditAlways=0"
-      Splits(0)._ColumnProps(37)=   "Column(4)._ColStyle=139792"
+      Splits(0)._ColumnProps(37)=   "Column(4)._ColStyle=2105872"
       Splits(0)._ColumnProps(38)=   "Column(4).WrapText=1"
       Splits(0)._ColumnProps(39)=   "Column(4).Order=5"
       Splits(0)._ColumnProps(40)=   "Column(5).Width=2381"
       Splits(0)._ColumnProps(41)=   "Column(5).DividerColor=0"
       Splits(0)._ColumnProps(42)=   "Column(5)._WidthInPix=2302"
       Splits(0)._ColumnProps(43)=   "Column(5)._EditAlways=0"
-      Splits(0)._ColumnProps(44)=   "Column(5)._ColStyle=139792"
+      Splits(0)._ColumnProps(44)=   "Column(5)._ColStyle=2105872"
       Splits(0)._ColumnProps(45)=   "Column(5).WrapText=1"
       Splits(0)._ColumnProps(46)=   "Column(5).Order=6"
       Splits(0)._ColumnProps(47)=   "Column(5)._MinWidth=56550368"
@@ -696,7 +696,7 @@ Begin VB.Form TelaFornecedores
       Splits(0)._ColumnProps(49)=   "Column(6).DividerColor=0"
       Splits(0)._ColumnProps(50)=   "Column(6)._WidthInPix=4471"
       Splits(0)._ColumnProps(51)=   "Column(6)._EditAlways=0"
-      Splits(0)._ColumnProps(52)=   "Column(6)._ColStyle=139792"
+      Splits(0)._ColumnProps(52)=   "Column(6)._ColStyle=2105872"
       Splits(0)._ColumnProps(53)=   "Column(6).WrapText=1"
       Splits(0)._ColumnProps(54)=   "Column(6).Order=7"
       Splits(0)._ColumnProps(55)=   "Column(6)._MinWidth=56549904"
@@ -704,98 +704,98 @@ Begin VB.Form TelaFornecedores
       Splits(0)._ColumnProps(57)=   "Column(7).DividerColor=0"
       Splits(0)._ColumnProps(58)=   "Column(7)._WidthInPix=1402"
       Splits(0)._ColumnProps(59)=   "Column(7)._EditAlways=0"
-      Splits(0)._ColumnProps(60)=   "Column(7)._ColStyle=139792"
+      Splits(0)._ColumnProps(60)=   "Column(7)._ColStyle=2105872"
       Splits(0)._ColumnProps(61)=   "Column(7).WrapText=1"
       Splits(0)._ColumnProps(62)=   "Column(7).Order=8"
       Splits(0)._ColumnProps(63)=   "Column(8).Width=2593"
       Splits(0)._ColumnProps(64)=   "Column(8).DividerColor=0"
       Splits(0)._ColumnProps(65)=   "Column(8)._WidthInPix=2514"
       Splits(0)._ColumnProps(66)=   "Column(8)._EditAlways=0"
-      Splits(0)._ColumnProps(67)=   "Column(8)._ColStyle=131600"
+      Splits(0)._ColumnProps(67)=   "Column(8)._ColStyle=2097680"
       Splits(0)._ColumnProps(68)=   "Column(8).WrapText=1"
       Splits(0)._ColumnProps(69)=   "Column(8).Order=9"
       Splits(0)._ColumnProps(70)=   "Column(9).Width=2434"
       Splits(0)._ColumnProps(71)=   "Column(9).DividerColor=0"
       Splits(0)._ColumnProps(72)=   "Column(9)._WidthInPix=2355"
       Splits(0)._ColumnProps(73)=   "Column(9)._EditAlways=0"
-      Splits(0)._ColumnProps(74)=   "Column(9)._ColStyle=131600"
+      Splits(0)._ColumnProps(74)=   "Column(9)._ColStyle=2097680"
       Splits(0)._ColumnProps(75)=   "Column(9).WrapText=1"
       Splits(0)._ColumnProps(76)=   "Column(9).Order=10"
       Splits(0)._ColumnProps(77)=   "Column(10).Width=1217"
       Splits(0)._ColumnProps(78)=   "Column(10).DividerColor=0"
       Splits(0)._ColumnProps(79)=   "Column(10)._WidthInPix=1138"
       Splits(0)._ColumnProps(80)=   "Column(10)._EditAlways=0"
-      Splits(0)._ColumnProps(81)=   "Column(10)._ColStyle=131601"
+      Splits(0)._ColumnProps(81)=   "Column(10)._ColStyle=2097681"
       Splits(0)._ColumnProps(82)=   "Column(10).WrapText=1"
       Splits(0)._ColumnProps(83)=   "Column(10).Order=11"
       Splits(0)._ColumnProps(84)=   "Column(11).Width=1720"
       Splits(0)._ColumnProps(85)=   "Column(11).DividerColor=0"
       Splits(0)._ColumnProps(86)=   "Column(11)._WidthInPix=1640"
       Splits(0)._ColumnProps(87)=   "Column(11)._EditAlways=0"
-      Splits(0)._ColumnProps(88)=   "Column(11)._ColStyle=131600"
+      Splits(0)._ColumnProps(88)=   "Column(11)._ColStyle=2097680"
       Splits(0)._ColumnProps(89)=   "Column(11).WrapText=1"
       Splits(0)._ColumnProps(90)=   "Column(11).Order=12"
       Splits(0)._ColumnProps(91)=   "Column(12).Width=4419"
       Splits(0)._ColumnProps(92)=   "Column(12).DividerColor=0"
       Splits(0)._ColumnProps(93)=   "Column(12)._WidthInPix=4339"
       Splits(0)._ColumnProps(94)=   "Column(12)._EditAlways=0"
-      Splits(0)._ColumnProps(95)=   "Column(12)._ColStyle=131600"
+      Splits(0)._ColumnProps(95)=   "Column(12)._ColStyle=2097680"
       Splits(0)._ColumnProps(96)=   "Column(12).WrapText=1"
       Splits(0)._ColumnProps(97)=   "Column(12).Order=13"
       Splits(0)._ColumnProps(98)=   "Column(13).Width=2355"
       Splits(0)._ColumnProps(99)=   "Column(13).DividerColor=0"
       Splits(0)._ColumnProps(100)=   "Column(13)._WidthInPix=2275"
       Splits(0)._ColumnProps(101)=   "Column(13)._EditAlways=0"
-      Splits(0)._ColumnProps(102)=   "Column(13)._ColStyle=131600"
+      Splits(0)._ColumnProps(102)=   "Column(13)._ColStyle=2097680"
       Splits(0)._ColumnProps(103)=   "Column(13).WrapText=1"
       Splits(0)._ColumnProps(104)=   "Column(13).Order=14"
       Splits(0)._ColumnProps(105)=   "Column(14).Width=3519"
       Splits(0)._ColumnProps(106)=   "Column(14).DividerColor=0"
       Splits(0)._ColumnProps(107)=   "Column(14)._WidthInPix=3440"
       Splits(0)._ColumnProps(108)=   "Column(14)._EditAlways=0"
-      Splits(0)._ColumnProps(109)=   "Column(14)._ColStyle=131600"
+      Splits(0)._ColumnProps(109)=   "Column(14)._ColStyle=2097680"
       Splits(0)._ColumnProps(110)=   "Column(14).WrapText=1"
       Splits(0)._ColumnProps(111)=   "Column(14).Order=15"
       Splits(0)._ColumnProps(112)=   "Column(15).Width=3493"
       Splits(0)._ColumnProps(113)=   "Column(15).DividerColor=0"
       Splits(0)._ColumnProps(114)=   "Column(15)._WidthInPix=3413"
       Splits(0)._ColumnProps(115)=   "Column(15)._EditAlways=0"
-      Splits(0)._ColumnProps(116)=   "Column(15)._ColStyle=131600"
+      Splits(0)._ColumnProps(116)=   "Column(15)._ColStyle=2097680"
       Splits(0)._ColumnProps(117)=   "Column(15).WrapText=1"
       Splits(0)._ColumnProps(118)=   "Column(15).Order=16"
       Splits(0)._ColumnProps(119)=   "Column(16).Width=4948"
       Splits(0)._ColumnProps(120)=   "Column(16).DividerColor=0"
       Splits(0)._ColumnProps(121)=   "Column(16)._WidthInPix=4868"
       Splits(0)._ColumnProps(122)=   "Column(16)._EditAlways=0"
-      Splits(0)._ColumnProps(123)=   "Column(16)._ColStyle=131600"
+      Splits(0)._ColumnProps(123)=   "Column(16)._ColStyle=2097680"
       Splits(0)._ColumnProps(124)=   "Column(16).WrapText=1"
       Splits(0)._ColumnProps(125)=   "Column(16).Order=17"
       Splits(0)._ColumnProps(126)=   "Column(17).Width=4921"
       Splits(0)._ColumnProps(127)=   "Column(17).DividerColor=0"
       Splits(0)._ColumnProps(128)=   "Column(17)._WidthInPix=4842"
       Splits(0)._ColumnProps(129)=   "Column(17)._EditAlways=0"
-      Splits(0)._ColumnProps(130)=   "Column(17)._ColStyle=131600"
+      Splits(0)._ColumnProps(130)=   "Column(17)._ColStyle=2097680"
       Splits(0)._ColumnProps(131)=   "Column(17).WrapText=1"
       Splits(0)._ColumnProps(132)=   "Column(17).Order=18"
       Splits(0)._ColumnProps(133)=   "Column(18).Width=4895"
       Splits(0)._ColumnProps(134)=   "Column(18).DividerColor=0"
       Splits(0)._ColumnProps(135)=   "Column(18)._WidthInPix=4815"
       Splits(0)._ColumnProps(136)=   "Column(18)._EditAlways=0"
-      Splits(0)._ColumnProps(137)=   "Column(18)._ColStyle=131600"
+      Splits(0)._ColumnProps(137)=   "Column(18)._ColStyle=2097680"
       Splits(0)._ColumnProps(138)=   "Column(18).WrapText=1"
       Splits(0)._ColumnProps(139)=   "Column(18).Order=19"
       Splits(0)._ColumnProps(140)=   "Column(19).Width=6535"
       Splits(0)._ColumnProps(141)=   "Column(19).DividerColor=0"
       Splits(0)._ColumnProps(142)=   "Column(19)._WidthInPix=6456"
       Splits(0)._ColumnProps(143)=   "Column(19)._EditAlways=0"
-      Splits(0)._ColumnProps(144)=   "Column(19)._ColStyle=131600"
+      Splits(0)._ColumnProps(144)=   "Column(19)._ColStyle=2097680"
       Splits(0)._ColumnProps(145)=   "Column(19).WrapText=1"
       Splits(0)._ColumnProps(146)=   "Column(19).Order=20"
       Splits(0)._ColumnProps(147)=   "Column(20).Width=2090"
       Splits(0)._ColumnProps(148)=   "Column(20).DividerColor=0"
       Splits(0)._ColumnProps(149)=   "Column(20)._WidthInPix=2011"
       Splits(0)._ColumnProps(150)=   "Column(20)._EditAlways=0"
-      Splits(0)._ColumnProps(151)=   "Column(20)._ColStyle=131600"
+      Splits(0)._ColumnProps(151)=   "Column(20)._ColStyle=2097680"
       Splits(0)._ColumnProps(152)=   "Column(20).WrapText=1"
       Splits(0)._ColumnProps(153)=   "Column(20).Order=21"
       Splits(0)._ColumnProps(154)=   "Column(21).Width=2725"
@@ -803,7 +803,7 @@ Begin VB.Form TelaFornecedores
       Splits(0)._ColumnProps(156)=   "Column(21)._WidthInPix=2646"
       Splits(0)._ColumnProps(157)=   "Column(21)._EditAlways=0"
       Splits(0)._ColumnProps(158)=   "Column(21).AllowSizing=0"
-      Splits(0)._ColumnProps(159)=   "Column(21)._ColStyle=131600"
+      Splits(0)._ColumnProps(159)=   "Column(21)._ColStyle=2097680"
       Splits(0)._ColumnProps(160)=   "Column(21).Visible=0"
       Splits(0)._ColumnProps(161)=   "Column(21).WrapText=1"
       Splits(0)._ColumnProps(162)=   "Column(21).Order=22"
@@ -811,14 +811,14 @@ Begin VB.Form TelaFornecedores
       Splits(0)._ColumnProps(164)=   "Column(22).DividerColor=0"
       Splits(0)._ColumnProps(165)=   "Column(22)._WidthInPix=2381"
       Splits(0)._ColumnProps(166)=   "Column(22)._EditAlways=0"
-      Splits(0)._ColumnProps(167)=   "Column(22)._ColStyle=131601"
+      Splits(0)._ColumnProps(167)=   "Column(22)._ColStyle=2097681"
       Splits(0)._ColumnProps(168)=   "Column(22).WrapText=1"
       Splits(0)._ColumnProps(169)=   "Column(22).Order=23"
       Splits(0)._ColumnProps(170)=   "Column(23).Width=2725"
       Splits(0)._ColumnProps(171)=   "Column(23).DividerColor=0"
       Splits(0)._ColumnProps(172)=   "Column(23)._WidthInPix=2646"
       Splits(0)._ColumnProps(173)=   "Column(23)._EditAlways=0"
-      Splits(0)._ColumnProps(174)=   "Column(23)._ColStyle=131601"
+      Splits(0)._ColumnProps(174)=   "Column(23)._ColStyle=2097681"
       Splits(0)._ColumnProps(175)=   "Column(23).Visible=0"
       Splits(0)._ColumnProps(176)=   "Column(23).WrapText=1"
       Splits(0)._ColumnProps(177)=   "Column(23).Order=24"
@@ -826,7 +826,7 @@ Begin VB.Form TelaFornecedores
       Splits(0)._ColumnProps(179)=   "Column(24).DividerColor=0"
       Splits(0)._ColumnProps(180)=   "Column(24)._WidthInPix=794"
       Splits(0)._ColumnProps(181)=   "Column(24)._EditAlways=0"
-      Splits(0)._ColumnProps(182)=   "Column(24)._ColStyle=131600"
+      Splits(0)._ColumnProps(182)=   "Column(24)._ColStyle=2097680"
       Splits(0)._ColumnProps(183)=   "Column(24).Visible=0"
       Splits(0)._ColumnProps(184)=   "Column(24).WrapText=1"
       Splits(0)._ColumnProps(185)=   "Column(24).Order=25"
@@ -834,28 +834,28 @@ Begin VB.Form TelaFornecedores
       Splits(0)._ColumnProps(187)=   "Column(25).DividerColor=0"
       Splits(0)._ColumnProps(188)=   "Column(25)._WidthInPix=2566"
       Splits(0)._ColumnProps(189)=   "Column(25)._EditAlways=0"
-      Splits(0)._ColumnProps(190)=   "Column(25)._ColStyle=131601"
+      Splits(0)._ColumnProps(190)=   "Column(25)._ColStyle=2097681"
       Splits(0)._ColumnProps(191)=   "Column(25).WrapText=1"
       Splits(0)._ColumnProps(192)=   "Column(25).Order=26"
       Splits(0)._ColumnProps(193)=   "Column(26).Width=1508"
       Splits(0)._ColumnProps(194)=   "Column(26).DividerColor=0"
       Splits(0)._ColumnProps(195)=   "Column(26)._WidthInPix=1429"
       Splits(0)._ColumnProps(196)=   "Column(26)._EditAlways=0"
-      Splits(0)._ColumnProps(197)=   "Column(26)._ColStyle=131601"
+      Splits(0)._ColumnProps(197)=   "Column(26)._ColStyle=2097681"
       Splits(0)._ColumnProps(198)=   "Column(26).WrapText=1"
       Splits(0)._ColumnProps(199)=   "Column(26).Order=27"
       Splits(0)._ColumnProps(200)=   "Column(27).Width=1773"
       Splits(0)._ColumnProps(201)=   "Column(27).DividerColor=0"
       Splits(0)._ColumnProps(202)=   "Column(27)._WidthInPix=1693"
       Splits(0)._ColumnProps(203)=   "Column(27)._EditAlways=0"
-      Splits(0)._ColumnProps(204)=   "Column(27)._ColStyle=139793"
+      Splits(0)._ColumnProps(204)=   "Column(27)._ColStyle=2105873"
       Splits(0)._ColumnProps(205)=   "Column(27).WrapText=1"
       Splits(0)._ColumnProps(206)=   "Column(27).Order=28"
       Splits(0)._ColumnProps(207)=   "Column(28).Width=714"
       Splits(0)._ColumnProps(208)=   "Column(28).DividerColor=0"
       Splits(0)._ColumnProps(209)=   "Column(28)._WidthInPix=635"
       Splits(0)._ColumnProps(210)=   "Column(28)._EditAlways=0"
-      Splits(0)._ColumnProps(211)=   "Column(28)._ColStyle=131601"
+      Splits(0)._ColumnProps(211)=   "Column(28)._ColStyle=2097681"
       Splits(0)._ColumnProps(212)=   "Column(28).WrapText=1"
       Splits(0)._ColumnProps(213)=   "Column(28).Order=29"
       Splits.Count    =   1
@@ -1620,7 +1620,8 @@ Private Sub CmdAlterarCnpj_Click()
     PanAlterarCnpj.Caption = "Alteração de CNPJ"
     LblOriginal.Caption = "CNPJ Original:"
     LblNovo.Caption = "CNPJ Novo:"
-    MskCnpjCpf.Mask = "##.###.###/####-##"
+'    MskCnpjCpf.Mask = "##.###.###/####-##"
+    MskCnpjCpf.Mask = ">AA.AAA.AAA/AAAA-##"
     MskCnpjCpf.Text = "  .   .   /    -  "
   End If
   
@@ -1809,7 +1810,7 @@ Private Sub cmdExport_Click()
     Dim sLine As String
     Dim tmpFile As String
     Dim outFile As String
-    Dim i As Integer
+    Dim I As Integer
     
     ' Sets the Dialog Title to Save File
     CommonDialog1.DialogTitle = "Salvar arquivo"
@@ -1848,11 +1849,11 @@ Private Sub cmdExport_Click()
     Open outFile For Output As #2
  
     'Write Headers
-    For i = 0 To TDBGrid1.Columns.Count - 1
-         If i = 0 And TDBGrid1.Columns(i).Visible Then
-             sLine = Chr(34) & TDBGrid1.Columns(i).Caption & Chr(34)
-         ElseIf TDBGrid1.Columns(i).Visible Then
-             sLine = sLine & ";" & Chr(34) & TDBGrid1.Columns(i).Caption & Chr(34)
+    For I = 0 To TDBGrid1.Columns.Count - 1
+         If I = 0 And TDBGrid1.Columns(I).Visible Then
+             sLine = Chr(34) & TDBGrid1.Columns(I).Caption & Chr(34)
+         ElseIf TDBGrid1.Columns(I).Visible Then
+             sLine = sLine & ";" & Chr(34) & TDBGrid1.Columns(I).Caption & Chr(34)
          End If
     Next
  
@@ -1999,12 +2000,12 @@ Private Sub TDBGrid1_FetchRowStyle(ByVal Split As Integer, Bookmark As Variant, 
 '    End If
 End Sub
 
-Private Sub TDBGrid1_MouseUp(Button As Integer, Shift As Integer, x As Single, y As Single)
+Private Sub TDBGrid1_MouseUp(Button As Integer, Shift As Integer, X As Single, Y As Single)
     cboLocalizar.Text = ""
     If Button = 2 And CmdInserir.Caption = "&Inserir" Then  'Verifica se o botão da direita foi pressionado
         Set Formulario = TelaFornecedores
         TelaValoresGlobais "P"
-        FunExecutaFiltro Adodc1, Formulario, x
+        FunExecutaFiltro Adodc1, Formulario, X
         TelaValoresGlobais "G"
     End If
     
@@ -2244,10 +2245,10 @@ Private Sub TDBGrid1_SelChange(Cancel As Integer)
 'Rotina para agrupar od ID dos FornClientes conjunto de campos selecionados de uma coluna
 
 Dim XLD_ID As String
-    Dim i As Integer
+    Dim I As Integer
 
-    i = 0
-            For i = 0 To TDBGrid1.SelBookmarks.Count - 1 Step 1
+    I = 0
+            For I = 0 To TDBGrid1.SelBookmarks.Count - 1 Step 1
                 If (Adodc1.Recordset(0)) <> "" Then
                     XLD_ID = XLD_ID & (Adodc1.Recordset(0)) & ","
                     Adodc1.Recordset.MoveNext
